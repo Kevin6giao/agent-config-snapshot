@@ -1,0 +1,29 @@
+{
+  "name": "slide_set_theme",
+  "description": "设置演示文稿的主题。支持两种模式：(1) switch：传入已存在于文档中的 theme_id，切换到该主题；(2) builtin：is_builtin=true，传入内置主题 ID（可通过 slide_list_builtin_themes 获取），由服务端自动加载内置 ThemeElements（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "is_builtin": {
+        "description": "是否使用内置主题（true 时 theme_id 须为内置主题 ID）",
+        "title": "是否内置主题",
+        "type": "boolean"
+      },
+      "theme_id": {
+        "description": "目标主题 ID（必填）",
+        "title": "主题ID",
+        "type": "string"
+      }
+    }
+  }
+}

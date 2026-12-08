@@ -1,0 +1,40 @@
+{
+  "name": "insert_section_break",
+  "description": "插入分节符（DOC）。在 idx 位置插入分节符，start_type 可选 new_page/new_column/continuous/even_page/odd_page。回包返回两个 section_id：section_id 是分节符**之前**那半（本次新建），next_section_id 是分节符**之后**那半（沿用原节 id）。想让分节符之后的内容换成横向、改页边距等，用 next_section_id 传给 modify_section。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "type": "string"
+      },
+      "file_url": {
+        "type": "string"
+      },
+      "idx": {
+        "description": "插入位置",
+        "title": "插入位置",
+        "type": "integer"
+      },
+      "start_type": {
+        "description": "new_page / new_column / continuous / even_page / odd_page",
+        "title": "new_page / new_column / continuous / even_page / odd_page",
+        "type": "string"
+      },
+      "version_info": {
+        "properties": {
+          "base_version": {
+            "description": "base version for edit/query, 0 means not specified",
+            "title": "base version for edit/query, 0 means not specified",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "whether to operate on the latest version",
+            "title": "whether to operate on the latest version",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "slide_modify_comment",
+  "description": "修改指定批注分组的文本 / 作者。⚠️ 覆盖式：传入空串会把对应字段清空，未传字段保持不变（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "author_name": {
+        "description": "作者名称（覆盖式：传空串会清空原作者名）",
+        "title": "作者名称（覆盖式：传空串会清空原作者名）",
+        "type": "string"
+      },
+      "comment_type": {
+        "description": "批注类型：1=页级，2=元素级，3=文本级",
+        "title": "批注类型：1=页级，2=元素级，3=文本级",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "group_id": {
+        "description": "批注分组 ID",
+        "title": "批注分组 ID",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "shape ID",
+        "title": "shape ID",
+        "type": "string"
+      },
+      "text": {
+        "description": "批注文本（覆盖式：传空串会清空原文，不修改请省略此字段）",
+        "title": "批注文本（覆盖式：传空串会清空原文，不修改请省略此字段）",
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# machine-local runtime state (never sync)
+memory/state/
+memory/bin/_patch-*.cjs
+*.log
+*.tmp
+node_modules/
+.DS_Store
+__pycache__/
+
+# keep:
+#   memory/entries/     append-only knowledge
+#   memory/INDEX.md     generated index
+#   memory/MEMORY.md    hot zone
+#   memory/export/      cross-machine bundle
+#   skills/             portable skills
+
+# local backups / archives (never sync)
+memory-backup-*/
+*.7z

@@ -1,0 +1,97 @@
+{
+  "name": "slide_set_page_properties",
+  "description": "设置幻灯片页面级属性，包括背景填充（纯色/图片/渐变）和可见性。仅修改传入的属性，未传的保持不变。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "fill_alpha": {
+        "description": "背景透明度 0~100，0=完全不透明（默认），100=完全透明；solid/gradient 路径写入 srgb alpha，image 路径写入 blip.alphaModFix.amt",
+        "title": "填充透明度",
+        "type": "number"
+      },
+      "fill_color": {
+        "description": "fill_type=solid 时的背景色（RRGGBB）；空串清除背景",
+        "title": "填充颜色",
+        "type": "string"
+      },
+      "fill_type": {
+        "description": "背景填充类型：solid / image / gradient；省略不修改背景",
+        "title": "填充类型",
+        "type": "string"
+      },
+      "gradient_angle": {
+        "description": "渐变角度（1/60000 度）",
+        "title": "渐变角度",
+        "type": "number"
+      },
+      "gradient_stops": {
+        "description": "fill_type=gradient 时的色标列表（至少 2 项），每项含 color(RRGGBB) 和 pos(0~100000)",
+        "title": "渐变色标",
+        "type": "array"
+      },
+      "image": {
+        "description": "fill_type=image 时的图片（data URI / 本地绝对路径，不接受远程 URL）",
+        "title": "背景图片",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "目标幻灯片 0-based 页索引",
+        "title": "页索引",
+        "type": "number"
+      },
+      "stretch": {
+        "description": "fill_type=image 时是否拉伸铺满整页；默认 true。设为 false 时图片按 tile_* 系列参数平铺（仅此时 tile_alignment / tile_flip / tile_tx / tile_ty / tile_sx / tile_sy 才生效）",
+        "title": "拉伸",
+        "type": "boolean"
+      },
+      "tile_alignment": {
+        "description": "平铺对齐锚点（仅 fill_type=image && stretch=false 时生效）；常用取值：tl / t / tr / l / ctr / r / bl / b / br（左上 / 上 / 右上 / 左 / 居中 / 右 / 左下 / 下 / 右下）",
+        "title": "平铺对齐",
+        "type": "string"
+      },
+      "tile_flip": {
+        "description": "平铺翻转模式（仅 fill_type=image && stretch=false 时生效）；OOXML 取值：none / x / y / xy",
+        "title": "平铺翻转",
+        "type": "string"
+      },
+      "tile_sx": {
+        "description": "平铺水平缩放（1/100000；仅 fill_type=image && stretch=false 时生效）",
+        "title": "平铺水平缩放",
+        "type": "number"
+      },
+      "tile_sy": {
+        "description": "平铺垂直缩放（1/100000；仅 fill_type=image && stretch=false 时生效）",
+        "title": "平铺垂直缩放",
+        "type": "number"
+      },
+      "tile_tx": {
+        "description": "平铺水平偏移（EMU；仅 fill_type=image && stretch=false 时生效）",
+        "title": "平铺水平偏移",
+        "type": "number"
+      },
+      "tile_ty": {
+        "description": "平铺垂直偏移（EMU；仅 fill_type=image && stretch=false 时生效）",
+        "title": "平铺垂直偏移",
+        "type": "number"
+      },
+      "visible": {
+        "description": "可见性：true=显示，false=隐藏；省略不修改",
+        "title": "可见性",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "page_index"
+    ]
+  }
+}

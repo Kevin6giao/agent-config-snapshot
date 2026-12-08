@@ -1,0 +1,43 @@
+{
+  "name": "insert_comment",
+  "description": "在 Word 文档指定范围内插入批注（评论），插入后文本长度会变化，后续操作需重新获取位置。允许 range_begin == range_end（点锚批注，批注附着在单一位置上、不选中任何范围）。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的位置索引（DOC）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "range": {
+        "description": "批注关联的文本范围（必填），格式为对象，如 {\"begin\": 68, \"end\": 75}。允许 begin == end（点锚批注）",
+        "title": "文本范围",
+        "type": "object"
+      },
+      "ref_id": {
+        "description": "评论ID（可选）",
+        "title": "评论ID",
+        "type": "string"
+      },
+      "text": {
+        "description": "批注内容（必填）",
+        "title": "批注内容",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "text",
+      "range"
+    ]
+  }
+}

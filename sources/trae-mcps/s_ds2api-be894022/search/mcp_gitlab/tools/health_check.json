@@ -1,0 +1,8 @@
+{
+  "name": "health_check",
+  "description": "Verify server status and authentication",
+  "arguments": {
+    "type": "object",
+    "properties": {}
+  }
+}

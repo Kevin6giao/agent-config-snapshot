@@ -1,0 +1,76 @@
+{
+  "name": "insert_attachment",
+  "description": "在 Word 文档指定位置插入附件（DOC）。本接口是 pre_insert_attachment 的后续步骤：必须先调用 pre_insert_attachment 获取 upload_url 和 object_key，客户端使用 HTTP PUT 上传文件成功后，再调用本接口完成附件插入",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "classify": {
+        "description": "附件分类（必填），取值：0 未知、1 视频、2 音频、3 文档、4 图片",
+        "title": "附件分类",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一，必须提供其一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_name": {
+        "description": "文件名（建议必填），如 \"报告.pdf\"。text 为空时服务端自动用此值作为附件显示文本",
+        "title": "文件名",
+        "type": "string"
+      },
+      "file_type": {
+        "description": "文件类型（可选），如 \"pdf\"、\"xlsx\"，不含点号",
+        "title": "文件类型",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一，必须提供其一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "idx": {
+        "description": "插入位置索引（必填），必须是普通段落的起始位置；建议通过 resolve_document_structure 获取段落 start_index",
+        "title": "插入位置",
+        "type": "integer"
+      },
+      "layout_type": {
+        "description": "附件展示布局类型（必填），取值：0 文本态、1 图标+文本、2 卡片态、3 预览态",
+        "title": "布局类型",
+        "type": "number"
+      },
+      "object_key": {
+        "description": "文件标识 key（必填），从 pre_insert_attachment 返回的 object_key 获取",
+        "title": "文件标识key",
+        "type": "string"
+      },
+      "size": {
+        "description": "文件大小（可选），单位字节",
+        "title": "文件大小",
+        "type": "integer"
+      },
+      "text": {
+        "description": "附件显示文本（可选）。不传时服务端自动用 file_name 回填；若 file_name 也为空则附件在 UI 中不可见，强烈建议至少传 file_name",
+        "title": "显示文本",
+        "type": "string"
+      },
+      "upload_success": {
+        "description": "pre_insert_attachment 文件是否上传成功（必填），上传成功后才能插入附件",
+        "title": "是否上传成功",
+        "type": "boolean"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx",
+      "object_key",
+      "upload_success",
+      "layout_type",
+      "classify"
+    ]
+  }
+}

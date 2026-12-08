@@ -1,0 +1,6 @@
+---
+summary: index_repository 报 failed / aborted_previous_preserved 的真因是项目根 .cbmignore 没覆盖"运行时自己写"的目录，旧图仍完整可查
+confidence: observed
+detail: 触发条件：`index_repository` 返回 state: failed、error: …aborted_previous_preserved，hint 只说"文件在建图期间变化或瞬时失败"。根因：语义阶段开工前对输入做指纹，扫描窗口内目录被写就整轮 abort（保护性设计：不发布与磁盘不一致的图）；触发源是运行时自己写东西的目录没进 `.cbmignore` —— `.playwright-cli/`（每条浏览器命令新写一个 page-*.yml）、`__pycache__/`、`*.db-wal`、日志、构建产物。正确做法三步定位：①在 `%USERPROFILE%\.cache\codebase-memory-mcp\logs\cbm-daemon.log` 里搜 `pipeline.abort_reason`，会看到 `semantic_inputs_changed`；②把 abort 的 started_at/finished_at 时间窗与项目内最近修改文件对齐，指名哪个目录在写；③把该目录/后缀写进项目根 `.cbmignore` 后重建。必备清单：`/.playwright-cli/`、`/.codebase-memory/`、`/node_modules/`、`__pycache__/`、`*.pyc`、`*.db-wal`、`*.db-shm`、`*.log`、`/dist/`、`/build/`，再加项目特有的大目录与二进制后缀；内置 skip-list 会整棵排除 `tools/ example/ test/ build/ dist/`，真源码落在里面要用 `!tools/` 这类否定救回来（safety core 的 .git / node_modules / .worktrees / .claude-worktrees 不可解除）。试过但不行：①改成同步调用——只是碰巧没撞上写入窗口；②同配置反复重试——错误码一模一样；③删掉旧图重建——aborted_previous_preserved 的语义就是旧图还活着。
+evidence: $ Select-String cbm-daemon.log -Pattern abort_reason → D-hermes-zhiwu 连续 5 条 semantic_inputs_changed、D-hermes-cheat 1 条；$ 遍历 14 个项目根 → 此前仅 zhiwu 与 pvz2cthd-reverse 有 .cbmignore 且两者内容逐字相同（互抄），缺全部运行时项；$ index_repository D:/hermes/pvz2cthd-reverse mode=fast → status:"indexed" 650/2474，excluded 含 .codebase-memory
+---

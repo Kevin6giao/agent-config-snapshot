@@ -1,0 +1,82 @@
+{
+  "name": "create_merge_request",
+  "description": "Create a new merge request",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "title": {
+        "type": "string",
+        "description": "Merge request title"
+      },
+      "description": {
+        "type": "string",
+        "description": "Merge request description"
+      },
+      "source_branch": {
+        "type": "string",
+        "description": "Branch containing changes"
+      },
+      "target_branch": {
+        "type": "string",
+        "description": "Branch to merge into"
+      },
+      "target_project_id": {
+        "type": "string",
+        "description": "Numeric ID of the target project."
+      },
+      "assignee_ids": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "The ID of the users to assign the MR to"
+      },
+      "reviewer_ids": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "The ID of the users to assign as reviewers of the MR"
+      },
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Labels for the MR"
+      },
+      "draft": {
+        "type": "boolean",
+        "description": "Create as draft merge request"
+      },
+      "allow_collaboration": {
+        "type": "boolean",
+        "description": "Allow commits from upstream members"
+      },
+      "remove_source_branch": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "Flag indicating if a merge request should remove the source branch when merging."
+      },
+      "squash": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "If true, squash all commits into a single commit on merge."
+      }
+    },
+    "required": [
+      "title",
+      "source_branch",
+      "target_branch",
+      "project_id"
+    ]
+  }
+}

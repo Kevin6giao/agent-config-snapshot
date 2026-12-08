@@ -1,0 +1,41 @@
+{
+  "name": "delete_table_column",
+  "description": "删除表格列（DOC）。传入 table_id 或 idx 定位表格，col 为列号（1-based）。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "col": {
+        "description": "列号（0-based）",
+        "title": "列号（0-based）",
+        "type": "integer"
+      },
+      "file_id": {
+        "type": "string"
+      },
+      "file_url": {
+        "type": "string"
+      },
+      "idx": {
+        "type": "integer"
+      },
+      "table_id": {
+        "type": "string"
+      },
+      "version_info": {
+        "properties": {
+          "base_version": {
+            "description": "base version for edit/query, 0 means not specified",
+            "title": "base version for edit/query, 0 means not specified",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "whether to operate on the latest version",
+            "title": "whether to operate on the latest version",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}

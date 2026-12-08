@@ -1,0 +1,29 @@
+{
+  "name": "doc_ai_format_pure_text",
+  "description": "将任意文本转换成格式美化后的腾讯文档，需要Skill配合 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "customStyles": {
+        "description": "对文档的自定义样式",
+        "type": "string"
+      },
+      "scenario": {
+        "description": "模板场景",
+        "type": "string"
+      },
+      "title": {
+        "description": "文档标题",
+        "type": "string"
+      },
+      "xml": {
+        "description": "格式套用后的文档 xml 结构",
+        "type": "string"
+      }
+    },
+    "required": [
+      "title",
+      "xml"
+    ]
+  }
+}

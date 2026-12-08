@@ -1,0 +1,29 @@
+{
+  "name": "perform_action",
+  "description": "Invoke a semantic action on a UI element by element_id (element_index from get_app_state) — more reliable than click(x,y) because it doesn't depend on pixel coordinates (unaffected by window move/resize).\n\nGet element_id from get_app_state's UI tree (every element has one).\n\nFALLBACK: if this call fails or has no visible effect, fall back to click (by element_id or coordinates) or keyboard shortcuts — do NOT retry the same invoke repeatedly.\n\nBest for: invoke (buttons/menu items), toggle (checkboxes), expand/collapse (tree nodes/combo boxes), select (list items), set_focus (move keyboard focus), scroll_into_view (bring off-screen element into viewport).",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "pid": {
+        "description": "PID of the target app (from list_apps or get_app_state). Preferred on Windows.",
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+      },
+      "app": {
+        "description": "Target app name. Optional on Windows when pid or previous get_app_state context is available.",
+        "type": "string"
+      },
+      "element_id": {
+        "description": "Element id from UI tree (e.g. '42')",
+        "type": "string",
+        "pattern": "^(?:0|[1-9]\\d*)$"
+      },
+      "action": {
+        "description": "Action to perform (from element's actions list in get_app_state):\n• 'invoke' — click buttons, menu items, hyperlinks\n• 'set_focus' — move keyboard focus to element\n• 'toggle' — check/uncheck checkboxes\n• 'select' — select item in list/tab\n• 'expand' / 'collapse' — open/close tree nodes, combo boxes, dropdowns\n• 'scroll_into_view' — bring off-screen element into viewport\n• 'scroll_line_up/down/left/right' — scroll one line\n• 'scroll_page_up/down/left/right' — scroll one page\n• 'window_close/maximize/minimize/restore' — window management",
+        "type": "string"
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  }
+}

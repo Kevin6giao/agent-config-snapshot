@@ -1,0 +1,29 @@
+{
+  "name": "sheet_set_freeze",
+  "description": "设置在线表格的冻结行列数，传0可取消冻结（SHEET） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "col_count": {
+        "description": "冻结列数（0 = 取消冻结列）",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "在线表格的唯一标识符",
+        "type": "string"
+      },
+      "row_count": {
+        "description": "冻结行数（0 = 取消冻结行）",
+        "type": "integer"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id"
+    ]
+  }
+}

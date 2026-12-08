@@ -1,0 +1,49 @@
+{
+  "name": "slide_add_comment",
+  "description": "在指定幻灯片上添加批注锚点（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "created_time_stamp": {
+        "description": "创建时间戳",
+        "title": "创建时间戳",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "shape ID（元素级/文本级批注必填）",
+        "title": "shape ID（元素级/文本级批注必填）",
+        "type": "string"
+      },
+      "text": {
+        "description": "批注文本",
+        "title": "批注文本",
+        "type": "string"
+      },
+      "text_anchor_cp": {
+        "description": "文本锚点起始位置",
+        "title": "文本锚点起始位置",
+        "type": "number"
+      },
+      "text_anchor_len": {
+        "description": "文本锚点长度",
+        "title": "文本锚点长度",
+        "type": "number"
+      }
+    }
+  }
+}

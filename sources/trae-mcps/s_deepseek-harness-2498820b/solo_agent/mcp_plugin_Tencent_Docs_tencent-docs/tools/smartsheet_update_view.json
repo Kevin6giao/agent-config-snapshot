@@ -1,0 +1,31 @@
+{
+  "name": "smartsheet_update_view",
+  "description": "更新非查询视图的标题、筛选、排序、分组、字段显隐、列宽和冻结列。patch_json 顶层仅支持 title、filter、sort、group、fields、frozen_field_count；排序请使用 sort.items，每项包含 field_id 和 direction（asc 或 desc），field_id 必须来自 smartsheet.list_fields 且不可重复；不要直接传入 infos、sortInfos 或 list_views 返回的完整 view.config。调用前必须先调用 smartsheet.list_views；涉及字段时必须先调用 smartsheet.list_fields if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      },
+      "patch_json": {
+        "description": "视图局部更新 JSON 字符串。顶层仅支持 title、filter、sort、group、fields、frozen_field_count；sort 使用 items:[{field_id,direction}]，direction 仅支持 asc 或 desc，field_id 必须来自 smartsheet.list_fields 且不可重复；不要直接传入 infos、sortInfos 或 list_views 返回的完整 view.config；仅支持非 query 视图",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "工作表ID",
+        "type": "string"
+      },
+      "view_id": {
+        "description": "要更新的视图ID；调用前必须先通过 list_views 获取当前配置",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id",
+      "view_id",
+      "patch_json"
+    ]
+  }
+}

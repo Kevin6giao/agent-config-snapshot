@@ -1,0 +1,32 @@
+{
+  "name": "delete_protect_range",
+  "description": "按 protect_range_id 删除在线表格已有保护区域（SHEET）。\n\t删除时同步清理区域权限服务记录。\n\t仅支持普通子表（worksheet）。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "protect_range_id": {
+        "description": "要删除的保护区域 ID",
+        "title": "保护区域 ID",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID（仅支持 worksheet，可选；protect_range_id 可唯一定位时无需传）",
+        "title": "子表 ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "protect_range_id"
+    ]
+  }
+}

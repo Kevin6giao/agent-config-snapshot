@@ -1,0 +1,34 @@
+{
+  "name": "network_monitor",
+  "description": "Monitor network requests via CDP. Workflow: start → trigger action → get(pattern: 'api'). Use INSTEAD of evaluate-based fetch interceptors (window.fetch = ..., XMLHttpRequest.prototype.open = ...) — network_monitor captures all requests including those initiated by the page itself.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "start",
+          "get",
+          "stop"
+        ],
+        "description": "start: begin recording, get: retrieve recorded requests, stop: return and clear"
+      },
+      "filter": {
+        "type": "string",
+        "enum": [
+          "failed"
+        ],
+        "description": "Filter results — 'failed': only requests with HTTP >= 400 or network errors"
+      },
+      "pattern": {
+        "type": "string",
+        "description": "Regex pattern to match against request URLs"
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

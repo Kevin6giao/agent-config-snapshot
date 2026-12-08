@@ -1,0 +1,31 @@
+{
+  "name": "list_merge_request_changed_files",
+  "description": "List changed file paths in a merge request without diff content (mergeRequestIid or branchName required)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "source_branch": {
+        "type": "string",
+        "description": "Source branch name"
+      },
+      "excluded_file_patterns": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Array of regex patterns to exclude files. Examples: [\"^vendor/\", \"\\.pb\\.go$\"]"
+      }
+    },
+    "required": [
+      "project_id"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "slide_remove_section_with_slides",
+  "description": "删除指定节，同时删除节内的所有幻灯片（不可恢复）。⚠️ 与 slide_remove_sections 行为不同：后者仅删除节本身、保留节内 slides；本工具会连带 slides 一起删除（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "section_id": {
+        "description": "节 ID",
+        "title": "节 ID",
+        "type": "string"
+      }
+    }
+  }
+}

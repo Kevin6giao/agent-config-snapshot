@@ -1,0 +1,137 @@
+{
+  "name": "doc_modify_paragraph",
+  "description": "修改已有段落的属性（DOC），支持设置对齐方式、行间距、段前段后间距、段落样式、缩进、引用、编号等。本工具用于在原有段落上修改属性，如需添加新的待办事项内容请使用 insert_tasks_with_content，如需添加新的列表项目请使用 insert_paragraph。ranges 为段落范围列表，每项包含 begin 和 end（字符位置索引）。所有属性均为可选，只传入需要修改的字段即可，未传入的字段保持原样。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的位置索引。注意：indent、block_quote、numbering、highlight_block 为独立操作，与其他属性互斥，不可同时传入。 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "block_quote": {
+        "description": "设置引用",
+        "type": "boolean"
+      },
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "first_line_indent": {
+        "description": "首行缩进(磅pt)，传0或负值取消。与first_line_indent_chars二选一，chars优先",
+        "type": "number"
+      },
+      "first_line_indent_chars": {
+        "description": "首行缩进(字符数)，传0或负值取消。与first_line_indent二选一，本参数优先",
+        "type": "integer"
+      },
+      "has_block_quote": {
+        "description": "是否显式设置引用",
+        "type": "boolean"
+      },
+      "has_first_line_indent": {
+        "description": "是否显式设置first_line_indent",
+        "type": "boolean"
+      },
+      "has_first_line_indent_chars": {
+        "description": "是否显式设置first_line_indent_chars",
+        "type": "boolean"
+      },
+      "has_line_spacing": {
+        "description": "是否显式设置行间距",
+        "type": "boolean"
+      },
+      "has_spacing_after": {
+        "description": "是否显式设置段后间距",
+        "type": "boolean"
+      },
+      "has_spacing_before": {
+        "description": "是否显式设置段前间距",
+        "type": "boolean"
+      },
+      "highlight_block": {
+        "description": "高亮块操作",
+        "properties": {
+          "bg_color": {
+            "description": "背景颜色（十六进制），如 FEF8E4",
+            "type": "string"
+          },
+          "border_color": {
+            "description": "边框颜色（十六进制），如 FBEBAE",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "indent": {
+        "description": "缩进操作：increase/decrease",
+        "type": "string"
+      },
+      "jc": {
+        "description": "对齐方式：left/center/right/both/distribute",
+        "type": "string"
+      },
+      "line_spacing": {
+        "description": "行间距数值",
+        "type": "number"
+      },
+      "line_spacing_rule": {
+        "description": "行间距规则：1=auto,2=exact,3=atLeast",
+        "type": "integer"
+      },
+      "numbering": {
+        "description": "编号类型：bullet/decimal/task/none",
+        "type": "string"
+      },
+      "numbering_level": {
+        "description": "编号级别(1-9)",
+        "type": "integer"
+      },
+      "p_style": {
+        "description": "段落样式名称",
+        "type": "string"
+      },
+      "ranges": {
+        "description": "段落范围列表",
+        "items": {
+          "properties": {
+            "begin": {
+              "description": "范围起始位置索引",
+              "type": "integer"
+            },
+            "end": {
+              "description": "范围结束位置索引",
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "spacing_after": {
+        "description": "段后间距(磅)",
+        "type": "number"
+      },
+      "spacing_before": {
+        "description": "段前间距(磅)",
+        "type": "number"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "ranges"
+    ]
+  }
+}

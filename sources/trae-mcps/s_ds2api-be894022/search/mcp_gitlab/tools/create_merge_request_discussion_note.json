@@ -1,0 +1,35 @@
+{
+  "name": "create_merge_request_discussion_note",
+  "description": "Add a new discussion note to an existing merge request thread",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "discussion_id": {
+        "type": "string",
+        "description": "The ID of a thread"
+      },
+      "body": {
+        "type": "string",
+        "description": "The content of the note or reply"
+      },
+      "created_at": {
+        "type": "string",
+        "description": "Date the note was created at (ISO 8601 format)"
+      }
+    },
+    "required": [
+      "body",
+      "project_id",
+      "merge_request_iid",
+      "discussion_id"
+    ]
+  }
+}

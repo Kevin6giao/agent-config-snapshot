@@ -1,0 +1,52 @@
+{
+  "name": "set_private_range",
+  "description": "设置/取消在线表格指定区域的隐私填写（私密单元格）：is_unset=false（默认）将指定区域设置为隐私填写区域；is_unset=true 取消该区域的隐私填写。仅支持普通子表（worksheet），不支持智能表（smartsheet）（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "is_unset": {
+        "description": "false=设置为隐私区域（默认）；true=取消该区域的隐私填写",
+        "title": "是否取消",
+        "type": "boolean"
+      },
+      "range": {
+        "description": "要操作的矩形区域（必填，单个），包含 start_row(int: 起始行索引, 0-based), start_col(int: 起始列索引, 0-based), end_row(int: 结束行索引), end_col(int: 结束列索引)",
+        "properties": {
+          "end_col": {
+            "description": "结束列索引（0-based，必填）",
+            "type": "integer"
+          },
+          "end_row": {
+            "description": "结束行索引（0-based，必填）",
+            "type": "integer"
+          },
+          "start_col": {
+            "description": "起始列索引（0-based，必填）",
+            "type": "integer"
+          },
+          "start_row": {
+            "description": "起始行索引（0-based，必填）",
+            "type": "integer"
+          }
+        },
+        "title": "隐私区域",
+        "type": "object"
+      },
+      "sheet_id": {
+        "description": "子表 ID（仅支持 worksheet，必填）",
+        "title": "子表 ID",
+        "type": "string"
+      }
+    }
+  }
+}

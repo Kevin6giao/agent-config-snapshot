@@ -1,0 +1,35 @@
+{
+  "name": "create_merge_request_note_emoji_reaction",
+  "description": "Add an emoji reaction to a merge request note. Pass discussion_id for discussion thread replies.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "note_id": {
+        "type": "string",
+        "description": "The ID of a note (comment or thread reply)"
+      },
+      "discussion_id": {
+        "type": "string",
+        "description": "The ID of a discussion thread. Required for notes that are discussion replies; omit for top-level notes."
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the emoji without colons (e.g. 'thumbsup', 'rocket', 'eyes')"
+      }
+    },
+    "required": [
+      "name",
+      "project_id",
+      "merge_request_iid",
+      "note_id"
+    ]
+  }
+}

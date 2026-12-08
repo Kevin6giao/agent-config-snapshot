@@ -1,0 +1,24 @@
+{
+  "name": "get_named_styles",
+  "description": "列出 DOC 文档样式表里所有命名样式：styleId/name/type/custom/basedOn/next/字号(pt)/颜色/字体/加粗。用于排查「同名样式多份、段落各指一份」导致的字号字体随机错乱（如标题时大时小、正文颜色字体不一致）。读的是样式【自身】定义，不沿 basedOn 解析生效值——这样才能看出哪一份定义了 22pt、哪一份没定义。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    }
+  }
+}

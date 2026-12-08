@@ -1,0 +1,26 @@
+{
+  "name": "aicanvas_reimport_page",
+  "description": "用新的.aipage导入制品整份覆盖已有Page（二次编辑场景）。前置条件：需先调用manage.pre_import获取upload_url和file_key，并把重新打包的.aipage文件PUT上传到upload_url，然后调用本工具。调用成功后已有Page的内容被新制品整体替换并返回新版本号version；file_id与在线链接保持不变，已绑定的智能表关系原样保留，无需重新导入或重新绑定。注意：要求当前用户对该Page有编辑权限。 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "已有Page的file_id（首次生成时manage.import_progress返回的file_id，或从Page在线链接解析）",
+        "type": "string"
+      },
+      "file_key": {
+        "description": "新制品的文件唯一标识，由manage.pre_import返回，需已将重新打包的.aipage文件PUT上传到对应upload_url",
+        "type": "string"
+      },
+      "file_name": {
+        "description": "文件名称（含.aipage后缀），需与pre_import时传入的file_name一致",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "file_key",
+      "file_name"
+    ]
+  }
+}

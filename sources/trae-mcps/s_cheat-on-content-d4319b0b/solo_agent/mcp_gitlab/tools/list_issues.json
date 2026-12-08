@@ -1,0 +1,115 @@
+{
+  "name": "list_issues",
+  "description": "List issues (default: created by current user; use scope='all' for all)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or URL-encoded path (optional - if not provided, lists issues across all accessible projects)"
+      },
+      "assignee_id": {
+        "type": "string",
+        "description": "Return issues assigned to the given user ID (user id, none, or any). Mutually exclusive with assignee_username."
+      },
+      "assignee_username": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Return issues assigned to the given username. Mutually exclusive with assignee_id."
+      },
+      "author_id": {
+        "type": "string",
+        "description": "Return issues created by the given user ID. Mutually exclusive with author_username."
+      },
+      "author_username": {
+        "type": "string",
+        "description": "Return issues created by the given username. Mutually exclusive with author_id."
+      },
+      "confidential": {
+        "type": "boolean",
+        "description": "Filter confidential or public issues"
+      },
+      "created_after": {
+        "type": "string",
+        "description": "Return issues created after the given time"
+      },
+      "created_before": {
+        "type": "string",
+        "description": "Return issues created before the given time"
+      },
+      "due_date": {
+        "type": "string",
+        "description": "Return issues that have the due date"
+      },
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Array of label names"
+      },
+      "milestone": {
+        "type": "string",
+        "description": "Milestone title"
+      },
+      "issue_type": {
+        "type": "string",
+        "enum": [
+          "issue",
+          "incident",
+          "test_case",
+          "task"
+        ],
+        "description": "Filter to a given type of issue. One of issue, incident, test_case or task"
+      },
+      "iteration_id": {
+        "type": "string",
+        "description": "Return issues assigned to the given iteration ID. None returns issues that do not belong to an iteration. Any returns issues that belong to an iteration. "
+      },
+      "scope": {
+        "type": "string",
+        "enum": [
+          "created_by_me",
+          "assigned_to_me",
+          "all"
+        ],
+        "description": "Return issues from a specific scope"
+      },
+      "search": {
+        "type": "string",
+        "description": "Search for specific terms"
+      },
+      "state": {
+        "type": "string",
+        "enum": [
+          "opened",
+          "closed",
+          "all"
+        ],
+        "description": "Return issues with a specific state"
+      },
+      "updated_after": {
+        "type": "string",
+        "description": "Return issues updated after the given time"
+      },
+      "updated_before": {
+        "type": "string",
+        "description": "Return issues updated before the given time"
+      },
+      "with_labels_details": {
+        "type": "boolean",
+        "description": "Return more details for each label"
+      },
+      "page": {
+        "type": "number",
+        "description": "Page number for pagination (default: 1)"
+      },
+      "per_page": {
+        "type": "number",
+        "description": "Number of items per page (max: 100, default: 20)"
+      }
+    }
+  }
+}

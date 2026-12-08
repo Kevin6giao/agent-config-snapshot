@@ -1,0 +1,19 @@
+{
+  "name": "dsh-profile-web",
+  "private": true,
+  "dependencies": {},
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app"
+      ],
+      "patchReload": "live"
+    },
+    "desktopNextScheduleBundle": 2,
+    "desktopNextOnboarding": {
+      "version": 1,
+      "outcome": "skipped"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "get_graph_schema",
+  "description": "Get node-label and edge-type counts. diagnostics=full also lists queryable properties.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project": {
+        "type": "string"
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "tree",
+          "json"
+        ],
+        "default": "tree"
+      },
+      "diagnostics": {
+        "type": "string",
+        "enum": [
+          "none",
+          "full"
+        ],
+        "default": "none"
+      },
+      "limit": {
+        "type": "integer",
+        "default": 50,
+        "minimum": 1,
+        "maximum": 500
+      },
+      "offset": {
+        "type": "integer",
+        "default": 0,
+        "minimum": 0
+      }
+    },
+    "required": [
+      "project"
+    ]
+  }
+}

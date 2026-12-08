@@ -1,0 +1,30 @@
+{
+  "name": "console_logs",
+  "description": "Retrieve collected browser console logs. Filter by level (info/warning/error/debug) and/or regex pattern. Optionally clear the buffer after reading.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "level": {
+        "type": "string",
+        "enum": [
+          "info",
+          "warning",
+          "error",
+          "debug"
+        ],
+        "description": "Filter by log level"
+      },
+      "pattern": {
+        "type": "string",
+        "description": "Regex pattern to match against log text"
+      },
+      "clear": {
+        "type": "boolean",
+        "default": false,
+        "description": "Clear the log buffer after returning results"
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

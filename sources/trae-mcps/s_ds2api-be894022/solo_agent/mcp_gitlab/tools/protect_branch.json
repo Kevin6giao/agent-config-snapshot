@@ -1,0 +1,44 @@
+{
+  "name": "protect_branch",
+  "description": "Protect a repository branch (set push/merge/unprotect access levels)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "branch_name": {
+        "type": "string",
+        "description": "Branch name or wildcard pattern to protect"
+      },
+      "name": {
+        "type": "string",
+        "description": "Deprecated alias for branch_name; prefer branch_name for consistency"
+      },
+      "push_access_level": {
+        "type": "integer",
+        "description": "Access level for pushing (0=No access, 30=Developer, 40=Maintainer, 60=Admin). GitLab default applies when omitted."
+      },
+      "merge_access_level": {
+        "type": "integer",
+        "description": "Access level for merging (0=No access, 30=Developer, 40=Maintainer, 60=Admin). GitLab default applies when omitted."
+      },
+      "unprotect_access_level": {
+        "type": "integer",
+        "description": "Access level for unprotecting (0=No access, 30=Developer, 40=Maintainer, 60=Admin). GitLab default applies when omitted."
+      },
+      "allow_force_push": {
+        "type": "boolean",
+        "description": "Allow force push to the protected branch. Default: false"
+      },
+      "code_owner_approval_required": {
+        "type": "boolean",
+        "description": "Require code owner approval before merging (PREMIUM). Default: false"
+      }
+    },
+    "required": [
+      "branch_name"
+    ]
+  }
+}

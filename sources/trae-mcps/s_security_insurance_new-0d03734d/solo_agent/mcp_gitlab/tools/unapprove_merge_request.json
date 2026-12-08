@@ -1,0 +1,21 @@
+{
+  "name": "unapprove_merge_request",
+  "description": "Unapprove a merge request",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of the merge request to unapprove"
+      }
+    },
+    "required": [
+      "project_id",
+      "merge_request_iid"
+    ]
+  }
+}

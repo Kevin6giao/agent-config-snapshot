@@ -1,0 +1,37 @@
+{
+  "name": "slide_reorder_shape",
+  "description": "调整指定形状的 z-order 层级。op 取值：0=置于顶层 / 1=置于底层 / 2=上移一层 / 3=下移一层。shape_ids 为待调整顺序的形状 ID 列表，长度必须 >= 1（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "op": {
+        "description": "z-order 操作类型：0=置顶 / 1=置底 / 2=上移 / 3=下移",
+        "title": "操作类型",
+        "type": "integer"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始",
+        "title": "页索引",
+        "type": "integer"
+      },
+      "shape_ids": {
+        "description": "待调整 z-order 的形状 ID 字符串数组，长度 >= 1",
+        "items": {
+          "type": "string"
+        },
+        "title": "形状ID列表",
+        "type": "array"
+      }
+    }
+  }
+}

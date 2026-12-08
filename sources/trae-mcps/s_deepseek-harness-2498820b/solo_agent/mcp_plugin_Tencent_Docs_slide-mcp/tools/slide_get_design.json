@@ -1,0 +1,19 @@
+{
+  "name": "slide_get_design",
+  "description": "读取当前文档已经持久化的 DESIGN.md 设计契约。\\n\\n【何时调用】\\n- ⭐仅在 AI 当前会话上下文中【没有】当前文档对应的 DESIGN.md 时才需要调用本工具；\\n- 一旦本会话已经拿到（无论是 slide_get_design 返回的、还是 AI 自己刚产出并通过 slide_set_design 持久化的），后续所有写类工具调用（slide_add_slide / slide_add_text / slide_add_shape / slide_add_image / slide_set_* 等）【无需】每次都重复调用 slide_get_design，直接按上下文里已有的 DESIGN.md 操作即可；\\n- 用户明确要求\"重新读取 / 重置设计 / 同步 design\"时再调一次。\\n\\n【返回处理】\\n- 若 exists=true：直接按返回的 design_md 继续逐页落地，不要二次产出；\\n- 若 exists=false：调 slide_list_design_styles 选风格 → slide_get_style_design_guide 拉指引 → AI 自行产出 DESIGN.md → 调 slide_set_design 持久化，再开始写文档。\\n\\n本工具不做权限校验，不变更文档（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "文档URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      }
+    }
+  }
+}

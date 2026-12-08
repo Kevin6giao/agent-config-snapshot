@@ -1,0 +1,77 @@
+{
+  "name": "update_merge_request",
+  "description": "Update a merge request (mergeRequestIid or branchName required)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "source_branch": {
+        "type": "string",
+        "description": "Source branch name"
+      },
+      "title": {
+        "type": "string",
+        "description": "The title of the merge request"
+      },
+      "description": {
+        "type": "string",
+        "description": "The description of the merge request"
+      },
+      "target_branch": {
+        "type": "string",
+        "description": "The target branch"
+      },
+      "assignee_ids": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "The ID of the users to assign the MR to"
+      },
+      "reviewer_ids": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "The ID of the users to assign as reviewers of the MR"
+      },
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Labels for the MR"
+      },
+      "state_event": {
+        "type": "string",
+        "enum": [
+          "close",
+          "reopen"
+        ],
+        "description": "New state (close/reopen) for the MR"
+      },
+      "remove_source_branch": {
+        "type": "boolean",
+        "description": "Flag indicating if the source branch should be removed"
+      },
+      "squash": {
+        "type": "boolean",
+        "description": "Squash commits into a single commit when merging"
+      },
+      "draft": {
+        "type": "boolean",
+        "description": "Work in progress merge request"
+      }
+    },
+    "required": [
+      "project_id"
+    ]
+  }
+}

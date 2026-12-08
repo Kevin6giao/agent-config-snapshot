@@ -1,0 +1,51 @@
+{
+  "name": "slide_set_cell_text",
+  "description": "参数非法或写合并延续格时会以 -32603 返回，message 内含真实原因与锚点坐标，不要重试原参数。向表格 shape 的单个单元格写入纯文本。row 和 col 从 0 开始计数；本工具只写一格，没有 row_span/col_span 区域参数；合并延续格会报错，请改写左上角锚点；文本可为空，不需要传入段落结束符（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "col": {
+        "description": "目标单元格列索引，从 0 开始",
+        "title": "列索引",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始计数",
+        "title": "幻灯片页索引",
+        "type": "number"
+      },
+      "row": {
+        "description": "目标单元格行索引，从 0 开始",
+        "title": "行索引",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "目标表格 shape id",
+        "title": "表格 shape id",
+        "type": "string"
+      },
+      "text": {
+        "description": "写入单元格的纯文本，可为空",
+        "title": "文本",
+        "type": "string"
+      }
+    },
+    "required": [
+      "page_index",
+      "shape_id",
+      "row",
+      "col",
+      "text"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "navigate",
+  "description": "Navigate the ACTIVE tab to a URL (or action:'back' to go back, action:'reload' to refresh current page — all element refs become stale after reload). Waits for settle. WARNING: overwrites the user's active tab — always call virtual_desk FIRST to check what's open. First call per session is auto-redirected to virtual_desk.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "URL to navigate to (required for goto action)"
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "goto",
+          "back",
+          "reload"
+        ],
+        "default": "goto",
+        "description": "Navigation action: goto (default), back, or reload"
+      },
+      "settle_ms": {
+        "type": "number",
+        "description": "Extra wait time in ms after page load (default: 500)"
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

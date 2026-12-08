@@ -1,0 +1,49 @@
+{
+  "name": "slide_update_chart_title",
+  "description": "更新图表标题文本/字体/可见性（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "overlay": {
+        "description": "标题是否覆盖在 plotArea 上",
+        "title": "标题是否覆盖在 plotArea 上",
+        "type": "boolean"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "图表 shape ID",
+        "title": "图表 shape ID",
+        "type": "string"
+      },
+      "text": {
+        "description": "标题文本（\"\"=清空，未传=不改）",
+        "title": "标题文本（\"\"=清空，未传=不改）",
+        "type": "string"
+      },
+      "text_style": {
+        "description": "标题字体样式（name/size_pt/bold/italic/color，全部可选）",
+        "title": "标题字体样式（name/size_pt/bold/italic/color，全部可选）",
+        "type": "object"
+      },
+      "visible": {
+        "description": "false=隐藏标题，true=no-op",
+        "title": "false=隐藏标题，true=no-op",
+        "type": "boolean"
+      }
+    }
+  }
+}

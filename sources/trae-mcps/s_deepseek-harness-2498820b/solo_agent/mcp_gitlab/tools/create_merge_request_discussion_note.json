@@ -1,0 +1,39 @@
+{
+  "name": "create_merge_request_discussion_note",
+  "description": "Add a new discussion note to an existing merge request thread. Use this to reply inside an existing merge request discussion; use `create_merge_request_thread` to start a new thread and `create_merge_request_note` for a top-level note. The operation creates remote review content, requires note permission, and returns the new note or a missing-discussion/position/permission error.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "discussion_id": {
+        "type": "string",
+        "description": "The ID of a thread"
+      },
+      "body": {
+        "type": "string",
+        "description": "The content of the note or reply"
+      },
+      "created_at": {
+        "description": "Date the note was created at (ISO 8601 format)",
+        "type": "string"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id",
+      "merge_request_iid",
+      "discussion_id",
+      "body"
+    ]
+  }
+}

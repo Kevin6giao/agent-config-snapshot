@@ -1,0 +1,37 @@
+{
+  "name": "press_key",
+  "description": "Press a key or shortcut (Enter, Escape, Tab, arrows, Ctrl+K). Optionally focus an element first via ref or selector.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "key": {
+        "type": "string",
+        "description": "Key to press, e.g. 'Enter'; printable chars as-is"
+      },
+      "ref": {
+        "type": "string",
+        "description": "Element ref to focus first"
+      },
+      "selector": {
+        "type": "string",
+        "description": "CSS selector to focus first"
+      },
+      "modifiers": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "ctrl",
+            "shift",
+            "alt",
+            "meta"
+          ]
+        },
+        "description": "Modifier keys held during the press"
+      }
+    },
+    "required": [
+      "key"
+    ]
+  }
+}

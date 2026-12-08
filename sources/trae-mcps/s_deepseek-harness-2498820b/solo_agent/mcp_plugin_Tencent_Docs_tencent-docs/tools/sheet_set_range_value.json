@@ -1,0 +1,58 @@
+{
+  "name": "sheet_set_range_value",
+  "description": "批量设置在线表格多个单元格的值（SHEET） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "在线表格的唯一标识符",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "type": "string"
+      },
+      "values": {
+        "description": "单元格值列表，每个元素包含 row(int), col(int), value_type(string), number_value(number), string_value(string), bool_value(bool), formula(string)",
+        "items": {
+          "properties": {
+            "bool_value": {
+              "description": "布尔值，value_type 为 BOOL 时使用",
+              "type": "boolean"
+            },
+            "col": {
+              "description": "列索引（0-based）",
+              "type": "integer"
+            },
+            "formula": {
+              "description": "公式，value_type 为 FORMULA 时使用，例如 \"=SUM(A1:A10)\"",
+              "type": "string"
+            },
+            "number_value": {
+              "description": "数值，value_type 为 NUMBER 时使用",
+              "type": "number"
+            },
+            "row": {
+              "description": "行索引（0-based）",
+              "type": "integer"
+            },
+            "string_value": {
+              "description": "字符串值，value_type 为 STRING 时使用",
+              "type": "string"
+            },
+            "value_type": {
+              "description": "值类型，合法值: NUMBER, STRING, BOOL, FORMULA（不区分大小写）",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id"
+    ]
+  }
+}

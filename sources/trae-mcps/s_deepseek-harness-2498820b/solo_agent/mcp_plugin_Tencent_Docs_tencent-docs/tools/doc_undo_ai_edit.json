@@ -1,0 +1,39 @@
+{
+  "name": "doc_undo_ai_edit",
+  "description": "撤销指定 version 的 AI 编辑（DOC）。\n\n【前置条件（必须）】\n调用本工具前，必须先调 doc.list_recent_ai_edits 列出最近 AI 编辑，\n根据 tool_name / tool_args 定位用户要撤销的具体操作，再取其 version 作为 target_version。\n禁止凭记忆直接填写 target_version。\n\n【可撤销范围】\n仅可撤销 Redis 中仍保留的 edit（每个文档最近 200 条，7 天 TTL）；超出保留窗口的 edit 无法撤销。\n\n【行为说明】\n采用 git revert 风格：取目标 revision 的反向命令，与之后的 revisions 做 OT 冲突处理后，\n作为新 revision 写入文档；不会删除任何历史 revision。\n成功后会写入一条新 revision（version 递增），行为与一次正常写一致；本次撤销也可被后续撤销。\n\n【失败原因】\n(1) 目标 revision 包含暂不支持反向计算的 mutation 类型；\n(2) 反向命令在当前文档上无法合法执行；\n(3) 目标 revision 的全部改动已被后续编辑覆盖（OT 后全部 noop）；\n(4) target_version 不在当前版本范围内，或对应 edit 已不在保留窗口内。 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "target_version": {
+        "description": "待反向的目标 revision 版本号；必须 > 0 且 <= 当前最新版本",
+        "type": "integer"
+      },
+      "version_info": {
+        "description": "版本参数（此处仅用于定位 latest 版本）",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "file_url",
+      "target_version"
+    ]
+  }
+}

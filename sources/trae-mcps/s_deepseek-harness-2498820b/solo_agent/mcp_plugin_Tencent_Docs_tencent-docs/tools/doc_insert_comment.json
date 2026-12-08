@@ -1,0 +1,57 @@
+{
+  "name": "doc_insert_comment",
+  "description": "在 Word 文档指定范围内插入批注（评论），插入后文本长度会变化，后续操作需重新获取位置。允许 range_begin == range_end（点锚批注，批注附着在单一位置上、不选中任何范围）。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的位置索引（DOC） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "range": {
+        "description": "批注关联的文档范围",
+        "properties": {
+          "begin": {
+            "description": "范围起始位置索引",
+            "type": "integer"
+          },
+          "end": {
+            "description": "范围结束位置索引",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "ref_id": {
+        "description": "评论ID（可选）",
+        "type": "string"
+      },
+      "text": {
+        "description": "批注内容",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "text",
+      "range"
+    ]
+  }
+}

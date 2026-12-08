@@ -1,0 +1,142 @@
+{
+  "name": "add_chart",
+  "description": "在在线表格中添加图表，支持指定图表类型、数据范围、位置大小等参数，自动从数据范围构建图表配置（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "chart_type": {
+        "description": "图表类型（必填）。支持以下字符串别名（大小写不敏感）：area(1), area3D(2), line(3), line3D(4), highLowCloseStock(5), radar(6), scatter(7), pie(8), pie3D(9), doughnut(10), clusteredBar(11), clusteredBar3D(12), clusteredColumn(13), clusteredColumn3D(14), pieOfPie(15), bubble(18), customCombo(19), column3D(21), regionMap(24), treemap(26), stackedBar(29), percentStackedBar(30), stackedBar3D(31), percentStackedBar3D(32), stackedColumn(33), percentStackedColumn(34), stackedColumn3D(35), percentStackedColumn3D(36), stackedLine(37), percentStackedLine(38), markerLine(39), stackedMarkerLine(40), percentStackedMarkerLine(41), stackedArea(42), percentStackedArea(43), stackedArea3D(44), percentStackedArea3D(45), barOfPie(46), smoothLineAndMarkerScatter(48), smoothLineScatter(49), straightLineAndMarkerScatter(50), straightLineScatter(51), bubble3D(52), openHighLowCloseStock(53), volumeHighLowCloseStock(54), volumeOpenHighLowCloseStock(55), markerRadar(58), filledRadar(59), clusteredColumnAndLineCombo(60), clusteredColumnAndLineOnSecondaryAxisCombo(61), stackedAreaAndClusteredColumnCombo(62)。也支持 ENUM 名（如 CHART_CLUSTERED_COLUMN）。",
+        "title": "图表类型（必填）",
+        "type": "string"
+      },
+      "data_range": {
+        "description": "数据范围（必填），包含 start_row(int: 数据区域起始行索引, 0-based), start_col(int: 数据区域起始列索引, 0-based), end_row(int: 数据区域结束行索引), end_col(int: 数据区域结束列索引)。注意：参与图表数值系列的数据单元格应尽量是数值类型；如果来源数据是纯字符串（即使内容看起来像数字），可能无法被识别为数值，从而影响图表系列、坐标轴刻度、数据标签等数据表达。只要该区域会参与图表数据部分，调用前都应确认单元格值类型。",
+        "properties": {
+          "end_col": {
+            "description": "数据区域结束列索引",
+            "type": "integer"
+          },
+          "end_row": {
+            "description": "数据区域结束行索引",
+            "type": "integer"
+          },
+          "start_col": {
+            "description": "数据区域起始列索引（0-based）",
+            "type": "integer"
+          },
+          "start_row": {
+            "description": "数据区域起始行索引（0-based）",
+            "type": "integer"
+          }
+        },
+        "title": "数据范围（必填）",
+        "type": "object"
+      },
+      "drawing_id": {
+        "description": "图表标识ID（必填，用于后续操作如删除、更新图表）",
+        "title": "图表标识ID（必填，用于后续操作如删除、更新图表）",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "first_column_as_category": {
+        "description": "首列作为分类轴（不设则自动检测）",
+        "title": "首列作为分类轴（不设则自动检测）",
+        "type": "boolean"
+      },
+      "first_row_as_header": {
+        "description": "首行作为表头/系列名（不设则自动检测）",
+        "title": "首行作为表头/系列名（不设则自动检测）",
+        "type": "boolean"
+      },
+      "location": {
+        "description": "图表位置和大小（可选，不传则使用默认位置），包含 row_index(int: 锚定单元格行索引, 0-based), col_index(int: 锚定单元格列索引, 0-based), horizontal_offset(int: 单元格内水平偏移, 可选), vertical_offset(int: 单元格内垂直偏移, 可选), width(int: 图表宽度, 可选), height(int: 图表高度, 可选)",
+        "properties": {
+          "col_index": {
+            "description": "锚定单元格列索引（0-based）",
+            "type": "integer"
+          },
+          "height": {
+            "description": "图表高度（可选）",
+            "type": "integer"
+          },
+          "horizontal_offset": {
+            "description": "单元格内水平偏移（可选）",
+            "type": "integer"
+          },
+          "row_index": {
+            "description": "锚定单元格行索引（0-based）",
+            "type": "integer"
+          },
+          "vertical_offset": {
+            "description": "单元格内垂直偏移（可选）",
+            "type": "integer"
+          },
+          "width": {
+            "description": "图表宽度（可选）",
+            "type": "integer"
+          }
+        },
+        "title": "图表位置和大小（可选，不传则使用默认位置）",
+        "type": "object"
+      },
+      "options_json": {
+        "description": "创建时同步应用的图表样式选项（可选，patch 语义）。未传字段使用引擎默认；组合图会根据 series[].type/axis 决定 series 分桶。图表样式选项，采用 patch 语义：仅传入需要生效的字段，未传字段保持默认（add_chart）或原值（update_chart）。注意：get_charts 返回的 options 中只包含图表实际设置过的字段，未设置的字段不会出现。因此不要把 get_charts 的返回值原样回写——只传你想修改的字段即可。\n\n完整可用字段列表：\n\n■ chartSpace（整张图表背景/边框/圆角）：\n  - fill (string): 背景色，hex 如 \"#FF0000\" 或 \"FF0000\"，空串=透明\n  - border (object): {color: hex 边框色, width: number 磅数}\n  - roundedCorners (bool): 是否圆角\n  - style (int): OOXML 内置配色样式编号 1~48\n\n■ plotArea（绘图区背景/边框，与 chartSpace 不交叉）：\n  - fill (string): 绘图区背景色，hex\n  - border (object): {color: hex, width: number 磅数}\n\n■ title（图表标题）：\n  - visible (bool): 是否显示标题\n  - text (string): 标题文本\n  - overlay (bool): 标题是否覆盖绘图区\n  - textStyle (object): {bold, italic, fontSize, fontFamily, color}\n\n■ legend（图例）：\n  - visible (bool): 是否显示图例\n  - position (string): BOTTOM/TOP/LEFT/RIGHT/TOP_RIGHT\n  - overlay (bool): 图例是否覆盖绘图区\n  - textStyle (object): {bold, italic, fontSize, fontFamily, color}\n\n■ xAxis（X轴/分类轴）：\n  - visible (bool): 是否显示轴\n  - labelPosition (string): NEXT_TO/HIGH/LOW/NONE\n  - majorTickMark (string): NONE/CROSS/INSIDE/OUTSIDE\n  - minorTickMark (string): NONE/CROSS/INSIDE/OUTSIDE\n  - numberFormat (string): 轴标签数字格式代码\n  - gridlines (bool): 是否显示主网格线\n  - minorGridlines (bool): 是否显示次网格线\n  - textStyle (object): 轴标签字体 {bold, italic, fontSize, fontFamily, color}\n  - title (object): 轴标题 {text, textStyle}\n\n■ yAxis（Y轴/主纵轴，含 scale）：\n  - visible (bool): 是否显示轴\n  - labelPosition (string): NEXT_TO/HIGH/LOW/NONE\n  - majorTickMark (string): NONE/CROSS/INSIDE/OUTSIDE\n  - minorTickMark (string): NONE/CROSS/INSIDE/OUTSIDE\n  - numberFormat (string): 轴标签数字格式代码，如 General/#,##0/0%\n  - gridlines (bool): 是否显示主网格线\n  - minorGridlines (bool): 是否显示次网格线\n  - scale (object): {min: number 最小值, max: number 最大值, orientation: MIN_MAX/MAX_MIN}\n  - majorUnit (number): 主刻度间隔\n  - minorUnit (number): 次刻度间隔\n  - textStyle (object): 轴标签字体\n  - title (object): 轴标题 {text, textStyle}\n\n■ secondaryYAxis（次纵轴，字段同 yAxis）：\n  仅组合图存在次坐标轴时有效，字段与 yAxis 完全相同。\n\n■ series（数据系列样式数组，按位置对应各系列）：\n  每项可包含：\n  - type (string): 系列子图类型，仅组合图生效。可选：COLUMN/STACKED_COLUMN/LINE/MARKER_LINE/AREA/STACKED_AREA\n  - axis (string): 系列绑定纵轴，仅组合图。可选：PRIMARY/SECONDARY\n  - color (string): 系列颜色，hex 如 #FF0000\n  - dataLabel (object): 数据标签设置\n      - visible (bool): 是否显示\n      - showValue (bool): 显示数值\n      - showPercentage (bool): 显示百分比\n      - showCategoryName (bool): 显示分类名\n      - showSeriesName (bool): 显示系列名\n      - position (string): BEST_FIT/CENTER/INSIDE_BASE/INSIDE_END/OUTSIDE_END/ABOVE/BELOW/LEFT/RIGHT\n      - numberFormat (string): 数值格式化代码\n      - textStyle (object): {bold, italic, fontSize, fontFamily, color}\n  - trendlines (array): 趋势线数组，每项：\n      - type (string): linear/log/poly/power/exp/movingAvg\n      - name (string): 趋势线名称\n      - order (int): 多项式阶数（type=poly 时）\n      - period (int): 移动平均周期（type=movingAvg 时）\n      - forward/backward (number): 前推/后推周期数\n      - intercept (number): 截距\n      - dispEq (bool): 显示公式\n      - dispRSqr (bool): 显示 R²\n      - lineColor (string): 趋势线颜色 hex\n      - lineWidth (number): 趋势线宽度（磅）\n  - dataPoints (array): 数据点颜色数组（仅饼图/环形图有效），用于设置单个扇区的颜色，每项：\n      - index (int): 数据点索引（0-based，对应扇区顺序）\n      - color (string): 数据点颜色，hex 如 #FF0000",
+        "title": "ChartOptions JSON（可选）",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "title": {
+        "description": "图表显示标题（可选）",
+        "title": "图表显示标题（可选）",
+        "type": "string"
+      },
+      "to_anchor": {
+        "description": "two-cell anchor 终点（可选）。传入后创建 two-cell 图表，location 表示起点，其 width/height 不生效；包含 row_index、col_index、horizontal_offset、vertical_offset",
+        "properties": {
+          "col_index": {
+            "description": "锚定单元格列索引（0-based）",
+            "type": "integer"
+          },
+          "horizontal_offset": {
+            "description": "单元格内水平偏移（可选）",
+            "type": "integer"
+          },
+          "row_index": {
+            "description": "锚定单元格行索引（0-based）",
+            "type": "integer"
+          },
+          "vertical_offset": {
+            "description": "单元格内垂直偏移（可选）",
+            "type": "integer"
+          }
+        },
+        "title": "two-cell anchor 终点（可选）",
+        "type": "object"
+      },
+      "use_column_as_series": {
+        "description": "列作为系列（不设则自动检测）",
+        "title": "列作为系列（不设则自动检测）",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "sheet_id",
+      "chart_type",
+      "data_range",
+      "drawing_id"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "doc_insert_attachment",
+  "description": "在 Word 文档指定位置插入附件（DOC）。本接口是 pre_insert_attachment 的后续步骤：必须先调用 pre_insert_attachment 获取 upload_url 和 object_key，客户端使用 HTTP PUT 上传文件成功后，再调用本接口完成附件插入 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "classify": {
+        "description": "附件分类",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_name": {
+        "description": "文件名",
+        "type": "string"
+      },
+      "file_type": {
+        "description": "文件类型",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "idx": {
+        "description": "插入位置索引",
+        "type": "integer"
+      },
+      "layout_type": {
+        "description": "布局类型",
+        "type": "string"
+      },
+      "object_key": {
+        "description": "文件标识key",
+        "type": "string"
+      },
+      "size": {
+        "description": "文件大小",
+        "type": "integer"
+      },
+      "text": {
+        "description": "显示文本",
+        "type": "string"
+      },
+      "upload_success": {
+        "description": "是否上传成功",
+        "type": "boolean"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}

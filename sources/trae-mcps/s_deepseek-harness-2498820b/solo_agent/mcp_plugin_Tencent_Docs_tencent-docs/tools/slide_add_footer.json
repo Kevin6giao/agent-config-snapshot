@@ -1,0 +1,34 @@
+{
+  "name": "slide_add_footer",
+  "description": "在指定幻灯片添加或移除页脚占位符。show=true（默认）时插入页脚占位符并写入 display_text；show=false 时移除已有页脚占位符。位置和样式从布局/母版继承（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "display_text": {
+        "description": "页脚文本内容，如 \"Confidential\" 或 \"© 2026 Acme Corp\"；仅 show=true 时生效",
+        "title": "页脚文本",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "目标幻灯片 0-based 页索引",
+        "title": "页索引",
+        "type": "integer"
+      },
+      "show": {
+        "description": "true（默认）=添加/显示页脚；false=移除/隐藏页脚",
+        "title": "显示",
+        "type": "boolean"
+      }
+    }
+  }
+}

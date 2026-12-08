@@ -1,0 +1,45 @@
+{
+  "name": "slide_move_anim",
+  "description": "移动指定形状的动画在序列中的位置（从 from_index 移到 to_index）（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "from_index": {
+        "description": "动画当前索引（0-based）",
+        "title": "原索引",
+        "type": "number"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始",
+        "title": "页索引",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "目标形状的 shape_id",
+        "title": "形状ID",
+        "type": "string"
+      },
+      "to_index": {
+        "description": "动画目标索引（0-based）",
+        "title": "目标索引",
+        "type": "number"
+      }
+    },
+    "required": [
+      "page_index",
+      "shape_id",
+      "from_index",
+      "to_index"
+    ]
+  }
+}

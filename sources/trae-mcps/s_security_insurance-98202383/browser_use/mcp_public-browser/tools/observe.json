@@ -1,0 +1,54 @@
+{
+  "name": "observe",
+  "description": "Watch an element for changes over time — use this INSTEAD of writing MutationObserver/setInterval/setTimeout code in evaluate. Two modes: (1) collect — watch for 'duration' ms, return all text/attribute changes (e.g. collect 3 values that appear one after another). (2) until — wait for a condition, then optionally click immediately (e.g. click Capture when counter hits 8). Use click_first to trigger the action that causes changes (observer is set up BEFORE the click, so nothing is missed).",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "selector": {
+        "type": "string",
+        "description": "CSS selector or element ref (e.g. 'e5') of the element to observe"
+      },
+      "duration": {
+        "type": "number",
+        "description": "Collect all changes for this many ms, then return them. Mutually exclusive with 'until'. Default: 5000"
+      },
+      "until": {
+        "type": "string",
+        "description": "JS expression evaluated on each change — stops when it returns true. Variable 'el' is the observed element. Example: el.textContent === '8'"
+      },
+      "then_click": {
+        "type": "string",
+        "description": "CSS selector or element ref (e.g. 'e5') to click immediately when 'until' condition is met (for timing-critical actions). Only used with 'until'."
+      },
+      "click_first": {
+        "type": "string",
+        "description": "CSS selector or element ref (e.g. 'e5') to click AFTER the observer is set up but BEFORE collection starts. Use to trigger the changes you want to observe (e.g. 'Start Mutations' button)."
+      },
+      "collect": {
+        "type": "string",
+        "enum": [
+          "text",
+          "attributes",
+          "all"
+        ],
+        "default": "text",
+        "description": "What to collect: 'text' for textContent changes, 'attributes' for attribute changes, 'all' for both (default: 'text')"
+      },
+      "interval": {
+        "type": "number",
+        "default": 100,
+        "description": "Polling interval in ms for change detection fallback (default: 100)"
+      },
+      "timeout": {
+        "type": "number",
+        "default": 10000,
+        "description": "Maximum observation time in ms (default: 10000, max: 25000)"
+      }
+    },
+    "required": [
+      "selector"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

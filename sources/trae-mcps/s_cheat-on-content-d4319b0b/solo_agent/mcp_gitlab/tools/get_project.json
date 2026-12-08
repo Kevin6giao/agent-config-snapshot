@@ -1,0 +1,16 @@
+{
+  "name": "get_project",
+  "description": "Get details of a specific project",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or URL-encoded path"
+      }
+    },
+    "required": [
+      "project_id"
+    ]
+  }
+}

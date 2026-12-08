@@ -1,0 +1,37 @@
+{
+  "name": "batch_write",
+  "description": "一次调用写入多个「内容块」（DOC），块间插入位置与块内定位锚点全部由服务端推导，调用方无需感知 GCP 坐标、无需在块之间反复查文档结构。\n【原子性】整批只产生一次修订：任一 call 失败则整批不落盘（全或无），不会留下写了一半的文档。\n【结构】blocks 是块数组，每块形如 {\"block\":\"类型\",\"calls\":[{\"tool\":\"工具名\",\"args\":{...}}]}。calls[0] 是本块的插入调用，calls[1..n] 是作用于该块的操作调用。args 里的定位字段（idx / paragraph_id / paragraph_ids / table_id / ranges / section_id）一律由服务端注入，写了会被覆盖。\n【块类型与可用工具】\n  paragraph: calls[0]=insert_paragraph_with_text；操作可用 modify_paragraph / set_block_quote / set_highlight_block / insert_border / apply_named_style。文本、格式、标题级别、编号在 calls[0] 一次带上，不要拆成插入+修改两步。\n  table: calls[0]=insert_table（只传 rows / cols，表头行算进 rows）；操作可用 set_table_properties / set_table_cells / merge_table_cells / unmerge_table_cells。表格内文本一律用 set_table_cells（row/col 为 1-based）。表题、表注属于段块，写在表格块前后。\n  toc: calls[0]=insert_toc（max_level 默认 3）；可选操作 insert_page_break（让目录独占一页）。目录只收录**执行到该块时**已存在的标题，目录块排在正文块前面时内容不含后面才写的标题，需用户在 Word 按 F9 刷新域——这不是错误。要目录一次收全，就把目录块放在正文块之后。\n  styles: 必须是 blocks[0]，无插入调用，calls 全为 update_named_style / set_document_style / register_named_styles。一次设完全文样式基底与各级命名样式，之后内容块直接引用。update_named_style 支持 upsert，TOC 1~9 不存在会自动创建，无需等插入目录。\n  section: calls[0]=insert_section_break（start_type 决定后一节起始方式）。操作可用 modify_section / insert_header / insert_footer / set_page_number。section_id 由服务端从 calls[0] 回包注入，调用方不要填。\n【插入位置】idx 为首块插入位置，不传则追加到正文末尾；后续块位置按上一块实际写入长度推导。\n【表格属性】set_table_properties 现支持布局参数（mode / row_heights_dxa / col_widths_dxa）；mode 非空时自动追加布局请求（应用布局 + 回填 gridCol），与单点 set_table_properties 同口径。\n【图片】batch 内 image run 支持 image_url / image_id / content(base64) 三种来源；image_id / base64 会在编排前自动上传为 URL（与单点 insert_image 同一上传链路）。\n【返回】anchors 与 blocks 同序（段块=paragraph_id，表格块=table_id，分节块=section_id，toc/styles 块为空串），可直接用于后续单点工具做锚点定位，不受坐标漂移影响。\n【续写】回包**不返回**下一个可写位置。要接着写，先调 get_last_operable_pos 取正文末尾位置（或用 resolve_document_structure / list_tables / list_sections 查目标结构的实际坐标），再把它作为下一次调用的 idx。不要按上一次的块数或文本长度自行推算坐标。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "blocks": {
+        "description": "内容块数组，至少 1 项。每项 {\"block\":\"paragraph|table|toc|styles|section\",\"calls\":[{\"tool\":\"工具名\",\"args\":{...}}]}。calls[0] 必须是该块类型对应的插入工具（styles 块除外，它没有插入调用）。",
+        "title": "内容块数组",
+        "type": "array"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "idx": {
+        "description": "首块插入位置（GCP）。不传=追加到正文末尾；续写上一次 batch_write 时，先调 get_last_operable_pos 重新取位置再填这里。后续块的位置由服务端推导，不要也不能逐块指定。",
+        "title": "首块插入位置",
+        "type": "integer"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "blocks"
+    ]
+  }
+}

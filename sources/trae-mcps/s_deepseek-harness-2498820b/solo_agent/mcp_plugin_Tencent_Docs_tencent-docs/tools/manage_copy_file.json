@@ -1,0 +1,24 @@
+{
+  "name": "manage_copy_file",
+  "description": "生成副本，支持为指定文档生成一个副本文档，副本文档的权限为仅我可查看 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID",
+        "type": "string"
+      },
+      "folder_id": {
+        "description": "新文档所在目录的唯一标识，默认为当前文件所在的文件夹",
+        "type": "string"
+      },
+      "title": {
+        "description": "新文档标题，新文档标题长度不能超过36个字符",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id"
+    ]
+  }
+}

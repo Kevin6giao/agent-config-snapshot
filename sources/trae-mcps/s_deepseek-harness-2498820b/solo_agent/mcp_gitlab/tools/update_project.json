@@ -1,0 +1,178 @@
+{
+  "name": "update_project",
+  "description": "Update project settings such as description, visibility, default branch, and feature access levels. Use this for an existing resource; choose the corresponding create tool for a new resource and a note tool for discussion-only text. It changes remote GitLab state and requires the necessary project or group permission; GitLab returns validation, conflict, permission, or rate-limit errors instead of silently applying an invalid request. When `project_id` or `group_id` is accepted, provide the numeric ID or complete URL-encoded path described by the schema; use required identifiers and pagination fields exactly as documented.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "name": {
+        "description": "Project display name",
+        "type": "string"
+      },
+      "path": {
+        "description": "Project path/slug",
+        "type": "string"
+      },
+      "description": {
+        "description": "Project description",
+        "type": "string"
+      },
+      "default_branch": {
+        "description": "Default branch name",
+        "type": "string"
+      },
+      "visibility": {
+        "description": "Project visibility",
+        "type": "string",
+        "enum": [
+          "private",
+          "internal",
+          "public"
+        ]
+      },
+      "topics": {
+        "description": "Project topics",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "request_access_enabled": {
+        "description": "Allow users to request access",
+        "type": "boolean"
+      },
+      "remove_source_branch_after_merge": {
+        "description": "Remove source branches after merge by default",
+        "type": "boolean"
+      },
+      "only_allow_merge_if_pipeline_succeeds": {
+        "description": "Require successful pipeline before merge",
+        "type": "boolean"
+      },
+      "only_allow_merge_if_all_discussions_are_resolved": {
+        "description": "Require all discussions to be resolved before merge",
+        "type": "boolean"
+      },
+      "squash_option": {
+        "description": "Squash commits setting",
+        "type": "string",
+        "enum": [
+          "never",
+          "always",
+          "default_on",
+          "default_off"
+        ]
+      },
+      "merge_method": {
+        "description": "Merge method",
+        "type": "string",
+        "enum": [
+          "merge",
+          "rebase_merge",
+          "ff"
+        ]
+      },
+      "issues_access_level": {
+        "description": "Issues feature visibility",
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ]
+      },
+      "merge_requests_access_level": {
+        "description": "Merge requests feature visibility",
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ]
+      },
+      "builds_access_level": {
+        "description": "CI/CD pipelines feature visibility",
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ]
+      },
+      "wiki_access_level": {
+        "description": "Wiki feature visibility",
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ]
+      },
+      "snippets_access_level": {
+        "description": "Snippets feature visibility",
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ]
+      },
+      "container_registry_access_level": {
+        "description": "Container registry feature visibility",
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ]
+      },
+      "environments_access_level": {
+        "description": "Environments feature visibility",
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ]
+      },
+      "forking_access_level": {
+        "description": "Forking feature visibility",
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ]
+      },
+      "package_registry_access_level": {
+        "description": "Package registry feature visibility",
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ]
+      },
+      "pages_access_level": {
+        "description": "Pages feature visibility",
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled",
+          "public"
+        ]
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id"
+    ]
+  }
+}

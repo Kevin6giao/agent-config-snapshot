@@ -1,0 +1,36 @@
+{
+  "name": "list_branches",
+  "description": "List branches in project with search filter. For one known resource, use the matching get tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "search": {
+        "description": "Search term to filter branches by name",
+        "type": "string"
+      },
+      "page": {
+        "description": "Page number (default 1)",
+        "type": "number"
+      },
+      "per_page": {
+        "description": "Items per page (max 100, default 20)",
+        "type": "number"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      },
+      "summary": {
+        "type": "boolean",
+        "description": "If true, return only high-signal fields (id, iid, title, state, web_url, …). Default false keeps the full GitLab JSON."
+      }
+    },
+    "required": [
+      "project_id"
+    ]
+  }
+}

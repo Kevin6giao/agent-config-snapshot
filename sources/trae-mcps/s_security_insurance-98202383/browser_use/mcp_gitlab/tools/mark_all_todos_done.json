@@ -1,0 +1,8 @@
+{
+  "name": "mark_all_todos_done",
+  "description": "Mark all pending GitLab to-do items as done for the current user",
+  "arguments": {
+    "type": "object",
+    "properties": {}
+  }
+}

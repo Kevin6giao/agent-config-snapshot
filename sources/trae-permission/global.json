@@ -1,0 +1,63 @@
+{
+  "customProfiles": {
+    "defaultCustomProfile": {
+      "displayName": "",
+      "shellSandbox": {
+        "enable": true,
+        "onRestrict": "request_permission_retry_sandbox"
+      },
+      "approval": {
+        "reviewer": "user",
+        "sceneRules": {
+          "commandAstDangerChecker": true,
+          "shellFileProtection": false,
+          "deleteToolApproval": false,
+          "mcpToolApproval": false
+        },
+        "commandRules": {
+          "env:GOOS=\"windows\"; $env:GOARCH=\"amd64\" go run main.go server -c config/settings.zj.yml *": {
+            "approval": "allow",
+            "execEnv": "host"
+          },
+          "powershell *": {
+            "approval": "allow",
+            "execEnv": "host"
+          },
+          "Out-File *": {
+            "approval": "allow",
+            "execEnv": "host"
+          },
+          "Get-Content *": {
+            "approval": "allow",
+            "execEnv": "host"
+          },
+          "Bypass *": {
+            "approval": "allow",
+            "execEnv": "host"
+          }
+        },
+        "mcpRules": {}
+      },
+      "filesystem": {
+        "default": "read_only"
+      },
+      "network": {
+        "default": "allow"
+      }
+    }
+  },
+  "resourceAuthorization": {
+    "filesystem": {
+      "readWrite": [
+        "D:\\tools\\node 22\\node_cache\\_logs"
+      ],
+      "readOnly": []
+    },
+    "network": {
+      "allow": [],
+      "deny": []
+    }
+  },
+  "_migrationVersion": 1,
+  "activeProfileId": "full_access"
+}

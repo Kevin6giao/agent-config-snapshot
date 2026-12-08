@@ -1,0 +1,39 @@
+{
+  "name": "slide_remove_comment",
+  "description": "删除指定批注分组（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "comment_type": {
+        "description": "批注类型：1=页级，2=元素级，3=文本级",
+        "title": "批注类型：1=页级，2=元素级，3=文本级",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID,与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "group_id": {
+        "description": "批注分组 ID",
+        "title": "批注分组 ID",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "integer"
+      },
+      "shape_id": {
+        "description": "shape ID",
+        "title": "shape ID",
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "doc_insert_html_content",
+  "description": "在 Word 文档指定 idx 处插入一段 HTML 富文本，引擎会按 HTML 标签/内联样式自动转为段落、标题、列表、表格、链接、加粗/斜体/下划线等富文本元素。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的插入位置索引（或使用 get_last_operable_pos 获取文档末尾位置）。已知支持：段落与标题(<p>/<h1>..<h6>)、文本样式(<b>/<i>/<u>/<s>/<sub>/<sup>/<span style>)、链接(<a>)、列表(<ul>/<ol><li>)、表格(<table><tr><td>)、分隔(<br>/<hr>)。已知不支持：<script>/<style>标签、position/float/flex/grid等CSS布局属性。注意：idx 必须是有效的段落起始位置，确保 idx 落在真正的段落起始位置（\\r 之后），而不是 Field 域内部（DOC） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "html_text": {
+        "description": "HTML内容",
+        "type": "string"
+      },
+      "idx": {
+        "description": "插入位置索引",
+        "type": "integer"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx",
+      "html_text"
+    ]
+  }
+}

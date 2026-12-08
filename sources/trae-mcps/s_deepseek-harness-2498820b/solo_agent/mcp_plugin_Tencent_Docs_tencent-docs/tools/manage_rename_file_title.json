@@ -1,0 +1,21 @@
+{
+  "name": "manage_rename_file_title",
+  "description": "重命名文档标题，新文档标题长度不能超过36个字符 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID",
+        "type": "string"
+      },
+      "title": {
+        "description": "新文档标题，长度不能超过36个字符",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "title"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "get_branch",
+  "description": "Get branch details (commit, protection status). Use this for a known resource or result; choose the corresponding list or search tool when you need to discover multiple resources. It is read-only and does not mutate GitLab data; missing resources, invalid identifiers, insufficient permission, and rate limits are returned as errors. When `project_id` or `group_id` is accepted, provide the numeric ID or complete URL-encoded path described by the schema; use required identifiers and pagination fields exactly as documented.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "branch_name": {
+        "type": "string",
+        "description": "Name of the branch"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id",
+      "branch_name"
+    ]
+  }
+}

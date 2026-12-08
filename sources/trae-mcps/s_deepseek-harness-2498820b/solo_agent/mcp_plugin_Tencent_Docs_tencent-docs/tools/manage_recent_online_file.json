@@ -1,0 +1,24 @@
+{
+  "name": "manage_recent_online_file",
+  "description": "查询腾讯云文档最近浏览列表，提供多种排序方式和分页查询。num 从 1 开始，count 必须显式传入 1~20；当前未传或传 0 会被 MCP 层设为 100，随后被下游以超过 20 条拒绝。注意：仅能搜索到文档类节点（如 word、excel、slide 等），无法搜索到文件夹节点；如需查找文件夹，请使用 query_space_node 遍历节点树 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "count": {
+        "description": "分页条数，必须显式传入 1~20；当前未传或传 0 会被 MCP 层设为 100，并被下游以超过 20 条拒绝",
+        "type": "integer"
+      },
+      "num": {
+        "description": "当前查询页码数，从1开始",
+        "type": "integer"
+      },
+      "order_by": {
+        "description": "排序方式：0-按文档查看时间排序（默认），1-按文件修改时间排序，2-按文档名称排序",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "num"
+    ]
+  }
+}

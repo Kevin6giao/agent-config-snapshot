@@ -1,0 +1,25 @@
+{
+  "name": "manage_move_file_to_space",
+  "description": "移动文件到空间内，支持将文件移动到指定的节点下 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文件ID",
+        "type": "string"
+      },
+      "space_id": {
+        "description": "移动的目标空间唯一标识",
+        "type": "string"
+      },
+      "target_parent_id": {
+        "description": "移动的目标空间节点唯一标识，默认代表为空间根目录",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "space_id"
+    ]
+  }
+}

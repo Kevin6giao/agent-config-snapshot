@@ -1,0 +1,45 @@
+{
+  "name": "select_text",
+  "description": "Select text within an element, or position the cursor before/after the target text.\nUse prefix/suffix to disambiguate when the target text appears multiple times.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "pid": {
+        "description": "PID of the target app (from list_apps or get_app_state). Required on Windows.",
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+      },
+      "element_id": {
+        "description": "Element id from get_app_state (element_index, e.g. '42')",
+        "type": "string",
+        "pattern": "^(?:0|[1-9]\\d*)$"
+      },
+      "text": {
+        "type": "string",
+        "description": "The text to locate and select"
+      },
+      "selection": {
+        "description": "Selection mode: 'text' (default) selects the text, 'cursor_before'/'cursor_after' places cursor",
+        "type": "string",
+        "enum": [
+          "text",
+          "cursor_before",
+          "cursor_after"
+        ]
+      },
+      "prefix": {
+        "description": "Text before the target for disambiguation",
+        "type": "string"
+      },
+      "suffix": {
+        "description": "Text after the target for disambiguation",
+        "type": "string"
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  }
+}

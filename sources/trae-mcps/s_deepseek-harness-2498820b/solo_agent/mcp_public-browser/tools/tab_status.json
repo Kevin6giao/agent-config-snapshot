@@ -1,0 +1,8 @@
+{
+  "name": "tab_status",
+  "description": "Active tab's cached URL, title, ready state and errors — a cheap mid-workflow sanity check ('did my click navigate?'). Not for tab discovery or page content.",
+  "arguments": {
+    "type": "object",
+    "properties": {}
+  }
+}

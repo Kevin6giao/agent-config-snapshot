@@ -1,0 +1,57 @@
+{
+  "name": "slide_unmerge_table_cells",
+  "description": "取消表格 shape 中指定矩形区域的单元格合并，区域由 start_row/start_col 和 row_span/col_span 指定（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "col_span": {
+        "description": "区域列跨度，必须大于 0",
+        "title": "列跨度",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始计数",
+        "title": "幻灯片页索引",
+        "type": "number"
+      },
+      "row_span": {
+        "description": "区域行跨度，必须大于 0",
+        "title": "行跨度",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "目标表格 shape id",
+        "title": "表格 shape id",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "区域左上角列索引，从 0 开始",
+        "title": "起始列",
+        "type": "number"
+      },
+      "start_row": {
+        "description": "区域左上角行索引，从 0 开始",
+        "title": "起始行",
+        "type": "number"
+      }
+    },
+    "required": [
+      "page_index",
+      "shape_id",
+      "start_row",
+      "start_col",
+      "row_span",
+      "col_span"
+    ]
+  }
+}

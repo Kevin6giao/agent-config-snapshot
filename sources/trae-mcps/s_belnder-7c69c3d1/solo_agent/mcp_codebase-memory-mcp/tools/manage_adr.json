@@ -1,0 +1,29 @@
+{
+  "name": "manage_adr",
+  "description": "Create or update Architecture Decision Records",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project": {
+        "type": "string"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "get",
+          "update",
+          "sections"
+        ],
+        "description": "update replaces the entire ADR document; sections only lists existing headings"
+      },
+      "content": {
+        "type": "string",
+        "description": "Complete replacement document required by update"
+      }
+    },
+    "required": [
+      "project"
+    ],
+    "additionalProperties": false
+  }
+}

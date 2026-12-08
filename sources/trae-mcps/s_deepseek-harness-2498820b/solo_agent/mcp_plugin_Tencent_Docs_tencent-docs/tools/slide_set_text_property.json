@@ -1,0 +1,94 @@
+{
+  "name": "slide_set_text_property",
+  "description": "在不修改文本内容的前提下，对形状或表格单元格内指定字符范围设置富文本样式。表格须额外传 row/col（0-based，合并单元格用左上角）。index 和 count 以 UTF-16 码元为单位（与 slide_get_text 返回的单位一致）。仅传入的字段会被修改。支持三种模式：(A) 单目标——传 shape_id + index + count + 样式属性（表格再加 row/col）；(B) 批量一对一——传 shapes 数组；(C) 批量多对一——传 shape_ids。批量模式下所有变更合并为一个撤销单元 / 一次 SSE 广播（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "baseline": {
+        "description": "基线偏移",
+        "title": "基线偏移",
+        "type": "integer"
+      },
+      "bold": {
+        "description": "粗体",
+        "title": "粗体",
+        "type": "boolean"
+      },
+      "col": {
+        "description": "表格单元格列索引（0-based）。仅 TABLE 需要，必须与 row 成对出现",
+        "title": "列索引",
+        "type": "integer"
+      },
+      "color": {
+        "description": "文字颜色",
+        "title": "文字颜色",
+        "type": "string"
+      },
+      "count": {
+        "description": "长度",
+        "title": "长度",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "font_name": {
+        "description": "字体名称",
+        "title": "字体名称",
+        "type": "string"
+      },
+      "font_size": {
+        "description": "字号",
+        "title": "字号",
+        "type": "number"
+      },
+      "index": {
+        "description": "起始位置",
+        "title": "起始位置",
+        "type": "integer"
+      },
+      "italic": {
+        "description": "斜体",
+        "title": "斜体",
+        "type": "boolean"
+      },
+      "letter_spacing": {
+        "description": "字符间距",
+        "title": "字符间距",
+        "type": "number"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "integer"
+      },
+      "row": {
+        "description": "表格单元格行索引（0-based）。仅 TABLE 需要，必须与 col 成对出现",
+        "title": "行索引",
+        "type": "integer"
+      },
+      "shape_id": {
+        "description": "shape ID",
+        "title": "shape ID",
+        "type": "string"
+      },
+      "strikethrough": {
+        "description": "删除线",
+        "title": "删除线",
+        "type": "string"
+      },
+      "underline": {
+        "description": "下划线",
+        "title": "下划线",
+        "type": "string"
+      }
+    }
+  }
+}

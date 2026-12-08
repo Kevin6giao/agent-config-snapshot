@@ -1,0 +1,43 @@
+{
+  "name": "insert_code_block",
+  "description": "在指定位置直接插入一个代码块（DOC）。代码块会以原生 textbox 形式呈现，支持语法高亮语言标签。适用场景：需要在文档中插入代码片段时使用，无需包裹 markdown 围栏语法，直接传入代码内容即可。自动格式化：会自动去除所有行的公共前导缩进（dedent），无需手动处理缩进对齐。使用前请先调用 resolve_document_structure 或 get_last_operable_pos 获取正确的插入位置",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "code": {
+        "description": "代码内容（纯文本，支持多行）（必填）",
+        "title": "代码内容",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "idx": {
+        "description": "插入位置的字符索引（必填）",
+        "title": "插入位置",
+        "type": "integer"
+      },
+      "language": {
+        "description": "代码语言标签（如 python / javascript / cpp / java / go / mermaid 等），用于语法高亮",
+        "title": "语言",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx",
+      "code"
+    ]
+  }
+}

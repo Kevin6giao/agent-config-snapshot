@@ -1,0 +1,55 @@
+{
+  "name": "list_events",
+  "description": "List events for the authenticated user (before/after: YYYY-MM-DD)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "description": "If defined, returns events with the specified action type"
+      },
+      "target_type": {
+        "type": "string",
+        "enum": [
+          "epic",
+          "issue",
+          "merge_request",
+          "milestone",
+          "note",
+          "project",
+          "snippet",
+          "user"
+        ],
+        "description": "If defined, returns events with the specified target type"
+      },
+      "before": {
+        "type": "string",
+        "description": "If defined, Returns events created before the specified date (YYYY-MM-DD format). To include events on 2025-08-29, use before=2025-08-30"
+      },
+      "after": {
+        "type": "string",
+        "description": "If defined, Returns events created after the specified date (YYYY-MM-DD format). To include events on 2025-08-29, use after=2025-08-28"
+      },
+      "scope": {
+        "type": "string",
+        "description": "Include all events across a user's projects"
+      },
+      "sort": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "description": "Direction to sort the results by creation date. Default: desc"
+      },
+      "page": {
+        "type": "number",
+        "description": "Returns the specified results page. Default: 1"
+      },
+      "per_page": {
+        "type": "number",
+        "description": "Number of results per page. Default: 20"
+      }
+    }
+  }
+}

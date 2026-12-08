@@ -1,0 +1,64 @@
+{
+  "name": "slide_add_line_shape",
+  "description": "在指定幻灯片插入一根线形 / 方向性箭头线条（从 (x1,y1) 起点到 (x2,y2) 终点）。这是绘制\"两点之间的箭头线\"的正确工具：line_type=arrow 单端箭头、doubleArrow 双端箭头、line 普通直线。slide_add_shape 不能画这种线条箭头，它只支持 rightArrow / leftArrow 两种固定方向的图形块预设。x1/y1 / x2/y2 单位为磅（pt，1pt = 12700 EMU）；width 单位为 pt（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "color": {
+        "description": "颜色（RRGGBB）；空串默认 000000",
+        "title": "颜色",
+        "type": "string"
+      },
+      "dash": {
+        "description": "线型：solid / dash / dot；空串默认 solid",
+        "title": "线型",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "line_type": {
+        "description": "线形类型：line / arrow / doubleArrow；空串默认 line",
+        "title": "线形类型",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始",
+        "title": "页索引",
+        "type": "integer"
+      },
+      "width": {
+        "description": "线宽（pt）；<= 0 取默认 1.0",
+        "title": "线宽",
+        "type": "number"
+      },
+      "x1": {
+        "description": "起点横坐标（磅 pt，1pt = 12700 EMU）",
+        "title": "X1",
+        "type": "number"
+      },
+      "x2": {
+        "description": "终点横坐标（磅 pt，1pt = 12700 EMU）",
+        "title": "X2",
+        "type": "number"
+      },
+      "y1": {
+        "description": "起点纵坐标（磅 pt，1pt = 12700 EMU）",
+        "title": "Y1",
+        "type": "number"
+      },
+      "y2": {
+        "description": "终点纵坐标（磅 pt，1pt = 12700 EMU）",
+        "title": "Y2",
+        "type": "number"
+      }
+    }
+  }
+}

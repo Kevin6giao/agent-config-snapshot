@@ -1,0 +1,19 @@
+{
+  "name": "slide_get_themes",
+  "description": "获取当前演示文稿中嵌入的所有主题列表，返回每个主题的 theme_id 和 theme_name（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      }
+    }
+  }
+}

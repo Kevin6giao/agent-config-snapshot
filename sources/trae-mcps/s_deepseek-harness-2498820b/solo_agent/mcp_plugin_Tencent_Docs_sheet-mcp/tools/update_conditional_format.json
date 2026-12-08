@@ -1,0 +1,45 @@
+{
+  "name": "update_conditional_format",
+  "description": "按 cf_id 更新一条已存在的条件格式规则（SHEET）。\n\ncf_id 必填（由 add_conditional_format 返回）。ranges 为新作用区域（替换语义）；rule 为新规则。\n支持的规则类型与 add_conditional_format 一致：当前版本支持\nCF_CELL_IS / CF_UNIQUE_VALUES / CF_DUPLICATE_VALUES / CF_TOP10 / CF_ABOVE_AVERAGE。\n参数结构（cell_is / top10 / above_average / style 等）与 add_conditional_format 完全一致；\nCF_TOP10 的 rank 同样要求 1-1000 整数，CF_ABOVE_AVERAGE 的 std_dev 同样要求 0-3 整数。\n\n底层会自动按 cf_id 反查当前 ranges 作为 undo 基准，调用方无需提供 original_ranges。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "cf_id": {
+        "description": "要更新的规则ID（由 add_conditional_format 返回）",
+        "title": "规则ID",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "文档URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "ranges": {
+        "description": "新作用区域字符串数组，每项形如 \"SheetID$A1:B100\" 或 \"A1:B100\"",
+        "title": "范围列表",
+        "type": "array"
+      },
+      "rule": {
+        "description": "新条件格式规则。type 取值：CF_CELL_IS / CF_UNIQUE_VALUES / CF_DUPLICATE_VALUES / CF_TOP10 / CF_ABOVE_AVERAGE",
+        "title": "条件格式规则",
+        "type": "object"
+      },
+      "sheet_id": {
+        "description": "子表ID",
+        "title": "子表ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "sheet_id",
+      "cf_id",
+      "ranges",
+      "rule"
+    ]
+  }
+}

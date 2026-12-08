@@ -1,0 +1,121 @@
+{
+  "name": "run_plan",
+  "description": "Batch the next 2+ known actions (click, type, scroll, view_page chains) here instead of N separate calls: a sequence of tool steps, executed server-side in one call. Variables via vars and saveAs ($name), conditions (if), suspend/resume to ask the agent mid-plan, errorStrategy abort | continue | capture_image, and parallel groups per tab: parallel: [{ tab, steps }].",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "steps": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "description": "Tool name"
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": {},
+              "description": "Tool parameters; $name substitutes a variable"
+            },
+            "saveAs": {
+              "type": "string",
+              "description": "Save the result as $name for later steps"
+            },
+            "if": {
+              "type": "string",
+              "description": "Run the step only if this expression is true, e.g. \"$pageTitle === 'Login'\""
+            },
+            "suspend": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "description": "Question for the agent"
+                },
+                "context": {
+                  "type": "string",
+                  "enum": [
+                    "capture_image"
+                  ],
+                  "description": "capture_image: attach a screenshot"
+                },
+                "condition": {
+                  "type": "string",
+                  "description": "Suspend after the step if this $-expression is true"
+                }
+              },
+              "description": "Pause here to ask the agent a question"
+            }
+          },
+          "required": [
+            "tool"
+          ]
+        },
+        "description": "Tool steps to run in order"
+      },
+      "parallel": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "tab": {
+              "type": "string",
+              "description": "Tab ID (targetId)"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/properties/steps/items"
+              },
+              "description": "Steps for this tab"
+            }
+          },
+          "required": [
+            "tab",
+            "steps"
+          ]
+        },
+        "description": "Tab groups to run in parallel"
+      },
+      "vars": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Initial variables, available as $name"
+      },
+      "errorStrategy": {
+        "type": "string",
+        "enum": [
+          "abort",
+          "continue",
+          "capture_image"
+        ],
+        "default": "abort",
+        "description": "abort stops at the first error; continue runs all steps; capture_image screenshots, then aborts"
+      },
+      "use_operator": {
+        "type": "boolean",
+        "default": false,
+        "description": "Operator mode (rule engine + micro-LLM); needs the executeOperator hook"
+      },
+      "resume": {
+        "type": "object",
+        "properties": {
+          "planId": {
+            "type": "string",
+            "description": "ID of the suspended plan"
+          },
+          "answer": {
+            "type": "string",
+            "description": "Answer to the suspend question"
+          }
+        },
+        "required": [
+          "planId",
+          "answer"
+        ],
+        "description": "Resume a suspended plan"
+      }
+    }
+  }
+}

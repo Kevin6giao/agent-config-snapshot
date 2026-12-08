@@ -1,0 +1,25 @@
+{
+  "name": "create_branch",
+  "description": "Create a new branch",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "branch": {
+        "type": "string",
+        "description": "Name for the new branch"
+      },
+      "ref": {
+        "type": "string",
+        "description": "Source branch/commit for new branch"
+      }
+    },
+    "required": [
+      "branch",
+      "project_id"
+    ]
+  }
+}

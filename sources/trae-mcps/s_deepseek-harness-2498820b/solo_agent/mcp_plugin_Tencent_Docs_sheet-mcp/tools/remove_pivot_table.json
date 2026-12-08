@@ -1,0 +1,29 @@
+{
+  "name": "remove_pivot_table",
+  "description": "删除在线表格中已存在的透视表（SHEET）。通过 sheet_id 与 pivot_table_id 联合定位目标透视表，删除后其关联的 pivot cache 会被一并清理。sheet_id 必须是 worksheet 子表",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "pivot_table_id": {
+        "description": "目标透视表ID（必填）",
+        "title": "透视表ID",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "目标透视表所在子表ID（必填，必须是 worksheet）",
+        "title": "子表ID",
+        "type": "string"
+      }
+    }
+  }
+}

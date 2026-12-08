@@ -1,0 +1,20 @@
+{
+  "name": "create_space",
+  "description": "创建空间，创建腾讯文档空间，创建个人空间，返回空间id if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "description": {
+        "description": "空间的简短描述",
+        "type": "string"
+      },
+      "title": {
+        "description": "空间名称",
+        "type": "string"
+      }
+    },
+    "required": [
+      "title"
+    ]
+  }
+}

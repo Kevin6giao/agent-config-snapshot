@@ -1,0 +1,20 @@
+{
+  "name": "get_table_sample",
+  "description": "Fetch a small sample of rows from a table to understand its data format and content. Use alongside get_schema_info before writing complex queries. Accepts bare table names (uses MYSQL_DATABASE) or database.table for cross-database lookups.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "table_name": {
+        "type": "string",
+        "description": "Table to sample. Use database.table notation for cross-database queries."
+      },
+      "limit": {
+        "type": "integer",
+        "description": "Number of rows to return (default 5, max 20)."
+      }
+    },
+    "required": [
+      "table_name"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "merge_cell",
+  "description": "合并在线表格指定范围的单元格，支持全部合并、按行合并、按列合并（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "end_col": {
+        "description": "结束列索引",
+        "title": "结束列索引",
+        "type": "integer"
+      },
+      "end_row": {
+        "description": "结束行索引",
+        "title": "结束行索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "merge_type": {
+        "description": "合并类型: \"all\"（默认）、\"columns\"、\"rows\"",
+        "title": "合并类型",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "起始列索引（0-based）",
+        "title": "起始列索引（0-based）",
+        "type": "integer"
+      },
+      "start_row": {
+        "description": "起始行索引（0-based）",
+        "title": "起始行索引（0-based）",
+        "type": "integer"
+      }
+    }
+  }
+}

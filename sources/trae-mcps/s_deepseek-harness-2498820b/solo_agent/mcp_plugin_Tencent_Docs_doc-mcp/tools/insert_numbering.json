@@ -1,0 +1,65 @@
+{
+  "name": "insert_numbering",
+  "description": "在 Word 文档中插入项目列表（编号/项目符号），支持设置编号类别和级别（DOC）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "abstract_num_id": {
+        "description": "编号模板 id（建议必填，不传会报 invalid abstract type），一般传 \"1\"",
+        "title": "模板ID",
+        "type": "string"
+      },
+      "end_idx": {
+        "description": "替换文本的结束位置（必填）",
+        "title": "结束位置",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "numbering_lvl": {
+        "description": "编号级别（必填）",
+        "title": "编号级别",
+        "type": "string"
+      },
+      "p_idx": {
+        "description": "当前段落的结束位置（可选）",
+        "title": "段落结束位置",
+        "type": "integer"
+      },
+      "property": {
+        "description": "段落属性（可选）",
+        "title": "段落属性",
+        "type": "object"
+      },
+      "start_idx": {
+        "description": "替换文本的开始位置（必填）",
+        "title": "开始位置",
+        "type": "integer"
+      },
+      "type": {
+        "description": "编号类别（必填）",
+        "title": "编号类别",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "start_idx",
+      "end_idx",
+      "type",
+      "numbering_lvl"
+    ]
+  }
+}

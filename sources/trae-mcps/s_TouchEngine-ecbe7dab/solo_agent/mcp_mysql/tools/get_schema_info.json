@@ -1,0 +1,13 @@
+{
+  "name": "get_schema_info",
+  "description": "Get column metadata for a table or all tables in the configured database: column names, data types, nullability, default values, and comments. Call this before querying an unfamiliar table. Omit table_name to see all tables at once. Accepts bare table names (uses MYSQL_DATABASE) or database.table for cross-database lookups.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "table_name": {
+        "type": "string",
+        "description": "Optional: bare table name, or database.table for a cross-database lookup."
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "whoami",
+  "description": "Get current authenticated user details. Requires classic read_user or fine-grained User:Read. Use `get_user` or `get_users` to look up another user.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    }
+  }
+}

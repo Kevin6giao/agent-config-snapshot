@@ -1,0 +1,21 @@
+{
+  "name": "smartcanvas_find",
+  "description": "根据文本搜索智能文档中的Block，返回匹配Block的ID和MDX格式内容。搜索结果中的Block ID可作为锚点，用于smartcanvas.edit工具的INSERT_BEFORE/INSERT_AFTER/UPDATE/DELETE操作。\n\n参数：file_id（必填，智能文档的唯一标识符）、query（必填，搜索文本，系统将在文档所有页面中搜索包含该文本的Block）。\n\n返回：匹配的Block列表，每项包含id（Block唯一标识符/锚点ID）和content（Block的MDX格式内容）。\n\n典型使用场景：需要定位文档中某段内容的位置时，先用本工具搜索获取Block ID，再配合smartcanvas.edit进行精准编辑。\n\n注意：以下旧工具已废弃，请使用本工具替代：smartcanvas.get_element_info（请改用本工具搜索Block）。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "智能文档的唯一标识符",
+        "type": "string"
+      },
+      "query": {
+        "description": "搜索文本，系统将在文档所有页面中搜索包含该文本的Block，返回匹配Block的ID和MDX内容",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "query"
+    ]
+  }
+}

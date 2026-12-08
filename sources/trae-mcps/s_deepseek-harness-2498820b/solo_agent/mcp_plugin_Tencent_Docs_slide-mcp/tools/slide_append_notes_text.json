@@ -1,0 +1,33 @@
+{
+  "name": "slide_append_notes_text",
+  "description": "在指定幻灯片的备注页（演讲者备注）末尾追加文本，page_index 从 0 开始计数；实现上等价于\"读取当前备注 + 拼接 + 整段写回\"（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "待追加备注的幻灯片页索引，从 0 开始计数",
+        "title": "幻灯片页索引",
+        "type": "number"
+      },
+      "text": {
+        "description": "待追加的备注页文本；空字符串视为不追加任何内容",
+        "title": "待追加的备注文本",
+        "type": "string"
+      }
+    },
+    "required": [
+      "page_index",
+      "text"
+    ]
+  }
+}

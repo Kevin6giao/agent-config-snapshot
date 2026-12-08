@@ -1,0 +1,99 @@
+{
+  "name": "modify_section",
+  "description": "修改文档指定 section 的页面属性（DOC）。定位支持 section_id（稳定，推荐）或 section_index（0-based，默认 0）二选一，都传时 section_id 优先；所有长度单位统一为 pt（1 inch = 72 pt，1 cm ≈ 28.35 pt）。未传字段保持不变。\n【section_id 的价值】插入/删除分节符会让节序整体漂移，此时 section_index 会指向错误的节；section_id 不受影响。先调 get_section_property 拿到 section_id 再改，最稳。旧文档若尚未分配 id（回包 section_id 为空串），继续用 section_index 即可。\n【orientation 的自动换算】orientation 单独设置时会自动交换现有页面宽高，使 portrait/landscape 立即生效；若同时传 page_width/page_height，则以显式尺寸为准。\n【清除直接设置】想恢复 OOXML 默认而非设成某个具体值时，用 clear_properties 显式列出字段名，不要传 0 —— 传 0 表示\"不修改该字段\"，与\"清除\"是两种不同语义。\n【与 set_document_style 的分工】\n  - modify_section：按 section 粒度改页面属性（多节文档可分别设置），额外支持 header_distance / footer_distance / gutter / start_type / different_first_page_header_footer / clear_properties\n  - set_document_style：固定作用于第 0 节，但可同时改文档默认文本样式和默认段落样式\n【节数量查询】不确定文档有几个 section 时，先调 resolve_document_structure 查看结构。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "bottom_margin": {
+        "description": "下页边距（pt），不得小于 0；0 或不传=不修改",
+        "title": "下边距",
+        "type": "number"
+      },
+      "clear_properties": {
+        "description": "要清除的直接设置字段名列表（清除后恢复 OOXML 默认）。取值：orientation / page_width / page_height / top_margin / bottom_margin / left_margin / right_margin / header_distance / footer_distance / gutter / start_type / different_first_page_header_footer。注意\"清除\"与\"传 0 不修改\"是两种不同语义",
+        "title": "清除属性",
+        "type": "array"
+      },
+      "different_first_page_header_footer": {
+        "description": "首页是否使用不同的页眉页脚：0=不修改（默认）/ 1=开启 / 2=关闭。用数值三态而非布尔，是为了区分\"不修改\"与\"显式关闭\"",
+        "title": "首页不同页眉页脚",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "footer_distance": {
+        "description": "页脚距页面底端的距离（pt）；0 或不传=不修改",
+        "title": "页脚距离",
+        "type": "number"
+      },
+      "gutter": {
+        "description": "装订线宽度（pt）；0 或不传=不修改",
+        "title": "装订线",
+        "type": "number"
+      },
+      "header_distance": {
+        "description": "页眉距页面顶端的距离（pt）；0 或不传=不修改",
+        "title": "页眉距离",
+        "type": "number"
+      },
+      "left_margin": {
+        "description": "左页边距（pt），不得小于 0；0 或不传=不修改",
+        "title": "左边距",
+        "type": "number"
+      },
+      "orientation": {
+        "description": "页面方向：portrait（纵向）/ landscape（横向）；空串或不传=不修改。单独设置时会自动交换现有页面宽高使方向立即生效",
+        "title": "页面方向",
+        "type": "string"
+      },
+      "page_height": {
+        "description": "页面高度（pt），必须大于 0；0 或不传=不修改。A4 纵向约 842pt",
+        "title": "页面高度",
+        "type": "number"
+      },
+      "page_width": {
+        "description": "页面宽度（pt），必须大于 0；0 或不传=不修改。A4 纵向约 595pt",
+        "title": "页面宽度",
+        "type": "number"
+      },
+      "right_margin": {
+        "description": "右页边距（pt），不得小于 0；0 或不传=不修改",
+        "title": "右边距",
+        "type": "number"
+      },
+      "section_id": {
+        "description": "节的稳定标识（8 字符，可选），与 section_index 二选一，都传时优先；查不到直接报错",
+        "title": "节ID",
+        "type": "string"
+      },
+      "section_index": {
+        "description": "节索引（0-based），默认 0。与 section_id 二选一",
+        "title": "节索引",
+        "type": "integer"
+      },
+      "start_type": {
+        "description": "分节起始类型：new_page（新页）/ new_column（新栏）/ continuous（连续）/ even_page（偶数页）/ odd_page（奇数页）；空串或不传=不修改",
+        "title": "分节起始类型",
+        "type": "string"
+      },
+      "top_margin": {
+        "description": "上页边距（pt），不得小于 0；0 或不传=不修改",
+        "title": "上边距",
+        "type": "number"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "slide_set_anim_trigger",
+  "description": "修改指定形状某个动画的触发方式。trigger_shape_id 为触发形状 ID，空串表示设为默认触发（即\"单击\"播放，跟随默认序列）（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "index": {
+        "description": "要修改的动画索引（0-based）",
+        "title": "动画索引",
+        "type": "integer"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始",
+        "title": "页索引",
+        "type": "integer"
+      },
+      "shape_id": {
+        "description": "目标形状的 shape_id",
+        "title": "形状ID",
+        "type": "string"
+      },
+      "trigger_shape_id": {
+        "description": "触发形状 ID，空串表示设为默认触发",
+        "title": "触发形状ID",
+        "type": "string"
+      }
+    }
+  }
+}

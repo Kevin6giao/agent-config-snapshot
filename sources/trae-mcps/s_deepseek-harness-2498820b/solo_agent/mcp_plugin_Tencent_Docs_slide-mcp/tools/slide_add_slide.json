@@ -1,0 +1,32 @@
+{
+  "name": "slide_add_slide",
+  "description": "在演示文稿中插入一张新幻灯片。index 为 0-based 插入位置，必须落在 [0, 当前页数] 区间（等于当前页数即追加到末尾，不支持 -1，越界会报 page insert index out of range）；不确定当前页数时先调 slide_get_info 拿 slide_count；layout_index 为首个母版下的布局序号（0=标题，1=标题+内容 等），默认 0（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "index": {
+        "description": "0-based 插入位置，必须 ∈ [0, 当前页数]（=当前页数即追加到末尾），不支持 -1。不确定时先调 slide_get_info 拿 slide_count。",
+        "title": "插入位置",
+        "type": "number"
+      },
+      "layout_index": {
+        "description": "布局序号（0=标题，1=标题+内容 等），默认 0",
+        "title": "布局序号",
+        "type": "number"
+      }
+    },
+    "required": [
+      "index"
+    ]
+  }
+}

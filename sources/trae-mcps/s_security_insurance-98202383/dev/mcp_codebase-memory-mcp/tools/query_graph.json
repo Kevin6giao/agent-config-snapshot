@@ -1,0 +1,60 @@
+{
+  "name": "query_graph",
+  "description": "Read-only Cypher for multi-hop, aggregation, complexity, or cross-service analysis. Default: 200 visible rows with exact/lower-bound totals and truncation; continue safely with next_cursor. graph=missed is a file tree of flagged coverage gaps; absence is not proof of completeness. Use get_graph_schema(diagnostics=full) for properties.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "Cypher query"
+      },
+      "project": {
+        "type": "string"
+      },
+      "graph": {
+        "type": "string",
+        "enum": [
+          "code",
+          "missed"
+        ],
+        "default": "code",
+        "description": "code graph (default) or missed coverage-gap file tree."
+      },
+      "max_rows": {
+        "type": "integer",
+        "description": "Visible rows (default 200; max 99998); 0 uses the legacy maximum. Evaluation is unchanged.",
+        "minimum": 0,
+        "default": 200
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0,
+        "description": "Live compatibility paging; cannot be combined with cursor."
+      },
+      "cursor": {
+        "type": "string",
+        "description": "Snapshot continuation; keep query/project/graph. Format, budget, and max_rows may change."
+      },
+      "max_output_tokens": {
+        "type": "integer",
+        "minimum": 128,
+        "maximum": 1000000,
+        "description": "Sizing hint; hard ceiling is 4 UTF-8 bytes/token. Rows stay whole."
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "tree",
+          "json"
+        ],
+        "default": "tree",
+        "description": "tree may use local @N+suffix prefix refs; json uses direct strings."
+      }
+    },
+    "required": [
+      "query",
+      "project"
+    ]
+  }
+}

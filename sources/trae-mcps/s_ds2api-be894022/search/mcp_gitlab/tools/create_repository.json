@@ -1,0 +1,38 @@
+{
+  "name": "create_repository",
+  "description": "Create a new GitLab project",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Repository name"
+      },
+      "namespace_id": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Group namespace ID to create the project in. Omit to use the current user's namespace."
+      },
+      "description": {
+        "type": "string",
+        "description": "Repository description"
+      },
+      "visibility": {
+        "type": "string",
+        "enum": [
+          "private",
+          "internal",
+          "public"
+        ],
+        "description": "Repository visibility level"
+      },
+      "initialize_with_readme": {
+        "type": "boolean",
+        "description": "Initialize with README.md"
+      }
+    },
+    "required": [
+      "name"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+---
+summary: 新会话能直接用本技能处理大项目，前提是 cwd 命中项目根、遵守"8 次调用内收敛到符号"的预算，且不假设图是新的
+confidence: observed
+detail: 触发条件：新建一个会话，要在一个不熟的大仓库（万级文件、几十万节点）里干活。根因：技能不带会话状态——图在 daemon 里、项目映射在 references 里、技能正文只讲流程；新会话唯一继承的是磁盘上的图和这张映射表，所以"顺不顺手"取决于开局三步有没有做对。正确做法：**第 1 步定位+验鲜（2 次调用）** 按 references/projects.md 的映射表把 cwd 换成 project，然后 `index_status({ project })` 一次看 `indexed_at`、`not_indexed.files_count`、`watch.watched`——落后且要改这块代码才 `index_repository({ mode: "fast" })`，否则直接用；**第 2 步把问题收敛成符号（≤3 次调用）** 用 `search_graph({ name_pattern })` / `get_file_outline` 拿到 qualified_name 集合，此阶段不读文件正文；**第 3 步只读命中符号（≤2 次调用）** `get_code_snippet({ source_mode: "auto" })`，需要关系时 `trace_path({ depth: 2 })`；**第 4 步改动前算爆炸半径** `detect_changes({ scope: "impact", direction: "inbound" })`，回归面用 `scope: "tests"`；**第 5 步写回** 改符号级而非整文件重写。预算硬约束：单任务图调用 ≤8 次、`limit` ≤30、`get_architecture` / `query_graph` 各只跑一次不要重复试。前提不满足时的降级：cwd 不在任何项目根 → 走 v-project-resolve 第 3/4 步；MCP 工具看不见 → references/tools.md 的「连不上」；图明显过期又不该重建 → 直接读源码并在回答里注明"图未收录"。做不到的事：图不跨会话保持新鲜（watch 只跟当前会话项目）、跨项目链路要显式跑 cross-repo、没有跨设备共享。
+evidence: $ index_status D-hermes-zhiwu → indexed_at 2026-12-07、not_indexed.files_count 125、watch.watched false；$ list_projects → total 15，最大 D-hermes-cheat 175,000 nodes / 387 MB 图；$ cbm-daemon.log mcp.request → search_graph 6/455 ms、query_graph 18/388 ms、index_status 7 ms，单次图查询远低于 search_code ≈16 s
+---

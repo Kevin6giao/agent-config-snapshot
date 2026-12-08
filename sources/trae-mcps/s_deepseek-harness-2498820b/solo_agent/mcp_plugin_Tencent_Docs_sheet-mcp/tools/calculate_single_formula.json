@@ -1,0 +1,39 @@
+{
+  "name": "calculate_single_formula",
+  "description": "试算单个公式并返回计算结果，不会修改文档内容（SHEET）。公式原文必须以 = 开头（如 =SUM(A1:A10)）；相对引用以锚点单元格（anchor_row / anchor_col，均为 0-based）为基准。公式必须通过 formula_base64 传入（原文的标准 Base64，原始 UTF-8 字节），不接受明文公式：明文公式会被在线网关 WAF 拦截并返回 HTTP 501/501page。单值公式返回 1 个结果单元格；数组公式（如 FILTER）以锚点为左上角展开为多个结果单元格。结果基于文档最新版本计算。公式语义错误（如 #DIV/0!）通过 cells 中 is_err=true 返回；公式解析错误（语法错误等）直接返回工具错误。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "anchor_col": {
+        "description": "锚点单元格列索引（0-based，默认 0）",
+        "title": "锚点列索引",
+        "type": "integer"
+      },
+      "anchor_row": {
+        "description": "锚点单元格行索引（0-based，默认 0），影响相对引用及 ROW() 等位置函数的语义",
+        "title": "锚点行索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "formula_base64": {
+        "description": "需要试算的公式（必填）：公式原文的标准 Base64（原始 UTF-8 字节，不带 data URI）。原文必须以 = 开头，例如 \"=SUM(A1:A10)\" 编码后为 \"PVNVTShBMTpBMTAp\"。本工具不接受明文公式入参——明文会被在线网关 WAF 拦截",
+        "title": "Base64 公式",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      }
+    }
+  }
+}

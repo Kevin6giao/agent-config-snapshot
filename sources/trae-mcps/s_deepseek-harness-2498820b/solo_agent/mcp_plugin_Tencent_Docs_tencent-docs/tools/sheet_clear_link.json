@@ -1,0 +1,33 @@
+{
+  "name": "sheet_clear_link",
+  "description": "清除在线表格指定单元格的超链接，可按链接ID精确清除或清除全部超链接（SHEET） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "col": {
+        "description": "单元格列（0-based）",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "在线表格的唯一标识符",
+        "type": "string"
+      },
+      "link_id": {
+        "description": "链接 ID（可选，不传则按位置清除）",
+        "type": "string"
+      },
+      "row": {
+        "description": "单元格行（0-based）",
+        "type": "integer"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id"
+    ]
+  }
+}

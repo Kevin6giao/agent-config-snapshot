@@ -1,0 +1,102 @@
+{
+  "name": "doc_update_text_property",
+  "description": "更新 Word 文档指定范围内文本的属性（仅修改样式，不改变文档内容长度）。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的位置索引（DOC） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "property": {
+        "description": "要更新的文本属性",
+        "properties": {
+          "background_color": {
+            "description": "文字背景颜色，十六进制RRGGBB格式",
+            "type": "string"
+          },
+          "bold": {
+            "description": "是否加粗",
+            "type": "boolean"
+          },
+          "color": {
+            "description": "文字颜色，十六进制RRGGBB格式",
+            "type": "string"
+          },
+          "font_family": {
+            "description": "字体族",
+            "type": "string"
+          },
+          "font_size": {
+            "description": "字号，单位磅(pt)，例如12表示12pt",
+            "type": "number"
+          },
+          "highlight": {
+            "description": "高亮文本颜色(Highlight)，与底纹(background_color)不同。值如 yellow/cyan/none 等。传入none可清除高亮",
+            "type": "string"
+          },
+          "italic": {
+            "description": "是否斜体",
+            "type": "boolean"
+          },
+          "small_caps": {
+            "description": "是否小型大写字母",
+            "type": "boolean"
+          },
+          "strikethrough": {
+            "description": "是否删除线",
+            "type": "boolean"
+          },
+          "underline": {
+            "description": "是否下划线",
+            "type": "boolean"
+          },
+          "vertical_align": {
+            "description": "上下标：0=未指定(保持原有)，1=正常基线，2=上标，3=下标",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ranges": {
+        "description": "要更新的文档范围列表",
+        "items": {
+          "properties": {
+            "begin": {
+              "description": "范围起始位置索引",
+              "type": "integer"
+            },
+            "end": {
+              "description": "范围结束位置索引",
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "ranges",
+      "property"
+    ]
+  }
+}

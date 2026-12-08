@@ -1,0 +1,48 @@
+{
+  "name": "wait_for",
+  "description": "Wait until a condition holds: element visible, page text present, URL match, network idle, or a JS expression true. Prefer condition 'text' over a JS expression for 'has the page said X yet'. assert: true checks once and fails instead of waiting.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "condition": {
+        "type": "string",
+        "enum": [
+          "element",
+          "text",
+          "url",
+          "network_idle",
+          "js"
+        ],
+        "description": "element | text | url | network_idle | js"
+      },
+      "selector": {
+        "type": "string",
+        "description": "CSS selector or ref; required for condition 'element'"
+      },
+      "text": {
+        "type": "string",
+        "description": "Substring of document.body.innerText, case-sensitive; required for condition 'text'"
+      },
+      "url": {
+        "type": "string",
+        "description": "Substring of the page URL; required for condition 'url'"
+      },
+      "expression": {
+        "type": "string",
+        "description": "Expression that should become true; required for condition 'js'"
+      },
+      "assert": {
+        "type": "boolean",
+        "default": false,
+        "description": "Check once, fail if it does not hold; timeout 0, _meta.code 'assertion_failed'"
+      },
+      "timeout": {
+        "type": "number",
+        "description": "Max wait in ms (default 10000; 0 when assert is true)"
+      }
+    },
+    "required": [
+      "condition"
+    ]
+  }
+}

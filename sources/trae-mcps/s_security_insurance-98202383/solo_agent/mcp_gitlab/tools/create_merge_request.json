@@ -1,0 +1,86 @@
+{
+  "name": "create_merge_request",
+  "description": "Create a new merge request. Open a merge request from an existing source branch to a target. Use `update_merge_request` after it exists.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "title": {
+        "type": "string",
+        "description": "Merge request title"
+      },
+      "description": {
+        "description": "Merge request description",
+        "type": "string"
+      },
+      "source_branch": {
+        "type": "string",
+        "description": "Source branch"
+      },
+      "target_branch": {
+        "type": "string",
+        "description": "Target branch"
+      },
+      "target_project_id": {
+        "description": "Target project numeric ID",
+        "type": "string"
+      },
+      "assignee_ids": {
+        "description": "Assignee user IDs",
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "reviewer_ids": {
+        "description": "Reviewer user IDs",
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "labels": {
+        "description": "MR labels",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "draft": {
+        "description": "Create as draft",
+        "type": "boolean"
+      },
+      "allow_collaboration": {
+        "description": "Allow eligible upstream members to push to the fork source branch",
+        "type": "boolean"
+      },
+      "remove_source_branch": {
+        "description": "Remove source branch on merge",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "squash": {
+        "description": "Squash commits on merge",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id",
+      "title",
+      "source_branch",
+      "target_branch"
+    ]
+  }
+}

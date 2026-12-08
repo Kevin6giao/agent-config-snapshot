@@ -1,0 +1,67 @@
+{
+  "name": "set_data_validation",
+  "description": "为在线表格指定范围或整列设置数据验证规则（SHEET）。\n\n【两种模式】\n- 范围模式：通过 ranges 参数传字符串数组，每项形如 \"SheetID$A1:B100\" 或 \"A1:B100\"\n  （省略 SheetID 时使用 sheet_id 字段）；对单元格区域设置数据验证。\n- 列模式：通过 col_indexes 参数传 IndexRange 数组（0-based 闭区间，start=0 表示 A 列）；\n  数据验证写到列属性上，新写入的行自动继承；可配 ignore_rows 跳过表头前 N 行。\n两者同时传时优先使用 col_indexes（列模式）。\n\n【支持的 type（一期放开下拉选择类 + 整数 + 小数 + 日期 + 时间 + 清除，大小写不敏感，推荐大写）】\n- LIST（下拉单选）\n- MULTIPLE_LIST（下拉多选）\n- WHOLE（整数区间校验，需搭配 op / formula1 / formula2 使用）\n- DECIMAL（小数区间校验，需搭配 op / formula1 / formula2 使用；formula 支持小数点与科学计数法）\n- DATE（日期区间校验，需搭配 op / formula1 / formula2 使用）\n- TIME（时间区间校验，需搭配 op / formula1 / formula2 使用）\n- TEXT_LENGTH（文本长度区间校验，需搭配 op / formula1 / formula2 使用；formula 为非负整数字符串）\n- NONE（清除已设置的数据验证）\n其它类型（CHECKBOX / STAR / TEXT_CONTAINS /\nCUSTOM / PROGRESS / ATTACHMENT / MUST_FLOAT / TELEPHONE / CELLPHONE / ID_CARD / MAIL /\nURL / GENDER / CONTACT / TEMPERATURE / MAP_LOCATION）暂未开放，传入会返回参数错误。\n\n【下拉选项（仅 LIST / MULTIPLE_LIST）】\n通过 select_options 提供（id+text+可选颜色字符串：text_color / bg_color 均为 \"#RRGGBB\"\n（6 位十六进制，必须带 \"#\"），如 \"#FF0000\"、\"#D6E5FF\"）；\n若传了 bg_color，建议同时传 text_color，并确保两者有足够视觉区分度（避免文字与背景色相同 / 相近导致看不清）；\n空数组允许（兼容\"先设类型 + 后续单独配选项\"的两步用法）。\n\n【WHOLE（整数）/ DECIMAL（小数）/ DATE（日期）/ TIME（时间）/ TEXT_LENGTH（文本长度）用法】\n必须同时传：op / formula1；op ∈ {between, not_between} 时还必须传 formula2；其它 op 传 formula2 会报错。\n- op 支持（小写蛇形，大小写不敏感）：\n    between / not_between / equal / not_equal /\n    greater_than / less_than / greater_than_or_equal / less_than_or_equal\n- formula1 / formula2 字面量校验：\n    WHOLE       -> 必须是整数字符串（如 \"60\"、\"-5\"）；\n    DECIMAL     -> 必须是浮点数字符串，允许小数点与科学计数法（如 \"60\"、\"60.5\"、\"-3.14\"、\"1e3\"）；\n    DATE        -> 接受三种格式：yyyy-MM-dd / yyyy/MM/dd / yyyy年MM月dd日（如 \"2024-01-01\"、\n                   \"2024/01/01\"、\"2024年01月01日\"），仅支持 >= 1900-03-01 的日期；服务端会转为 Excel 1900\n                   序列号后写入 rule，并自动给目标单元格设置 \"yyyy/m/d;@\" 数字格式（无需另外调用 set_data_format）；\n    TIME        -> 接受 24h 制的 HH:MM:SS 或 HH:MM（如 \"09:00\"、\"18:30:00\"）；服务端会转为一天的分数后\n                   写入 rule（例如 18:00 → 0.75），并自动给目标单元格设置 \"h:mm:ss;@\" 数字格式。\n    TEXT_LENGTH -> 必须是非负整数字符串（如 \"10\"），语义为文本字符个数。\n非 WHOLE / DECIMAL / DATE / TIME / TEXT_LENGTH 类型下传 op / formula1 / formula2 会返回参数错误。\n\n【示例】\n- A 列下拉单选，跳过表头：\n  type=\"LIST\", sheet_id=\"BB08J2\", col_indexes=[{start:0,end:0}], ignore_rows=1, select_options=[...]\n- A2:A100 区域下拉多选：\n  type=\"MULTIPLE_LIST\", ranges=[\"BB08J2$A2:A100\"], select_options=[...]\n- A2:A100 只允许 60~90 之间的整数：\n  type=\"WHOLE\", ranges=[\"BB08J2$A2:A100\"], op=\"between\", formula1=\"60\", formula2=\"90\"\n- B 列只允许 >=60 的整数（列模式，跳过表头）：\n  type=\"WHOLE\", sheet_id=\"BB08J2\", col_indexes=[{start:1,end:1}], ignore_rows=1,\n    op=\"greater_than_or_equal\", formula1=\"60\"\n- A2:A100 只允许 0.0~1.0 之间的小数（含边界）：\n  type=\"DECIMAL\", ranges=[\"BB08J2$A2:A100\"], op=\"between\", formula1=\"0\", formula2=\"1\"\n- B 列只允许小于 3.14 的小数：\n  type=\"DECIMAL\", sheet_id=\"BB08J2\", col_indexes=[{start:1,end:1}], ignore_rows=1,\n    op=\"less_than\", formula1=\"3.14\"\n- A2:A100 只允许 2024-01-01 到 2024-12-31 之间的日期（包含边界）：\n  type=\"DATE\", ranges=[\"BB08J2$A2:A100\"], op=\"between\",\n    formula1=\"2024-01-01\", formula2=\"2024-12-31\"\n- B 列只允许 2024年元旦以后的日期（列模式，中文日期语义，服务端自动转为 1900 序列号并为目标单元格设置日期 numFmt）：\n  type=\"DATE\", sheet_id=\"BB08J2\", col_indexes=[{start:1,end:1}], ignore_rows=1,\n    op=\"greater_than_or_equal\", formula1=\"2024年01月01日\"\n- A2:A100 只允许 09:00 到 18:00 之间的时间（包含边界，24h 制）：\n  type=\"TIME\", ranges=[\"BB08J2$A2:A100\"], op=\"between\", formula1=\"09:00\", formula2=\"18:00\"\n- A2:A100 只允许长度介于 3~10 个字符的文本（含边界）：\n  type=\"TEXT_LENGTH\", ranges=[\"BB08J2$A2:A100\"], op=\"between\", formula1=\"3\", formula2=\"10\"\n- B 列只允许长度不超过 20 个字符的文本（列模式，跳过表头）：\n  type=\"TEXT_LENGTH\", sheet_id=\"BB08J2\", col_indexes=[{start:1,end:1}], ignore_rows=1,\n    op=\"less_than_or_equal\", formula1=\"20\"\n- 清除 A 列上已设置的数据验证：\n  type=\"NONE\", sheet_id=\"BB08J2\", col_indexes=[{start:0,end:0}]",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "col_indexes": {
+        "description": "列模式：要设置数据验证的列索引段数组，每项形如 {start: 0, end: 2}（0-based 闭区间，start=0 表示 A 列）。与 ranges 二选一",
+        "title": "列索引段",
+        "type": "array"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "文档URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "formula1": {
+        "description": "第一个界值字面量，仅 type ∈ {WHOLE, DECIMAL, DATE, TIME, TEXT_LENGTH} 时必填。WHOLE 传整数字符串（如 \"60\"、\"-5\"）；DECIMAL 传浮点数字符串，允许小数点与科学计数法（如 \"60\"、\"60.5\"、\"-3.14\"、\"1e3\"）；DATE 接受三种格式 yyyy-MM-dd / yyyy/MM/dd / yyyy年MM月dd日（如 \"2024-01-01\"、\"2024/01/01\"、\"2024年01月01日\"），仅支持 >= 1900-03-01 的日期；服务端会转为 Excel 1900 序列号后写入 rule，并自动为目标单元格设置 \"yyyy/m/d;@\" 数字格式；TIME 传 24h 制的 HH:MM:SS 或 HH:MM（如 \"09:00\"、\"18:30:00\"），服务端会转为一天的分数后写入 rule，并自动为目标单元格设置 \"h:mm:ss;@\" 数字格式；TEXT_LENGTH 传非负整数字符串（如 \"10\"），语义为文本字符个数。非 WHOLE / DECIMAL / DATE / TIME / TEXT_LENGTH 类型传值会返回参数错误",
+        "title": "第一个界值",
+        "type": "string"
+      },
+      "formula2": {
+        "description": "第二个界值字面量。仅当 type ∈ {WHOLE, DECIMAL, DATE, TIME, TEXT_LENGTH} 且 op ∈ {between, not_between} 时必填，字面量校验规则同 formula1；其它 op 传值会返回参数错误",
+        "title": "第二个界值",
+        "type": "string"
+      },
+      "ignore_rows": {
+        "description": "列模式下忽略前 N 行（一般用于跳过表头）；范围模式下忽略此字段",
+        "title": "忽略前 N 行",
+        "type": "number"
+      },
+      "op": {
+        "description": "比较运算符，仅 type ∈ {WHOLE, DECIMAL, DATE, TIME, TEXT_LENGTH} 时必填。小写蛇形，大小写不敏感。合法取值：between / not_between / equal / not_equal / greater_than / less_than / greater_than_or_equal / less_than_or_equal。非 WHOLE / DECIMAL / DATE / TIME / TEXT_LENGTH 类型传值会返回参数错误",
+        "title": "比较运算符",
+        "type": "string"
+      },
+      "ranges": {
+        "description": "范围模式：要设置数据验证的单元格区域字符串数组，每项形如 \"SheetID$A1:B100\" 或 \"A1:B100\"。与 col_indexes 二选一，同时传时优先 col_indexes",
+        "title": "范围列表",
+        "type": "array"
+      },
+      "select_options": {
+        "description": "下拉选项配置，仅 type=LIST/MULTIPLE_LIST 时生效。每项包含 id(string), text(string), text_color(string, \"#RRGGBB\" 格式如 \"#FF0000\"，可选；若同时传了 bg_color，建议同时传 text_color，并确保两者有足够视觉区分度), bg_color(string, \"#RRGGBB\" 格式如 \"#D6E5FF\"，可选)",
+        "title": "下拉选项列表",
+        "type": "array"
+      },
+      "sheet_id": {
+        "description": "默认子表ID（当 ranges 字符串中未带 \"SheetID$\" 前缀时使用；列模式必填）",
+        "title": "子表ID",
+        "type": "string"
+      },
+      "type": {
+        "description": "数据验证类型，大小写不敏感（推荐大写）。一期支持：LIST（下拉单选）/ MULTIPLE_LIST（下拉多选）/ WHOLE（整数区间）/ DECIMAL（小数区间）/ DATE（日期区间）/ TIME（时间区间）/ TEXT_LENGTH（文本长度区间）/ NONE（清除已设置的数据验证）",
+        "title": "数据验证类型",
+        "type": "string"
+      }
+    },
+    "required": [
+      "type"
+    ]
+  }
+}

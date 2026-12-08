@@ -1,0 +1,32 @@
+[
+  {
+    "id": "desktop-next-webserver",
+    "config": {
+      "host": "127.0.0.1",
+      "port": 0
+    }
+  },
+  {
+    "id": "connection",
+    "config": {
+      "trustedHosts": [
+        "172.16.2.99",
+        "172.19.48.1"
+      ]
+    }
+  },
+  {
+    "id": "workspace-dependencies",
+    "disabled": false,
+    "config": {
+      "source": "D:\\hermes\\DSH\\DSH NEXT\\resources\\runtime\\x64\\primary-runtime",
+      "root": "%USERPROFILE%\\.dsh\\dsh-runtimes\\dsh-next-primary-runtime"
+    }
+  },
+  {
+    "id": "skill-office",
+    "config": {
+      "pythonEnvironment": "workspace-dependencies"
+    }
+  }
+]

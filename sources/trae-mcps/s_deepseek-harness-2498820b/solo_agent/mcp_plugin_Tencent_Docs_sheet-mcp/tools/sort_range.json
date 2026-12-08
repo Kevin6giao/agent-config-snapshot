@@ -1,0 +1,59 @@
+{
+  "name": "sort_range",
+  "description": "对在线表格指定区域按列排序，支持多列排序、指定是否含表头，也支持对筛选区域内排序（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "columns": {
+        "description": "排序列列表（必填，至少一个），每个元素包含 col(int: 列索引, 0-based, 相对于整个子表), order(string: \"SORT_ASC\" 升序 | \"SORT_DESC\" 降序，默认降序)。多列时按顺序依次作为排序键",
+        "title": "排序列列表",
+        "type": "array"
+      },
+      "end_col": {
+        "description": "排序区域结束列索引",
+        "title": "结束列索引",
+        "type": "integer"
+      },
+      "end_row": {
+        "description": "排序区域结束行索引",
+        "title": "结束行索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "has_header": {
+        "description": "是否含表头，为 true 时首行不参与排序",
+        "title": "是否含表头",
+        "type": "boolean"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "排序区域起始列索引（0-based）",
+        "title": "起始列索引",
+        "type": "integer"
+      },
+      "start_row": {
+        "description": "排序区域起始行索引（0-based）",
+        "title": "起始行索引",
+        "type": "integer"
+      },
+      "table_id": {
+        "description": "筛选表 ID（可选，传入时在筛选区域内排序，仅支持单列排序）",
+        "title": "筛选表 ID",
+        "type": "string"
+      }
+    }
+  }
+}

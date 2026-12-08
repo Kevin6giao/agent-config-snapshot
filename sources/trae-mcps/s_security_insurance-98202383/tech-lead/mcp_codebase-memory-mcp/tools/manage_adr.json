@@ -1,0 +1,54 @@
+{
+  "name": "manage_adr",
+  "description": "Outline an ADR by default; get reads it; update replaces it",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project": {
+        "type": "string"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "outline",
+          "get",
+          "update",
+          "set_sections",
+          "sections"
+        ],
+        "default": "outline",
+        "description": "outline pages headings; get reads; update replaces the whole document; set_sections rewrites only the named sections and leaves every other byte untouched (an identical repeated write is byte-identical, so retrying is safe); sections is legacy."
+      },
+      "content": {
+        "type": "string",
+        "description": "Whole document for update"
+      },
+      "section_updates": {
+        "type": "object",
+        "description": "set_sections: section name -> new body. Any heading name works; names match exactly, including case."
+      },
+      "section_limit": {
+        "type": "integer",
+        "default": 50,
+        "minimum": 1,
+        "maximum": 500
+      },
+      "section_offset": {
+        "type": "integer",
+        "default": 0,
+        "minimum": 0
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "tree",
+          "json"
+        ],
+        "default": "tree"
+      }
+    },
+    "required": [
+      "project"
+    ]
+  }
+}

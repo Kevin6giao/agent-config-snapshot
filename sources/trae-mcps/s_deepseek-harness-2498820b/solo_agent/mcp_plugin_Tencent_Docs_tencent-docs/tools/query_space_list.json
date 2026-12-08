@@ -1,0 +1,25 @@
+{
+  "name": "query_space_list",
+  "description": "获取用户的知识库空间列表，支持分页查询和排序，返回空间基本信息",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "descending": {
+        "description": "是否降序排列，true-降序（最新在前），false-升序；不传时 proto3 默认 false，即升序",
+        "type": "boolean"
+      },
+      "num": {
+        "description": "分页页码，从 0 开始，最大为 100",
+        "type": "integer"
+      },
+      "order_by": {
+        "description": "排序方式：0-未指定，1-按最近预览时间排序，2-按最近编辑时间排序，3-按创建时间排序",
+        "type": "integer"
+      },
+      "query_by": {
+        "description": "查询范围：0-查询全部空间（默认），1-仅查询我创建的空间，2-仅查询我加入的空间",
+        "type": "integer"
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "get_sheet_object_list",
+  "description": "获取在线表格指定子表上的对象列表，包括图表(chart)、透视表(pivot_table)、筛选表(table)、浮动图片(float_image)。支持按对象类型、显示区域、名称模糊匹配过滤。返回每个对象的 ID、类型、名称、显示区域、数据来源区域以及类型相关的简要信息（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "end_col": {
+        "description": "显示区域过滤结束列索引",
+        "title": "过滤区域结束列索引",
+        "type": "integer"
+      },
+      "end_row": {
+        "description": "显示区域过滤结束行索引",
+        "title": "过滤区域结束行索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "filter_by_range": {
+        "description": "是否按区域过滤对象，为 true 时才根据 start_row/start_col/end_row/end_col 过滤",
+        "title": "是否按区域过滤",
+        "type": "boolean"
+      },
+      "name_pattern": {
+        "description": "对象名称模糊匹配模式，留空表示不按名称过滤",
+        "title": "名称匹配模式",
+        "type": "string"
+      },
+      "object_types": {
+        "description": "对象类型过滤列表，留空表示返回所有类型；元素取值为字符串：\"chart\"(图表)、\"pivot_table\"(透视表)、\"table\"(筛选表)、\"float_image\"(浮动图片)",
+        "title": "对象类型过滤列表",
+        "type": "array"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "显示区域过滤起始列索引（0-based）",
+        "title": "过滤区域起始列索引",
+        "type": "integer"
+      },
+      "start_row": {
+        "description": "显示区域过滤起始行索引（0-based），需要 filter_by_range 为 true 时才生效",
+        "title": "过滤区域起始行索引",
+        "type": "integer"
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "delete_merge_request_emoji_reaction",
+  "description": "Remove an emoji reaction from a merge request",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "award_id": {
+        "type": "string",
+        "description": "The ID of the emoji reaction to delete"
+      }
+    },
+    "required": [
+      "project_id",
+      "merge_request_iid",
+      "award_id"
+    ]
+  }
+}

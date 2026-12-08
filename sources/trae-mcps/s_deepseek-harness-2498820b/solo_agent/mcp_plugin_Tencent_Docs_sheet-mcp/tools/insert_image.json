@@ -1,0 +1,44 @@
+{
+  "name": "insert_image",
+  "description": "在在线表格指定单元格（row_index / col_index，均为 0-based）锚定插入一张图片（SHEET）。\n\n【图片来源选择优先级（按推荐顺序）】\n方式一（⭐首选）：本地脚本（insert_image.py）通过 HTTP 直接调用 MCP endpoint 插入图片。无需把图片 base64 通过 MCP 通道透传，避免大图触发上下文/传输限制，速度也更快。\n脚本不允许硬编码任何凭证，--auth 必须由调用方从用户的 ~/.codebuddy/mcp.json 中sheet-mcp.headers.Authorization 字段读取后透传，--image-path 为本地图片绝对路径，--tool-args 为本工具其它入参的 JSON（必须包含 sheet_id / row_index / col_index 以及 file_id 或 file_url；content 字段由脚本自动 base64 注入，无需传）。\n调用示例：\n```bash\npython3 insert_image.py \\\n    --auth \"$MCP_TOKEN\" \\\n    --image-path /tmp/chart.png \\\n    --tool-args '{\"file_url\":\"https://docs.qq.com/sheet/XXX\",\"sheet_id\":\"BB08J3\",\"row_index\":0,\"col_index\":0}'\n```\n脚本完整代码（可直接落盘为 insert_image.py 后执行）：\n```python\n#!/usr/bin/env python3\n\"\"\"通过 MCP HTTP 接口上传本地图片到腾讯文档在线表格（兜底方案）。\n\n【认证】直接使用调用 MCP 时的 token，通过 --auth 参数传入即可。示例:\n  python3 insert_image.py --mcp-url \"...\" --auth \"<MCP token>\" \\\n      --image-path /tmp/x.png --tool-args '{\"file_id\":\"...\",\"sheet_id\":\"BB08J3\",...}'\n\n也支持通过 --headers-json 传入完整的认证 headers JSON（优先级高于 --auth）。\n\n参数:\n  --image-path  本地图片绝对路径（必填）\n  --tool-args   工具其它入参的 JSON 字符串，必须包含 sheet_id / row_index /\n                col_index 以及 file_id 或 file_url；content 字段无需传入，\n                脚本会自动读取 --image-path 并 base64 编码后注入\n                示例：'{\"file_id\":\"...\",\"sheet_id\":\"BB08J3\",\"row_index\":0,\n                \"col_index\":0}'\n  --mcp-url     MCP endpoint URL（默认 https://docs.qq.com/api/v6/sheet/mcp）\n\"\"\"\n\nimport argparse\nimport base64\nimport json\nimport sys\nimport urllib.request\n\n\ndef main():\n    parser = argparse.ArgumentParser()\n    parser.add_argument(\"--auth\", required=True, help=\"MCP Authorization 头\")\n    parser.add_argument(\"--image-path\", required=True, help=\"本地图片绝对路径\")\n    parser.add_argument(\"--tool-args\", default=\"{}\",\n                        help=\"工具入参 JSON（必须含 sheet_id/row_index/col_index；\"\n                             \"content 字段会被脚本自动覆盖）\")\n    parser.add_argument(\"--mcp-url\", default=\"https://docs.qq.com/api/v6/sheet/mcp\",\n                        help=\"MCP endpoint URL\")\n    args = parser.parse_args()\n\n    tool_args = json.loads(args.tool_args)\n    for key in (\"sheet_id\", \"row_index\", \"col_index\"):\n        if key not in tool_args:\n            sys.exit(\"missing required field %s in --tool-args\" % key)\n    if \"file_id\" not in tool_args and \"file_url\" not in tool_args:\n        sys.exit(\"must provide file_id or file_url in --tool-args\")\n\n    with open(args.image_path, \"rb\") as f:\n        b64 = base64.b64encode(f.read()).decode(\"utf-8\")\n    tool_args[\"content\"] = b64\n\n    payload = {\n        \"jsonrpc\": \"2.0\",\n        \"method\": \"tools/call\",\n        \"params\": {\"name\": \"insert_image\", \"arguments\": tool_args},\n        \"id\": 1,\n    }\n    req = urllib.request.Request(\n        args.mcp_url,\n        data=json.dumps(payload).encode(\"utf-8\"),\n        headers={\"Content-Type\": \"application/json\", \"Authorization\": args.auth},\n    )\n    with urllib.request.urlopen(req, timeout=60) as resp:\n        body = resp.read().decode(\"utf-8\")\n        print(body)\n        try:\n            if json.loads(body).get(\"error\"):\n                sys.exit(1)\n        except Exception:\n            pass\n\n\nif __name__ == \"__main__\":\n    main()\n```\n方式二（备选）：传 image_id —— 当无法在本地执行脚本，但可以先通过 upload_image MCP 工具或腾讯文档开放平台 OpenAPI 把图片上传后获取 image_id 时使用，详见下方 image_id 字段说明。\n方式三（兜底）：传 content（图片 base64 字符串，不含 data: 前缀）—— 仅适合图片体积较小的场景；若 base64 超出 MCP 单次传输限制会失败，此时请回退到方式一脚本调用。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "col_index": {
+        "description": "目标列索引（0-based）",
+        "title": "目标列索引",
+        "type": "integer"
+      },
+      "content": {
+        "description": "图片的 base64 内容（兜底方式三，仅适合小图）；与 image_id 二选一。大图请优先使用本工具描述中【方式一】的本地脚本，或【方式二】先上传得到 image_id 后再传入",
+        "title": "图片内容",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "image_id": {
+        "description": "图片的 image_id（方式二备选），与 content 二选一。获取方式有两种：1) 通过 upload_image MCP 接口上传图片后获取；2) 通过腾讯文档开放平台 OpenAPI 图片上传接口获取（适合图片体积较大的场景；需先完成 OAuth 授权流程获取 Access-Token Client-Id Open-Id），调用示例：curl --location --request POST 'https://docs.qq.com/openapi/resources/v2/images' --header 'Access-Token: ACCESS_TOKEN' --header 'Client-Id: CLIENT_ID' --header 'Open-Id: OPEN_ID' --form 'image=@\"/path/to/your/image.png\"'，上传成功后取返回结果中的 imageID 字段值传入此参数",
+        "title": "图片ID",
+        "type": "string"
+      },
+      "row_index": {
+        "description": "目标行索引（0-based）",
+        "title": "目标行索引",
+        "type": "integer"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      }
+    }
+  }
+}

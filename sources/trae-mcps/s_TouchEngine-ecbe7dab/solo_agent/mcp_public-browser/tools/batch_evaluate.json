@@ -1,0 +1,41 @@
+{
+  "name": "batch_evaluate",
+  "description": "Visit multiple URLs sequentially and evaluate the same JavaScript expression on each page. Use for controlled batch checks across known pages when view_page/run_plan would be too chatty. Not for normal page reading, clicking, or form work.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "urls": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Array of URLs to visit and evaluate sequentially"
+      },
+      "evaluate_per_page": {
+        "type": "string",
+        "description": "JavaScript expression to evaluate on each page after it loads"
+      },
+      "settle_ms": {
+        "type": "number",
+        "default": 2000,
+        "description": "Wait time in ms after each page load before evaluating (default: 2000)"
+      },
+      "timeout_per_page_ms": {
+        "type": "number",
+        "default": 30000,
+        "description": "Timeout per page in ms for the full navigate+settle+evaluate cycle (default: 30000)"
+      },
+      "continue_on_error": {
+        "type": "boolean",
+        "default": true,
+        "description": "Continue processing remaining URLs if one fails (default: true)"
+      }
+    },
+    "required": [
+      "urls",
+      "evaluate_per_page"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

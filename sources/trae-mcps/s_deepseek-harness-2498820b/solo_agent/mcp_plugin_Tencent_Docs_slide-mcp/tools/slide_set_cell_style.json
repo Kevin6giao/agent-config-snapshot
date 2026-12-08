@@ -1,0 +1,125 @@
+{
+  "name": "slide_set_cell_style",
+  "description": "参数非法或写合并延续格时会以 -32603 返回，message 内含真实原因与锚点坐标，不要重试原参数。按起始格 + row_span×col_span 指定矩形作用区域（默认 1×1 即单格；显式 0 非法），批量设置填充、对齐、边距、边框以及整格字体（font_name / font_size / font_color / bold / italic）。这是区域选择器，不是合并单元格的 row_span；语义与 slide_merge_table_cells 的矩形划定相同。区域内每个可写格子独立打补丁，一次调用一次撤销 / 一次 SSE。区域覆盖合并区时跳过延续格，只改锚点与普通格；只写延续格会报错并给出锚点坐标。成功时返回 applied_cells 与 skipped_continuation_cells（坐标为 JSON number），列出实际改到的格和被跳过的延续格及锚点。font_* 需要格子有文字（通常只有左上角锚点）。仅修改传入的字段。fill_color 传 6 位 RGB hex（可带 #）或 none 表示透明填充。font_* 作用于该单元格全部文本（index=0,count=-1），字符子范围请用 slide_set_text_property 并传 row/col。start_row/start_col 从 0 开始。border_color/border_width 默认作用于四边，可用 border_sides 限定。纯字体调用也会通过校验（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "bold": {
+        "description": "整格加粗",
+        "title": "加粗",
+        "type": "boolean"
+      },
+      "border_color": {
+        "description": "边框颜色，6 位 RGB hex（可带 #）或 none",
+        "title": "边框颜色",
+        "type": "string"
+      },
+      "border_sides": {
+        "description": "边框边：left / right / top / bottom；省略表示四边",
+        "title": "边框边",
+        "type": "array"
+      },
+      "border_width": {
+        "description": "边框宽度，单位 pt",
+        "title": "边框宽度",
+        "type": "number"
+      },
+      "col_span": {
+        "description": "作用区域列数，从 start_col 起计，省略默认 1 即单格，显式 0 非法。这是区域大小，不是合并单元格的 col_span",
+        "title": "列跨度",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "文档URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "fill_color": {
+        "description": "填充颜色，6 位 RGB hex（可带 #）或 none 表示透明",
+        "title": "填充颜色",
+        "type": "string"
+      },
+      "font_color": {
+        "description": "整格字体颜色，6 位 RGB hex（可带 #）",
+        "title": "字体颜色",
+        "type": "string"
+      },
+      "font_name": {
+        "description": "整格字体名称",
+        "title": "字体名称",
+        "type": "string"
+      },
+      "font_size": {
+        "description": "整格字号，单位 pt",
+        "title": "字号",
+        "type": "number"
+      },
+      "italic": {
+        "description": "整格斜体",
+        "title": "斜体",
+        "type": "boolean"
+      },
+      "margin_bottom": {
+        "description": "下边距，单位 pt",
+        "title": "下边距",
+        "type": "number"
+      },
+      "margin_left": {
+        "description": "左边距，单位 pt",
+        "title": "左边距",
+        "type": "number"
+      },
+      "margin_right": {
+        "description": "右边距，单位 pt",
+        "title": "右边距",
+        "type": "number"
+      },
+      "margin_top": {
+        "description": "上边距，单位 pt",
+        "title": "上边距",
+        "type": "number"
+      },
+      "page_index": {
+        "description": "从 0 开始的页面索引",
+        "title": "页面索引",
+        "type": "number"
+      },
+      "row_span": {
+        "description": "作用区域行数，从 start_row 起计，省略默认 1 即单格，显式 0 非法。这是区域大小，不是合并单元格的 row_span",
+        "title": "行跨度",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "表格形状 ID",
+        "title": "形状ID",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "作用区域起始列（0-based）",
+        "title": "起始列",
+        "type": "number"
+      },
+      "start_row": {
+        "description": "作用区域起始行（0-based）",
+        "title": "起始行",
+        "type": "number"
+      },
+      "vertical_align": {
+        "description": "垂直对齐：top / center / bottom / justify / distributed / default",
+        "title": "垂直对齐",
+        "type": "string"
+      }
+    },
+    "required": [
+      "page_index",
+      "shape_id",
+      "start_row",
+      "start_col"
+    ]
+  }
+}

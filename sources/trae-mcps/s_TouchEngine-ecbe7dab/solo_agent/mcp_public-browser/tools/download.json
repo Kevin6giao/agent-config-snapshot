@@ -1,0 +1,25 @@
+{
+  "name": "download",
+  "description": "Check status of file downloads or list all downloaded files in this session. Downloads happen automatically when you click download links or navigate to files (PDFs, CSVs, etc.) — you do NOT need to call this tool to trigger downloads. Use this tool to:\n- Wait for a large download to finish: download()\n- List all downloaded files: download({ action: \"list\" })",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "status",
+          "list"
+        ],
+        "default": "status",
+        "description": "status: check/wait for pending downloads, list: show all session downloads"
+      },
+      "timeout": {
+        "type": "number",
+        "default": 30000,
+        "description": "Max wait time in ms for pending downloads (default: 30000)"
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

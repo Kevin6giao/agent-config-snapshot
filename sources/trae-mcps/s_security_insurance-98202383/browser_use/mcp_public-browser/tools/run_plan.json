@@ -1,0 +1,112 @@
+{
+  "name": "run_plan",
+  "description": "Execute a sequential plan of tool steps server-side. Supports variables ($varName), conditions (if), saveAs, error strategies (abort/continue/capture_image), suspend/resume. Parallel tab execution via parallel: [{ tab, steps }].",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "steps": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "tool": {
+              "type": "string",
+              "description": "Tool name to execute (e.g. 'click', 'type', 'press_key', 'navigate', 'scroll')"
+            },
+            "params": {
+              "type": "object",
+              "additionalProperties": {},
+              "description": "Parameters for the tool. Use $varName for variable substitution."
+            },
+            "saveAs": {
+              "type": "string",
+              "description": "Save step result as variable (accessible via $name in later steps)"
+            },
+            "if": {
+              "type": "string",
+              "description": "Condition expression — step runs only if true. Use $varName for variables. Example: \"$pageTitle === 'Login'\""
+            },
+            "suspend": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "description": "Question to ask the agent when suspending"
+                },
+                "context": {
+                  "type": "string",
+                  "enum": [
+                    "capture_image"
+                  ],
+                  "description": "Context to include: 'capture_image' captures the page"
+                },
+                "condition": {
+                  "type": "string",
+                  "description": "Condition expression — suspend AFTER step if true. Uses $varName syntax."
+                }
+              },
+              "additionalProperties": false,
+              "description": "Suspend plan at this step to ask the agent a question"
+            }
+          },
+          "required": [
+            "tool"
+          ],
+          "additionalProperties": false
+        },
+        "description": "Array of tool steps to execute sequentially."
+      },
+      "parallel": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "tab": {
+              "type": "string",
+              "description": "Tab ID (targetId) to execute steps on"
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/properties/steps/items"
+              },
+              "description": "Steps to execute on this tab"
+            }
+          },
+          "required": [
+            "tab",
+            "steps"
+          ],
+          "additionalProperties": false
+        },
+        "description": "Array of tab groups to execute in parallel across tabs."
+      },
+      "use_operator": {
+        "type": "boolean",
+        "default": false,
+        "description": "Operator mode (rule engine + Micro-LLM). Requires the executeOperator hook to be registered."
+      },
+      "resume": {
+        "type": "object",
+        "properties": {
+          "planId": {
+            "type": "string",
+            "description": "ID of the suspended plan to resume"
+          },
+          "answer": {
+            "type": "string",
+            "description": "Agent's answer to the suspend question"
+          }
+        },
+        "required": [
+          "planId",
+          "answer"
+        ],
+        "additionalProperties": false,
+        "description": "Resume a previously suspended plan."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "smartsheet_list_automations",
+  "description": "列出智能表格文档内的自动化流程摘要（workflow_id、名称、状态、触发器和动作数量）。修改或删除自动化前，先调用本工具按名称确认 workflow_id",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id"
+    ]
+  }
+}

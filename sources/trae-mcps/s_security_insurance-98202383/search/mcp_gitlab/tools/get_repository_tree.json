@@ -1,0 +1,49 @@
+{
+  "name": "get_repository_tree",
+  "description": "List files and directories in a repository. One level under `path` unless `recursive` is true. Use `get_file_contents` to read a file.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or URL-encoded path"
+      },
+      "path": {
+        "description": "Path inside the repository",
+        "type": "string"
+      },
+      "ref": {
+        "description": "Branch or tag. Defaults to the default branch.",
+        "type": "string"
+      },
+      "recursive": {
+        "description": "Recursive tree",
+        "type": "boolean"
+      },
+      "per_page": {
+        "description": "Items per page",
+        "type": "number"
+      },
+      "page": {
+        "description": "Offset page number from 1 (items + next_page)",
+        "type": "integer",
+        "maximum": 9007199254740991
+      },
+      "page_token": {
+        "description": "Keyset token from the previous next_page_token",
+        "type": "string"
+      },
+      "pagination": {
+        "description": "Use keyset for large trees (items + next_page_token). Omit both page and pagination for the legacy array (deprecated).",
+        "type": "string"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id"
+    ]
+  }
+}

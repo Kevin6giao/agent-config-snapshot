@@ -1,0 +1,29 @@
+{
+  "name": "copy_sheet",
+  "description": "复制在线表格中的子表，生成一个内容相同的副本子表（SHEET）。sheet_id 为待复制的源子表 ID（必填，必须是 worksheet）；new_name 为副本子表名称（可选，长度限制 31 字符；不传时由引擎按现网行为生成默认名称）。返回新生成的副本子表 ID（new_sheet_id）。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "new_name": {
+        "description": "副本子表名称（可选，长度限制为31个字符；不传时由引擎按现网行为生成默认名称）",
+        "title": "副本子表名称",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "待复制的源子表 ID(必填，必须是 worksheet)",
+        "title": "源子表 ID",
+        "type": "string"
+      }
+    }
+  }
+}

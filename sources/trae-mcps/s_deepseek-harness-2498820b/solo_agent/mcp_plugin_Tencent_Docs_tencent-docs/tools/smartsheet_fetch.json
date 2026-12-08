@@ -1,0 +1,73 @@
+{
+  "name": "smartsheet_fetch",
+  "description": "打开智能表，获取指定子表的完整关键帧二进制数据（raw_data），供后续解析和编辑使用。需配合 smartsheet.commit_changeset 将编辑结果提交回服务器。此工具提供给 MCP App 内部调用，AI 不要直接调用 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "calc_version": {
+        "description": "计算版本",
+        "type": "integer"
+      },
+      "enable_chunk_rank": {
+        "description": "是否允许分片下发 rank",
+        "type": "boolean"
+      },
+      "end_row": {
+        "description": "结束行（不含），用于分页拉取，不填则返回全部行",
+        "type": "integer"
+      },
+      "is_perm_calc_by_srv": {
+        "description": "是否服务端判权，为 true 时不返回完整的判权列数据",
+        "type": "boolean"
+      },
+      "max_cell_per_mutation": {
+        "description": "optimized_ver=3 时前端传入的分割单元格设置",
+        "type": "integer"
+      },
+      "need_latest": {
+        "description": "是否需要最新的版本，为 true 时忽略 revision_version",
+        "type": "boolean"
+      },
+      "need_workbook": {
+        "description": "是否需要返回 workbook 数据",
+        "type": "boolean"
+      },
+      "not_use_cache": {
+        "description": "后台缓存开关，0 为默认使用缓存",
+        "type": "integer"
+      },
+      "optimized_ver": {
+        "description": "优化版本开关，控制数据下发模式",
+        "type": "integer"
+      },
+      "pad_id": {
+        "description": "智能表文档的唯一标识符",
+        "type": "string"
+      },
+      "page_ctx": {
+        "description": "分页上下文，首次请求为空，后续请求传入上次返回的 page_ctx",
+        "type": "string"
+      },
+      "revision_version": {
+        "description": "文档修订版本号，为 0 时配合 need_latest 使用",
+        "type": "integer"
+      },
+      "start_row": {
+        "description": "起始行（从 0 开始），用于分页拉取，不填则从第 0 行开始",
+        "type": "integer"
+      },
+      "sub_id": {
+        "description": "子表 ID",
+        "type": "string"
+      },
+      "view_id": {
+        "description": "视图 ID，为空时使用默认视图",
+        "type": "string"
+      }
+    },
+    "required": [
+      "pad_id",
+      "sub_id"
+    ]
+  }
+}

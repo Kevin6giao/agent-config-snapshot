@@ -1,0 +1,33 @@
+{
+  "name": "ocr_toword",
+  "description": "将图片内容识别并生成在线文档。images 必须包含 1~9 张图片，每张通过 image_url（后端可直接下载的公网 http(s) URL）或 image_base64（纯 base64 数据）二选一提供；单张最大 10MB，全部图片总大小最大 50MB if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "images": {
+        "description": "图片输入数组，支持 1-9 张图片，每张必须通过 image_url 或 image_base64 二选一提供。单张不超过 10MB，总大小不超过 50MB",
+        "items": {
+          "properties": {
+            "image_base64": {
+              "description": "图片的 base64 编码字符串（仅在图片无公网 URL 时使用）。必须是纯 base64 数据，不接受 URL；单张大小不超过 10MB。与 image_url 二选一，不能同时填写",
+              "type": "string"
+            },
+            "image_url": {
+              "description": "图片的公网 http(s) URL（首选）。URL 必须可被后端直接下载，不支持内网地址、需要鉴权的地址、已过期的临时签名地址。与 image_base64 二选一，不能同时填写",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "title": {
+        "description": "生成文档标题；不传或为空时，服务端按“图片转文档-<当前时间>”自动生成",
+        "type": "string"
+      }
+    },
+    "required": [
+      "images"
+    ]
+  }
+}

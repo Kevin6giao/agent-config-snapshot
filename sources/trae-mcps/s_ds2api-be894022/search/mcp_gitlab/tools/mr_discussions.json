@@ -1,0 +1,29 @@
+{
+  "name": "mr_discussions",
+  "description": "List discussion items for a merge request",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "page": {
+        "type": "number",
+        "description": "Page number for pagination (default: 1)"
+      },
+      "per_page": {
+        "type": "number",
+        "description": "Number of items per page (max: 100, default: 20)"
+      }
+    },
+    "required": [
+      "project_id",
+      "merge_request_iid"
+    ]
+  }
+}

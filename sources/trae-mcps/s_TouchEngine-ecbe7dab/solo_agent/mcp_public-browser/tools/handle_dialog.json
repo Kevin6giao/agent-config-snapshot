@@ -1,0 +1,27 @@
+{
+  "name": "handle_dialog",
+  "description": "Configure browser dialog handling (alerts, confirms, prompts). Pre-configure BEFORE triggering actions that may show dialogs. Replaces evaluate-based workarounds (window.alert = ...) — handle_dialog uses CDP Page.javascriptDialogOpening and works even when the dialog blocks all JS.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "accept",
+          "dismiss",
+          "get_status"
+        ],
+        "description": "accept: accept the next dialog, dismiss: dismiss/cancel it, get_status: check pending dialogs"
+      },
+      "text": {
+        "type": "string",
+        "description": "Text to enter in prompt dialogs (only used with action: accept)"
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

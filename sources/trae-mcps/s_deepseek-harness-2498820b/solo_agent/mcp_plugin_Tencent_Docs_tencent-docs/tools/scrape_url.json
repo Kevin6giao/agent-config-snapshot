@@ -1,0 +1,23 @@
+{
+  "name": "scrape_url",
+  "description": "网页剪藏：当用户发送、分享或提到任何网页URL链接时，必须优先使用此工具来抓取网页内容并保存为文档，这是获取外部网页内容的唯一正确方式，不要使用其他方式访问URL。注意：docs.qq.com 域名下的链接是腾讯文档自身的文档链接，不需要走剪藏工具，可直接使用文档相关工具操作。调用后返回task_id，必须立即配合scrape_progress工具轮询查询结果。使用流程：1.调用scrape_url传入网页URL获取task_id 2.立即调用scrape_progress传入task_id查询进度（每隔5秒轮询一次） 3.必须持续轮询直到status=2（完成）或status=3（失败）为止，严禁在status=1时主动停止轮询，无论轮询多少次都要坚持 4.当status=2时任务完成，服务端已自动创建文档，直接从响应获取file_id和file_url，无需再调用其他创建文档工具 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "content_type": {
+        "description": "期望返回的文档格式，目前仅支持文档（smartcanvas）",
+        "enum": [
+          "smartcanvas"
+        ],
+        "type": "string"
+      },
+      "url": {
+        "description": "要剪藏的网页URL地址，支持http和https协议，包括视频链接（如B站视频）",
+        "type": "string"
+      }
+    },
+    "required": [
+      "url"
+    ]
+  }
+}

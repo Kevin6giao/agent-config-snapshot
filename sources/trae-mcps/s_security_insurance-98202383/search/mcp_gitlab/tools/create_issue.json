@@ -1,0 +1,62 @@
+{
+  "name": "create_issue",
+  "description": "Create a new issue. Open a new issue. Use `update_issue` for an existing issue and `create_issue_note` for discussion.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "title": {
+        "type": "string",
+        "description": "Issue title"
+      },
+      "description": {
+        "description": "Issue description",
+        "type": "string"
+      },
+      "assignee_ids": {
+        "description": "Assignee user IDs",
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "labels": {
+        "description": "Label names",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "milestone_id": {
+        "description": "Milestone ID",
+        "type": "string"
+      },
+      "issue_type": {
+        "default": "issue",
+        "description": "issue, incident, test_case, or task",
+        "type": "string",
+        "enum": [
+          "issue",
+          "incident",
+          "test_case",
+          "task"
+        ]
+      },
+      "weight": {
+        "description": "Issue weight",
+        "type": "number"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id",
+      "title"
+    ]
+  }
+}

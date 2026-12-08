@@ -1,0 +1,20 @@
+{
+  "name": "scrape_progress",
+  "description": "查询网页剪藏任务进度并自动创建文档，与 scrape_url 配合使用。传入 scrape_url 返回的 task_id，每隔 5 秒轮询。parent_id 为保留参数，当前 C 端不会透传，不能指定文档创建位置。状态说明：status=1 进行中，继续轮询；status=2 已完成，网页内容已自动保存为文档，响应包含 title、file_id 和 file_url；status=3 失败，停止轮询。status=2 时直接输出结果即可，无需再调用创建文档工具 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "parent_id": {
+        "description": "父节点ID，为空时在空间根目录创建，不为空时在指定节点下创建",
+        "type": "string"
+      },
+      "task_id": {
+        "description": "scrape_url返回的异步任务ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "task_id"
+    ]
+  }
+}

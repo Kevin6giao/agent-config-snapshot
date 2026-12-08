@@ -1,0 +1,44 @@
+{
+  "name": "move_dimension",
+  "description": "在在线表格中移动一段连续的行或列到新的位置（SHEET）。index 表示要移动的起始行/列索引（0-based），count 表示要移动的行/列数量，to 表示移动到的目标位置索引（0-based，相对原表，移动语义与 Apps Script moveRows/moveColumns 一致）。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "count": {
+        "description": "待移动的行/列数量",
+        "title": "移动数量",
+        "type": "integer"
+      },
+      "dimension_type": {
+        "description": "行列类型: \"row\" | \"col\"",
+        "title": "行列类型",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "index": {
+        "description": "待移动的起始索引（0-based）",
+        "title": "起始索引（0-based）",
+        "type": "integer"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "to": {
+        "description": "目标位置索引（0-based，相对原表，移动语义与 Apps Script moveRows/moveColumns 一致）",
+        "title": "目标位置索引",
+        "type": "integer"
+      }
+    }
+  }
+}

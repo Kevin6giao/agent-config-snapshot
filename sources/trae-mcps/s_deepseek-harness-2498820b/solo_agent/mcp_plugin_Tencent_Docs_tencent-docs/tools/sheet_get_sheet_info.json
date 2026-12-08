@@ -1,0 +1,16 @@
+{
+  "name": "sheet_get_sheet_info",
+  "description": "获取在线表格的子表信息，包括子表ID、名称、类型、行列数量、已用区域末行/末列、是否隐藏子表（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "在线表格唯一标识",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id"
+    ]
+  }
+}

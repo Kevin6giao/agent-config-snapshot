@@ -1,0 +1,151 @@
+{
+  "name": "list_merge_requests",
+  "description": "List merge requests (without project_id: user's MRs; with project_id: project MRs). For one known resource, use the matching get tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "description": "Project ID or URL-encoded path. Omit to list the user's accessible MRs.",
+        "type": "string"
+      },
+      "assignee_id": {
+        "description": "User ID, none, or any. Mutually exclusive with assignee_username.",
+        "type": "string"
+      },
+      "assignee_username": {
+        "description": "Username. Mutually exclusive with assignee_id.",
+        "type": "string"
+      },
+      "author_id": {
+        "description": "Author user ID. Mutually exclusive with author_username.",
+        "type": "string"
+      },
+      "author_username": {
+        "description": "Author username. Mutually exclusive with author_id.",
+        "type": "string"
+      },
+      "reviewer_id": {
+        "description": "Reviewer user ID, none, or any. Mutually exclusive with reviewer_username.",
+        "type": "string"
+      },
+      "reviewer_username": {
+        "description": "Reviewer username. Mutually exclusive with reviewer_id.",
+        "type": "string"
+      },
+      "approved_by_usernames": {
+        "description": "Approved by these usernames",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "created_after": {
+        "description": "Created after",
+        "type": "string"
+      },
+      "created_before": {
+        "description": "Created before",
+        "type": "string"
+      },
+      "updated_after": {
+        "description": "Updated after",
+        "type": "string"
+      },
+      "updated_before": {
+        "description": "Updated before",
+        "type": "string"
+      },
+      "labels": {
+        "description": "Label names",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "milestone": {
+        "description": "Milestone title",
+        "type": "string"
+      },
+      "scope": {
+        "description": "MR scope",
+        "type": "string",
+        "enum": [
+          "created_by_me",
+          "assigned_to_me",
+          "all"
+        ]
+      },
+      "search": {
+        "description": "Search terms",
+        "type": "string"
+      },
+      "state": {
+        "description": "MR state",
+        "type": "string",
+        "enum": [
+          "opened",
+          "closed",
+          "locked",
+          "merged",
+          "all"
+        ]
+      },
+      "order_by": {
+        "description": "Sort field",
+        "type": "string",
+        "enum": [
+          "created_at",
+          "updated_at",
+          "priority",
+          "label_priority",
+          "milestone_due",
+          "popularity"
+        ]
+      },
+      "sort": {
+        "description": "asc or desc",
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      },
+      "target_branch": {
+        "description": "Target branch",
+        "type": "string"
+      },
+      "source_branch": {
+        "description": "Source branch",
+        "type": "string"
+      },
+      "wip": {
+        "description": "WIP filter",
+        "type": "string",
+        "enum": [
+          "yes",
+          "no"
+        ]
+      },
+      "with_labels_details": {
+        "description": "Include label details",
+        "type": "boolean"
+      },
+      "page": {
+        "description": "Page number (default 1)",
+        "type": "number"
+      },
+      "per_page": {
+        "description": "Items per page (max 100, default 20)",
+        "type": "number"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      },
+      "summary": {
+        "type": "boolean",
+        "description": "If true, return only high-signal fields (id, iid, title, state, web_url, …). Default false keeps the full GitLab JSON."
+      }
+    }
+  }
+}

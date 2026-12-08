@@ -1,0 +1,29 @@
+{
+  "name": "search_repositories",
+  "description": "Search for GitLab projects. Use this to discover matching content; choose a typed get or list tool when the target identifier is already known. It is read-only and does not mutate GitLab data; missing resources, invalid identifiers, insufficient permission, and rate limits are returned as errors. When `project_id` or `group_id` is accepted, provide the numeric ID or complete URL-encoded path described by the schema; use required identifiers and pagination fields exactly as documented.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "search": {
+        "description": "Search query",
+        "type": "string"
+      },
+      "query": {
+        "description": "Search query (alias for 'search')",
+        "type": "string"
+      },
+      "page": {
+        "description": "Page number for pagination (default: 1)",
+        "type": "number"
+      },
+      "per_page": {
+        "description": "Number of items per page (max: 100, default: 20)",
+        "type": "number"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    }
+  }
+}

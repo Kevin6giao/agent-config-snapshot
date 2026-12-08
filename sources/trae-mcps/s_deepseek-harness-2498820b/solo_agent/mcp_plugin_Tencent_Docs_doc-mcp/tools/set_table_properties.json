@@ -1,0 +1,74 @@
+{
+  "name": "set_table_properties",
+  "description": "修改表格属性 + 布局（DOC）。通过 table_id 或 idx 定位表格（优先 table_id，8 字符稳定标识、不随编辑漂移；未提供时用 idx，即表格内任意 cell 的 GCP 位置）。可同时设置边框、对齐、宽度、单元格内边距、按 9 种 condition 染色，以及行高 / 列宽。全部字段可选，未提供的属性沿用原表格设置。\n布局参数（mode / row_heights_dxa / col_widths_dxa）：mode=auto 时列宽自适应页宽并均分（行高不改）；mode=manual 时按 dxa 数组逐项指定，0=沿用原值；mode 不传则完全不改布局。布局生效后会自动回填 tblGrid.gridCol（缺 gridCol 会让前端渲染塌缩成单行）。\ncell_fills 中 condition 取值：whole_table / first_row / last_row / first_col / last_col / band_row_odd / band_row_even / band_col_odd / band_col_even。如需 idx 定位，请先调用 resolve_document_structure 或 get_table_info 获取正确的位置索引。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "alignment": {
+        "description": "表格对齐方式：left / center / right；空字符串表示不修改",
+        "title": "对齐方式",
+        "type": "string"
+      },
+      "borders": {
+        "description": "表格 6 个方向边框（每项可选）。key 为 top/left/bottom/right/inside_h/inside_v，color(string: 6位十六进制无#)、sz(integer: 1/8磅)、space(integer)",
+        "title": "边框",
+        "type": "object"
+      },
+      "cell_fills": {
+        "description": "按 condition 命中单元格统一染色，可同时指定多组。每项为 {condition: string, color: string(6位hex无#)}。字段名固定为 color，不是 background_color",
+        "title": "单元格填充",
+        "type": "array"
+      },
+      "cell_margin": {
+        "description": "默认单元格内边距（dxa 单位，1 dxa = 1/20 磅；每项可选，0 表示沿用）。含 top/left/bottom/right(integer)",
+        "title": "单元格内边距",
+        "type": "object"
+      },
+      "col_widths_dxa": {
+        "description": "每列列宽（dxa）。仅 mode=manual 时生效；0 表示该列沿用原值",
+        "title": "列宽数组",
+        "type": "array"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "idx": {
+        "description": "表格内任意 cell 的 GCP 位置（字符索引）。与 table_id 二选一，优先用 table_id；两者都不传会报错",
+        "title": "表格位置",
+        "type": "integer"
+      },
+      "mode": {
+        "description": "布局模式（可选，不传则完全不改布局、只改其他属性）。✅ mode=auto —— 列宽自适应页面宽度并均分：后端从当前 section 的可用页宽 (pgSz.w - pgMar.left - pgMar.right) 自动算出每列宽度 = 可用页宽 / 列数，所有列等宽铺满页面，传的 col_widths_dxa 会被完全忽略；行高在 auto 模式下不改写（沿用原值）。适用：表格越界 / 列宽混乱 / 想一键重置表格、用户说「均分列宽 / 自适应页宽 / 铺满 / 一键整理」时。✅ mode=manual —— 行高、列宽按 dxa 数组逐项指定：row_heights_dxa[i] = 第 i 行行高；col_widths_dxa[j] = 第 j 列列宽；任一项为 0 表示「该行/该列保持原值」；数组长度短于行/列数时尾部按 0 处理，长于则静默截断。⚠️【manual 模式强制工作流】传数组之前**必须**先调用 get_table_info 获取当前表格的 row_count / col_count / 各行 height_pt / 各 cell width，再结合用户意图确认目标值。理由：（1）行数 / 列数未知时，传错数组长度会让尾部行 / 列被静默忽略；（2）想保留某些行高 / 列宽时必须传 0 占位（不传 0 会被当成「该行/该列改成 0」）；（3）单位 dxa 与用户口语 (cm / 磅 / 行) 之间需要换算 (1 inch = 1440 dxa)。auto 模式无需先查，可直接调用",
+        "title": "布局模式",
+        "type": "string"
+      },
+      "row_heights_dxa": {
+        "description": "每行行高（dxa，1 inch=1440dxa，1cm≈567dxa）。仅 mode=manual 时生效，auto 模式忽略；0 表示该行保持原值；长度不足时尾部行不修改。⚠️ 调用前必须先 get_table_info 拿到 row_count + 各行当前 height_pt，再决定哪些位置填新值、哪些填 0 保留——不要不查就直接传整数组",
+        "title": "行高数组",
+        "type": "array"
+      },
+      "table_id": {
+        "description": "表格稳定标识（8 字符），优先于 idx。可从 resolve_document_structure / get_table_info / insert_table 的返回中获取，不受编辑漂移影响；旧文档或 docx 导入的表可能没有，此时用 idx",
+        "title": "表格ID",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      },
+      "width": {
+        "description": "表格宽度。含 type 和 value 两个字段。type 取值（仅以下两项合法，传其它会被 reject）：\"dxa\"=绝对宽度（1 inch = 1440 dxa = 72 pt；1 dxa = 1/20 pt）；\"auto\"=自适应（value 被忽略，由排版引擎决定）。⚠️ 不支持 \"pct\"/\"nil\"，如需百分比请用 dxa 自行换算。value 仅在 type=\"dxa\" 时生效，必须 > 0；type=\"auto\" 时会被忽略。⚠️ 50% 下限保护：type=\"dxa\" 且 value < 当前可用页宽的 50% 时，服务端会自动矫正到 50%。",
+        "title": "表格宽度",
+        "type": "object"
+      }
+    }
+  }
+}

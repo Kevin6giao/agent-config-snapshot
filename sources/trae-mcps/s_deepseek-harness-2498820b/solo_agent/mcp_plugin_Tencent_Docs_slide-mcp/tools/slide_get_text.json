@@ -1,0 +1,39 @@
+{
+  "name": "slide_get_text",
+  "description": "查询指定 shape 或表格的文本与字符级样式。本工具不接收 index/count。返回的 length/row/col/anchor_* 均为 JSON number（length 为 UTF-16 长度，含末尾 \\\\r），可直接作为 slide_set_text_property 的 index/count 依据，不要用 slide_get_table_info 的纯文本长度。SHAPE 不要传 row/col，也不返回 merge/anchor 字段。TABLE 省略 row/col 一次返回整表 cells[]（行优先）：每个 cell 都带 row/col/anchor_row/anchor_col；非合并格 anchor 等于自身坐标，延续格 anchor 指向左上角锚点并附 is_merge_continue 与 merge_note。成对传 row 和 col（0-based）读单格：同样返回 anchor_row/anchor_col（非合并格为自身坐标，延续格指向锚点并附 merge_note）。仅 SHAPE 与 TABLE 有文字；图片等返回 shape has no text (type=...)。可用于在调用 slide_set_text_property / slide_set_hyperlink 前检查现有文本并检测超链接（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "col": {
+        "description": "表格单元格列索引（0-based）。与 row 成对读单格；两者都省略则读整张 TABLE 的 cells[]。SHAPE 不要传",
+        "title": "表格单元格列索引（0-based）。与 row 成对读单格；两者都省略则读整张 TABLE 的 cells[]。SHAPE 不要传",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "number"
+      },
+      "row": {
+        "description": "表格单元格行索引（0-based）。与 col 成对读单格；两者都省略则读整张 TABLE 的 cells[]。SHAPE 不要传",
+        "title": "表格单元格行索引（0-based）。与 col 成对读单格；两者都省略则读整张 TABLE 的 cells[]。SHAPE 不要传",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "shape ID",
+        "title": "shape ID",
+        "type": "string"
+      }
+    }
+  }
+}

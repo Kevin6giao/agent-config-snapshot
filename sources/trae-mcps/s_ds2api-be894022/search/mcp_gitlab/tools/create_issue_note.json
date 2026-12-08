@@ -1,0 +1,34 @@
+{
+  "name": "create_issue_note",
+  "description": "Add a note to an issue, optionally replying to a discussion thread",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "issue_iid": {
+        "type": "string",
+        "description": "The IID of an issue"
+      },
+      "discussion_id": {
+        "type": "string",
+        "description": "The ID of a thread. If provided, replies to that thread; otherwise creates a top-level note"
+      },
+      "body": {
+        "type": "string",
+        "description": "The content of the note or reply"
+      },
+      "created_at": {
+        "type": "string",
+        "description": "Date the note was created at (ISO 8601 format)"
+      }
+    },
+    "required": [
+      "body",
+      "project_id",
+      "issue_iid"
+    ]
+  }
+}

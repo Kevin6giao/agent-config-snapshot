@@ -1,0 +1,118 @@
+{
+  "name": "search_code",
+  "description": "Graph-ranked text search: compact symbols, full bounded source, or file paths.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "pattern": {
+        "type": "string"
+      },
+      "project": {
+        "type": "string"
+      },
+      "file_pattern": {
+        "type": "string"
+      },
+      "path_filter": {
+        "type": "string"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "compact",
+          "full",
+          "files"
+        ],
+        "default": "compact"
+      },
+      "context": {
+        "type": "integer",
+        "default": 0,
+        "minimum": 0,
+        "maximum": 200
+      },
+      "regex": {
+        "type": "boolean",
+        "default": false
+      },
+      "debug": {
+        "type": "boolean",
+        "default": false,
+        "description": "Add scope_ms/scan_ms/enrich_ms phase timings."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 10,
+        "minimum": 1,
+        "maximum": 500
+      },
+      "result_limit": {
+        "type": "integer",
+        "default": 10,
+        "minimum": 1,
+        "maximum": 500
+      },
+      "result_offset": {
+        "type": "integer",
+        "default": 0,
+        "minimum": 0
+      },
+      "raw_limit": {
+        "type": "integer",
+        "default": 5,
+        "minimum": 0,
+        "maximum": 100
+      },
+      "raw_offset": {
+        "type": "integer",
+        "default": 0,
+        "minimum": 0
+      },
+      "raw_content_offset": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Raw-line byte offset; omit for match-centered preview."
+      },
+      "directory_limit": {
+        "type": "integer",
+        "default": 20,
+        "minimum": 0,
+        "maximum": 64
+      },
+      "directory_offset": {
+        "type": "integer",
+        "default": 0,
+        "minimum": 0
+      },
+      "match_limit": {
+        "type": "integer",
+        "default": 8,
+        "minimum": 1,
+        "maximum": 500
+      },
+      "source_max_lines": {
+        "type": "integer",
+        "default": 20,
+        "minimum": 1,
+        "maximum": 200
+      },
+      "max_output_tokens": {
+        "type": "integer",
+        "minimum": 128,
+        "maximum": 1000000
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "tree",
+          "json"
+        ],
+        "default": "tree"
+      }
+    },
+    "required": [
+      "pattern",
+      "project"
+    ]
+  }
+}

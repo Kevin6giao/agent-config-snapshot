@@ -1,0 +1,31 @@
+{
+  "name": "smartsheet_add_dashboard_component_from_plan",
+  "description": "根据组件规划在智能表仪表盘中新增单个组件，需同时指定组件位置布局 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "component_plan": {
+        "description": "完整组件规划，例如：任务总数 | T3\\n- 数据源：tableId\\n- 数值轴：COUNT",
+        "type": "string"
+      },
+      "dashboard_id": {
+        "description": "仪表盘子表ID",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      },
+      "position": {
+        "description": "JSON格式的组件布局数组 [offsetX, offsetY, width, height]。规则：宽度2-12，高度≥2（文本除外），offsetX+width≤12，不能与其他组件重叠。示例：\"[0, 0, 6, 4]\"",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "dashboard_id",
+      "component_plan",
+      "position"
+    ]
+  }
+}

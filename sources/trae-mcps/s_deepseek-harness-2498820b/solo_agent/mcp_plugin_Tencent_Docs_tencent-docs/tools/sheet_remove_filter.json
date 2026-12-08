@@ -1,0 +1,25 @@
+{
+  "name": "sheet_remove_filter",
+  "description": "移除在线表格的筛选，可按筛选ID精确移除或移除全部（SHEET） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "在线表格的唯一标识符",
+        "type": "string"
+      },
+      "filter_id": {
+        "description": "筛选 ID（可选，不传则移除该子表所有筛选）",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "bulk_publish_draft_notes",
+  "description": "Publish all draft notes for a merge request. Optionally sets reviewer_state and posts a summary note (GitLab 19.2+). Can set reviewer_state even with no drafts. Use this for the specific operation described; choose a sibling tool when you need a different resource or lifecycle action. It changes remote GitLab state and requires the necessary project or group permission; GitLab returns validation, conflict, permission, or rate-limit errors instead of silently applying an invalid request. When `project_id` or `group_id` is accepted, provide the numeric ID or complete URL-encoded path described by the schema; use required identifiers and pagination fields exactly as documented.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "reviewer_state": {
+        "description": "Set reviewer review state after publishing (GitLab 19.2+). Does not record a formal approval. Works even with no draft notes.",
+        "type": "string",
+        "enum": [
+          "requested_changes",
+          "reviewed"
+        ]
+      },
+      "note": {
+        "description": "Summary note body to post on the merge request (GitLab 19.2+)",
+        "type": "string"
+      },
+      "internal": {
+        "description": "If true, the summary note is internal (GitLab 19.2+, default false)",
+        "type": "boolean"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id",
+      "merge_request_iid"
+    ]
+  }
+}

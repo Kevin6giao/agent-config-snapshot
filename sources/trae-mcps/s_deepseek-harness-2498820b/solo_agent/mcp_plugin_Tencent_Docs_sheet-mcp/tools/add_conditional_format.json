@@ -1,0 +1,38 @@
+{
+  "name": "add_conditional_format",
+  "description": "在在线表格指定区域添加条件格式规则（SHEET）。\n\n【当前版本支持的规则类型】\n- CF_CELL_IS（单元格值比较）\n- CF_UNIQUE_VALUES（唯一值：命中区域内不重复出现的单元格）\n- CF_DUPLICATE_VALUES（重复值：命中区域内重复出现的单元格）\n- CF_TOP10（TopK：命中前 K 项最大值或后 K 项最小值，可按個数或百分比）\n- CF_ABOVE_AVERAGE（高于/低于平均值：可选附带标准差倍数）\n\n其它规则类型（CONTAINS_TEXT / NOT_CONTAINS_TEXT / BEGINS_WITH / ENDS_WITH /\nCONTAINS_BLANKS / NOT_CONTAINS_BLANKS / CONTAINS_ERRORS / NOT_CONTAINS_ERRORS /\nTIME_PERIOD / EXPRESSION / DATA_BAR / COLOR_SCALE / ICON_SET）暂未开放，\n传入会返回参数错误。\n\n【CF_CELL_IS 参数】\n- rule.cell_is.operator：取值 GT / LT / GTE / LTE / EQ / NEQ / BETWEEN / NOT_BETWEEN\n  （也接受同义符号 \">\", \"<\", \">=\", \"<=\", \"==\", \"!=\"；大小写不敏感）。\n- rule.cell_is.formulas：BETWEEN / NOT_BETWEEN 必须 2 个，其它 1 个；可填字面量\n  （如 \"100\"）或公式（以 \"=\" 开头，如 \"=A1*0.8\"）。\n\n【CF_UNIQUE_VALUES / CF_DUPLICATE_VALUES 参数】\n这两种是模板类规则，无独立参数：只需填 rule.type + rule.style，不要填 rule.cell_is。\n命中判定与公式由底层引擎自动生成。\n\n【CF_TOP10 参数】\n- rule.top10.rank：K 值，必填；必须是 1-1000 之间的整数。\n- rule.top10.bottom：false（默认）取前 K 项最大值；true 取后 K 项最小值。\n- rule.top10.percent：false（默认）rank 为绝对个数；true 时 rank 为百分比\n  （语义上百分比机枢上 100，>100 时会被 Excel 钳制，但本接口不钳制）。\n\n【CF_ABOVE_AVERAGE 参数】\n- rule.above_average.above_average：true（默认）高于平均值；false 低于平均值。\n- rule.above_average.equal_average：false（默认）严格大于/小于；true 包含等于（>= / <=）。\n  注意：std_dev>0 时本字段被忽略。\n- rule.above_average.std_dev：标准差倍数（0-3 整数，默认 0）。0=不启用，仅按平均值比较；\n  1/2/3=\"高/低于 N 个标准差\"。超出范围返回参数错误。\n\n【命中样式 rule.style】\nfont_color / bg_color（\"#RRGGBB\" 6 位十六进制，必须带 \"#\"）/ bold / italic / underline /\nstrikethrough，至少一项非默认值。\n\n【作用区域 ranges】\n每项形如 \"BB08J2$A1:B100\" 或 \"A1:B100\"（省略 SheetID 时使用顶层 sheet_id）。\n\n【示例 1：CF_CELL_IS】\n{\n  \"file_id\": \"...\",\n  \"sheet_id\": \"BB08J2\",\n  \"ranges\": [\"A1:B100\"],\n  \"rule\": {\n    \"type\": \"CF_CELL_IS\",\n    \"cell_is\": {\"operator\": \"GT\", \"formulas\": [\"100\"]},\n    \"style\":   {\"bg_color\": \"#FFEB3B\", \"bold\": true}\n  }\n}\n\n【示例 2：CF_DUPLICATE_VALUES（重复值高亮）】\n{\n  \"file_id\": \"...\",\n  \"sheet_id\": \"BB08J2\",\n  \"ranges\": [\"A1:A100\"],\n  \"rule\": {\n    \"type\": \"CF_DUPLICATE_VALUES\",\n    \"style\": {\"bg_color\": \"#FFE9E8\", \"font_color\": \"#DE322C\"}\n  }\n}\n\n【示例 3：CF_TOP10（高亮前 5 项最大值）】\n{\n  \"file_id\": \"...\",\n  \"sheet_id\": \"BB08J2\",\n  \"ranges\": [\"A1:A100\"],\n  \"rule\": {\n    \"type\": \"CF_TOP10\",\n    \"top10\": {\"rank\": 5},\n    \"style\": {\"bg_color\": \"#FFEB3B\", \"bold\": true}\n  }\n}\n\n【示例 4：CF_TOP10（高亮后 10% 最小值）】\n{\n  \"file_id\": \"...\",\n  \"sheet_id\": \"BB08J2\",\n  \"ranges\": [\"A1:A100\"],\n  \"rule\": {\n    \"type\": \"CF_TOP10\",\n    \"top10\": {\"rank\": 10, \"bottom\": true, \"percent\": true},\n    \"style\": {\"bg_color\": \"#FFE9E8\"}\n  }\n}\n\n【示例 5：CF_ABOVE_AVERAGE（高亮高于平均值的单元格）】\n{\n  \"file_id\": \"...\",\n  \"sheet_id\": \"BB08J2\",\n  \"ranges\": [\"A1:A100\"],\n  \"rule\": {\n    \"type\": \"CF_ABOVE_AVERAGE\",\n    \"above_average\": {},\n    \"style\": {\"bg_color\": \"#E8F5E9\"}\n  }\n}\n\n【示例 6：CF_ABOVE_AVERAGE（高亮高于 2 个标准差的单元格）】\n{\n  \"file_id\": \"...\",\n  \"sheet_id\": \"BB08J2\",\n  \"ranges\": [\"A1:A100\"],\n  \"rule\": {\n    \"type\": \"CF_ABOVE_AVERAGE\",\n    \"above_average\": {\"above_average\": true, \"std_dev\": 2},\n    \"style\": {\"bg_color\": \"#FFEB3B\", \"bold\": true}\n  }\n}\n\n【返回】\n返回新生成的 cf_id，后续 update_conditional_format / remove_conditional_format 必传。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "文档URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "ranges": {
+        "description": "作用区域字符串数组，每项形如 \"SheetID$A1:B100\" 或 \"A1:B100\"（省略 SheetID 时使用顶层 sheet_id）",
+        "title": "范围列表",
+        "type": "array"
+      },
+      "rule": {
+        "description": "条件格式规则。type 取值：CF_CELL_IS / CF_UNIQUE_VALUES / CF_DUPLICATE_VALUES / CF_TOP10 / CF_ABOVE_AVERAGE。CF_CELL_IS 需要 rule.cell_is.{operator,formulas}；CF_TOP10 需要 rule.top10.{rank(1-1000),bottom?,percent?}；CF_ABOVE_AVERAGE 需要 rule.above_average.{above_average?,equal_average?,std_dev(0-3)?}；UNIQUE/DUPLICATE 无独立参数；rule.style 必填",
+        "title": "条件格式规则",
+        "type": "object"
+      },
+      "sheet_id": {
+        "description": "默认子表ID（当 ranges 字符串中未带 \"SheetID$\" 前缀时使用）",
+        "title": "子表ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "ranges",
+      "rule"
+    ]
+  }
+}

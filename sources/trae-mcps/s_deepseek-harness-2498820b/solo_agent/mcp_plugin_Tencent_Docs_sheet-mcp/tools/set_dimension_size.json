@@ -1,0 +1,29 @@
+{
+  "name": "set_dimension_size",
+  "description": "设置在线表格指定行的行高或指定列的列宽，支持批量设置多个行列的尺寸，也支持清除自定义尺寸恢复默认值（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "dimensions": {
+        "description": "行高/列宽参数列表，每个元素包含 dimension_type(string: \"row\"|\"col\"), index(int: 行或列的索引, 0-based, 设置单个行高/列宽时使用), start_index(int: 起始索引, 0-based, 批量设置时使用), end_index(int: 结束索引, 0-based, 批量设置时使用), size(number: 行高或列宽的值, 行高单位为pt, 列宽单位为像素), is_clear(bool: 是否清除自定义行高/列宽并恢复默认值，为true时size字段将被忽略)",
+        "title": "行高/列宽参数列表",
+        "type": "array"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "smartsheet_list_views",
+  "description": "列出工作表视图，返回视图的基本信息和配置",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      },
+      "limit": {
+        "description": "分页大小 最大为100",
+        "type": "integer"
+      },
+      "offset": {
+        "description": "分页查询偏移量",
+        "type": "integer"
+      },
+      "sheet_id": {
+        "description": "工作表ID",
+        "type": "string"
+      },
+      "view_ids": {
+        "description": "需要查询的视图 ID 数组",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id"
+    ]
+  }
+}

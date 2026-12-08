@@ -1,0 +1,32 @@
+{
+  "name": "delete_section_break",
+  "description": "删除分节符（DOC）。把分节符前后两节合并，节内文字内容不会被删除。⚠️ 合并后整段套用分节符**之后**那一节的页面属性（方向/页边距/页眉页脚等），之前那一节的页面设置会被丢弃：回包的 discarded_section_id 是被丢弃设置的节，kept_section_id 是设置生效的节。因此想让某一节的页面设置覆盖它前面那一节时，删它前面那个分节符即可。\n末节没有自己的分节符（它由正文终止符收尾），无法通过本工具删除；只改末节页面设置请用 modify_section。\nidx 可以是分节符字符本身，也可以是 list_sections 返回的非末节 range_end。删除后文档坐标和节索引会漂移，继续操作前应重新调用 list_sections。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "idx": {
+        "description": "分节符的 DOC/UTF-16 坐标，或 list_sections 返回的非末节 range_end；不是段落序号。必须先调 resolve_document_structure 或 list_sections 获取",
+        "title": "位置",
+        "type": "integer"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx"
+    ]
+  }
+}

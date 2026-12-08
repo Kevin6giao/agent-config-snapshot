@@ -1,0 +1,27 @@
+{
+  "name": "navigate",
+  "description": "Navigate the active tab to a URL, or action 'back' / 'reload' (all refs become stale after reload). Waits for settle. Overwrites the user's active tab — check virtual_desk first; the first call per session is redirected to virtual_desk.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "url": {
+        "type": "string",
+        "description": "URL to open (required for goto)"
+      },
+      "action": {
+        "type": "string",
+        "enum": [
+          "goto",
+          "back",
+          "reload"
+        ],
+        "default": "goto",
+        "description": "goto (default) | back | reload"
+      },
+      "settle_ms": {
+        "type": "number",
+        "description": "Extra wait in ms after load (default 500)"
+      }
+    }
+  }
+}

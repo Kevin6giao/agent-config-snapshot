@@ -1,0 +1,38 @@
+{
+  "name": "doc_get_table_info",
+  "description": "获取指定位置 idx 所在表格的整体信息（DOC）。返回行高/列宽/合并情况/各单元格文本+属性，是 set_table_layout / set_table_properties 等表格写类工具的「前置查询」。⚠️ idx 必须落在表格内部；若不确定，先用 resolve_document_structure 找到 type==\"Table\" 的节点，再用其 cells[].start_index 作为 idx。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "idx": {
+        "description": "表格内任意GCP索引",
+        "type": "integer"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx"
+    ]
+  }
+}

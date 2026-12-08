@@ -1,0 +1,27 @@
+{
+  "name": "switch_tab",
+  "description": "Open a new tab, switch to a tab by ID (from virtual_desk), or close one. Prefer 'open' over navigate when the user's active tab must stay untouched. Refs from the previous tab are invalid afterwards — call view_page before acting.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "open",
+          "switch",
+          "close"
+        ],
+        "default": "switch",
+        "description": "open | switch | close"
+      },
+      "url": {
+        "type": "string",
+        "description": "URL for a new tab (open); default about:blank"
+      },
+      "tab": {
+        "type": "string",
+        "description": "Tab ID or 1-based number (switch/close; close: active tab)"
+      }
+    }
+  }
+}

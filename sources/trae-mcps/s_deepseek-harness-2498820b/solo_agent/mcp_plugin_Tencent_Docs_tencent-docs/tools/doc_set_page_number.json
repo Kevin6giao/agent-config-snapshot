@@ -1,0 +1,55 @@
+{
+  "name": "doc_set_page_number",
+  "description": "设置页码（在页脚中插入 PAGE 字段）（DOC）。默认参数组合：页面底部居中 + 1,2,3 格式 + 续前节 + 应用于整篇文档。调用前会自动切换为分页模式，注意：本工具和set_footnote冲突，会清空页脚内容再写入。 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "continue_from_prev": {
+        "description": "续前节",
+        "type": "boolean"
+      },
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "format": {
+        "description": "页码格式",
+        "type": "string"
+      },
+      "position": {
+        "description": "页码位置：center/left/right",
+        "type": "string"
+      },
+      "scope": {
+        "description": "应用范围",
+        "type": "string"
+      },
+      "section_index": {
+        "description": "节索引",
+        "type": "integer"
+      },
+      "start": {
+        "description": "起始编号",
+        "type": "integer"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}

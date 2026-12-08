@@ -1,0 +1,16 @@
+{
+  "name": "manage_export_progress",
+  "description": "查询导出进度，根据导出任务task_id查询任务进度。每隔3-5秒轮询一次，当progress=100时表示导出完成，此时返回file_url（带签名的临时下载链接，有效期约30分钟）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "task_id": {
+        "description": "导出任务ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "task_id"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "slide_add_page_number",
+  "description": "在指定幻灯片插入页码占位符，位置和样式从布局/母版继承（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "目标幻灯片 0-based 页索引",
+        "title": "页索引",
+        "type": "integer"
+      }
+    }
+  }
+}

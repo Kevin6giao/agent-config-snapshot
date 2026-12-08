@@ -1,0 +1,21 @@
+{
+  "name": "smartsheet_create_automation_from_plan",
+  "description": "根据一条规划文本创建智能表自动化。首期支持新增记录、修改记录、到达记录时间触发，以及查找记录、新增记录、修改记录、发送消息动作；不支持 Webhook、HTTP 请求、运行脚本、创建群、添加群成员、复杂 JSON 引用和仪表盘截图消息。创建默认关闭 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "automation_plan": {
+        "description": "一条完整自动化规划文本。首期仅允许：新增记录、修改记录、到达记录时间触发；查找记录、新增记录、修改记录、发送消息动作。不支持 Webhook、HTTP 请求、运行脚本、创建群、添加群成员、复杂 JSON 引用和仪表盘截图消息。创建默认关闭",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "automation_plan"
+    ]
+  }
+}

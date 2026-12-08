@@ -1,0 +1,49 @@
+{
+  "name": "slide_insert_table_rows",
+  "description": "在表格 shape 中插入一行或多行。index 是间隙位置：对 N 行表格，有效范围为 [0, N]；count 未传时默认 1；reference_row_index 指定复制高度的已有行（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "count": {
+        "description": "插入行数，未传时默认 1，必须大于 0",
+        "title": "行数",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "index": {
+        "description": "插入间隙位置；0 表示表格顶部，N 表示表格底部",
+        "title": "插入位置",
+        "type": "number"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始计数",
+        "title": "幻灯片页索引",
+        "type": "number"
+      },
+      "reference_row_index": {
+        "description": "新行高度参考行索引（0-based）。未传时按 0 处理（=使用第 0 行的高度作为新行高度）；超出已有行数时新行使用默认行高",
+        "title": "参考行索引",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "目标表格 shape id",
+        "title": "表格 shape id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "page_index",
+      "shape_id",
+      "index"
+    ]
+  }
+}

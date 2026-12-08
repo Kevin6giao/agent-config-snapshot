@@ -1,0 +1,38 @@
+{
+  "name": "insert_text",
+  "description": "在 Word 文档指定位置插入文本，需要换行时应使用 insert_paragraph 插入段落而非在文本中插入换行符。返回值：last_index 为本次插入后的下一个可插入位置，链式追加时直接把它填进下一次调用的 idx 即可，不要再自行 +1 或 -1。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的插入位置索引（DOC）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "idx": {
+        "description": "插入位置的索引，从 0 开始（必填）",
+        "title": "插入位置",
+        "type": "integer"
+      },
+      "text": {
+        "description": "要插入的文本内容（必填）",
+        "title": "文本内容",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "text",
+      "idx"
+    ]
+  }
+}

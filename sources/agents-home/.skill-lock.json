@@ -1,0 +1,168 @@
+{
+  "version": 3,
+  "skills": {
+    "deploy-to-vercel": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/deploy-to-vercel/SKILL.md",
+      "skillFolderHash": "1378aa506439f26c809dbcfc61515cbd70f93d69",
+      "installedAt": "2026-05-21T03:28:45.567Z",
+      "updatedAt": "2026-05-21T03:28:45.567Z"
+    },
+    "vercel-cli-with-tokens": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/vercel-cli-with-tokens/SKILL.md",
+      "skillFolderHash": "279c8760375cb6a47a4a8a312b652b0745c6d776",
+      "installedAt": "2026-05-21T03:28:45.569Z",
+      "updatedAt": "2026-05-21T03:28:45.569Z"
+    },
+    "vercel-composition-patterns": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "skillFolderHash": "bf90d0a4b83ea054653350f9c67f6de235d3a368",
+      "installedAt": "2026-05-21T03:28:45.570Z",
+      "updatedAt": "2026-05-21T03:28:45.570Z"
+    },
+    "vercel-optimize": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/vercel-optimize/SKILL.md",
+      "skillFolderHash": "1999c5ed27110fe438966ed927054a96b8c85121",
+      "installedAt": "2026-05-21T03:28:45.571Z",
+      "updatedAt": "2026-05-21T03:28:45.571Z"
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "skillFolderHash": "343db72180d05814949fef7d46be96b5c6ee86b3",
+      "installedAt": "2026-05-21T03:28:45.572Z",
+      "updatedAt": "2026-05-21T03:28:45.572Z"
+    },
+    "vercel-react-native-skills": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/react-native-skills/SKILL.md",
+      "skillFolderHash": "8b4c6a51914e2111ab6f4f00cb81778652aa241d",
+      "installedAt": "2026-05-21T03:28:45.573Z",
+      "updatedAt": "2026-05-21T03:28:45.573Z"
+    },
+    "vercel-react-view-transitions": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
+      "skillFolderHash": "4d46c637057aae90b9ec5280190c25dc0d90ec28",
+      "installedAt": "2026-05-21T03:28:45.574Z",
+      "updatedAt": "2026-05-21T03:28:45.574Z"
+    },
+    "web-design-guidelines": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills.git",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "skillFolderHash": "3116f3e62dbd02b44a598b1aa690d2a8938e8f89",
+      "installedAt": "2026-05-21T03:28:45.583Z",
+      "updatedAt": "2026-05-21T03:31:23.048Z"
+    },
+    "find-skills": {
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "skillFolderHash": "3013fdeb8a11b10b1eb795ec3ae8bfca38f7c26d",
+      "installedAt": "2026-05-21T03:28:52.705Z",
+      "updatedAt": "2026-05-21T03:28:52.705Z"
+    },
+    "image-to-text": {
+      "source": "pascalorg/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pascalorg/skills.git",
+      "skillPath": "image-to-text/SKILL.md",
+      "skillFolderHash": "11a24b775ab06bee920f4cfb7a6c33c92ca5982f",
+      "installedAt": "2026-05-21T03:37:27.819Z",
+      "updatedAt": "2026-05-21T03:37:27.819Z"
+    },
+    "mysql": {
+      "source": "planetscale/database-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/planetscale/database-skills.git",
+      "skillPath": "skills/mysql/SKILL.md",
+      "skillFolderHash": "a2d3f6d189cb2847d659da7108b399df9ac08875",
+      "installedAt": "2026-06-09T06:22:26.883Z",
+      "updatedAt": "2026-06-09T06:22:26.883Z"
+    },
+    "vue-best-practices": {
+      "source": "vuejs-ai/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vuejs-ai/skills.git",
+      "skillPath": "skills/vue-best-practices/SKILL.md",
+      "skillFolderHash": "86b8f7ca082668082f9251782859b316a1c046de",
+      "installedAt": "2026-07-01T07:57:01.441Z",
+      "updatedAt": "2026-07-01T07:59:57.727Z"
+    },
+    "golang-performance": {
+      "source": "samber/cc-skills-golang",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/samber/cc-skills-golang.git",
+      "skillPath": "skills/golang-performance/SKILL.md",
+      "skillFolderHash": "fc1089fb443467ee9fa224d12742efc991226533",
+      "installedAt": "2026-07-30T01:36:32.327Z",
+      "updatedAt": "2026-07-30T01:36:32.327Z"
+    },
+    "blender-modeling": {
+      "source": "roble3/cc-blender-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/roble3/cc-blender-skill.git",
+      "skillPath": "plugin/skills/blender-modeling/SKILL.md",
+      "skillFolderHash": "4d7eb9cdb68710cfd0199131e6b5bde4fc0252a8",
+      "installedAt": "2026-10-08T01:54:09.127Z",
+      "updatedAt": "2026-10-08T01:54:09.127Z"
+    },
+    "reference-to-3d": {
+      "source": "roble3/cc-blender-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/roble3/cc-blender-skill.git",
+      "skillPath": "plugin/skills/reference-to-3d/SKILL.md",
+      "skillFolderHash": "ad3fb3403fda409a16351b4d3a0e76d77dcf0eaa",
+      "installedAt": "2026-10-08T01:54:16.611Z",
+      "updatedAt": "2026-10-08T01:54:16.611Z"
+    },
+    "blender-materials": {
+      "source": "roble3/cc-blender-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/roble3/cc-blender-skill.git",
+      "skillPath": "plugin/skills/blender-materials/SKILL.md",
+      "skillFolderHash": "23485082e8fdd816c9f7a253d40ac358fdc41457",
+      "installedAt": "2026-10-08T01:54:22.773Z",
+      "updatedAt": "2026-10-08T01:54:22.773Z"
+    }
+  },
+  "dismissed": {
+    "findSkillsPrompt": true
+  },
+  "lastSelectedAgents": [
+    "amp",
+    "antigravity",
+    "antigravity-cli",
+    "cline",
+    "codex",
+    "cursor",
+    "deepagents",
+    "gemini-cli",
+    "github-copilot",
+    "kimi-code-cli",
+    "opencode",
+    "warp",
+    "zed",
+    "trae-cn"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "manage_get_privilege",
+  "description": "根据文件id或空间id查询文件或空间的权限，policy=0表示私密文档,policy=1表示部分成员可见, policy=2表示所有人可读，policy=3表示所有人可编辑",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID 或 空间ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id"
+    ]
+  }
+}

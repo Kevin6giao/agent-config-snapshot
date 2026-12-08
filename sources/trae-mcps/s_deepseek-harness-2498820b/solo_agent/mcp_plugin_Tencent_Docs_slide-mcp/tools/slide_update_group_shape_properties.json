@@ -1,0 +1,69 @@
+{
+  "name": "slide_update_group_shape_properties",
+  "description": "更新分组视觉或变换属性（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "border_color": {
+        "description": "边框色",
+        "title": "边框色",
+        "type": "string"
+      },
+      "border_width": {
+        "description": "边框宽度",
+        "title": "边框宽度",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "fill_color": {
+        "description": "填充色",
+        "title": "填充色",
+        "type": "string"
+      },
+      "group_id": {
+        "description": "group shape ID",
+        "title": "group shape ID",
+        "type": "string"
+      },
+      "h": {
+        "description": "高度",
+        "title": "高度",
+        "type": "number"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "number"
+      },
+      "rotation": {
+        "description": "旋转角度",
+        "title": "旋转角度",
+        "type": "number"
+      },
+      "w": {
+        "description": "宽度",
+        "title": "宽度",
+        "type": "number"
+      },
+      "x": {
+        "description": "X 坐标",
+        "title": "X 坐标",
+        "type": "number"
+      },
+      "y": {
+        "description": "Y 坐标",
+        "title": "Y 坐标",
+        "type": "number"
+      }
+    }
+  }
+}

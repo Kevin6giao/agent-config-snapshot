@@ -1,0 +1,44 @@
+{
+  "name": "slide_insert_table_cols",
+  "description": "在表格 shape 中插入一列或多列。index 是间隙位置：对 M 列表格，有效范围为 [0, M]；count 未传时默认 1；插入后表格总宽度保持不变并重新均分列宽（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "count": {
+        "description": "插入列数，未传时默认 1，必须大于 0",
+        "title": "列数",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "index": {
+        "description": "插入间隙位置；0 表示最左侧，M 表示最右侧",
+        "title": "插入位置",
+        "type": "number"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始计数",
+        "title": "幻灯片页索引",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "目标表格 shape id",
+        "title": "表格 shape id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "page_index",
+      "shape_id",
+      "index"
+    ]
+  }
+}

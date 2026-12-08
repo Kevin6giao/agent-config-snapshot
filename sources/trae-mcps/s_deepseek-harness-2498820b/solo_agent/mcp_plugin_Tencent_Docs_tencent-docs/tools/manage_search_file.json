@@ -1,0 +1,16 @@
+{
+  "name": "manage_search_file",
+  "description": "根据文档标题关键字搜索腾讯文档列表；当前仅按标题匹配，不支持按所有者或文档类型筛选。传统搜索请求最多取 20 条；C 端会追加去重后的 AI 搜索结果，因此最终返回数量可能超过 20 条",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "search_key": {
+        "description": "搜索关键字",
+        "type": "string"
+      }
+    },
+    "required": [
+      "search_key"
+    ]
+  }
+}

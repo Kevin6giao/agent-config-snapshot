@@ -1,0 +1,29 @@
+{
+  "name": "validate_file_data",
+  "description": "校验在线表格指定版本的数据是否正常（排障专用）。内部走 GetKeyframe 并开启 enable_mutation_check，\n\t\t若任意一条 mutation 在回放前的校验阶段失败，则返回 is_valid=false 以及失败 mutation 的阶段、类型、详细原因。\n\t\t推荐 is_latest=true 直接校验最新版本，无需指定 version；version 仅在指定历史版本校验时传入（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "is_latest": {
+        "description": "是否校验最新版本。true 时忽略 version，服务端用 meta 的最新版本号；false 时使用 version 指定的历史版本",
+        "title": "是否最新版本",
+        "type": "boolean"
+      },
+      "version": {
+        "description": "要校验的文档版本号（修订版本号）。当 is_latest=true 时该字段会被忽略",
+        "title": "文档版本号",
+        "type": "number"
+      }
+    }
+  }
+}

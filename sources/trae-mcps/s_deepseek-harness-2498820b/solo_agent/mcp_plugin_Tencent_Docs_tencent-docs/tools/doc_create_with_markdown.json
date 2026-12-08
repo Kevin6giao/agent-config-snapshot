@@ -1,0 +1,20 @@
+{
+  "name": "doc_create_with_markdown",
+  "description": "用 Markdown 创建文档（DOC）。用 Markdown 内容直接创建一篇新的 Word 文档，无需先调用 manage.create_file 再 insert_markdown，一步完成文档创建和内容写入。 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "base64_markdown": {
+        "description": "base64编码的markdown",
+        "type": "string"
+      },
+      "title": {
+        "description": "文档标题",
+        "type": "string"
+      }
+    },
+    "required": [
+      "base64_markdown"
+    ]
+  }
+}

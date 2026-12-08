@@ -1,0 +1,33 @@
+{
+  "name": "click",
+  "description": "Click an element by ref, CSS selector, visible text, or viewport x/y (canvas, pixel-precise targets). Dispatches real CDP mouse events. A click that opens a new tab is reported in the response. The DOM diff (NEW/REMOVED/CHANGED) arrives with the next response, or in this one with wait_for_diff: true.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "ref": {
+        "type": "string",
+        "description": "Element ref (preferred)"
+      },
+      "selector": {
+        "type": "string",
+        "description": "CSS selector (fallback)"
+      },
+      "text": {
+        "type": "string",
+        "description": "Visible text (a11y name); no view_page needed, prefers interactive"
+      },
+      "x": {
+        "type": "number",
+        "description": "Viewport X in px; with y, not ref/selector"
+      },
+      "y": {
+        "type": "number",
+        "description": "Viewport Y in px; use with x"
+      },
+      "wait_for_diff": {
+        "type": "boolean",
+        "description": "Wait for the DOM diff before returning (default false, slower)"
+      }
+    }
+  }
+}

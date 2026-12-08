@@ -1,0 +1,52 @@
+{
+  "name": "observe",
+  "description": "Watch an element for changes instead of polling with MutationObserver/setInterval code in evaluate. collect: record text/attribute changes for 'duration' ms. until: wait for a condition, then optionally click at once (then_click). click_first fires the triggering action after the observer is armed, so nothing is missed.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "selector": {
+        "type": "string",
+        "description": "CSS selector or ref of the element to observe"
+      },
+      "duration": {
+        "type": "number",
+        "description": "Collect window in ms (default 5000); exclusive with until"
+      },
+      "until": {
+        "type": "string",
+        "description": "JS expression checked on each change, 'el' is the element, e.g. el.textContent === '8'"
+      },
+      "then_click": {
+        "type": "string",
+        "description": "Selector or ref to click immediately when until holds"
+      },
+      "click_first": {
+        "type": "string",
+        "description": "Selector or ref to click once the observer is armed"
+      },
+      "collect": {
+        "type": "string",
+        "enum": [
+          "text",
+          "attributes",
+          "all"
+        ],
+        "default": "text",
+        "description": "text (textContent) | attributes | all"
+      },
+      "interval": {
+        "type": "number",
+        "default": 100,
+        "description": "Polling fallback interval in ms"
+      },
+      "timeout": {
+        "type": "number",
+        "default": 10000,
+        "description": "Max observation time in ms (max 25000)"
+      }
+    },
+    "required": [
+      "selector"
+    ]
+  }
+}

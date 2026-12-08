@@ -1,0 +1,41 @@
+{
+  "name": "sheet_set_filter",
+  "description": "为在线表格指定数据区域设置筛选（SHEET） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "end_col": {
+        "description": "数据区域结束列",
+        "type": "integer"
+      },
+      "end_row": {
+        "description": "数据区域结束行",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "在线表格的唯一标识符",
+        "type": "string"
+      },
+      "filter_id": {
+        "description": "筛选 ID（可选，不传则自动生成）",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "数据区域起始列（0-based）",
+        "type": "integer"
+      },
+      "start_row": {
+        "description": "数据区域起始行（0-based）",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id"
+    ]
+  }
+}

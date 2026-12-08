@@ -1,0 +1,21 @@
+{
+  "name": "aicanvas_bind_smartsheet",
+  "description": "将当前 Page 绑定到智能表文档，一个 Page 只能绑定一个智能表文档（多个 Page 可绑定同一个智能表文档）。绑定后 Page 才能读写该智能表数据。注意：要求当前用户同时是该 Page 与该智能表的创建人，只有查看/编辑权限的他人智能表不能绑定 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "AIPAGE 页面的唯一标识符（当前 Page 自身的 file_id）",
+        "type": "string"
+      },
+      "pad_id": {
+        "description": "智能表文档的唯一标识符，一个 Page 只能绑定一个智能表文档（多个 Page 可绑定同一个智能表文档）",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "pad_id"
+    ]
+  }
+}

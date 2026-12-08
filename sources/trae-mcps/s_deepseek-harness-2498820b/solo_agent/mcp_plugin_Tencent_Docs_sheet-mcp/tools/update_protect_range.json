@@ -1,0 +1,56 @@
+{
+  "name": "update_protect_range",
+  "description": "按 protect_range_id 修改在线表格已有保护区域的范围（SHEET）。\n\nrange 为替换后的单个矩形区域对象，字段均为 0-based：start_row / start_col / end_row / end_col。\n仅支持普通子表（worksheet），不支持智能表（smartsheet）。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "protect_range_id": {
+        "description": "要修改的保护区域 ID（由 add_protect_range 返回）",
+        "title": "保护区域 ID",
+        "type": "string"
+      },
+      "range": {
+        "description": "新的保护区域范围（必填，单个），包含 start_row / start_col / end_row / end_col",
+        "properties": {
+          "end_col": {
+            "description": "结束列索引（0-based，必填）",
+            "type": "integer"
+          },
+          "end_row": {
+            "description": "结束行索引（0-based，必填）",
+            "type": "integer"
+          },
+          "start_col": {
+            "description": "起始列索引（0-based，必填）",
+            "type": "integer"
+          },
+          "start_row": {
+            "description": "起始行索引（0-based，必填）",
+            "type": "integer"
+          }
+        },
+        "title": "保护区域",
+        "type": "object"
+      },
+      "sheet_id": {
+        "description": "子表 ID（仅支持 worksheet，可选；protect_range_id 可唯一定位时无需传）",
+        "title": "子表 ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "protect_range_id",
+      "range"
+    ]
+  }
+}

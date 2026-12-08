@@ -1,0 +1,152 @@
+{
+  "name": "slide_update_chart_style",
+  "description": "增量更新指定图表样式（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "integer"
+      },
+      "shape_id": {
+        "description": "图表 shape ID",
+        "title": "图表 shape ID",
+        "type": "string"
+      },
+      "style": {
+        "description": "图表样式属性集合（覆盖式：仅修改传入字段；嵌套 legend / category_axis / value_axis 同样为覆盖式）",
+        "properties": {
+          "category_axis": {
+            "description": "分类轴配置（覆盖式）",
+            "properties": {
+              "hidden": {
+                "description": "是否隐藏该轴（覆盖式：未传保持原值）",
+                "title": "是否隐藏该轴",
+                "type": "boolean"
+              },
+              "number_format": {
+                "description": "轴标签数字格式（OOXML 格式串，如 \"0.00%\"）；空串=不修改",
+                "title": "数字格式",
+                "type": "string"
+              },
+              "title": {
+                "description": "轴标题；空串清空标题",
+                "title": "轴标题",
+                "type": "string"
+              }
+            },
+            "title": "分类轴配置",
+            "type": "object"
+          },
+          "display_blanks_as": {
+            "description": "空数据点的显示方式：gap / zero / span；空串=不修改",
+            "title": "空数据点显示方式",
+            "type": "string"
+          },
+          "legend": {
+            "description": "图例配置（覆盖式：内部字段未传保持原值）",
+            "properties": {
+              "overlay": {
+                "description": "图例是否与绘图区重叠（覆盖式：未传保持原值）",
+                "title": "图例是否与绘图区重叠",
+                "type": "boolean"
+              },
+              "position": {
+                "description": "图例位置：top / bottom / left / right / topRight；空串=不修改",
+                "title": "图例位置",
+                "type": "string"
+              }
+            },
+            "title": "图例配置",
+            "type": "object"
+          },
+          "plot_vis_only": {
+            "description": "是否仅绘制可见数据（覆盖式：未传保持原值）",
+            "title": "是否仅绘制可见数据",
+            "type": "boolean"
+          },
+          "series_styles": {
+            "description": "数据系列样式列表（按系列顺序传入；省略某项保持原值）",
+            "items": {
+              "properties": {
+                "fill_color": {
+                  "description": "填充色（RRGGBB）；空串=不修改",
+                  "title": "填充色",
+                  "type": "string"
+                },
+                "line_color": {
+                  "description": "线条色（RRGGBB）；空串=不修改",
+                  "title": "线条色",
+                  "type": "string"
+                },
+                "line_width_emu": {
+                  "description": "线宽（EMU）；0=不修改",
+                  "title": "线宽",
+                  "type": "integer"
+                },
+                "marker_size": {
+                  "description": "标记点大小（点）；0=不修改",
+                  "title": "标记点大小",
+                  "type": "integer"
+                },
+                "marker_style": {
+                  "description": "标记点样式：circle / square / diamond / triangle / x / star / dot / dash / picture / none；空串=不修改",
+                  "title": "标记点样式",
+                  "type": "string"
+                }
+              },
+              "type": "object"
+            },
+            "title": "数据系列样式",
+            "type": "array"
+          },
+          "show_major_gridlines": {
+            "description": "是否显示主网格线（覆盖式：未传保持原值）",
+            "title": "是否显示主网格线",
+            "type": "boolean"
+          },
+          "title": {
+            "description": "图表标题；空串清空标题",
+            "title": "图表标题",
+            "type": "string"
+          },
+          "value_axis": {
+            "description": "数值轴配置（覆盖式）",
+            "properties": {
+              "hidden": {
+                "description": "是否隐藏该轴（覆盖式：未传保持原值）",
+                "title": "是否隐藏该轴",
+                "type": "boolean"
+              },
+              "number_format": {
+                "description": "轴标签数字格式（OOXML 格式串，如 \"0.00%\"）；空串=不修改",
+                "title": "数字格式",
+                "type": "string"
+              },
+              "title": {
+                "description": "轴标题；空串清空标题",
+                "title": "轴标题",
+                "type": "string"
+              }
+            },
+            "title": "数值轴配置",
+            "type": "object"
+          }
+        },
+        "title": "图表样式",
+        "type": "object"
+      }
+    }
+  }
+}

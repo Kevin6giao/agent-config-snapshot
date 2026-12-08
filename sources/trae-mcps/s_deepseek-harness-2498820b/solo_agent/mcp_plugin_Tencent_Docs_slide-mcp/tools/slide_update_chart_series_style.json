@@ -1,0 +1,59 @@
+{
+  "name": "slide_update_chart_series_style",
+  "description": "更新指定系列的填充/线条/标记样式（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "fill_color": {
+        "description": "填充色 6-hex。适用：柱形图、条形图、面积图、饼图。",
+        "title": "填充色 6-hex。适用：柱形图、条形图、面积图、饼图。",
+        "type": "string"
+      },
+      "line_color": {
+        "description": "线条颜色 6-hex。适用：折线图、雷达图、散点图；柱形图、条形图、面积图、饼图为边框线。",
+        "title": "线条颜色 6-hex。适用：折线图、雷达图、散点图；柱形图、条形图、面积图、饼图为边框线。",
+        "type": "string"
+      },
+      "line_width_emu": {
+        "description": "线条宽度（EMU，1pt=12700）。仅在 line_color 也传时生效。",
+        "title": "线条宽度（EMU，1pt=12700）。仅在 line_color 也传时生效。",
+        "type": "number"
+      },
+      "marker_size": {
+        "description": "数据点尺寸（pt，2-72）。仅在 marker_style 非 none 时生效。",
+        "title": "数据点尺寸（pt，2-72）。仅在 marker_style 非 none 时生效。",
+        "type": "number"
+      },
+      "marker_style": {
+        "description": "数据点样式（none/circle/square/diamond/triangle/star/plus/x）。\n\t\t⚠️ 仅折线、散点、雷达图生效；柱形、条形、饼图、面积图无数据点标记。",
+        "title": "数据点样式（none/circle/square/diamond/triangle/star/plus/x）。\n\t\t⚠️ 仅折线、散点、雷达图生效；柱形、条形、饼图、面积图无数据点标记。",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "number"
+      },
+      "series_index": {
+        "description": "系列下标（必填，>=0）",
+        "title": "系列下标（必填，>=0）",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "图表 shape ID",
+        "title": "图表 shape ID",
+        "type": "string"
+      }
+    }
+  }
+}

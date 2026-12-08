@@ -1,0 +1,28 @@
+{
+  "plugins": {
+    "trae-remote-official:chrome": {
+      "app_origin_enabled": true
+    },
+    "trae-remote-official:deep-research-assistant": {
+      "app_origin_enabled": true
+    },
+    "trae-remote-official:record-and-replay": {
+      "user_enabled": true,
+      "app_origin_enabled": true
+    },
+    "trae-remote-official:office-plugin": {
+      "app_origin_enabled": true
+    },
+    "trae-remote-official:computer-use": {
+      "user_enabled": true,
+      "app_origin_enabled": true
+    },
+    "trae-remote-official:lark": {
+      "user_enabled": false,
+      "app_origin_enabled": true
+    },
+    "trae-remote-official:html-report-presentation": {
+      "app_origin_enabled": true
+    }
+  }
+}

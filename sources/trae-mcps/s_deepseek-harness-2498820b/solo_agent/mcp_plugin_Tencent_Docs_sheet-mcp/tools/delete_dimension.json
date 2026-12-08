@@ -1,0 +1,39 @@
+{
+  "name": "delete_dimension",
+  "description": "删除在线表格指定位置的行或列（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "count": {
+        "description": "删除数量",
+        "title": "删除数量",
+        "type": "integer"
+      },
+      "dimension_type": {
+        "description": "行列类型: \"row\" | \"col\"",
+        "title": "行列类型",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "index": {
+        "description": "起始索引（0-based）",
+        "title": "起始索引（0-based）",
+        "type": "integer"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      }
+    }
+  }
+}

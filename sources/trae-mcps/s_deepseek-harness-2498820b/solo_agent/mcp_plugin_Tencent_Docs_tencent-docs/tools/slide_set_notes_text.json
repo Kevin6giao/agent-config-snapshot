@@ -1,0 +1,46 @@
+{
+  "name": "slide_set_notes_text",
+  "description": "设置或覆盖指定幻灯片的备注页（演讲者备注）文本，page_index 从 0 开始计数；text 为空字符串时表示清空备注页文本。【使用场景说明】① 如果需要修改已有备注（局部编辑、重新排版、替换某段文字等），请先调用 slide_get_notes_text 读取当前内容，在本地完成修改后，再调用本工具将完整新文本一次性写回；② 如果只需要在现有备注末尾追加内容，请直接使用 slide_append_notes_text，无需先 get 再 set；③ 本工具会完整覆盖当前备注，调用前未读取原文则原有内容将丢失，请谨慎使用（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "待设置备注的幻灯片页索引，从 0 开始计数",
+        "title": "幻灯片页索引",
+        "type": "integer"
+      },
+      "text": {
+        "description": "备注页文本；空字符串表示清空当前备注",
+        "title": "备注页文本",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本入参（base_version / is_latest）",
+        "properties": {
+          "base_version": {
+            "description": "base version for edit/query, 0 means not specified",
+            "title": "base version for edit/query, 0 means not specified",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "whether to operate on the latest version",
+            "title": "whether to operate on the latest version",
+            "type": "boolean"
+          }
+        },
+        "title": "版本入参（base_version / is_latest）",
+        "type": "object"
+      }
+    }
+  }
+}

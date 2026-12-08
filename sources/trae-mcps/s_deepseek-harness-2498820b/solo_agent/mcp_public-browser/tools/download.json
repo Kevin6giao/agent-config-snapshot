@@ -1,0 +1,28 @@
+{
+  "name": "download",
+  "description": "Wait for pending downloads or list this session's downloaded files. Downloads start by themselves when you click a download link or open a file URL (PDF, CSV, …); this tool never triggers them. download() waits for a pending download to finish; download({ action: 'list' }) returns at once.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "status",
+          "list"
+        ],
+        "default": "status",
+        "description": "status waits for pending downloads; list: history, never waits (use for polling)"
+      },
+      "timeout": {
+        "type": "number",
+        "default": 30000,
+        "description": "Max wait in ms for pending downloads"
+      },
+      "settle": {
+        "type": "number",
+        "default": 250,
+        "description": "Ms to wait for a download to START before reporting none — Chrome fires downloadWillBegin a few ms after the click; 0 = instant"
+      }
+    }
+  }
+}

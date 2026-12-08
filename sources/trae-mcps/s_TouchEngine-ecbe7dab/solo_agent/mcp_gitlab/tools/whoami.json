@@ -1,0 +1,8 @@
+{
+  "name": "whoami",
+  "description": "Get current authenticated user details",
+  "arguments": {
+    "type": "object",
+    "properties": {}
+  }
+}

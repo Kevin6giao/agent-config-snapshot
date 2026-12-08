@@ -1,0 +1,49 @@
+{
+  "name": "clear_border",
+  "description": "清除在线表格指定区域单元格的边框，支持按位置清除指定边框或清除全部边框（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "border_positions": {
+        "description": "要清除的边框位置列表（可选，不传则清除全部边框），可选值：\"BORDER_POS_TOP\"（上）、\"BORDER_POS_BOTTOM\"（下）、\"BORDER_POS_LEFT\"（左）、\"BORDER_POS_RIGHT\"（右）、\"BORDER_POS_INNER_VERTICAL\"（内部竖线）、\"BORDER_POS_INNER_HORIZONTAL\"（内部横线）",
+        "title": "边框位置列表",
+        "type": "array"
+      },
+      "end_col": {
+        "description": "区域结束列索引",
+        "title": "结束列索引",
+        "type": "integer"
+      },
+      "end_row": {
+        "description": "区域结束行索引",
+        "title": "结束行索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "区域起始列索引（0-based）",
+        "title": "起始列索引",
+        "type": "integer"
+      },
+      "start_row": {
+        "description": "区域起始行索引（0-based）",
+        "title": "起始行索引",
+        "type": "integer"
+      }
+    }
+  }
+}

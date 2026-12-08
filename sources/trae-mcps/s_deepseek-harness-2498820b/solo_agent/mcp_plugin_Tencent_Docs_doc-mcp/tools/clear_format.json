@@ -1,0 +1,32 @@
+{
+  "name": "clear_format",
+  "description": "一键清除指定范围内所有直设格式（DOC），重置为继承样式。同时清除 Run 层（加粗/斜体/下划线/删除线/字号/字体/颜色/高亮/上下标等）和段落层（对齐/缩进/间距/标题级别/边框等）的直设格式。\n【典型用法】\n  clear_format(ranges=[{begin:100,end:200}])  → 清除该范围所有格式\n  clear_format(ranges=[{begin:10,end:50},{begin:100,end:200}])  → 多段同时清除\n【坐标获取】ranges 的 begin/end 是 GCP（UTF-16 code unit）坐标，必须先调 resolve_document_structure 或 find 获取，不要手算。\n【相关接口】\n  - 只想改部分格式 → 用 update_text_property（Run 层）/ modify_paragraph（段落层）\n  - 想清除后应用新格式 → 先 clear_format 再 update_text_property\n  - 表格单元格的格式清除请用 set_table_cells，不要用本工具的 GCP 坐标",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "ranges": {
+        "description": "要清除格式的 GCP 范围列表，至少 1 项。每项为 {begin: integer, end: integer}，区间为左闭右开 [begin, end)。支持多段同时清除；每个 range 覆盖到的段落都会被清除段落级直设格式。坐标必须先调 resolve_document_structure 或 find 获取，不要手算",
+        "title": "清除范围",
+        "type": "array"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "ranges"
+    ]
+  }
+}

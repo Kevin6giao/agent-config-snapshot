@@ -1,0 +1,21 @@
+{
+  "name": "sheet_delete_sheet",
+  "description": "删除在线表格中指定的子表（SHEET） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "在线表格的唯一标识符",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "要删除的子表 ID(必填)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id"
+    ]
+  }
+}

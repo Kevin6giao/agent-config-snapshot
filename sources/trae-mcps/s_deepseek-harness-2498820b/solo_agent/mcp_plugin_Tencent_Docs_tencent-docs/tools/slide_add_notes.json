@@ -1,0 +1,29 @@
+{
+  "name": "slide_add_notes",
+  "description": "为指定幻灯片创建演讲者备注页并写入文本内容。text 为空串时创建空白备注页（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "目标幻灯片 0-based 页索引",
+        "title": "页索引",
+        "type": "integer"
+      },
+      "text": {
+        "description": "备注页文本；空字符串时创建空白备注页",
+        "title": "备注页文本",
+        "type": "string"
+      }
+    }
+  }
+}

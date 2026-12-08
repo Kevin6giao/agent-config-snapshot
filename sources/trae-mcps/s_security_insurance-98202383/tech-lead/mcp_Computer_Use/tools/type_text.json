@@ -1,0 +1,34 @@
+{
+  "name": "type_text",
+  "description": "Type text into the target app (non-preemptive input via SDK). Works in the background without stealing focus.\nIMPORTANT: Always click the target input field first (or use perform_action with 'set_focus') to ensure it has focus, then call type_text in a separate step. For simple value setting, prefer set_value tool — it's more reliable for edit controls.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "pid": {
+        "description": "PID of the target app (from list_apps or get_app_state). Preferred on Windows.",
+        "type": "integer",
+        "maximum": 9007199254740991
+      },
+      "app": {
+        "description": "Target app name. Optional on Windows when pid or previous get_app_state context is available.",
+        "type": "string"
+      },
+      "text": {
+        "type": "string",
+        "description": "Text to type"
+      },
+      "slowly": {
+        "description": "Type slowly with 80ms per-key delay (default: false)",
+        "type": "boolean"
+      },
+      "element_id": {
+        "description": "Element id of the focused input field (e.g. '42'). Passed for context; no longer used for verification.",
+        "type": "string",
+        "pattern": "^(?:0|[1-9]\\d*)$"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "smartcanvas_get_top_level_pages",
+  "description": "查询文档的顶层页面列表，返回文档中所有顶级页面的基本信息，用于快速浏览文档结构",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "智能文档的唯一标识符",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id"
+    ]
+  }
+}

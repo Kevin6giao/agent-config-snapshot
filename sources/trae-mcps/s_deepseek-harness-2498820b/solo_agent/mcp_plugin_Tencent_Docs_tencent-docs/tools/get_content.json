@@ -1,0 +1,16 @@
+{
+  "name": "get_content",
+  "description": "获取在线文档的正文文本内容（支持 doc/slide/sheet 等多种格式），仅用于对文档文本做阅读、总结、分析、问答等只读场景；不返回位置索引、样式、结构等编辑所需信息，请勿在调用编辑类工具（如 insert_text / replace_text / slide_set_text 等）前用本工具获取上下文，编辑前应改用对应品类的结构查询工具（如 resolve_document_structure / slide_get_page_info 等）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，用于获取指定文档的内容",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id"
+    ]
+  }
+}

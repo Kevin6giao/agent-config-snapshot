@@ -1,0 +1,21 @@
+{
+  "name": "get_branch",
+  "description": "Get branch details (commit, protection status)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "branch_name": {
+        "type": "string",
+        "description": "Name of the branch"
+      }
+    },
+    "required": [
+      "branch_name",
+      "project_id"
+    ]
+  }
+}

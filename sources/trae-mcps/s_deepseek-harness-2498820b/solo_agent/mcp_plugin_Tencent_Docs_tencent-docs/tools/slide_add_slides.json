@@ -1,0 +1,34 @@
+{
+  "name": "slide_add_slides",
+  "description": "在同一位置批量插入多张幻灯片，所有页共用同一布局模板。index 为 0-based 插入位置，必须落在 [0, 当前页数] 区间（=当前页数即追加到末尾，不支持 -1）；不确定当前页数时先调 slide_get_info 拿 slide_count。count 必须 >= 1（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "count": {
+        "description": "要插入的页数，必须 >= 1",
+        "title": "插入数量",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "index": {
+        "description": "0-based 插入位置，必须 ∈ [0, 当前页数]（=当前页数即追加到末尾），不支持 -1。不确定时先调 slide_get_info 拿 slide_count。",
+        "title": "插入位置",
+        "type": "integer"
+      },
+      "layout_index": {
+        "description": "布局序号（0=标题，1=标题+内容 等），默认 0",
+        "title": "布局序号",
+        "type": "integer"
+      }
+    }
+  }
+}

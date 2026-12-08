@@ -1,0 +1,16 @@
+{
+  "name": "manage_export_file",
+  "description": "导出文档，支持根据文档ID将文档导出到本地，然后返回导出任务ID。需配合manage.export_progress工具轮询查询导出进度（建议间隔5秒），导出完成后获取file_url下载链接",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id"
+    ]
+  }
+}

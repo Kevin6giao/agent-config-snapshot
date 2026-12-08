@@ -1,0 +1,47 @@
+{
+  "name": "insert_header",
+  "description": "设置页眉文本内容（DOC）。覆盖式写入：先清空已有页眉内容，再写入新文本。本工具一次只处理一个 section（由 section_index 指定）；如需对多个 section 都写入页眉，请按需多次调用本工具。首次插入时会为目标 section 独立创建页眉页脚 substory，打破该 section 与前一节\"链接到上一节\"的关系",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "header_type": {
+        "description": "页眉类型（可选）：default（默认页眉，应用于所有页）、first（首页页眉）、even（偶数页页眉）",
+        "title": "页眉类型",
+        "type": "string"
+      },
+      "section_id": {
+        "description": "节的稳定标识（8 字符，可选），与 section_index 二选一，都传时本字段优先。来自 get_section_property / list_sections 回包；不受插删分节符导致的节序漂移影响。查不到会直接报错，不会回退到 section_index",
+        "title": "节ID",
+        "type": "string"
+      },
+      "section_index": {
+        "description": "节索引（0-based，可选），默认为 0。与 section_id 二选一",
+        "title": "节索引",
+        "type": "integer"
+      },
+      "text": {
+        "description": "要写入的页眉文本内容（必填）",
+        "title": "页眉文本",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  }
+}

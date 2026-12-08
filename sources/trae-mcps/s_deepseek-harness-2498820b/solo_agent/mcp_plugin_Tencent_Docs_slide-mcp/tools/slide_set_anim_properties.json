@@ -1,0 +1,50 @@
+{
+  "name": "slide_set_anim_properties",
+  "description": "修改指定形状某个动画的类型和方向。index 为动画在序列中的索引（0-based）；anim_type 为新动画类型；anim_subtype 为新方向（0 表示不需要）（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "anim_subtype": {
+        "description": "新的动画方向整数值，0 表示不需要",
+        "title": "动画方向",
+        "type": "number"
+      },
+      "anim_type": {
+        "description": "新的动画类型整数值",
+        "title": "动画类型",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "index": {
+        "description": "要修改的动画索引（0-based）",
+        "title": "动画索引",
+        "type": "number"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始",
+        "title": "页索引",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "目标形状的 shape_id",
+        "title": "形状ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "page_index",
+      "shape_id",
+      "index",
+      "anim_type"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "set_freeze",
+  "description": "设置在线表格的冻结行列数，传0可取消冻结（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "col_count": {
+        "description": "冻结列数（0 = 取消冻结列）",
+        "title": "冻结列数",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "row_count": {
+        "description": "冻结行数（0 = 取消冻结行）",
+        "title": "冻结行数",
+        "type": "integer"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      }
+    }
+  }
+}

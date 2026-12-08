@@ -1,0 +1,45 @@
+{
+  "name": "delete_table_row",
+  "description": "删除表格行（DOC）。传入 table_id 或 idx 定位表格，row 为行号（1-based）。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "type": "string"
+      },
+      "file_url": {
+        "type": "string"
+      },
+      "idx": {
+        "description": "表格内任意位置（table_id 为空时使用）",
+        "title": "表格内任意位置（table_id 为空时使用）",
+        "type": "integer"
+      },
+      "row": {
+        "description": "行号（0-based）",
+        "title": "行号（0-based）",
+        "type": "integer"
+      },
+      "table_id": {
+        "description": "表格 ID（优先）",
+        "title": "表格 ID（优先）",
+        "type": "string"
+      },
+      "version_info": {
+        "properties": {
+          "base_version": {
+            "description": "base version for edit/query, 0 means not specified",
+            "title": "base version for edit/query, 0 means not specified",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "whether to operate on the latest version",
+            "title": "whether to operate on the latest version",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "update_merge_request_discussion_note",
+  "description": "Update a discussion note on a merge request",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "discussion_id": {
+        "type": "string",
+        "description": "The ID of a thread"
+      },
+      "note_id": {
+        "type": "string",
+        "description": "The ID of a thread note"
+      },
+      "body": {
+        "type": "string",
+        "description": "The content of the note or reply"
+      },
+      "resolved": {
+        "type": "boolean",
+        "description": "Resolve or unresolve the note"
+      }
+    }
+  }
+}

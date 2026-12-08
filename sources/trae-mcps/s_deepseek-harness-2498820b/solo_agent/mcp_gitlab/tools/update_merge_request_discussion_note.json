@@ -1,0 +1,43 @@
+{
+  "name": "update_merge_request_discussion_note",
+  "description": "Update a discussion note on a merge request. Use this for an existing resource; choose the corresponding create tool for a new resource and a note tool for discussion-only text. It changes remote GitLab state and requires the necessary project or group permission; GitLab returns validation, conflict, permission, or rate-limit errors instead of silently applying an invalid request. When `project_id` or `group_id` is accepted, provide the numeric ID or complete URL-encoded path described by the schema; use required identifiers and pagination fields exactly as documented.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "discussion_id": {
+        "type": "string",
+        "description": "The ID of a thread"
+      },
+      "note_id": {
+        "type": "string",
+        "description": "The ID of a thread note"
+      },
+      "body": {
+        "description": "The content of the note or reply",
+        "type": "string"
+      },
+      "resolved": {
+        "description": "Resolve or unresolve the note",
+        "type": "boolean"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id",
+      "merge_request_iid",
+      "discussion_id",
+      "note_id"
+    ]
+  }
+}

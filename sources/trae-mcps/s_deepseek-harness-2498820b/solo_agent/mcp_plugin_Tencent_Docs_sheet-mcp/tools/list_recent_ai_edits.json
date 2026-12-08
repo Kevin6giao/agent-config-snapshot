@@ -1,0 +1,34 @@
+{
+  "name": "list_recent_ai_edits",
+  "description": "列出在线表格最近的 AI MCP 编辑记录（version + tool_name + time + tool_args，按时间倒序），用于配合 reverse_revision 按版本回退时定位目标 version：在返回列表中按 tool_name / tool_args 与用户描述匹配，再取其 version 作为 reverse_revision 的 target_version（SHEET）。注意：部分大 payload 工具（如图片写入类）的 tool_args 会被截断为预览，不会完整记录。需要读权限。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "agent_session_id": {
+        "description": "可选：按 agent 会话 id 精确匹配过滤",
+        "title": "会话ID过滤",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "limit": {
+        "description": "返回条数；缺省 10，最大 50",
+        "title": "返回条数",
+        "type": "integer"
+      },
+      "tool_name": {
+        "description": "可选：按工具名精确匹配过滤（如 \"set_range_value\"）",
+        "title": "工具名过滤",
+        "type": "string"
+      }
+    }
+  }
+}

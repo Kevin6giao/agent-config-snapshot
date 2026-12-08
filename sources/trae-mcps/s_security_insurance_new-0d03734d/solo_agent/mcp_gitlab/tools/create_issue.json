@@ -1,0 +1,58 @@
+{
+  "name": "create_issue",
+  "description": "Create a new issue",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "title": {
+        "type": "string",
+        "description": "Issue title"
+      },
+      "description": {
+        "type": "string",
+        "description": "Issue description"
+      },
+      "assignee_ids": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Array of user IDs to assign"
+      },
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Array of label names"
+      },
+      "milestone_id": {
+        "type": "string",
+        "description": "Milestone ID to assign"
+      },
+      "issue_type": {
+        "type": "string",
+        "enum": [
+          "issue",
+          "incident",
+          "test_case",
+          "task"
+        ],
+        "default": "issue",
+        "description": "The type of issue. One of issue, incident, test_case or task."
+      },
+      "weight": {
+        "type": "number",
+        "description": "Weight of the issue (numeric, typically hours of work)"
+      }
+    },
+    "required": [
+      "title",
+      "project_id"
+    ]
+  }
+}

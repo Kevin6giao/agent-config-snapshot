@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "platform": "windows",
+  "toolkitDir": "D:\\pentest-tools",
+  "nucleiTemplatesDir": "D:\\pentest-tools\\nuclei-templates",
+  "binDirs": [
+    "D:\\pentest-tools"
+  ],
+  "tools": {
+    "nmap": "D:\\pentest-tools\\nmap\\nmap.cmd",
+    "nuclei": "D:\\pentest-tools\\nuclei\\nuclei.exe",
+    "masscan": "D:\\pentest-tools\\masscan\\masscan.cmd",
+    "fscan": "D:\\pentest-tools\\fscan\\fscan.exe",
+    "gogo": "D:\\pentest-tools\\gogo\\gogo.exe",
+    "suo5": "D:\\pentest-tools\\suo5\\suo5-windows-amd64.exe",
+    "frpc": "D:\\pentest-tools\\frp\\frp_0.71.1_windows_amd64\\frpc.exe",
+    "frps": "D:\\pentest-tools\\frp\\frp_0.71.1_windows_amd64\\frps.exe",
+    "chisel": "D:\\pentest-tools\\chisel\\chisel.exe",
+    "ffuf": "D:\\pentest-tools\\ffuf\\ffuf.exe",
+    "httpx": "D:\\pentest-tools\\httpx\\httpx.exe",
+    "dnsx": "D:\\pentest-tools\\dnsx\\dnsx.exe",
+    "subfinder": "D:\\pentest-tools\\subfinder\\subfinder.exe",
+    "ksubdomain": "",
+    "impacket": "D:\\tools\\miniconda\\envs\\3-10\\Scripts\\secretsdump.py"
+  },
+  "env": {
+    "FOFA_KEY": "",
+    "REDTEAM_VPS_HOST": "",
+    "REDTEAM_VPS_KEY": ""
+  },
+  "notes": "无管理员权限方案。Windows 原生二进制（Go 静态编译，不依赖任何运行库）：nuclei / fscan / gogo / httpx / subfinder / dnsx / ffuf / chisel / frpc / frps / suo5，全部实测可跑。nmap 与 masscan 走 WSL 桥：D:\\pentest-tools\\nmap\\nmap.cmd 与 \\masscan\\masscan.cmd 内部是 wsl -d kali-linux -u root -- 调用 Kali 里的 nmap 7.991 / masscan 1.3.2（已实测 nmap 出服务识别）；masscan 在 WSL NAT 下需 -e eth0，本机自测扫不到属正常。Windows 版 nmap.exe 需管理员装 32 位 UCRT/VC 运行库才能启动，已放弃不用。nuclei 模板 13773 条在 D:\\pentest-tools\\nuclei-templates。impacket 用 D:\\tools\\miniconda 的 python（用户目录，无需管理员）。Kali 侧另有一套：/opt/toolkit 下 fscan/gogo/suo5/chisel/nuclei/frp，以及 apt 装的 nmap/sqlmap/gobuster/ffuf/hydra/john/proxychains4/socat/unzip/jq，仅供人工在 Kali 里用。",
+  "envAdaptSkip": true,
+  "envAdaptConfigured": true,
+  "updated_at": "2026-12-07T09:32:45.262Z"
+}

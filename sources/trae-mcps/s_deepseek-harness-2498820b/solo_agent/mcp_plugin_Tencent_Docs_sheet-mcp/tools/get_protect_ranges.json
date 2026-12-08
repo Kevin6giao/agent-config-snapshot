@@ -1,0 +1,27 @@
+{
+  "name": "get_protect_ranges",
+  "description": "获取在线表格指定普通子表（worksheet）的所有保护区域（SHEET）。\n\n返回每个保护区域的 protect_range_id 与 range。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID（仅支持 worksheet，必填）",
+        "title": "子表 ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "sheet_id"
+    ]
+  }
+}

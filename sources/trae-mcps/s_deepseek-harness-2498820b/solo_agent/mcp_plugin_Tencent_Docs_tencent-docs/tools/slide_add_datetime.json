@@ -1,0 +1,29 @@
+{
+  "name": "slide_add_datetime",
+  "description": "在指定幻灯片插入日期时间占位符。display_text 为可选的显示文本，如 2026/05/11；为空时引擎保留空内容（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "display_text": {
+        "description": "可选的显示文本，如 \"2026/05/11\"；空串时引擎保留空内容",
+        "title": "显示文本",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "目标幻灯片 0-based 页索引",
+        "title": "页索引",
+        "type": "integer"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "get_namespace",
+  "description": "Get details of a namespace (user or group) by ID or path. Groups are namespaces with kind='group'.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "namespace_id": {
+        "type": "string",
+        "description": "Namespace ID or full path"
+      }
+    },
+    "required": [
+      "namespace_id"
+    ]
+  }
+}

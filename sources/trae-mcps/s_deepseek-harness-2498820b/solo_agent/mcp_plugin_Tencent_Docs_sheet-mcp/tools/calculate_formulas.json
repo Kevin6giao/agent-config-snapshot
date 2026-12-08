@@ -1,0 +1,29 @@
+{
+  "name": "calculate_formulas",
+  "description": "批量试算多个公式并返回每个公式的计算结果，不会修改文档内容（SHEET）。适合在大批量写入公式前先 dry-run 样本，或一次性验证多个公式模式。每条公式原文必须以 = 开头；单次最多 100 条。公式必须通过条目内 formula_base64 传入（原始 UTF-8 内容的标准 Base64），不接受明文公式：明文公式会被在线网关 WAF 拦截并返回 HTTP 501/501page。单条失败不影响其它条目：失败条目通过 results[].eval_error 返回，errors 为失败总数。结果基于文档最新版本计算。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "formulas": {
+        "description": "待试算的公式数组（必填，长度 1..100）。每项形如 {formula_base64: string(必填), sheet_id?: string, anchor_row?: int, anchor_col?: int}，anchor_row/anchor_col 为锚点单元格（0-based，默认 0）。formula_base64 是公式原文的标准 Base64（原始 UTF-8 字节，不带 data URI），原文须以 = 开头；不接受明文公式入参",
+        "title": "公式数组",
+        "type": "array"
+      },
+      "sheet_id": {
+        "description": "工具级默认子表 ID；单条 formula 可用条目内 sheet_id 覆盖",
+        "title": "默认子表 ID",
+        "type": "string"
+      }
+    }
+  }
+}

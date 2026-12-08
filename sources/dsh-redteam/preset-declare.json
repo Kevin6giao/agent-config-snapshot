@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "phase": "registered-broken",
+  "skillsDir": "%USERPROFILE%\\.dsh\\redteam\\skills",
+  "presetDir": "%USERPROFILE%\\.dsh\\.agent-presets\\redteam",
+  "at": "2026-12-08T03:56:39.746Z",
+  "tries": 1,
+  "id": "redteam",
+  "name": "红队模式",
+  "plugins": 19,
+  "broken": "tool-subagent-list-agents (@deepseek-ai/dsh-tool-subagent-control/list-agents): never started"
+}

@@ -1,0 +1,58 @@
+{
+  "name": "set_page_number",
+  "description": "设置页码（在页脚中插入 PAGE 字段）（DOC）。默认参数组合：页面底部居中 + 1,2,3 格式 + 续前节 + 应用于整篇文档。调用前会自动切换为分页模式，注意：本工具和set_footnote冲突，会清空页脚内容再写入。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "continue_from_prev": {
+        "description": "true=续前节（默认）；false=使用 start 作为起始编号",
+        "type": "boolean"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "format": {
+        "description": "页码格式：decimal（1,2,3，默认）、romanLower（i,ii,iii）、romanUpper（I,II,III）、alphaLower（a,b,c）、alphaUpper（A,B,C）",
+        "title": "格式",
+        "type": "string"
+      },
+      "position": {
+        "description": "页码位置：center（居中，默认）、left（左对齐）、right（右对齐）、inside（双页内部）、outside（双页外部）",
+        "title": "位置",
+        "type": "string"
+      },
+      "scope": {
+        "description": "应用范围：whole_doc（整篇文档，默认）、from_here（本页及以后）、current_section（本节）",
+        "title": "范围",
+        "type": "string"
+      },
+      "section_id": {
+        "description": "节的稳定标识（8 字符，可选），与 section_index 二选一，都传时本字段优先。仅在 scope=current_section/from_here 时生效（scope=whole_doc 时忽略）。来自 get_section_property / list_sections 回包；查不到会直接报错，不会回退到 section_index",
+        "title": "节ID",
+        "type": "string"
+      },
+      "section_index": {
+        "description": "节索引，仅在 scope=current_section/from_here 时生效。与 section_id 二选一",
+        "title": "节索引",
+        "type": "integer"
+      },
+      "start": {
+        "description": "起始编号（continue_from_prev=false 时生效）",
+        "title": "起始编号",
+        "type": "integer"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    }
+  }
+}

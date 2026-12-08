@@ -1,0 +1,69 @@
+{
+  "name": "slide_update_chart_axis",
+  "description": "更新单根坐标轴属性（SLIDE）。\n\n⚠️ 不适用：饼图（pie）/ 圆环图（doughnut）—— 这些类型没有坐标轴，调用会返回错误并提示先用 slide_change_chart_type 切换图表类型。雷达图（radar）支持轴本身但不支持轴标题（title 字段）。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "axis": {
+        "description": "坐标轴：category 或 value（必填）。⚠️ 饼图/圆环图无坐标轴，调用会被拒绝并提示先 slide_change_chart_type。",
+        "title": "坐标轴：category 或 value（必填）。⚠️ 饼图/圆环图无坐标轴，调用会被拒绝并提示先 slide_change_chart_type。",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "format_type": {
+        "description": "数字格式枚举名（值轴 / 数据标签共用）。允许值：'general'（常规）、'text'（文本）、'number'（数值 0.95）、'number_2d'（数值 0.00）、'number_thousands'（千分位 1,234）、'number_thousands_2d'（千分位两位小数 1,234.00）、'percent'（百分比 90%）、'percent_2d'（百分比 90.00%）、'fraction'（分数 1/2）、'scientific'（科学记数 9.50E-01）、'currency_cny'（人民币 ¥5.00）、'currency_hkd'（港币 HK$5.00）、'currency_usd'（美元 $5.00）、'date_short'（短日期 2018/4/18）、'date_m_d'（4月18日）、'date_y_m'（2018年4月）、'date_full'（2018年4月18日）、'datetime'（2018/4/18 14:30:30）、'time'（14:30:30）。不识别的值会被忽略（等同于不修改）。 ⚠️ 仅对数值轴有意义；类别轴是文本，传入此字段无效。",
+        "title": "数字格式枚举名（值轴 / 数据标签共用）。允许值：'general'（常规）、'text'（文本）、'number'（数值 0.95）、'number_2d'（数值 0.00）、'number_thousands'（千分位 1,234）、'number_thousands_2d'（千分位两位小数 1,234.00）、'percent'（百分比 90%）、'percent_2d'（百分比 90.00%）、'fraction'（分数 1/2）、'scientific'（科学记数 9.50E-01）、'currency_cny'（人民币 ¥5.00）、'currency_hkd'（港币 HK$5.00）、'currency_usd'（美元 $5.00）、'date_short'（短日期 2018/4/18）、'date_m_d'（4月18日）、'date_y_m'（2018年4月）、'date_full'（2018年4月18日）、'datetime'（2018/4/18 14:30:30）、'time'（14:30:30）。不识别的值会被忽略（等同于不修改）。 ⚠️ 仅对数值轴有意义；类别轴是文本，传入此字段无效。",
+        "type": "string"
+      },
+      "hidden": {
+        "description": "整轴隐藏（true=不显示该轴的刻度与标签）",
+        "title": "整轴隐藏（true=不显示该轴的刻度与标签）",
+        "type": "boolean"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "图表 shape ID",
+        "title": "图表 shape ID",
+        "type": "string"
+      },
+      "tick_label_font": {
+        "description": "刻度标签字体样式",
+        "title": "刻度标签字体样式",
+        "type": "object"
+      },
+      "title": {
+        "description": "轴标题文本（\"\"=清空）。⚠️ 雷达图、饼图、圆环图不支持轴标题。",
+        "title": "轴标题文本（\"\"=清空）。⚠️ 雷达图、饼图、圆环图不支持轴标题。",
+        "type": "string"
+      },
+      "title_font": {
+        "description": "轴标题字体样式（name/size_pt/bold/italic/color）",
+        "title": "轴标题字体样式（name/size_pt/bold/italic/color）",
+        "type": "object"
+      },
+      "title_overlay": {
+        "description": "轴标题是否覆盖 plotArea",
+        "title": "轴标题是否覆盖 plotArea",
+        "type": "boolean"
+      },
+      "title_visible": {
+        "description": "轴标题独立 visible（false=只隐标题，整轴仍显示）",
+        "title": "轴标题独立 visible（false=只隐标题，整轴仍显示）",
+        "type": "boolean"
+      }
+    }
+  }
+}

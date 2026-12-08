@@ -1,0 +1,16 @@
+{
+  "name": "smartsheet_get_client_var",
+  "description": "获取智能表文档的 clientVar 配置信息，返回包含文档初始化配置的 JSON 字符串。此工具提供给 MCP App 内部调用，AI 不要直接调用",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "pad_id": {
+        "description": "智能表文档的唯一标识符",
+        "type": "string"
+      }
+    },
+    "required": [
+      "pad_id"
+    ]
+  }
+}

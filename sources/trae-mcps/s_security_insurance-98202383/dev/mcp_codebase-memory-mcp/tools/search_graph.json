@@ -1,0 +1,111 @@
+{
+  "name": "search_graph",
+  "description": "Find symbols via BM25 query, regex name/qn filters, or semantic_query. Rows keep qn/file/lines and in/out over CALLS/USAGE/CALL_REFERENCE/INHERITS/IMPLEMENTS.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project": {
+        "type": "string"
+      },
+      "query": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string"
+      },
+      "name_pattern": {
+        "type": "string"
+      },
+      "qn_pattern": {
+        "type": "string"
+      },
+      "file_pattern": {
+        "type": "string"
+      },
+      "kind": {
+        "type": "string",
+        "description": "Resource kind, e.g. Deployment."
+      },
+      "namespace": {
+        "type": "string",
+        "description": "Resource namespace."
+      },
+      "relationship": {
+        "type": "string"
+      },
+      "min_degree": {
+        "type": "integer"
+      },
+      "max_degree": {
+        "type": "integer"
+      },
+      "exclude_entry_points": {
+        "type": "boolean"
+      },
+      "include_connected": {
+        "type": "boolean"
+      },
+      "semantic_query": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Not with query."
+      },
+      "semantic_limit": {
+        "type": "integer",
+        "default": 50,
+        "minimum": 0,
+        "maximum": 500
+      },
+      "semantic_offset": {
+        "type": "integer",
+        "default": 0,
+        "minimum": 0,
+        "maximum": 99998
+      },
+      "limit": {
+        "type": "integer",
+        "default": 50,
+        "minimum": 1,
+        "maximum": 500
+      },
+      "offset": {
+        "type": "integer",
+        "default": 0,
+        "minimum": 0
+      },
+      "max_output_tokens": {
+        "type": "integer",
+        "default": 3200,
+        "minimum": 128,
+        "maximum": 1000000
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "tree",
+          "json"
+        ],
+        "default": "tree"
+      },
+      "fields": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "detail": {
+        "type": "string",
+        "enum": [
+          "ids",
+          "default"
+        ],
+        "default": "default"
+      }
+    },
+    "required": [
+      "project"
+    ]
+  }
+}

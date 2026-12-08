@@ -1,0 +1,51 @@
+## Hard Constraints
+- System hidden danger types are only: no hidden danger, not applicable, general hidden danger, major hidden danger
+- Minor and general hidden dangers are merged into general hidden danger, and their quantities are summed
+- Major and critical hidden dangers are merged into major hidden danger, and their quantities are summed
+- Danger hidden danger related fields and statistics are removed
+- "Key hidden danger" is uniformly renamed to "major hidden danger"
+- Login success must redirect to system homepage `/home` instead of using redirect parameter
+- System homepage menu (menu_id=20203) must have `sort=-1` to置顶 in sidebar
+- Detection company inspectors cannot submit rectification; enterprise inspectors cannot audit rectification
+- Detection company inspectors' homepage must not display "pending rectification hidden dangers" card
+- All hidden danger排查节点的biz_id必须使用统一格式：保单号-次数
+- playwright-cli 所有命令执行时工作目录必须在项目根目录，所有输出文件统一存入项目根下 `.playwright-cli` 文件夹
+- playwright-cli 登录态 state 文件固定为项目根 `.playwright-cli/state.json`，避免多项目登录态互相串用
+- 调用 `/api/v1/login` 触发刷脸登录时，`platform` 请求体字段必须传字符串 `"1"`，同时请求头必须携带 `X-Client-Face-Login: 1`，二者缺一不可
+- 人脸底照上传操作会被通用操作日志中间件自动记录到 `sys_opera_log` 表，包含操作者、操作时间、请求路径等完整审计信息
+
+## Engineering Conventions
+- Hidden danger type labels use VALUE_TYPE_LABEL mapping: minor/general → general hidden danger, major/critical → major hidden danger
+- Hidden danger tag colors use VALUE_TYPE_TAG mapping: minor/general → warning (orange), major/critical → danger (red)
+- "Household service enterprises" statistics use serveStatus = "visited"
+- Insurance policy list API must use real-time JOIN with potentialRiskRecord table to count hidden dangers, instead of relying on pre-stats in potentialRiskEvaluate table
+- DataPermission.RoleKey field must not have `gorm:"-"` tag to ensure role-based statistics work
+- Home page statistical card jump routes must be defined in STAT_ROUTE_MAP in home/index.vue
+- Migration files must be merged into existing files instead of creating new ones when possible (e.g., merging 0048 into 0047)
+- playwright-cli 交互前必须先执行 snapshot 获取最新元素 ref，禁止复用旧 ref；每次交互后必须再次 snapshot 核对页面状态，禁止假设操作成功
+- playwright-cli 禁止使用任何固定秒数等待，所有状态校验通过 snapshot 完成
+- playwright-cli 元素 ref 不带 `@` 前缀，直接使用编号即可
+- 迁移相关的操作说明、快照注释应清理冗余的测试阶段标记，仅保留必要内容
+- 当评级事件无人工原因时，不显示「操作说明」字段
+- 评级系统遵循最小必要原则，优先精简表结构、删除冗余字段，仅保留核心必要信息
+- company_rating_event 表仅保留 12 列核心字段，冗余展示字段（reason/related_event_id/task_type/recorded_at/check_times/task_generation）全部删除，相关数据从 payload 中还原
+- company_rating_event 表的保单查询索引优化为 (policy_number, effective_at)，提升按保单批量查询的性能
+- 当用户说「测试一下项目」时，必须同时执行两个边界测试脚本：`d:/goadmin/security_insurance/scripts/测试边界.ps1` 和 `d:/goadmin/security_insurance/scripts/自动化浏览器测试.ps1`，执行前需确认后端 9527、前端 9528 服务已正常启动
+- 隐患排查审核状态筛选统一为三态：未通过 / 初审通过 / 复审通过，删除独立的「未审核」筛选选项；复审通过筛选必须同时满足初审通过、复审通过两个条件，与列表展示口径保持一致
+- 项目内的规则说明文件（AGENTS.md、CLAUDE.md、.trae/rules/xiangmu.md）需精简去重，避免重复内容多次加载占用token
+- 代码注释应清理冗余复述性注释、被注释的死代码、装饰分隔线，仅保留核心必要信息，减少agent阅读token消耗
+- 所有列表筛选条件必须严格匹配结果行字段，禁止使用 `taskType IN (2,3) OR 条件` 逻辑放行普通任务/自查任务，保单相关筛选仅对保单任务生效
+- 「将超期天数」筛选口径统一为「未来 N 天内到期且未处理完成的任务」，与首页「将超期待服务」统计口径保持一致
+
+## Lessons Learned
+- Using NormalRisk=0 && ImportantRisk=0 to judge rectified enterprises is misleading, as it includes enterprises with no hidden dangers from the start
+- serveStatus field values in the database do not include "served", need to use actual existing values like "visited"
+- potentialRiskEvaluate table's pre-statistical fields (NormalRisk, ImportantRisk) become outdated when hidden danger records are added/modified/deleted
+- koa-connect wrapper caused ctx leaks when migrating Express middleware to Koa, requiring native Koa rewrite
+- TopNav mode with empty active menu results in blank sidebar; default to first top-level menu when no active menu exists
+- playwright-cli 元素 ref 会在页面跳转、会话切换后重新编号，必须每次交互前重新获取
+- playwright-cli 会话参数 `-s=<会话名>` 不会保存 cookie，登录态必须通过 `state-save` / `state-load` 持久化到文件
+- 刷脸登录链路中，用户头像为空、迁移未执行、前端未携带指定请求头，都会导致系统直接跳过刷脸提示走旧登录流程
+- PowerShell 脚本文件如果存在重复的 UTF-8 BOM 头（连续两个 EF BB BF 字节），会导致脚本解析失败，出现 Unexpected token 错误
+- 开发环境下使用 webpack 动态 import 配合 babel-plugin-dynamic-import-node 会导致异步路由组件无法解析，页面无限加载，需按环境分流懒加载逻辑
+- 筛选条件如果使用「普通任务/自查任务 OR 保单条件」的逻辑，会导致筛选结果混入不相关数据，必须改为仅对对应任务类型生效

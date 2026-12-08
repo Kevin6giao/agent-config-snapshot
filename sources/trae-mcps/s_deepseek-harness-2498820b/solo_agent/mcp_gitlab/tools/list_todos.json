@@ -1,0 +1,72 @@
+{
+  "name": "list_todos",
+  "description": "List GitLab to-do items for the current user. Use this for a collection of resources; choose the corresponding get tool when you already know the single resource to inspect. It is read-only and does not mutate GitLab data; missing resources, invalid identifiers, insufficient permission, and rate limits are returned as errors. When `project_id` or `group_id` is accepted, provide the numeric ID or complete URL-encoded path described by the schema; use required identifiers and pagination fields exactly as documented.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "description": "Filter by to-do action",
+        "type": "string",
+        "enum": [
+          "assigned",
+          "mentioned",
+          "build_failed",
+          "marked",
+          "approval_required",
+          "unmergeable",
+          "directly_addressed",
+          "merge_train_removed",
+          "member_access_requested"
+        ]
+      },
+      "author_id": {
+        "description": "Filter by author ID",
+        "type": "number"
+      },
+      "project_id": {
+        "description": "Filter by project ID",
+        "type": "number"
+      },
+      "group_id": {
+        "description": "Filter by group ID",
+        "type": "number"
+      },
+      "state": {
+        "description": "Filter by to-do state",
+        "type": "string",
+        "enum": [
+          "pending",
+          "done"
+        ]
+      },
+      "type": {
+        "description": "Filter by to-do target type",
+        "type": "string",
+        "enum": [
+          "Issue",
+          "MergeRequest",
+          "Commit",
+          "Epic",
+          "DesignManagement::Design",
+          "AlertManagement::Alert",
+          "Project",
+          "Namespace",
+          "Vulnerability",
+          "WikiPage::Meta"
+        ]
+      },
+      "page": {
+        "description": "Page number for pagination (default: 1)",
+        "type": "number"
+      },
+      "per_page": {
+        "description": "Number of items per page (max: 100, default: 20)",
+        "type": "number"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "name": "update_issue",
+  "description": "Update an issue. Returns a slim confirmation by default; set full_response=true for the complete updated issue object",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or URL-encoded path"
+      },
+      "issue_iid": {
+        "type": "string",
+        "description": "The internal ID of the project issue"
+      },
+      "title": {
+        "type": "string",
+        "description": "The title of the issue"
+      },
+      "description": {
+        "type": "string",
+        "description": "The description of the issue"
+      },
+      "assignee_ids": {
+        "type": "array",
+        "items": {
+          "type": "number"
+        },
+        "description": "Array of user IDs to assign issue to"
+      },
+      "confidential": {
+        "type": "boolean",
+        "description": "Set the issue to be confidential"
+      },
+      "discussion_locked": {
+        "type": "boolean",
+        "description": "Flag to lock discussions"
+      },
+      "due_date": {
+        "type": "string",
+        "description": "Date the issue is due (YYYY-MM-DD)"
+      },
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Array of label names"
+      },
+      "milestone_id": {
+        "type": "string",
+        "description": "Milestone ID to assign"
+      },
+      "state_event": {
+        "type": "string",
+        "enum": [
+          "close",
+          "reopen"
+        ],
+        "description": "Update issue state (close/reopen)"
+      },
+      "weight": {
+        "type": "number",
+        "description": "Weight of the issue (numeric, typically hours of work)"
+      },
+      "issue_type": {
+        "type": "string",
+        "enum": [
+          "issue",
+          "incident",
+          "test_case",
+          "task"
+        ],
+        "description": "The type of issue. One of issue, incident, test_case or task."
+      },
+      "full_response": {
+        "type": "boolean",
+        "description": "If true, return the complete updated issue object. Default returns a slim confirmation (iid, title, state, web_url, updated_at) to reduce token usage."
+      }
+    },
+    "required": [
+      "project_id",
+      "issue_iid"
+    ]
+  }
+}

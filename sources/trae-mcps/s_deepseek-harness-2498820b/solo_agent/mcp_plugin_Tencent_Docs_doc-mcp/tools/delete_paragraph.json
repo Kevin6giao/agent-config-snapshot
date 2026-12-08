@@ -1,0 +1,40 @@
+{
+  "name": "delete_paragraph",
+  "description": "删除段落（DOC）。传入 idx（段落内任意位置），自动定位并删除整个段落。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "type": "string"
+      },
+      "file_url": {
+        "type": "string"
+      },
+      "size": {
+        "description": "段落长度（含段落标记）",
+        "title": "段落长度（含段落标记）",
+        "type": "integer"
+      },
+      "start_idx": {
+        "description": "段落起始位置",
+        "title": "段落起始位置",
+        "type": "integer"
+      },
+      "version_info": {
+        "properties": {
+          "base_version": {
+            "description": "base version for edit/query, 0 means not specified",
+            "title": "base version for edit/query, 0 means not specified",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "whether to operate on the latest version",
+            "title": "whether to operate on the latest version",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}

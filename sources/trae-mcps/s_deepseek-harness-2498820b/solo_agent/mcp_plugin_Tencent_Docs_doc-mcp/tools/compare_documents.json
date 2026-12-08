@@ -1,0 +1,39 @@
+{
+  "name": "compare_documents",
+  "description": "对比两个 DOC 文档的内容和格式差异。返回段落级别的差异列表，包括新增/删除/内容修改/格式修改。当前文档作为基准（source），通过 other_file_id 或 other_file_url 指定对比目标（target）。差异类型：added（目标新增）、deleted（源文档删除）、modified_content（内容变化）、modified_format（格式变化，如对齐方式、标题级别、段落样式等）。还支持对比页眉页脚、文本框（textbox/代码块/高亮块）、表格、批注和页面设置的差异。表格以原子单元对比：返回 table_diffs 字段，diff_type 包括 added/deleted/modified（维度不同）/modified_content（维度相同但单元格内容不同，此时 cell_diffs 列出具体差异的单元格坐标（1-based）和文本）。用户可进一步使用返回的 idx/range 调用 resolve_document_structure 获取表格内部详细结构。当一篇文档明显更长时，长文档尾部段落不逐段对比，而是通过 tail_summary 字段汇总。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "compare_mode": {
+        "description": "对比模式：content（仅对比文本内容）、format（仅对比格式）、all（全部对比，默认值）",
+        "title": "对比模式",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "基准文档的 file_id，与 file_url 二选一",
+        "title": "基准文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "基准文档的文档链接，与 file_id 二选一",
+        "title": "基准文档URL",
+        "type": "string"
+      },
+      "other_file_id": {
+        "description": "要对比的另一个文档的 file_id，与 other_file_url 二选一",
+        "title": "目标文档ID",
+        "type": "string"
+      },
+      "other_file_url": {
+        "description": "要对比的另一个文档的文档链接，与 other_file_id 二选一",
+        "title": "目标文档URL",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "get_branch",
+  "description": "Get branch details (commit, protection status). To find resources, use the matching list or search tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "branch_name": {
+        "type": "string",
+        "description": "Name of the branch"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id",
+      "branch_name"
+    ]
+  }
+}

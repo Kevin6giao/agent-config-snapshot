@@ -1,0 +1,37 @@
+{
+  "name": "delete_comment",
+  "description": "删除批注（DOC）。传入批注 id 删除指定批注，可被 undo 恢复。使用前请先调用 get_comments 获取批注 id。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "type": "string"
+      },
+      "file_url": {
+        "type": "string"
+      },
+      "id": {
+        "description": "批注 id",
+        "title": "批注 id",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "version parameters",
+        "properties": {
+          "base_version": {
+            "description": "base version for edit/query, 0 means not specified",
+            "title": "base version for edit/query, 0 means not specified",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "whether to operate on the latest version",
+            "title": "whether to operate on the latest version",
+            "type": "boolean"
+          }
+        },
+        "title": "version parameters",
+        "type": "object"
+      }
+    }
+  }
+}

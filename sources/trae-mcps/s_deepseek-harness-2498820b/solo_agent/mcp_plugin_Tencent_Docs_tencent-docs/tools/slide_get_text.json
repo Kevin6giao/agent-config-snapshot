@@ -1,0 +1,39 @@
+{
+  "name": "slide_get_text",
+  "description": "查询指定 shape 或表格单元格的文本内容与格式属性。表格须传 row/col。返回 UTF-8 文本、UTF-16 长度、run/paragraph 区间；index/count 须以该 UTF-16 长度为准（含末尾 \\r），不要用 slide_get_table_info 的纯文本长度（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "col": {
+        "description": "表格单元格列索引（0-based）。仅 TABLE 需要，必须与 row 成对出现",
+        "title": "列索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "integer"
+      },
+      "row": {
+        "description": "表格单元格行索引（0-based）。仅 TABLE 需要，必须与 col 成对出现",
+        "title": "行索引",
+        "type": "integer"
+      },
+      "shape_id": {
+        "description": "shape ID",
+        "title": "shape ID",
+        "type": "string"
+      }
+    }
+  }
+}

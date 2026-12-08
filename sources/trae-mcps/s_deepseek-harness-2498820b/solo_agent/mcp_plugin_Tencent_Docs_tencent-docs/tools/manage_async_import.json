@@ -1,0 +1,36 @@
+{
+  "name": "manage_async_import",
+  "description": "异步导入文档，传入file_size、task_id、file_key、file_name、file_md5触发异步导入，返回task_id。前置条件：需先调用manage.pre_import获取upload_url和file_key以及task_id，并将文件上传到upload_url后再调用此接口。调用后返回task_id，必须配合manage.import_progress工具轮询查询进度（建议间隔5秒），直到progress=100表示导入完成。 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_key": {
+        "description": "文件唯一标识，不能为空；应使用 manage.pre_import 返回的 file_key",
+        "type": "string"
+      },
+      "file_md5": {
+        "description": "文件 MD5 标识，不能为空；当前 MCP 层不校验格式，也不校验其是否与 pre_import 时的 file_md5 一致",
+        "type": "string"
+      },
+      "file_name": {
+        "description": "文件名称（含后缀），需与pre_import时传入的file_name一致",
+        "type": "string"
+      },
+      "file_size": {
+        "description": "文件大小，单位为字节(bytes)，如36752",
+        "type": "integer"
+      },
+      "task_id": {
+        "description": "导入任务 ID；应使用 manage.pre_import 返回的 task_id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_key",
+      "file_name",
+      "file_md5",
+      "file_size",
+      "task_id"
+    ]
+  }
+}

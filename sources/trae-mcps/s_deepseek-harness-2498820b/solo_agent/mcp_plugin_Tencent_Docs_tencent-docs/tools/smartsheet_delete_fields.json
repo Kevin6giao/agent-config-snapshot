@@ -1,0 +1,29 @@
+{
+  "name": "smartsheet_delete_fields",
+  "description": "批量删除字段，支持同时删除多个指定的字段 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "field_ids": {
+        "description": "字段ID组成的数组",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "工作表ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id",
+      "field_ids"
+    ]
+  }
+}

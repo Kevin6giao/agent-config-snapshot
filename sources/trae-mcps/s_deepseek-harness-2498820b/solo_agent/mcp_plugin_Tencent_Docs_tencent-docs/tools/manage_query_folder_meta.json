@@ -1,0 +1,16 @@
+{
+  "name": "manage_query_folder_meta",
+  "description": "查询指定文件夹的meta信息，支持根据folderID查询",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "folder_id": {
+        "description": "文件夹ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "folder_id"
+    ]
+  }
+}

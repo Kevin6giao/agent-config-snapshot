@@ -1,0 +1,64 @@
+{
+  "name": "set_cell_value",
+  "description": "设置在线表格指定单元格的值，支持文本、数字、布尔和公式等类型。STRING/FORMULA 默认分别通过 string_value/formula 传入原文；若请求遇到 HTTP 501 或 501page/WAF 拦截，请改为仅传 value_base64（原始 UTF-8 内容的标准 Base64）重试。value_base64 与对应原文字段不可同时传。建议单次写入请求体内容不超过1MB，超大内容请拆分为多次写入（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "bool_value": {
+        "description": "布尔值，value_type 为 BOOL 时使用",
+        "title": "布尔值",
+        "type": "boolean"
+      },
+      "col": {
+        "description": "列索引（0-based）",
+        "title": "列索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "formula": {
+        "description": "公式原文，value_type 为 FORMULA 时默认使用，例如 \"=SUM(A1:A10)\"；与 value_base64 不可同时传",
+        "title": "公式",
+        "type": "string"
+      },
+      "number_value": {
+        "description": "数值，value_type 为 NUMBER 时使用",
+        "title": "数值",
+        "type": "number"
+      },
+      "row": {
+        "description": "行索引（0-based）",
+        "title": "行索引",
+        "type": "integer"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "string_value": {
+        "description": "字符串原文，value_type 为 STRING 时默认使用；与 value_base64 不可同时传",
+        "title": "字符串值",
+        "type": "string"
+      },
+      "value_base64": {
+        "description": "WAF 兼容兜底字段，value_type 为 STRING 或 FORMULA 时使用。传入原始 UTF-8 内容的标准 Base64，不带 data URI，具体语义由 value_type 决定。例如 \"=SUM(A1:A10)\" 编码后为 \"PVNVTShBMTpBMTAp\"。与 string_value/formula 中对应字段二选一；默认应使用对应原文字段，只有原文请求遇到 HTTP 501 或 501page/WAF 拦截时，才仅使用本字段重试",
+        "title": "Base64 文本值",
+        "type": "string"
+      },
+      "value_type": {
+        "description": "值类型，合法值: NUMBER, STRING, BOOL, FORMULA（不区分大小写）",
+        "title": "值类型",
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "slide_get_notes_text",
+  "description": "读取指定幻灯片的备注页（演讲者备注）文本，page_index 从 0 开始计数（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "待读取备注的幻灯片页索引，从 0 开始计数",
+        "title": "幻灯片页索引",
+        "type": "number"
+      }
+    },
+    "required": [
+      "page_index"
+    ]
+  }
+}

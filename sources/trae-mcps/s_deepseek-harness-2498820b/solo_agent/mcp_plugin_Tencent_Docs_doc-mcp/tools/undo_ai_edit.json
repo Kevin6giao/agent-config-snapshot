@@ -1,0 +1,32 @@
+{
+  "name": "undo_ai_edit",
+  "description": "撤销指定 version 的 AI 编辑（DOC）。\n\n【前置条件（必须）】\n调用本工具前，必须先调 list_recent_ai_edits 列出最近 AI 编辑，\n根据 tool_name / tool_args 定位用户要撤销的具体操作，再取其 version 作为 target_version。\n禁止凭记忆直接填写 target_version。\n\n【可撤销范围】\n仅可撤销 Redis 中仍保留的 edit（每个文档最近 200 条，7 天 TTL）；超出保留窗口的 edit 无法撤销。\n\n【行为说明】\n采用 git revert 风格：取目标 revision 的反向命令，与之后的 revisions 做 OT 冲突处理后，\n作为新 revision 写入文档；不会删除任何历史 revision。\n成功后会写入一条新 revision（version 递增），行为与一次正常写一致；本次撤销也可被后续撤销。\n\n【失败原因】\n(1) 目标 revision 包含暂不支持反向计算的 mutation 类型；\n(2) 反向命令在当前文档上无法合法执行；\n(3) 目标 revision 的全部改动已被后续编辑覆盖（OT 后全部 noop）；\n(4) target_version 不在当前版本范围内，或对应 edit 已不在保留窗口内。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "target_version": {
+        "description": "待撤销的 AI 编辑 version（必填）。必须 > 0 且 <= 当前最新版本；只能来自 list_recent_ai_edits 返回记录中匹配到的 version，不可猜测填写；仅可撤销 Redis 中保留的最近 200 条 AI 编辑记录内的操作",
+        "title": "目标版本号",
+        "type": "number"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "target_version"
+    ]
+  }
+}

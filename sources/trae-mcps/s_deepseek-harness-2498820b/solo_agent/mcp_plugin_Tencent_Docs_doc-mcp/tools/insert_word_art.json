@@ -1,0 +1,53 @@
+{
+  "name": "insert_word_art",
+  "description": "在指定位置插入一段艺术字（带变形样式的文本）（DOC）。返回 wordart_idx 用于后续读/改属性。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "height_px": {
+        "description": "高度像素，默认 120",
+        "title": "高度",
+        "type": "number"
+      },
+      "idx": {
+        "description": "插入位置的 DOC 坐标（必填）",
+        "title": "插入位置",
+        "type": "integer"
+      },
+      "style": {
+        "description": "艺术字视觉效果（40 种可选，必填）：拱形/圆环 arch_up / arch_down / arch_up_pour / arch_down_pour / circle / circle_pour / ring_inside / ring_outside；波浪 wave1 / wave2 / double_wave1 / wave4；三角/箭头 triangle / triangle_inverted / chevron / chevron_inverted / stop；曲线/罐形 curve_up / curve_down / can_up / can_down / button / button_pour；膨胀/收缩 inflate / deflate / inflate_top / inflate_bottom / deflate_top / deflate_bottom / deflate_inflate / deflate_inflate_deflate；淡入/斜切/阶梯 fade_left / fade_right / fade_up / fade_down / slant_up / slant_down / cascade_up / cascade_down；普通 plain",
+        "title": "视觉效果",
+        "type": "string"
+      },
+      "text": {
+        "description": "艺术字文字内容，可选",
+        "title": "文字",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      },
+      "width_px": {
+        "description": "宽度像素，默认 400",
+        "title": "宽度",
+        "type": "number"
+      }
+    },
+    "required": [
+      "idx",
+      "style"
+    ]
+  }
+}

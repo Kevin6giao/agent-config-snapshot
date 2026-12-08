@@ -1,0 +1,50 @@
+{
+  "name": "wait_for",
+  "description": "Wait for a condition: element visible, page text present, URL match, network idle, or JS expression true. Prefer condition:'text' over a JS expression for \"has the page said X yet\". Set assert:true to check once and fail instead of waiting.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "condition": {
+        "type": "string",
+        "enum": [
+          "element",
+          "text",
+          "url",
+          "network_idle",
+          "js"
+        ],
+        "description": "What to wait for: element visibility, visible page text, the URL, network idle, or a JS expression returning true"
+      },
+      "selector": {
+        "type": "string",
+        "description": "CSS selector or element ref (e.g. 'e5') — required when condition is 'element'"
+      },
+      "text": {
+        "type": "string",
+        "description": "Substring of the page's visible text — required when condition is 'text'. Case-sensitive; matches document.body.innerText, i.e. what a reader sees."
+      },
+      "url": {
+        "type": "string",
+        "description": "Substring of the page URL — required when condition is 'url'"
+      },
+      "expression": {
+        "type": "string",
+        "description": "JavaScript expression that should evaluate to true — required when condition is 'js'"
+      },
+      "assert": {
+        "type": "boolean",
+        "default": false,
+        "description": "Assert instead of wait: check the condition once and fail if it does not hold (default timeout becomes 0). Failures carry _meta.code = 'assertion_failed'."
+      },
+      "timeout": {
+        "type": "number",
+        "description": "Maximum wait time in milliseconds (default: 10000, or 0 when assert is true)"
+      }
+    },
+    "required": [
+      "condition"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

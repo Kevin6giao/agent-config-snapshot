@@ -1,0 +1,91 @@
+{
+  "name": "slide_add_chart",
+  "description": "在指定幻灯片上添加图表（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "bg_color": {
+        "description": "背景色",
+        "title": "背景色",
+        "type": "string"
+      },
+      "categories": {
+        "description": "分类标签（字符串数组），如 [\"Q1\",\"Q2\",\"Q3\"]",
+        "items": {
+          "type": "string"
+        },
+        "title": "分类标签",
+        "type": "array"
+      },
+      "chart_type": {
+        "description": "图表类型",
+        "title": "图表类型",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "h": {
+        "description": "高度",
+        "title": "高度",
+        "type": "number"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "integer"
+      },
+      "series": {
+        "description": "数据系列（对象数组）。单元素字段：name（系列名） / values（数值数组）",
+        "items": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "values": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "title": "数据系列",
+        "type": "array"
+      },
+      "title": {
+        "description": "图表标题",
+        "title": "图表标题",
+        "type": "string"
+      },
+      "transparent": {
+        "description": "是否透明背景",
+        "title": "是否透明背景",
+        "type": "boolean"
+      },
+      "w": {
+        "description": "宽度",
+        "title": "宽度",
+        "type": "number"
+      },
+      "x": {
+        "description": "X 坐标",
+        "title": "X 坐标",
+        "type": "number"
+      },
+      "y": {
+        "description": "Y 坐标",
+        "title": "Y 坐标",
+        "type": "number"
+      }
+    }
+  }
+}

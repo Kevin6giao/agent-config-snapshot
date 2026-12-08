@@ -1,0 +1,16 @@
+{
+  "name": "get_user",
+  "description": "Get user details by ID",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "user_id": {
+        "type": "string",
+        "description": "The ID of the user"
+      }
+    },
+    "required": [
+      "user_id"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "slide_move_section",
+  "description": "移动指定节到新的节序号位置（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "section_id": {
+        "description": "节 ID",
+        "title": "节 ID",
+        "type": "string"
+      },
+      "to_section_index": {
+        "description": "目标节序号",
+        "title": "目标节序号",
+        "type": "number"
+      }
+    }
+  }
+}

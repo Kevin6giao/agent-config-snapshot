@@ -1,0 +1,35 @@
+{
+  "name": "smartsheet_add_table",
+  "description": "在文档中新增工作表，支持设置工作表名称和初始配置 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      },
+      "properties": {
+        "description": "工作表属性配置",
+        "properties": {
+          "index": {
+            "description": "工作表下标",
+            "type": "integer"
+          },
+          "sheet_id": {
+            "description": "工作表唯一标识符",
+            "type": "string"
+          },
+          "title": {
+            "description": "工作表标题",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "file_id",
+      "properties"
+    ]
+  }
+}

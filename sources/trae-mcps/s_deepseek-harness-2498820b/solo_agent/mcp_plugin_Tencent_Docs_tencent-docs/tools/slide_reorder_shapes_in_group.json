@@ -1,0 +1,42 @@
+{
+  "name": "slide_reorder_shapes_in_group",
+  "description": "调整分组内子 shape 层级（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "group_id": {
+        "description": "group shape ID",
+        "title": "group shape ID",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "integer"
+      },
+      "shape_ids": {
+        "description": "子 shape ID 列表",
+        "items": {
+          "type": "string"
+        },
+        "title": "子 shape ID 列表",
+        "type": "array"
+      },
+      "to_index": {
+        "description": "目标层级序号",
+        "title": "目标层级序号",
+        "type": "integer"
+      }
+    }
+  }
+}

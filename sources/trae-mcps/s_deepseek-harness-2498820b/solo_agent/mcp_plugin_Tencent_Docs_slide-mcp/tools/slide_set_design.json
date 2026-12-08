@@ -1,0 +1,24 @@
+{
+  "name": "slide_set_design",
+  "description": "持久化 AI 产出的 DESIGN.md 到当前文档（TTL 24h）。\n\n本工具是 slideengine MCP 写类工具的『前置门』——任何 slide_add_slide / slide_add_text / slide_add_shape / slide_add_image / slide_set_* 等写类工具调用前都会校验本接口是否已写入；未写入则一律拒绝写。AI 必须在拿到 slide_get_style_design_guide 输出后【直接】产出 DESIGN.md（无需与用户确认），然后调本工具持久化，才能开始逐页落地。\n\n【写入方式选择优先级】\n方式一（⭐首选）：本地脚本（set_design.py）通过 HTTP 直接调用 MCP endpoint 写入，规避大文本通过 MCP 通道被截断的风险。\n用法：python3 set_design.py --mcp-url \"<endpoint>\" --design-path /tmp/DESIGN.md --tool-args '{\"file_url\":\"https://docs.qq.com/slide/XXX\"}'\n认证：优先 --auth 参数 → WorkBuddy 连接器自动发现。脚本完整代码见 skill 参考文档。\n\n方式二（兜底）：直接传 design_md 字段 —— 仅适合内容较短的场景；若全文超出 MCP 单次传输限制会被截断，此时请回退到方式一。\n\n本工具不做权限校验，不变更文档（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "design_md": {
+        "description": "DESIGN.md 全文：基于选定风格的版式分类 / 色板 / 字体 / 装饰 / 自检条件等设计契约。非 Required（推荐方式一脚本注入）；方式二直接调用时必填，logic 层会校验非空",
+        "title": "DESIGN.md",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "文档URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      }
+    }
+  }
+}

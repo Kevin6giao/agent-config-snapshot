@@ -1,0 +1,39 @@
+{
+  "name": "slide_export_pages_to_image_urls",
+  "description": "把当前演示文稿的指定页（或全部页）渲染成 PNG 并上传到图片服务，返回每页对应的图片 URL，供 AI 通过 vision / 多模态模型分析 PPT 视觉风格、版面、配色等。\n\n⚠️ 这是一个『读类 + 重操作』工具：\n  ① 服务端调用 nodejs（kf2img-cli + xvfb），单次耗时与页数线性相关；\n  ② 不会修改文档；\n  ③ 返回的 image_url 来自 uploadpic，TTL 约 24h；\n  ④ page_indices 为 0-based；不传或空数组表示渲染全部页；\n  ⑤ width / height / long_edge 三选一控制输出像素，三者均不传时使用幻灯片自身像素。(SLIDE)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "height": {
+        "description": "输出高度（px），等比缩放；0 或不传 = 不指定。与 width / long_edge 三选一",
+        "title": "高度",
+        "type": "number"
+      },
+      "long_edge": {
+        "description": "长边尺寸（px），自动选长边等比缩放；0 或不传 = 不指定。与 width / height 互斥",
+        "title": "长边尺寸",
+        "type": "number"
+      },
+      "page_indices": {
+        "description": "待渲染的 0-based 页索引列表（整数数组）；不传或空数组表示渲染全部页",
+        "title": "页索引列表",
+        "type": "array"
+      },
+      "width": {
+        "description": "输出宽度（px），等比缩放；0 或不传 = 不指定（脚本走默认）",
+        "title": "宽度",
+        "type": "number"
+      }
+    }
+  }
+}

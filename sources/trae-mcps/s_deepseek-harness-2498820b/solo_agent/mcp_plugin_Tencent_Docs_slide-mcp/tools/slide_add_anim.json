@@ -1,0 +1,49 @@
+{
+  "name": "slide_add_anim",
+  "description": "为指定幻灯片中的某个形状添加动画效果。anim_type 为动画类型整数值（通过 slide_list_anim_types 获取可用值）；anim_subtype 为方向/子类型（仅 FLY_IN/FLY_OUT 等需要，0 表示不需要）；index 为动画在该页动画序列中的插入位置（0-based）：-1（默认）追加到末尾，0 插入到最前，正数 N 插入到第 N 位（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "anim_subtype": {
+        "description": "动画方向/子类型整数值，0 表示不需要",
+        "title": "动画方向",
+        "type": "number"
+      },
+      "anim_type": {
+        "description": "动画类型整数值",
+        "title": "动画类型",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "index": {
+        "description": "动画在该页动画序列中的插入位置，0-based。-1（默认）追加到末尾；0 插入到最前；正数 N 插入到第 N 位。",
+        "title": "位置索引",
+        "type": "number"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始",
+        "title": "页索引",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "目标形状的 shape_id",
+        "title": "形状ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "page_index",
+      "shape_id",
+      "anim_type"
+    ]
+  }
+}

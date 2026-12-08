@@ -1,0 +1,76 @@
+{
+  "name": "list_commits",
+  "description": "List repository commits with filtering options. For one known resource, use the matching get tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or URL-encoded path"
+      },
+      "ref_name": {
+        "description": "Branch, tag, or revision range. Default: default branch.",
+        "type": "string"
+      },
+      "since": {
+        "description": "Commits on or after this ISO 8601 datetime",
+        "type": "string"
+      },
+      "until": {
+        "description": "Commits on or before this ISO 8601 datetime",
+        "type": "string"
+      },
+      "path": {
+        "description": "File path",
+        "type": "string"
+      },
+      "author": {
+        "description": "Commit author",
+        "type": "string"
+      },
+      "all": {
+        "description": "Every commit in the repository",
+        "type": "boolean"
+      },
+      "with_stats": {
+        "description": "Include per-commit stats",
+        "type": "boolean"
+      },
+      "first_parent": {
+        "description": "Follow only the first parent of merges",
+        "type": "boolean"
+      },
+      "order": {
+        "description": "default or topo",
+        "type": "string",
+        "enum": [
+          "default",
+          "topo"
+        ]
+      },
+      "trailers": {
+        "description": "Include Git trailers",
+        "type": "boolean"
+      },
+      "page": {
+        "description": "Page number (default 1)",
+        "type": "number"
+      },
+      "per_page": {
+        "description": "Items per page (max 100, default 20)",
+        "type": "number"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      },
+      "summary": {
+        "type": "boolean",
+        "description": "If true, return only high-signal fields (id, iid, title, state, web_url, …). Default false keeps the full GitLab JSON."
+      }
+    },
+    "required": [
+      "project_id"
+    ]
+  }
+}

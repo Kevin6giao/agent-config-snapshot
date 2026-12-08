@@ -1,0 +1,42 @@
+{
+  "name": "set_table_cells",
+  "description": "批量设置表格单元格内容与样式（DOC）。凡涉及表格单元格的文本/格式/属性/对齐/超链接/图片修改，都必须用本工具（禁止用 GCP 坐标类工具如 replace_text / update_text_property 改表格内容）。\n\n【定位表格】table_id 优先，为空时回退 idx。table_id 是稳定的 8 字符标识，不受编辑漂移影响，可从 insert_table / get_table_info 的返回中获取；idx 为表格起始 GCP 或表格内任意 cell 的 GCP，适用于刚插行/插列后紧接着写内容、或该表格没有持久 table_id（旧文档 / docx 导入）的场景。\n\n【文本模式三选一】优先级 paragraphs > runs > text：\n- text：整体替换该单元格现有文本。不传=不修改文本；传空串=清空。\n- runs：富文本片段数组，每项 {text, format}，用于单元格内部分加粗/不同字号等混排；非空时忽略 text 与 text_format。\n- paragraphs：多段落数组，每项 {runs, horizontal_align, line_spacing, line_spacing_rule, spacing_before, spacing_after, first_line_indent, left_indent}，段落之间插入真实段落分隔符（而非 \\n 字符）；非空时忽略 text / text_format / runs。\n\n【cells 元素字段】\n- row / col：1-based 行号 / 列号（必填）。\n- property：单元格属性 {background_color（6 位 hex 无 #，空串=清除底色）, vertical_align（top/center/bottom）, borders{top,bottom,left,right}（每边 {style, color, size}，style 取 none/single/thick/double/dotted/dashed/dotDash/... ，size 单位 1/8 磅：4=0.5磅 8=1磅 24=3磅）, padding{top,bottom,left,right}（单位 dxa=1/20 磅，传 0 表示清除、使用表级默认值）}。\n- text_format：应用到该单元格全部文本的格式 {bold, italic, underline, strikethrough, small_caps, color, background_color, font_size（磅）, font_family, highlight, vertical_align（baseline/superscript/subscript）, underline_style（下划线线型：single/words/double/thick/dotted/dotted_heavy/dash/dash_heavy/dash_long/dash_long_heavy/dot_dash/dot_dash_heavy/dot_dot_dash/dot_dot_dash_heavy/wavy/wavy_heavy/wavy_double/none；与 underline 同时给时以本字段为准）, underline_color（6/8 位 hex 或 auto，与文字颜色独立）, double_strike（双删除线 w:dstrike，与 strikethrough 的 w:strike 是两个独立开关）, clear_properties（string 数组，彻底清除指定属性使其恢复继承；与显式赋值冲突时清除优先）}；runs 非空时本字段被忽略（runs 中每段自带 format，可用字段范围相同）。\n- horizontal_align：应用到该单元格所有段落的水平对齐，取 left/center/right/both/distribute。\n- link：在文本之后追加超链接 {url（必填）, text（显示文本，空则用 url）, layout_type（inline 默认 / card）}。\n- image：在文本之后追加图片 {content（data URI / 裸 base64 / 本地绝对路径，必填）, width, height（px，0 用默认）}。\n\n⚠️ 合并格只允许修改 text_format / horizontal_align，不允许替换文本（替换会覆盖整个合并区域内容）；传 text 时会被静默忽略。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "cells": {
+        "description": "待更新的单元格列表，至少 1 项。每项字段见工具描述的「cells 元素字段」章节",
+        "title": "单元格列表",
+        "type": "array"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "idx": {
+        "description": "表格起始 GCP 或表格内任意 cell 的 GCP；仅在 table_id 为空时生效。table_id 为空时必须提供本字段",
+        "title": "表格位置",
+        "type": "integer"
+      },
+      "table_id": {
+        "description": "表格唯一标识（8 字符）；为空时回退用 idx 定位",
+        "title": "表格ID",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "cells"
+    ]
+  }
+}

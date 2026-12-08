@@ -1,0 +1,35 @@
+{
+  "name": "view_page",
+  "description": "The way to see what is on the page. Call this after navigate/click/switch_tab — not capture_image. Returns text content + stable element refs (e.g. 'e5') for click/type/fill_form. Also use this to read visible text, check errors, find buttons. Default filter:'interactive' shows actionable elements; for paragraphs/table cells call view_page(ref: 'eN', filter: 'all'). Collapsed containers show as `[eXX role, N items]` — expand with view_page(ref:'eXX', filter:'all'). 10-30x cheaper than capture_image.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "depth": {
+        "type": "number",
+        "default": 3,
+        "description": "Nesting depth — how many tree levels to display (default: 3). Controls indentation, not visibility. Hidden sections (display: none) require clicking tabs/buttons to reveal."
+      },
+      "ref": {
+        "type": "string",
+        "description": "Element ref (e.g. 'e5') to get subtree for"
+      },
+      "filter": {
+        "type": "string",
+        "enum": [
+          "interactive",
+          "all",
+          "landmark",
+          "visual"
+        ],
+        "default": "interactive",
+        "description": "Filter mode: interactive (default), all, landmark, or visual (adds bounds/click/visibility)"
+      },
+      "max_tokens": {
+        "type": "integer",
+        "description": "Token budget — page content is automatically downsampled to fit. Omit for full output."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "smartsheet_update_automation_from_plan",
+  "description": "根据一条完整规划文本覆盖更新指定智能表自动化。系统先读取现有流程再完整替换，不能发送局部字段；当前保留原自动化的启停状态；支持范围与 create_automation_from_plan 相同；若规划文本包含多条自动化，仅使用第一条更新并在 message 字段提示 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "automation_plan": {
+        "description": "一条完整自动化规划文本。更新采用完整替换：系统会先读取现有流程，再编译出完整 WorkflowData 后更新；当前会保留原自动化的启停状态。首期支持范围与创建工具相同",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      },
+      "workflow_id": {
+        "description": "要更新的自动化流程 ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "workflow_id",
+      "automation_plan"
+    ]
+  }
+}

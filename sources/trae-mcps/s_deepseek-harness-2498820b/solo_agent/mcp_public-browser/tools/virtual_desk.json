@@ -1,0 +1,8 @@
+{
+  "name": "virtual_desk",
+  "description": "List all open tabs with IDs, URLs and state. Call it first in every session, after a reconnect, or when unsure; reuse a listed tab ID instead of opening duplicates. Cheap, call liberally.",
+  "arguments": {
+    "type": "object",
+    "properties": {}
+  }
+}

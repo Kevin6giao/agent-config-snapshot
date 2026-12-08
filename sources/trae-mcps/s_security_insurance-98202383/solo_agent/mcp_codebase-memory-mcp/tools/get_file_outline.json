@@ -1,0 +1,47 @@
+{
+  "name": "get_file_outline",
+  "description": "Declaration outline of one exact repository-relative file: optional exact label filter, source order, exact total/offset/limit paging; file/folder/container nodes excluded.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project": {
+        "type": "string"
+      },
+      "file_path": {
+        "type": "string",
+        "description": "Exact repository-relative file path"
+      },
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 16,
+        "description": "Optional exact node-label filter"
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 200,
+        "default": 100
+      },
+      "offset": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "tree",
+          "json"
+        ],
+        "default": "tree"
+      }
+    },
+    "required": [
+      "project",
+      "file_path"
+    ]
+  }
+}

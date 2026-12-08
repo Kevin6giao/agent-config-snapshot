@@ -1,0 +1,171 @@
+{
+  "name": "update_project",
+  "description": "Update project settings such as description, visibility, default branch, and feature access levels",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "name": {
+        "type": "string",
+        "description": "Project display name"
+      },
+      "path": {
+        "type": "string",
+        "description": "Project path/slug"
+      },
+      "description": {
+        "type": "string",
+        "description": "Project description"
+      },
+      "default_branch": {
+        "type": "string",
+        "description": "Default branch name"
+      },
+      "visibility": {
+        "type": "string",
+        "enum": [
+          "private",
+          "internal",
+          "public"
+        ],
+        "description": "Project visibility"
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Project topics"
+      },
+      "request_access_enabled": {
+        "type": "boolean",
+        "description": "Allow users to request access"
+      },
+      "remove_source_branch_after_merge": {
+        "type": "boolean",
+        "description": "Remove source branches after merge by default"
+      },
+      "only_allow_merge_if_pipeline_succeeds": {
+        "type": "boolean",
+        "description": "Require successful pipeline before merge"
+      },
+      "only_allow_merge_if_all_discussions_are_resolved": {
+        "type": "boolean",
+        "description": "Require all discussions to be resolved before merge"
+      },
+      "squash_option": {
+        "type": "string",
+        "enum": [
+          "never",
+          "always",
+          "default_on",
+          "default_off"
+        ],
+        "description": "Squash commits setting"
+      },
+      "merge_method": {
+        "type": "string",
+        "enum": [
+          "merge",
+          "rebase_merge",
+          "ff"
+        ],
+        "description": "Merge method"
+      },
+      "issues_access_level": {
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ],
+        "description": "Issues feature visibility"
+      },
+      "merge_requests_access_level": {
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ],
+        "description": "Merge requests feature visibility"
+      },
+      "builds_access_level": {
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ],
+        "description": "CI/CD pipelines feature visibility"
+      },
+      "wiki_access_level": {
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ],
+        "description": "Wiki feature visibility"
+      },
+      "snippets_access_level": {
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ],
+        "description": "Snippets feature visibility"
+      },
+      "container_registry_access_level": {
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ],
+        "description": "Container registry feature visibility"
+      },
+      "environments_access_level": {
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ],
+        "description": "Environments feature visibility"
+      },
+      "forking_access_level": {
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ],
+        "description": "Forking feature visibility"
+      },
+      "package_registry_access_level": {
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled"
+        ],
+        "description": "Package registry feature visibility"
+      },
+      "pages_access_level": {
+        "type": "string",
+        "enum": [
+          "disabled",
+          "private",
+          "enabled",
+          "public"
+        ],
+        "description": "Pages feature visibility"
+      }
+    }
+  }
+}

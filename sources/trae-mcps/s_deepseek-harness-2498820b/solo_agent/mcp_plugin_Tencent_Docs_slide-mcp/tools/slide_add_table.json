@@ -1,0 +1,59 @@
+{
+  "name": "slide_add_table",
+  "description": "在指定幻灯片页创建空表格，page_index 从 0 开始计数；坐标与尺寸单位为磅（pt，1pt = 12700 EMU）（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "cols": {
+        "description": "表格列数，必须大于 0",
+        "title": "表格列数",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "h": {
+        "description": "表格总高度，单位为磅（pt），会在行之间均分",
+        "title": "表格高度",
+        "type": "number"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始计数",
+        "title": "幻灯片页索引",
+        "type": "number"
+      },
+      "rows": {
+        "description": "表格行数，必须大于 0",
+        "title": "表格行数",
+        "type": "number"
+      },
+      "w": {
+        "description": "表格总宽度，单位为磅（pt），会在列之间均分",
+        "title": "表格宽度",
+        "type": "number"
+      },
+      "x": {
+        "description": "表格左上角 X 坐标，单位为磅（pt，1pt = 12700 EMU）",
+        "title": "X 坐标",
+        "type": "number"
+      },
+      "y": {
+        "description": "表格左上角 Y 坐标，单位为磅（pt，1pt = 12700 EMU）",
+        "title": "Y 坐标",
+        "type": "number"
+      }
+    },
+    "required": [
+      "page_index",
+      "rows",
+      "cols"
+    ]
+  }
+}

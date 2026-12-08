@@ -1,0 +1,45 @@
+{
+  "name": "ingest_traces",
+  "description": "Record observed runtime calls so the graph can distinguish observed from merely possible paths. Each trace is a call path (qualified names, adjacent = caller→callee) or a bare caller/callee pair. Stored per run label, keyed by qualified name (reindex-proof). Only pairs whose both endpoints are indexed symbols are stored; the response reports unresolved names (up to 10) so the producer can fix its naming.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "traces": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Call path of qualified names, caller before callee; 2..256 entries"
+            },
+            "caller": {
+              "type": "string"
+            },
+            "callee": {
+              "type": "string"
+            },
+            "count": {
+              "type": "integer",
+              "description": "How often this trace was observed (default 1)"
+            }
+          }
+        }
+      },
+      "label": {
+        "type": "string",
+        "description": "Run identity, e.g. 'pytest 2026-08-27' (default 'unlabeled'); counts accumulate per label and whole runs age out together"
+      },
+      "project": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "traces",
+      "project"
+    ]
+  }
+}

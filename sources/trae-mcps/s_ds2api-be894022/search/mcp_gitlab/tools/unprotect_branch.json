@@ -1,0 +1,21 @@
+{
+  "name": "unprotect_branch",
+  "description": "Remove protection from a previously protected branch",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "branch_name": {
+        "type": "string",
+        "description": "Name of the protected branch to unprotect"
+      }
+    },
+    "required": [
+      "branch_name",
+      "project_id"
+    ]
+  }
+}

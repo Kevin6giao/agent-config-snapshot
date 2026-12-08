@@ -1,0 +1,37 @@
+{
+  "name": "mr_discussions",
+  "description": "List discussion items for a merge request. List complete discussion threads. Use `get_merge_request_notes` for flat notes.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "page": {
+        "description": "Page number (default 1)",
+        "type": "number"
+      },
+      "per_page": {
+        "description": "Items per page (max 100, default 20)",
+        "type": "number"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      },
+      "summary": {
+        "type": "boolean",
+        "description": "If true, return only high-signal fields (id, iid, title, state, web_url, …). Default false keeps the full GitLab JSON."
+      }
+    },
+    "required": [
+      "project_id",
+      "merge_request_iid"
+    ]
+  }
+}

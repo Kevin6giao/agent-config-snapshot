@@ -1,0 +1,37 @@
+{
+  "name": "bulk_publish_draft_notes",
+  "description": "Publish all draft notes for a merge request. Optionally sets reviewer_state and posts a summary note (GitLab 19.2+). Can set reviewer_state even with no drafts.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "reviewer_state": {
+        "type": "string",
+        "enum": [
+          "requested_changes",
+          "reviewed"
+        ],
+        "description": "Set reviewer review state after publishing (GitLab 19.2+). Does not record a formal approval. Works even with no draft notes."
+      },
+      "note": {
+        "type": "string",
+        "description": "Summary note body to post on the merge request (GitLab 19.2+)"
+      },
+      "internal": {
+        "type": "boolean",
+        "description": "If true, the summary note is internal (GitLab 19.2+, default false)"
+      }
+    },
+    "required": [
+      "project_id",
+      "merge_request_iid"
+    ]
+  }
+}

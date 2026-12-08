@@ -1,0 +1,41 @@
+{
+  "name": "get_branch_diffs",
+  "description": "Get diffs between two branches or commits. Use this for a known resource or result; choose the corresponding list or search tool when you need to discover multiple resources. It is read-only and does not mutate GitLab data; missing resources, invalid identifiers, insufficient permission, and rate limits are returned as errors. When `project_id` or `group_id` is accepted, provide the numeric ID or complete URL-encoded path described by the schema; use required identifiers and pagination fields exactly as documented.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "from": {
+        "type": "string",
+        "description": "The base branch or commit SHA to compare from"
+      },
+      "to": {
+        "type": "string",
+        "description": "The target branch or commit SHA to compare to"
+      },
+      "straight": {
+        "description": "Comparison method: false for '...' (default), true for '--'",
+        "type": "boolean"
+      },
+      "excluded_file_patterns": {
+        "description": "Array of regex patterns to exclude files from the diff results. Each pattern is a JavaScript-compatible regular expression that matches file paths to ignore. Examples: [\"^vendor/\", \"^test/mocks/\", \"\\.spec\\.ts$\", \"package-lock\\.json\"]",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id",
+      "from",
+      "to"
+    ]
+  }
+}

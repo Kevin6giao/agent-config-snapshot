@@ -1,0 +1,67 @@
+# agent-config-snapshot
+
+DSH（DeepSeek Harness）桌面端 + trae-cn + 全局 `~/.agents` 的配置快照，用于换机还原。
+
+快照 ID `20261208-162857`。**2801 个文件 / 5.95 MB**（不含 DSH 插件本体）。
+
+## 目录
+
+```
+sources\
+├─ dsh-home\               DSH 根配置：prompt-inject.md、desktop-*.json、unlag-switches.json、opencode-go-normalizer.mjs
+├─ dsh-storages\           workspace.json（工作区列表）、message_feedback.json
+├─ dsh-profile-desktop\    cordis.patch.yml（MCP / 插件 / 模型全在这）、package.json、pnpm-lock.yaml、.dsh-market\state.json
+├─ dsh-profile-headless\   同结构 cordis 配置
+├─ dsh-profile-web\        同结构 cordis 配置
+├─ dsh-agent-presets\      redteam preset：agent.cordis.yml、anchor-gate.mjs、preset.yml
+├─ dsh-redteam\            skills\ 23 个 skill + config.json + preset-declare.json + setup.sh
+├─ dsh-payload-variants\   pl-*.md 六个提示词变体 + variants.json + snapshots\
+├─ agents-home\            AGENTS.md、memory\（BRIEF / INDEX / MEMORY / entries / export）、skills\ 19 个、styles\concise.md
+├─ trae-cn\                installed-plugins.json、plugin-config.json、skill-config.json、memory-config.json、argv.json、hooks.json
+├─ trae-skills\            13 个用户 skill
+├─ trae-mcps\              11 个 MCP server 的登记目录（s_*）
+├─ trae-memory\            projects\ 42 + user_profile.md
+├─ trae-user-rules\        rule-*.md
+├─ trae-commands\          自定义命令
+└─ trae-permission\        global.json + work\
+RESTORE.md                 还原步骤（按源逐条列出映射）
+```
+
+`sources\<源名>\` 覆盖回同名目标路径即可（映射见 `RESTORE.md` 的「方式 B」）。
+
+## 本仓库做过脱敏
+
+| 处理 | 对象 |
+|---|---|
+| 删除 | `dsh-home\.credentials.yaml`、`trae-cn\trae-jwt-token`（明文凭据） |
+| 替换 `<GITLAB_TOKEN>` | `dsh-profile-desktop\cordis.patch.yml` 里 mcp-gitlab 的 `--token=glpat-…` |
+| 替换 `<GITHUB_TOKEN>` | 同上文件 `GITHUB_PERSONAL_ACCESS_TOKEN: gho_…` |
+| 替换 `<INTERNAL_HOST>` | 同上文件 `--api-url=http://192.168.0.163:16381/api/v4` 的内网地址 |
+| 替换 `%USERPROFILE%` | 所有文本文件里的 `C:\Users\<用户名>` 绝对路径 |
+| 替换 `%COMPUTERNAME%` | 主机名 |
+| 替换 `you@example.com` | git 提交邮箱 |
+| 未发布 | `MANIFEST.md` / `MANIFEST.json` / `FILES.tsv` / `RESTORE-MAP.json`（含脱敏前的 SHA256、主机名与逐文件路径，脱敏后已失真） |
+
+共改写 60 个文件；另有 1 个文件（`cordis.patch.yml`）做了 token / 内网地址替换。所有凭据、令牌、数据库口令都不在本仓库内；还原后需要自己填回。
+
+## 不含的内容
+
+- **DSH 插件本体**（`~/.dsh/profiles/desktop/node_modules`，23 包 / 8558 文件 / 68.6 MB）：用 `package.json` + `pnpm-lock.yaml` 跑 `pnpm install` 重装
+- trae 的 `builtin\`、`builtin_skills\`、`extensions\`、`plugins\`、`tools\`：随安装包，或按 `installed-plugins.json` 重装
+- 会话、缓存、日志、快照、ttachments、plugins-data：运行态，不具移植价值
+- ~/.agents/memory/state/ 与 memory/bin/_patch-*.cjs：由上游 sources/agents-home/.gitignore 主动排除（machine-local runtime state）
+
+本仓库 2783 个文件，磁盘上另有 20 个被 .gitignore 挡掉（上述 9 个 + __pycache__ / .pyc 等）。
+
+## 还原
+
+1. 装 DSH 桌面版与 trae-cn（版本尽量对齐）
+2. 把 `sources\<源名>\` 逐源覆盖回对应目录（`RESTORE.md` 有完整映射表）
+3. `cd $env:USERPROFILE\.dsh\profiles\desktop && pnpm install`
+4. 自行补回凭据：`.dsh\.credentials.yaml`、`.trae-cn\trae-jwt-token`
+5. 完全退出并重启 DSH
+
+## 渲染方式
+
+`sources\dsh-home\prompt-inject.md` 是系统提示词注入文件；`dsh-payload-variants\pl-*.md` 是它的变体。
+`sources\agents-home\AGENTS.md` + `memory\` 是全局 agent 规则与跨项目记忆库，用 `am` CLI 维护。

@@ -1,0 +1,16 @@
+{
+  "name": "smartsheet_list_tables",
+  "description": "列出文档下的工作表，返回工作表的基本信息列表",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id"
+    ]
+  }
+}

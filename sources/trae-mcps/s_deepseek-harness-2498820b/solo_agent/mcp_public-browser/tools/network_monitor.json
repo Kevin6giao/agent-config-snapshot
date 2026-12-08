@@ -1,0 +1,32 @@
+{
+  "name": "network_monitor",
+  "description": "Capture network requests via CDP, including those the page issues itself. Workflow: start → trigger the action → get(pattern: 'api').",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "action": {
+        "type": "string",
+        "enum": [
+          "start",
+          "get",
+          "stop"
+        ],
+        "description": "start recording | get results | stop: return and clear"
+      },
+      "filter": {
+        "type": "string",
+        "enum": [
+          "failed"
+        ],
+        "description": "'failed': only HTTP >= 400 or network errors"
+      },
+      "pattern": {
+        "type": "string",
+        "description": "Regex for request URLs"
+      }
+    },
+    "required": [
+      "action"
+    ]
+  }
+}

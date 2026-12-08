@@ -1,0 +1,42 @@
+{
+  "name": "slide_set_slide_size",
+  "description": "设置演示文稿页面尺寸，仅支持 16:9 和 4:3 两种比例（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "aspect_ratio": {
+        "description": "页面宽高比：1=4:3, 2=16:9",
+        "title": "宽高比",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "scale_master_layout": {
+        "description": "是否同步缩放 master / layout 页（默认 false）",
+        "title": "是否同步缩放 master / layout 页（默认 false）",
+        "type": "boolean"
+      },
+      "scale_mode": {
+        "description": "缩放模式：default（等比缩放）/ no_scale（不缩放，居中）/ enlarge（向放大方向缩放）；未传或空串时 handler 自动填 default",
+        "enum": [
+          "default",
+          "no_scale",
+          "enlarge"
+        ],
+        "title": "缩放模式",
+        "type": "string"
+      }
+    },
+    "required": [
+      "aspect_ratio"
+    ]
+  }
+}

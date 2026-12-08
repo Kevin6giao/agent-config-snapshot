@@ -1,0 +1,31 @@
+{
+  "name": "doc_get_comments",
+  "description": "获取 Word 文档中所有批注（DOC）。返回按 range_begin 升序排列的批注数组，每条包含：id（批注 id，与 insert_comment 写入时一致）、range_begin / range_end（批注锚定范围的字符 idx，与 get_last_operable_pos.position 同坐标系；begin == end 表示零长度的「点锚」批注，对应字段 is_point_anchor=true）、text（批注正文文本，已过滤复杂内容）、ref_id（回复链父批注 id，仅回复批注才有；为空时不返回）、author / date（作者展示名与 ISO 时间字符串，未设置时不返回）。主要用于对 insert_comment 的结果做验证、以及在执行批注相关编辑前枚举现有批注",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}

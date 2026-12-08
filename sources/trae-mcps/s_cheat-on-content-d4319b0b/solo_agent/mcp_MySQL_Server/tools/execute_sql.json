@@ -1,0 +1,16 @@
+{
+  "name": "execute_sql",
+  "description": "Execute a SQL statement against the MySQL server. Use for SELECT, DML (INSERT/UPDATE/DELETE), SHOW, DESCRIBE, and ad-hoc queries. Supports cross-database queries using database.table notation. Single statements only — use fully qualified names instead of USE statements.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "query": {
+        "type": "string",
+        "description": "The SQL statement to execute. Single statements only."
+      }
+    },
+    "required": [
+      "query"
+    ]
+  }
+}

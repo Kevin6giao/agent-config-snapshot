@@ -1,0 +1,16 @@
+{
+  "name": "manage_query_file_info",
+  "description": "查询在线腾讯文档基础信息，支持查询文档状态、文档创建人、创建时间、最后修改人、最后修改时间、文档owner、是否为文件夹、是否为空间相关文件等信息",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id"
+    ]
+  }
+}

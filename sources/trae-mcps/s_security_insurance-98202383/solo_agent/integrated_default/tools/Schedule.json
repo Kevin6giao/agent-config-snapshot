@@ -1,0 +1,46 @@
+{
+  "name": "Schedule",
+  "description": "Manage cron-based periodic scheduled tasks (create/update/pause/resume/delete/list/get/trigger).\n\nIMPORTANT CONSTRAINTS:\n- This tool ONLY supports cron-based periodic tasks. One-time execution at a specific time or relative delay (e.g. \"1 hour later\") is NOT supported. If a user requests such behavior, explicitly inform them it is not supported.\n- The cron_expression field follows standard 5-field Unix Cron format (minute hour day month weekday). Second-level granularity is NOT supported. Schedules that cannot be expressed in standard 5-field cron (e.g., \"every two weeks\", \"biweekly\", \"the third Friday of each month\", \"every other Wednesday\") are NOT supported — inform the user instead of generating an incorrect expression.\n- The scheduled_task_id and timezone fields are internal technical parameters. NEVER expose or mention them to the user. When referring to time, you may omit timezone information.\n\nWHEN CREATING A TASK:\n1. Required fields: message (task content) and cron_expression (trigger schedule) are mandatory.\n2. The message field must be clear, specific, and actionable. If any part is ambiguous — such as unclear input sources, unspecified output file formats (e.g. md vs doc), or vague instructions — you MUST ask the user to clarify before creating the task.\n3. If the user's task references a specific skill or MCP tool, you MUST verify that the dependency is available and functional before creating the task.\n4. The user's local timezone is Asia/Shanghai.\n\nWHEN QUERYING TASKS:\n- If the scheduled_task_id is NOT available in the context, first call 'list' action to locate the target task, then call 'get' action with the scheduled_task_id to retrieve detailed execution history if needed.\n",
+  "arguments": {
+    "properties": {
+      "action": {
+        "description": "operation, one of 'create'(default), 'update', 'pause', 'resume', 'delete', 'list', 'get', 'trigger'",
+        "enum": [
+          "create",
+          "update",
+          "pause",
+          "resume",
+          "delete",
+          "list",
+          "get",
+          "trigger"
+        ],
+        "type": "string"
+      },
+      "cron_expression": {
+        "description": "cron expression, e.g. '0 0 * * *' for daily at midnight. Must respect the frequency limit defined above.",
+        "type": "string"
+      },
+      "message": {
+        "description": "the task content that will be executed upon scheduled time. Write this from the user's perspective — describe clearly and specifically what the user wants to accomplish, as if the user is giving instructions directly. Include all necessary context, targets, and expected outcomes.",
+        "type": "string"
+      },
+      "name": {
+        "description": "name of the scheduled task",
+        "type": "string"
+      },
+      "scheduled_task_id": {
+        "description": "id of the scheduled task (required for update/pause/resume/delete/get/trigger)",
+        "type": "string"
+      },
+      "timezone": {
+        "description": "timezone for the schedule, e.g. 'Asia/Shanghai'. Defaults to empty.",
+        "type": "string"
+      }
+    },
+    "required": [
+      "action"
+    ],
+    "type": "object"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "get_charts",
+  "description": "获取在线表格指定子表下的所有图表信息，包括图表ID、类型、标题、位置和锚点类型；two-cell anchor 会额外返回终点锚点（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      }
+    }
+  }
+}

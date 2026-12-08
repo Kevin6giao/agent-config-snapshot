@@ -1,0 +1,10 @@
+[
+  {
+    "id": "agents-anywhere-bridge-next",
+    "config": {
+      "dshHome": "%USERPROFILE%\\.dsh",
+      "connectorSourceDir": "D:\\hermes\\DSH\\DSH NEXT\\resources\\app.asar.unpacked\\node_modules\\@agents-anywhere\\dsh-bridge-next\\lib\\bundled-connector",
+      "uvPath": "D:\\hermes\\DSH\\DSH NEXT\\resources\\app.asar.unpacked\\node_modules\\@dataiku\\uv-win32-x64\\bin\\uv.exe"
+    }
+  }
+]

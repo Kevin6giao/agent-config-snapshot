@@ -1,0 +1,26 @@
+{
+  "name": "delete_issue_emoji_reaction",
+  "description": "Remove an emoji reaction from an issue",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "issue_iid": {
+        "type": "string",
+        "description": "The IID of an issue"
+      },
+      "award_id": {
+        "type": "string",
+        "description": "The ID of the emoji reaction to delete"
+      }
+    },
+    "required": [
+      "project_id",
+      "issue_iid",
+      "award_id"
+    ]
+  }
+}

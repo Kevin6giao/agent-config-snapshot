@@ -1,0 +1,42 @@
+{
+  "name": "set_highlight_block",
+  "description": "把已有段落设置为高亮块（DOC）。高亮块是带背景色和边框的段落容器，适用于把提示、注意事项、重点结论等段落做成强调块。\n【定位方式】只支持 paragraph_ids（不怕坐标漂移，agent 无需感知 GCP 坐标）。\n【配色】bg_color 背景色、border_color 边框色均为 6 位十六进制、不带 #。留空时用默认值（背景 FEF8E4 浅黄 / 边框 FBEBAE 深黄）。\n【与 insert_code_block 的区别】本工具只改已有段落的呈现，不插入任何新内容；insert_code_block 是插入一个新的代码块。\n【示例】{\"paragraph_ids\":[\"0F7A3331\"],\"bg_color\":\"FEF8E4\",\"border_color\":\"FBEBAE\"}",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "bg_color": {
+        "description": "背景色（6 位十六进制，不带 #），如 \"FEF8E4\"；空串或不传=默认 FEF8E4",
+        "title": "背景色",
+        "type": "string"
+      },
+      "border_color": {
+        "description": "边框色（6 位十六进制，不带 #），如 \"FBEBAE\"；空串或不传=默认 FBEBAE",
+        "title": "边框色",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "paragraph_ids": {
+        "description": "必填。目标段落 ID 列表（至少 1 个）。推荐直接使用 insert_paragraph_with_text 回包中的 paragraph_id（插入即返回）；定位历史段落时用 resolve_document_structure 的 paragraph_id 字段。每个 ID 独立处理；找不到或 ID 重复时整次操作报错。⚠️ paragraph_id 的生命周期限制：不跨 editor 实例，请在同一轮会话内获取后立即使用",
+        "title": "段落ID列表",
+        "type": "array"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "paragraph_ids"
+    ]
+  }
+}

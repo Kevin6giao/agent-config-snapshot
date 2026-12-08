@@ -1,0 +1,40 @@
+{
+  "name": "update_label",
+  "description": "Update an existing label in a project",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or URL-encoded path"
+      },
+      "label_id": {
+        "type": "string",
+        "description": "The ID or title of a project's label"
+      },
+      "new_name": {
+        "type": "string",
+        "description": "The new name of the label"
+      },
+      "color": {
+        "type": "string",
+        "description": "The color of the label given in 6-digit hex notation with leading '#' sign"
+      },
+      "description": {
+        "type": "string",
+        "description": "The new description of the label"
+      },
+      "priority": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The new priority of the label"
+      }
+    },
+    "required": [
+      "project_id",
+      "label_id"
+    ]
+  }
+}

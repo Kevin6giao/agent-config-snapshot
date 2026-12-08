@@ -1,0 +1,21 @@
+{
+  "name": "smartsheet_delete_automation",
+  "description": "删除智能表格文档中指定 workflow_id 的一条自动化流程；删除前先调用 list_automations 确认目标 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      },
+      "workflow_id": {
+        "description": "要删除的自动化流程 ID；先调用 list_automations 按名称确认",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "workflow_id"
+    ]
+  }
+}

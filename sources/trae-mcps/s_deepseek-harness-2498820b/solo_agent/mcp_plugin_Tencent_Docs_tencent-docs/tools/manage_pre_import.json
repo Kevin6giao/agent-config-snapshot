@@ -1,0 +1,26 @@
+{
+  "name": "manage_pre_import",
+  "description": "预导入文档，传入文件名称、文件大小和MD5值，返回COS上传链接和file_key以及task_id。使用流程：1.调用manage.pre_import获取upload_url和file_key以及task_id 2.使用curl将文件PUT上传到upload_url 3.调用manage.async_import传入file_size、task_id、file_key、file_name、file_md5触发导入 4.配合manage.import_progress轮询导入进度。 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_md5": {
+        "description": "文件的MD5哈希值，hex编码的32位小写字符串，如'd41d8cd98f00b204e9800998ecf8427e'",
+        "type": "string"
+      },
+      "file_name": {
+        "description": "文件名称（含后缀），不能为空且必须包含文件扩展名",
+        "type": "string"
+      },
+      "file_size": {
+        "description": "文件大小，单位为字节（bytes），必须大于 0，例如 36752",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "file_name",
+      "file_size",
+      "file_md5"
+    ]
+  }
+}

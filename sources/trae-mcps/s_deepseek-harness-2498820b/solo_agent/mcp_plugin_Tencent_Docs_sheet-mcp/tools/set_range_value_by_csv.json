@@ -1,0 +1,42 @@
+{
+  "name": "set_range_value_by_csv",
+  "description": "以CSV格式批量插入数据到在线表格，指定左上角起始行列和CSV内容，自动解析并写入。建议单次写入请求体内容不超过1MB，超大批量请拆分为多次写入（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "csv_data": {
+        "description": "CSV格式的数据内容，每行以换行符分隔，每列以逗号分隔",
+        "title": "CSV数据",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "左上角起始列索引（0-based）",
+        "title": "起始列索引",
+        "type": "integer"
+      },
+      "start_row": {
+        "description": "左上角起始行索引（0-based）",
+        "title": "起始行索引",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "csv_data"
+    ]
+  }
+}

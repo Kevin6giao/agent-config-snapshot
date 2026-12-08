@@ -1,0 +1,24 @@
+{
+  "name": "aicanvas_read_page_source",
+  "description": "按行范围读取已有 Page 的入口 HTML 源码内容，用法类似读取本地文件。适用于用户上传 HTML 文件自动导入成的 Page：拿到在线链接对应的 file_id 后调用，即可取回当前 HTML 源码用于分析或改造。入口 HTML 总大小超过 20MiB 时请求会失败。默认返回第 1~500 行；通过 start_line（起始行，从 1 开始）/end_line（结束行，含）指定读取范围。返回 html（本次行范围的源码片段）、entry（入口文件相对路径）、version（版本号）、start_line/end_line（本次实际返回的行区间）、total_lines（入口 HTML 总行数）、has_more（是否还有后续内容）。如需继续读，下次将 start_line 设为上次返回的 end_line+1；若要一次读取完整源码做整份二次改造，可将 end_line 设为 -1。要求当前用户对该 Page 有查看权限。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "end_line": {
+        "description": "读取的结束行号（含），默认start_line+499（即一次最多500行）；传-1表示读到文件末尾（完整源码）；超过总行数按总行数处理",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "已有Page的file_id（从Page在线链接解析，或首次生成时manage.import_progress返回的file_id）",
+        "type": "string"
+      },
+      "start_line": {
+        "description": "读取的起始行号，从1开始，默认1；小于1按1处理",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "file_id"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "slide_list_recent_ai_edits",
+  "description": "列出文档最近通过 MCP 写工具产生的 AI 编辑记录（SLIDE）。\n返回每条记录的 version + tool_name + time + tool_args（按时间倒序）。\n撤销某次 AI 操作前，必须先调本工具：在返回列表中按 tool_name / tool_args 与用户描述匹配，\n确认具体操作及其 version，再调 slide_undo_ai_edit(target_version=该 version)。\n禁止跳过本工具直接撤销；禁止凭记忆填写 target_version。\n【典型用法】\n当用户要求「撤销刚才的 X 操作」时：\n1. 调本工具（limit 默认 10），拿到最近若干次 AI 编辑（可用 tool_name 进行过滤）；\n2. 在列表中按 tool_name / tool_args 匹配用户描述，定位 target_version；\n3. 调 slide_undo_ai_edit(file_id, target_version=匹配到的 version) 完成撤销。\n【限制】\n(1) 仅记录通过 MCP 写工具产生的编辑，前端手动编辑 / 程序化 CommitRevision 等其他写不在内；\n(2) Redis 存储，7 天 TTL；每个文档最多保留最近 200 条，只能撤销这 200 条内的 edit；\n(3) 部分工具的 tool_args 会截断，不会完整记录；\n(4) limit 缺省 10，上限 50；tool_name 为可选精确过滤（例如 \"slide_add_image\"）。 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档唯一标识符，与 file_url 二选一",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "腾讯文档的文档链接，与 file_id 二选一",
+        "type": "string"
+      },
+      "limit": {
+        "description": "返回条数；缺省 10，最大 50",
+        "title": "返回条数；缺省 10，最大 50",
+        "type": "integer"
+      },
+      "tool_name": {
+        "description": "可选：按工具名过滤（精确匹配，如 \"slide_add_image\"）",
+        "title": "可选：按工具名过滤（精确匹配，如 \"slide_add_image\"）",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本入参（用于权限校验；不影响实际查询数据）",
+        "properties": {
+          "base_version": {
+            "description": "base version for edit/query, 0 means not specified",
+            "title": "base version for edit/query, 0 means not specified",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "whether to operate on the latest version",
+            "title": "whether to operate on the latest version",
+            "type": "boolean"
+          }
+        },
+        "title": "版本入参（用于权限校验；不影响实际查询数据）",
+        "type": "object"
+      }
+    }
+  }
+}

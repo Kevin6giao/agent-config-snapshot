@@ -1,0 +1,18 @@
+{
+  "disabledSkills": [
+    "image-to-text",
+    "web-design-guidelines"
+  ],
+  "builtinSkillStatus": {
+    "TRAE-dynamic-ui": false
+  },
+  "managedSkills": {
+    "cod": "user_upload"
+  },
+  "deletedSkills": [],
+  "remoteSkillInstallHistoryByContext": {
+    "2126922583382064": {
+      "YX3WAHOCKVPH.D": "cod"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "delete_chart",
+  "description": "删除在线表格中指定的图表（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "drawing_id": {
+        "description": "要删除的图表标识ID（必填）",
+        "title": "图表标识ID",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      }
+    }
+  }
+}

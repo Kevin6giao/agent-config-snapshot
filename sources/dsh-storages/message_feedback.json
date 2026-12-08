@@ -1,0 +1,18 @@
+{
+  "unit": {
+    "name": "message_feedback",
+    "version": 0
+  },
+  "global": null,
+  "tables": {
+    "sessions": {
+      "session-db06b3cb-3e9c-4962-98e4-b3e8ac1c87ec": {
+        "session": {
+          "createdAt": 1788227885958,
+          "cwd": "D:\\hermes\\deepseek-harness"
+        },
+        "items": []
+      }
+    }
+  }
+}

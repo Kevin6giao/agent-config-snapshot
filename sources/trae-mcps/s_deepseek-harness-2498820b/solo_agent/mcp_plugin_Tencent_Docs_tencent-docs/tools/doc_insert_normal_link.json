@@ -1,0 +1,59 @@
+{
+  "name": "doc_insert_normal_link",
+  "description": "在 Word 文档指定位置插入普通超链接，可指定链接 URL 和显示文本。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的插入位置索引（DOC） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_name": {
+        "description": "文件名",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "idx": {
+        "description": "插入位置索引",
+        "type": "integer"
+      },
+      "independent_render": {
+        "description": "是否独立渲染",
+        "type": "boolean"
+      },
+      "layout_type": {
+        "description": "布局类型",
+        "type": "string"
+      },
+      "link": {
+        "description": "链接地址",
+        "type": "string"
+      },
+      "text": {
+        "description": "显示文本",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx",
+      "link"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "type",
+  "description": "Type text into an input field identified by ref or CSS selector. For multiple fields in the same form, prefer fill_form — it handles text inputs, <select>, checkbox, and radio in one round-trip and is more reliable than N separate type calls. For special keys (Enter, Escape, Tab, arrows) or shortcuts (Ctrl+K), use press_key instead. On stale-ref errors, call view_page for fresh refs and retry. Avoid evaluate(element.value = ...) as default data-entry recovery — it bypasses framework listeners (React, Vue) and masks real failures. (Legitimate exception: tests explicitly targeting synthetic event plumbing.)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "ref": {
+        "type": "string",
+        "description": "Element reference from view_page (e.g. 'e12') — preferred over selector"
+      },
+      "selector": {
+        "type": "string",
+        "description": "CSS selector as fallback (e.g. 'input[name=email]')"
+      },
+      "text": {
+        "type": "string",
+        "description": "Text to type into the element"
+      },
+      "clear": {
+        "type": "boolean",
+        "default": false,
+        "description": "Clear existing field content before typing (default: false)"
+      }
+    },
+    "required": [
+      "text"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

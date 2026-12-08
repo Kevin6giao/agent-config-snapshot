@@ -1,0 +1,33 @@
+{
+  "name": "slide_get_table_info",
+  "description": "查询指定幻灯片中指定表格（shape_type=table）的详细信息：表格行数 row_count / 列数 col_count；每行高度 row_heights[] 与每列宽度 col_widths[]（单位 pt）；以及按行优先全展开的 cells[]（长度 = row_count * col_count）。每个 cell 包含：row / col / anchor_row / anchor_col（非合并格等于自身坐标，延续格指向左上角锚点） / row_span / col_span / is_merge_continue（合并被吞并格=true，调用方应跳过） / text 纯文本 / 整体字体属性（font_name / font_size / font_color / bold / italic，取 first run） / 单元格属性（fill_color / vertical_align / margin_left/right/top/bottom） / 4 向边框（border_left/right/top/bottom 各 color + width，单位 pt）（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始",
+        "title": "页索引",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "目标表格的 shape_id（shape_type 必须为 table）",
+        "title": "表格ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "page_index",
+      "shape_id"
+    ]
+  }
+}

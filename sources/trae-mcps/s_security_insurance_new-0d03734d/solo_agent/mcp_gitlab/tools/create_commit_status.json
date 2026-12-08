@@ -1,0 +1,67 @@
+{
+  "name": "create_commit_status",
+  "description": "Create or update the status of a commit",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "sha": {
+        "type": "string",
+        "description": "The commit hash to set the status on"
+      },
+      "state": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "running",
+          "success",
+          "failed",
+          "canceled",
+          "skipped"
+        ],
+        "description": "Commit status state"
+      },
+      "ref": {
+        "type": "string",
+        "maxLength": 255,
+        "description": "The branch or tag ref"
+      },
+      "name": {
+        "type": "string",
+        "maxLength": 255,
+        "description": "Status name. GitLab defaults to 'default' when omitted."
+      },
+      "context": {
+        "type": "string",
+        "maxLength": 255,
+        "description": "Alias for name. Provide either name or context, not both."
+      },
+      "target_url": {
+        "type": "string",
+        "maxLength": 255,
+        "description": "Target URL associated with this status"
+      },
+      "description": {
+        "type": "string",
+        "maxLength": 255,
+        "description": "Short status description"
+      },
+      "coverage": {
+        "type": "number",
+        "description": "Total code coverage for this status"
+      },
+      "pipeline_id": {
+        "type": "number",
+        "description": "Pipeline ID to attach the status to"
+      }
+    },
+    "required": [
+      "sha",
+      "state",
+      "project_id"
+    ]
+  }
+}

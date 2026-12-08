@@ -1,0 +1,43 @@
+{
+  "name": "doc_compare_documents",
+  "description": "对比两个 DOC 文档的内容和格式差异。返回段落级别的差异列表，包括新增/删除/内容修改/格式修改。当前文档作为基准（source），通过 other_file_id 或 other_file_url 指定对比目标（target）。差异类型：added（目标新增）、deleted（源文档删除）、modified_content（内容变化）、modified_format（格式变化，如对齐方式、标题级别、段落样式等）。还支持对比页眉页脚、文本框（textbox/代码块/高亮块）、表格、批注和页面设置的差异。表格以原子单元对比：返回 table_diffs 字段，diff_type 包括 added/deleted/modified（维度不同）/modified_content（维度相同但单元格内容不同，此时 cell_diffs 列出具体差异的单元格坐标（1-based）和文本）。用户可进一步使用返回的 idx/range 调用 resolve_document_structure 获取表格内部详细结构。当一篇文档明显更长时，长文档尾部段落不逐段对比，而是通过 tail_summary 字段汇总。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "compare_mode": {
+        "description": "对比模式：content/format/all",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "other_file_id": {
+        "description": "对比文档ID",
+        "type": "string"
+      },
+      "other_file_url": {
+        "description": "对比文档URL",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}

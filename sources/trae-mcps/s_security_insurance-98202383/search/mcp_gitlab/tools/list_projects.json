@@ -1,0 +1,94 @@
+{
+  "name": "list_projects",
+  "description": "List projects accessible by the current user. For one known resource, use the matching get tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "search": {
+        "description": "Search term",
+        "type": "string"
+      },
+      "search_namespaces": {
+        "description": "Set true when search is a full path",
+        "type": "boolean"
+      },
+      "owned": {
+        "description": "Owned by current user",
+        "type": "boolean"
+      },
+      "membership": {
+        "description": "Current user is a member",
+        "type": "boolean"
+      },
+      "simple": {
+        "description": "Limited fields only",
+        "type": "boolean"
+      },
+      "archived": {
+        "description": "Archived projects",
+        "type": "boolean"
+      },
+      "visibility": {
+        "description": "public, internal, or private",
+        "type": "string",
+        "enum": [
+          "public",
+          "internal",
+          "private"
+        ]
+      },
+      "order_by": {
+        "description": "Sort field",
+        "type": "string",
+        "enum": [
+          "id",
+          "name",
+          "path",
+          "created_at",
+          "updated_at",
+          "last_activity_at"
+        ]
+      },
+      "sort": {
+        "description": "asc or desc",
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      },
+      "with_issues_enabled": {
+        "description": "Issues enabled",
+        "type": "boolean"
+      },
+      "with_merge_requests_enabled": {
+        "description": "Merge requests enabled",
+        "type": "boolean"
+      },
+      "min_access_level": {
+        "description": "Minimum access level",
+        "type": "number"
+      },
+      "topic": {
+        "description": "Topic tag",
+        "type": "string"
+      },
+      "page": {
+        "description": "Page number (default 1)",
+        "type": "number"
+      },
+      "per_page": {
+        "description": "Items per page (max 100, default 20)",
+        "type": "number"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      },
+      "summary": {
+        "type": "boolean",
+        "description": "If true, return only high-signal fields (id, iid, title, state, web_url, …). Default false keeps the full GitLab JSON."
+      }
+    }
+  }
+}

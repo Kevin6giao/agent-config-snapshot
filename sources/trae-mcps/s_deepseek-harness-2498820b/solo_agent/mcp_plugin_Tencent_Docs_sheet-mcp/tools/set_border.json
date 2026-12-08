@@ -1,0 +1,59 @@
+{
+  "name": "set_border",
+  "description": "设置在线表格指定区域单元格的边框样式，支持设置上下左右及内部横竖边框，可指定边框颜色和线型（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "border_color": {
+        "description": "边框颜色，RGB hex 格式，如 \"FF0000\"（不含#），不传则使用默认黑色",
+        "title": "边框颜色",
+        "type": "string"
+      },
+      "border_positions": {
+        "description": "要设置的边框位置列表（必填，至少一个），可选值：\"BORDER_POS_TOP\"（上）、\"BORDER_POS_BOTTOM\"（下）、\"BORDER_POS_LEFT\"（左）、\"BORDER_POS_RIGHT\"（右）、\"BORDER_POS_INNER_VERTICAL\"（内部竖线）、\"BORDER_POS_INNER_HORIZONTAL\"（内部横线）",
+        "title": "边框位置列表",
+        "type": "array"
+      },
+      "border_style": {
+        "description": "边框线型，可选值：\"BORDER_STYLE_NONE\"（无）、\"BORDER_STYLE_THIN\"（细线，默认）、\"BORDER_STYLE_MEDIUM\"（中等）、\"BORDER_STYLE_DASHED\"（虚线）、\"BORDER_STYLE_DOTTED\"（点线）、\"BORDER_STYLE_THICK\"（粗线）、\"BORDER_STYLE_DOUBLE\"（双线）、\"BORDER_STYLE_HAIR\"（极细线）",
+        "title": "边框线型",
+        "type": "string"
+      },
+      "end_col": {
+        "description": "区域结束列索引",
+        "title": "结束列索引",
+        "type": "integer"
+      },
+      "end_row": {
+        "description": "区域结束行索引",
+        "title": "结束行索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "区域起始列索引（0-based）",
+        "title": "起始列索引",
+        "type": "integer"
+      },
+      "start_row": {
+        "description": "区域起始行索引（0-based）",
+        "title": "起始行索引",
+        "type": "integer"
+      }
+    }
+  }
+}

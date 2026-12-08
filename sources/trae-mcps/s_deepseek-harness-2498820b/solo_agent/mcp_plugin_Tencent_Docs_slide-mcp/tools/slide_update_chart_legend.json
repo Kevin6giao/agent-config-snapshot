@@ -1,0 +1,44 @@
+{
+  "name": "slide_update_chart_legend",
+  "description": "更新图表图例位置/字体（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "overlay": {
+        "description": "图例是否覆盖 plotArea",
+        "title": "图例是否覆盖 plotArea",
+        "type": "boolean"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "number"
+      },
+      "position": {
+        "description": "图例位置：bottom/top/left/right/tr/none（none=隐藏）",
+        "title": "图例位置：bottom/top/left/right/tr/none（none=隐藏）",
+        "type": "string"
+      },
+      "shape_id": {
+        "description": "图表 shape ID",
+        "title": "图表 shape ID",
+        "type": "string"
+      },
+      "text_style": {
+        "description": "图例字体样式（name/size_pt/bold/italic/color）",
+        "title": "图例字体样式（name/size_pt/bold/italic/color）",
+        "type": "object"
+      }
+    }
+  }
+}

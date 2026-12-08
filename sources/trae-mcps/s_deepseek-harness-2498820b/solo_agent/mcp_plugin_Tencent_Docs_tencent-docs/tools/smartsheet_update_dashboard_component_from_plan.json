@@ -1,0 +1,31 @@
+{
+  "name": "smartsheet_update_dashboard_component_from_plan",
+  "description": "根据完整组件规划更新智能表仪表盘中指定组件，组件位置保持不变 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "component_id": {
+        "description": "要更新的仪表盘组件ID",
+        "type": "string"
+      },
+      "component_plan": {
+        "description": "完整组件规划，例如：任务总数 | T3\\n- 数据源：tableId\\n- 数值轴：COUNT。组件位置保持不变",
+        "type": "string"
+      },
+      "dashboard_id": {
+        "description": "仪表盘子表ID",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "dashboard_id",
+      "component_id",
+      "component_plan"
+    ]
+  }
+}

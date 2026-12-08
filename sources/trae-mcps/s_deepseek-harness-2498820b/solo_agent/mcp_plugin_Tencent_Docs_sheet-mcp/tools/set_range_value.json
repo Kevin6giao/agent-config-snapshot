@@ -1,0 +1,29 @@
+{
+  "name": "set_range_value",
+  "description": "批量设置在线表格多个单元格的值。STRING/FORMULA 默认分别通过 string_value/formula 传入原文；若请求遇到 HTTP 501 或 501page/WAF 拦截，请改为仅传 value_base64（原始 UTF-8 内容的标准 Base64）重试。value_base64 与对应原文字段不可同时传。建议单次写入请求体内容不超过1MB（大约几千个单元格，视内容长度而定），超大批量请拆分为多次写入（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "values": {
+        "description": "单元格值列表，每个元素包含 row(int), col(int), value_type(string), number_value(number), string_value(string), bool_value(bool), formula(string), value_base64(string)。value_base64 是 STRING 或 FORMULA 原始 UTF-8 内容的标准 Base64（不带 data URI），具体语义由 value_type 决定，与 string_value/formula 中对应字段二选一。默认使用对应原文字段；仅在原文请求遇到 HTTP 501 或 501page/WAF 拦截时，改为仅用本字段重试",
+        "title": "单元格值列表",
+        "type": "array"
+      }
+    }
+  }
+}

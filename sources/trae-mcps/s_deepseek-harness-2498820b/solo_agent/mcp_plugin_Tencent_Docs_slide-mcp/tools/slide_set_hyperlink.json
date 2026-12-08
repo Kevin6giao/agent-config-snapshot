@@ -1,0 +1,59 @@
+{
+  "name": "slide_set_hyperlink",
+  "description": "在指定页新建一个带超链接的文本框（SLIDE）。x/y/width/height 单位为磅（pt）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "height": {
+        "description": "高度（磅）",
+        "title": "高度（磅）",
+        "type": "number"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "number"
+      },
+      "text": {
+        "description": "文本框显示的文字",
+        "title": "文本框显示的文字",
+        "type": "string"
+      },
+      "tooltip": {
+        "description": "超链接悬停提示（可选）",
+        "title": "超链接悬停提示（可选）",
+        "type": "string"
+      },
+      "url": {
+        "description": "超链接地址",
+        "title": "超链接地址",
+        "type": "string"
+      },
+      "width": {
+        "description": "宽度（磅）",
+        "title": "宽度（磅）",
+        "type": "number"
+      },
+      "x": {
+        "description": "左上角 x 坐标（磅）",
+        "title": "左上角 x 坐标（磅）",
+        "type": "number"
+      },
+      "y": {
+        "description": "左上角 y 坐标（磅）",
+        "title": "左上角 y 坐标（磅）",
+        "type": "number"
+      }
+    }
+  }
+}

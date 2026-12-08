@@ -1,0 +1,49 @@
+{
+  "name": "sheet_set_cell_value",
+  "description": "设置在线表格指定单元格的值，支持文本、数字、布尔等类型（SHEET） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "bool_value": {
+        "description": "布尔值，value_type 为 BOOL 时使用",
+        "type": "boolean"
+      },
+      "col": {
+        "description": "列索引（0-based）",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "在线表格的唯一标识符",
+        "type": "string"
+      },
+      "formula": {
+        "description": "公式，value_type 为 FORMULA 时使用，例如 \"=SUM(A1:A10)\"",
+        "type": "string"
+      },
+      "number_value": {
+        "description": "数值，value_type 为 NUMBER 时使用",
+        "type": "number"
+      },
+      "row": {
+        "description": "行索引（0-based）",
+        "type": "integer"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "type": "string"
+      },
+      "string_value": {
+        "description": "字符串值，value_type 为 STRING 时使用",
+        "type": "string"
+      },
+      "value_type": {
+        "description": "值类型，合法值: NUMBER, STRING, BOOL, FORMULA（不区分大小写）",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id"
+    ]
+  }
+}

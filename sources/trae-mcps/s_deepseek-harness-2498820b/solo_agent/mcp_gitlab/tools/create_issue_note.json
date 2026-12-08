@@ -1,0 +1,38 @@
+{
+  "name": "create_issue_note",
+  "description": "Add a note to an issue, optionally replying to a discussion thread. Use this to add a note to an existing issue, optionally as a reply to a discussion; use `update_issue` for issue fields and `create_note` only when the generic endpoint is required. The operation creates remote discussion content, requires note permission, and returns the note or a missing-issue/thread/permission error.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "issue_iid": {
+        "type": "string",
+        "description": "The IID of an issue"
+      },
+      "discussion_id": {
+        "description": "The ID of a thread. If provided, replies to that thread; otherwise creates a top-level note",
+        "type": "string"
+      },
+      "body": {
+        "type": "string",
+        "description": "The content of the note or reply"
+      },
+      "created_at": {
+        "description": "Date the note was created at (ISO 8601 format)",
+        "type": "string"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id",
+      "issue_iid",
+      "body"
+    ]
+  }
+}

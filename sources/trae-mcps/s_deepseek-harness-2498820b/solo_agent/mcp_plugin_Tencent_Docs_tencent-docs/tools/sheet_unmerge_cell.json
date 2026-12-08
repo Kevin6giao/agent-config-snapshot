@@ -1,0 +1,37 @@
+{
+  "name": "sheet_unmerge_cell",
+  "description": "取消在线表格指定区域的单元格合并（SHEET） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "end_col": {
+        "description": "结束列索引",
+        "type": "integer"
+      },
+      "end_row": {
+        "description": "结束行索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "在线表格的唯一标识符",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "起始列索引（0-based）",
+        "type": "integer"
+      },
+      "start_row": {
+        "description": "起始行索引（0-based）",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id"
+    ]
+  }
+}

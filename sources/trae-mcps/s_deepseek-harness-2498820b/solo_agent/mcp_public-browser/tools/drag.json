@@ -1,0 +1,47 @@
+{
+  "name": "drag",
+  "description": "Drag via native CDP mouse events. Works for CSS-driven drag: slider thumbs, resize handles, text selection, mouse-based reorder lists (SortableJS in mouse mode). NOT for the HTML5 Drag&Drop API (draggable=true with dragstart/drop listeners, React DnD HTML5Backend, Vuedraggable, ng2-dnd) — that needs Input.dispatchDragEvent. Source: from_ref/from_selector or from_x+from_y; target: to_ref/to_selector or to_x+to_y.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "from_ref": {
+        "type": "string",
+        "description": "Source element ref"
+      },
+      "from_selector": {
+        "type": "string",
+        "description": "Source CSS selector"
+      },
+      "from_x": {
+        "type": "number",
+        "description": "Source viewport X in px (with from_y)"
+      },
+      "from_y": {
+        "type": "number",
+        "description": "Source viewport Y in px"
+      },
+      "to_ref": {
+        "type": "string",
+        "description": "Target element ref"
+      },
+      "to_selector": {
+        "type": "string",
+        "description": "Target CSS selector"
+      },
+      "to_x": {
+        "type": "number",
+        "description": "Target viewport X in px (with to_y)"
+      },
+      "to_y": {
+        "type": "number",
+        "description": "Target viewport Y in px"
+      },
+      "steps": {
+        "type": "integer",
+        "minimum": 5,
+        "default": 10,
+        "description": "Native mouseMoved events between press and release; minimum 5"
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "name": "insert_paragraph_with_text",
+  "description": "一步插入「带文本的段落」（DOC）。相比「先 insert_paragraph 再 update_text_property」，本工具一步完成段落+文本+格式写入，单次修订落地、避免多次 RPC 与中间态。支持纯文本、富文本片段（runs）与段内图片/公式混合排版，可选标题级别与编号（多级编号自动归组）。推荐首选此接口而非「insert_text + insert_paragraph」两步调用。\n返回值：成功响应中包含 next_index（下一段正文起点，已自动跳过本段 ¶ 分隔符），链式追加时直接把它填进下一次调用的 idx 即可，不要再自行 +1 或 -1。响应还包含 paragraph_id（新段落的稳定标识），可直接传给 insert_border / set_highlight_block /set_block_quote / apply_named_style 等按 paragraph_id 定位的工具，无需再二次调 resolve_document_structure。\n连续插入同 type 的编号段落时，引擎自动将它们归入同一个 NumberingList（共享 num_id）。\n自动换段保护：当 idx 前一个字符是普通文本（非段分隔/分页/分节等占位符）时，服务端会自动先插入一个 ¶ 切断前文，避免新段落与前文合并成同一段落。\n默认样式：不传 level 时，新段落一律按正文（Normal）样式插入，不会继承上一段的标题字号字体；text_format / runs 是在该默认 rPr 基础上叠加，只覆盖显式指定的字段，未指定字段保持 Normal 默认值（同一份 text_format 在标题后/正文后渲染结果一致）。\n使用前请先调用 doc_resolve_document_structure 获取文档结构以确定正确的插入位置索引。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "idx": {
+        "description": "GCP 插入位置：新段落的文本从该位置开始写入。【链式追加】用上一次回包的 next_index 作为本次 idx（已跳过 ¶，直接用）。【文档开头】传 -1（等价于 0）。【某段之后】用该段 end_index + 1。text 为空时，idx 语义为「段落分隔符插入位置」（拆分当前段落）。",
+        "title": "插入位置",
+        "type": "integer"
+      },
+      "indent_count": {
+        "description": "编号前缩进空格数；仅在 type=1/2 时生效",
+        "title": "缩进数",
+        "type": "integer"
+      },
+      "level": {
+        "description": "标题级别：0=普通段落（绑定 Normal 正文样式），1~9=Heading1~Heading9，10=正文，11=标题(Title)，12=副标题(Subtitle)。不传时默认按正文（Normal）处理，不继承上一段格式；text_format / runs 在此默认 rPr 之上叠加。同时接受数字与数字字符串",
+        "title": "标题级别",
+        "type": "string"
+      },
+      "numbering_lvl": {
+        "description": "编号级别（1~9），默认为1。type=3（待办）仅支持 1 级；其余 type 支持多级编号",
+        "title": "编号级别",
+        "type": "string"
+      },
+      "paragraph_property": {
+        "description": "段落级属性（可选）。字段：horizontal_align(left/center/right/both/distribute) / line_spacing(倍数或固定值) / line_spacing_rule(1=auto 2=exact 3=at_least) / spacing_before(pt) / spacing_after(pt) / first_line_indent(pt) / left_indent(pt)",
+        "title": "段落属性",
+        "type": "object"
+      },
+      "runs": {
+        "description": "段内混合内容数组（可选，与 text/text_format 互斥，优先级最高）。每项用 type 区分内容类型，按数组顺序在段内排列；非空时忽略 text 与 text_format。type=\"text\"（默认，可省略）：{text: 片段文本, format: 该片段格式（字段同 text_format）}，用于同一段落内混合排版（部分加粗 / 不同字号 / 不同颜色等）；type=\"math\"：{latex: LaTeX 表达式}，如 \"\\\\frac{1}{2}\"、\"x^{2}\"，语法同 insert_math，无效 LaTeX 会报错；type=\"image\"：{image_id 或 content 二选一, w, h}，来源同 insert_image，w/h 为像素、不传则取图片原始尺寸。format 只对 type=\"text\" 生效。独占一行的居中图片/公式 = 只含一个 image/math 片段 + paragraph_property.horizontal_align=center",
+        "title": "段内混合内容",
+        "type": "array"
+      },
+      "text": {
+        "description": "要写入的段落文本（不包含换行）。与 runs 二选一：传了 runs 时忽略本字段。允许为空字符串，此时退化为单独插入段落分隔符",
+        "title": "文本内容",
+        "type": "string"
+      },
+      "text_format": {
+        "description": "整段文本统一格式（可选，与 runs 二选一，优先级低于 runs）。字段同 update_text_property.property：bold / italic / underline / strikethrough / small_caps / color / background_color / highlight / font_size(磅) / font_family / vertical_align(baseline|superscript|subscript) / underline_style / underline_color / double_strike / clear_properties。设置后整段文本套用同一格式",
+        "title": "统一格式",
+        "type": "object"
+      },
+      "type": {
+        "description": "编号类别，必须和numbering_lvl配合使用：0=无编号（默认），1=圆点项目符号 ●，2=数字编号(1、)，3=待办事项（仅1级），4=数字编号(1.)，5=箭头项目符号 ➢，6=空心圆项目符号 ○，7=多级数字编号(1./1.1./1.1.1.)，8=中文数字编号(一、/1、/a))，9=大写字母编号(A./a./i.)",
+        "title": "编号类别",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx"
+    ]
+  }
+}

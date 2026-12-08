@@ -1,0 +1,29 @@
+{
+  "name": "list_merge_request_pipelines",
+  "description": "List pipelines for a merge request with pagination",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The internal ID of the merge request"
+      },
+      "page": {
+        "type": "number",
+        "description": "Page number for pagination (default: 1)"
+      },
+      "per_page": {
+        "type": "number",
+        "description": "Number of items per page (max: 100, default: 20)"
+      }
+    },
+    "required": [
+      "merge_request_iid",
+      "project_id"
+    ]
+  }
+}

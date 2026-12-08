@@ -1,0 +1,24 @@
+{
+  "name": "list_tables",
+  "description": "列出文档中所有表格的摘要信息（DOC）。操作表格前优先用本工具拿 table_id —— 比 resolve_document_structure 更精准、token 消耗更低。\n【返回字段】每个表格含 index（0-based 序号）、table_id、table_start / table_end、row_count / col_count、first_row_texts（表头预览）、merge_ranges（合并区域，1-based）、editable_cells（可编辑单元格，纵向合并的 continue 格不含）。\n【table_id 用法】8 字符稳定标识，不受编辑漂移影响，可直接传给 get_table_info / set_table_cells / set_table_properties / insert_rows 等；旧文档 / docx 导入的表可能为空串，此时改用 table_start 作为 idx。\n【相关接口】需要完整 cell 内容与属性 → get_table_info；需要文档整体布局 → resolve_document_structure。\n【常见误用】table_start / table_end 是表格自身的 GCP 坐标，不能用作插入内容的位置（取文档末尾坐标请用 get_last_operable_pos）；改表格内容统一用 set_table_cells，不要拿 editable_cells 的 start/end 配合 replace_text。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    }
+  }
+}

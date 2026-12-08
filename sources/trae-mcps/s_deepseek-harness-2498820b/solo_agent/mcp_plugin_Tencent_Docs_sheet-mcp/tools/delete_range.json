@@ -1,0 +1,49 @@
+{
+  "name": "delete_range",
+  "description": "在在线表格指定区域删除单元格，通过删除行或列实现后续单元格的左移或上移。dimension_type=col 时按列删除，将选中区域右侧单元格左移以填补；dimension_type=row 时按行删除，将选中区域下方单元格上移以填补（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "dimension_type": {
+        "description": "移动方式: \"col\" 表示按列删除（右侧单元格左移）, \"row\" 表示按行删除（下方单元格上移）",
+        "title": "移动方式",
+        "type": "string"
+      },
+      "end_col": {
+        "description": "结束列索引",
+        "title": "结束列索引",
+        "type": "integer"
+      },
+      "end_row": {
+        "description": "结束行索引",
+        "title": "结束行索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "起始列索引（0-based）",
+        "title": "起始列索引",
+        "type": "integer"
+      },
+      "start_row": {
+        "description": "起始行索引（0-based）",
+        "title": "起始行索引",
+        "type": "integer"
+      }
+    }
+  }
+}

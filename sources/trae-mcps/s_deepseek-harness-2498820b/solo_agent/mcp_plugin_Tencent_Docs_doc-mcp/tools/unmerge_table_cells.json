@@ -1,0 +1,56 @@
+{
+  "name": "unmerge_table_cells",
+  "description": "取消合并表格单元格（DOC）。传入 table_id 或 idx 定位表格，row/col 为起始单元格（1-based），row_num/col_num 为拆分后的行数/列数。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "col": {
+        "description": "起始列（0-based）",
+        "title": "起始列（0-based）",
+        "type": "integer"
+      },
+      "col_num": {
+        "description": "拆分后列数",
+        "title": "拆分后列数",
+        "type": "integer"
+      },
+      "file_id": {
+        "type": "string"
+      },
+      "file_url": {
+        "type": "string"
+      },
+      "idx": {
+        "type": "integer"
+      },
+      "row": {
+        "description": "起始行（0-based）",
+        "title": "起始行（0-based）",
+        "type": "integer"
+      },
+      "row_num": {
+        "description": "拆分后行数",
+        "title": "拆分后行数",
+        "type": "integer"
+      },
+      "table_id": {
+        "type": "string"
+      },
+      "version_info": {
+        "properties": {
+          "base_version": {
+            "description": "base version for edit/query, 0 means not specified",
+            "title": "base version for edit/query, 0 means not specified",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "whether to operate on the latest version",
+            "title": "whether to operate on the latest version",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}

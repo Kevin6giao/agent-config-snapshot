@@ -1,0 +1,54 @@
+{
+  "name": "doc_replace_image",
+  "description": "替换 Word 文档中的图片，必须同时提供三组参数：1) idx（图片位置）2) old_image_url 或 old_attachment_id（定位旧图片）3) 新图片来源（按下方优先级三选一）。建议先用 get_images 获取图片信息，再用返回的 pos 和 image_url/attachment_id 填入对应参数（DOC） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "content": {
+        "description": "base64 编码后的图片内容，与 image_id 二选一；适合图片较小的场景",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "idx": {
+        "description": "图片位置索引",
+        "type": "integer"
+      },
+      "image_id": {
+        "description": "图片的 image_id，与 content 二选一；适合图片较大的场景",
+        "type": "string"
+      },
+      "old_attachment_id": {
+        "description": "旧附件图片ID",
+        "type": "string"
+      },
+      "old_image_url": {
+        "description": "旧图片URL",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx"
+    ]
+  }
+}

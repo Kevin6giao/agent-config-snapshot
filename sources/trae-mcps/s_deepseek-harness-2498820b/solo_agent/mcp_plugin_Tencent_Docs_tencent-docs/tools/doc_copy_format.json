@@ -1,0 +1,74 @@
+{
+  "name": "doc_copy_format",
+  "description": "格式刷（DOC）：将源范围的段落属性和文本属性复制到目标范围。读取 source_range 起始位置处生效的段落格式（对齐、缩进、间距、样式等）和文本格式（加粗、斜体、字号、字体、颜色等），然后应用到 target_ranges 指定的所有范围上。适用于快速统一多个段落/文本的格式。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的位置索引。 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "copy_paragraph_format": {
+        "description": "是否复制段落格式",
+        "type": "boolean"
+      },
+      "copy_text_format": {
+        "description": "是否复制文本格式",
+        "type": "boolean"
+      },
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "source_range": {
+        "description": "格式来源范围",
+        "properties": {
+          "begin": {
+            "description": "起始位置(含)",
+            "type": "integer"
+          },
+          "end": {
+            "description": "结束位置(不含)",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "target_ranges": {
+        "description": "目标范围列表",
+        "items": {
+          "properties": {
+            "begin": {
+              "description": "起始位置(含)",
+              "type": "integer"
+            },
+            "end": {
+              "description": "结束位置(不含)",
+              "type": "integer"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "source_range",
+      "target_ranges"
+    ]
+  }
+}

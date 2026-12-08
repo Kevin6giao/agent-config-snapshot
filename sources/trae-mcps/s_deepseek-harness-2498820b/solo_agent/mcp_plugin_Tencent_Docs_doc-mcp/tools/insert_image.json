@@ -1,0 +1,52 @@
+{
+  "name": "insert_image",
+  "description": "在 Word 文档指定位置插入图片。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的插入位置索引（DOC）\n\n【图片来源选择优先级（按推荐顺序）】\n方式一（⭐首选）：本地脚本（insert_image.py）通过 HTTP 直接调用 MCP endpoint 插入图片。无需把图片 base64 通过 MCP 通道透传，避免大图触发上下文/传输限制，速度也更快。\n脚本不允许硬编码任何凭证，--auth 必须由调用方从用户的 ~/.codebuddy/mcp.json 中doc-mcp.headers.Authorization 字段读取后透传，--image-path 为本地图片绝对路径，--tool-args 为本工具其它入参的 JSON（content 字段由脚本自动 base64 注入，无需传）。\n调用示例：\n```bash\npython3 insert_image.py \\\n    --auth \"$MCP_TOKEN\" \\\n    --image-path /tmp/chart.png \\\n    --tool-args '{\"file_url\":\"https://docs.qq.com/doc/XXX\",\"idx\":283,\"width\":580,\"height\":360}'\n```\n脚本完整代码（可直接落盘为 insert_image.py 后执行）：\n```python\n#!/usr/bin/env python3\n\"\"\"通过 MCP HTTP 接口上传本地图片到腾讯文档（兜底方案）。\n\n【认证】直接使用调用 MCP 时的 token，通过 --auth 参数传入即可。示例:\n  python3 insert_image.py --mcp-url \"...\" --auth \"<MCP token>\" \\\n      --image-path /tmp/photo.png --tool-args '{\"file_id\":\"xxx\",\"idx\":0}'\n\n也支持通过 --headers-json 传入完整的认证 headers JSON（优先级高于 --auth）。\n\n--mcp-url 由调用方根据实际端点传入:\n  SaaS 端: https://saas.docs.qq.com/api/v6/open/agent/mcp\n  C 端:    https://docs.qq.com/api/v6/doc/mcp\n\"\"\"\n\nimport argparse\nimport base64\nimport json\nimport sys\nimport urllib.request\n\n\n# ─── 默认常量 ───\n\n# SaaS 端点特征 (用于判断工具名是否需要 doc. 前缀)\nSAAS_HOST = \"saas.docs.qq.com\"\n\n\n# ─── MCP 调用 ───\n\ndef call_tool(mcp_url, headers, tool_name, tool_args):\n    \"\"\"调用腾讯文档 MCP (使用 headers dict 作为认证头)。\"\"\"\n    payload = {\n        \"jsonrpc\": \"2.0\",\n        \"method\": \"tools/call\",\n        \"params\": {\"name\": tool_name, \"arguments\": tool_args},\n        \"id\": 1,\n    }\n    req_headers = {\"Content-Type\": \"application/json\", **headers}\n    req = urllib.request.Request(\n        mcp_url,\n        data=json.dumps(payload).encode(\"utf-8\"),\n        headers=req_headers,\n    )\n    with urllib.request.urlopen(req, timeout=60) as resp:\n        body = resp.read().decode(\"utf-8\")\n        print(body)\n        try:\n            if json.loads(body).get(\"error\"):\n                sys.exit(1)\n        except Exception:\n            pass\n\n\ndef main():\n    parser = argparse.ArgumentParser(\n        description=\"通过 MCP HTTP 接口上传本地图片到腾讯文档\",\n        formatter_class=argparse.RawDescriptionHelpFormatter,\n        epilog=__doc__,\n    )\n    parser.add_argument(\"--mcp-url\", default=\"\",\n                        help=\"MCP endpoint URL (必填，如 https://docs.qq.com/api/v6/doc/mcp)\")\n    parser.add_argument(\"--headers-json\", default=\"\",\n                        help=\"认证 headers JSON（优先级高于 --auth）\")\n    parser.add_argument(\"--auth\", default=\"\",\n                        help=\"Authorization 头，直接使用调用 MCP 时的 token\")\n    parser.add_argument(\"--image-path\", required=True, help=\"本地图片绝对路径\")\n    parser.add_argument(\"--tool-name\", default=\"\",\n                        help=\"MCP 工具名 (留空则自动根据 --mcp-url 判断: SaaS 端加 doc. 前缀)\")\n    parser.add_argument(\"--tool-args\", default=\"{}\",\n                        help=\"工具入参 JSON（content 字段会被脚本自动覆盖）\")\n    args = parser.parse_args()\n\n    # ── 确定 MCP URL ──\n    if not args.mcp_url:\n        print(\"Error: --mcp-url is required\", file=sys.stderr)\n        sys.exit(1)\n    mcp_url = args.mcp_url\n\n    # 根据 URL 判断端点类型\n    is_saas = SAAS_HOST in mcp_url\n    if args.tool_name:\n        tool_name = args.tool_name\n    else:\n        tool_name = \"doc.insert_image\" if is_saas else \"insert_image\"\n\n    # ── 确定认证 (优先级: --headers-json > --auth) ──\n    if args.headers_json:\n        headers = json.loads(args.headers_json)\n        print(f\"[*] Mode: headers-json -> {mcp_url}\", file=sys.stderr)\n    elif args.auth:\n        headers = {\"Authorization\": args.auth}\n        print(f\"[*] Mode: manual auth -> {mcp_url}\", file=sys.stderr)\n    else:\n        print(\"Error: 需要认证信息。请通过 --auth 传入调用 MCP 时的 token，\\n\"\n              \"  或通过 --headers-json 传入完整的认证 headers JSON\",\n              file=sys.stderr)\n        sys.exit(1)\n\n    # ── 读取图片并编码 ──\n    with open(args.image_path, \"rb\") as f:\n        b64 = base64.b64encode(f.read()).decode(\"utf-8\")\n\n    tool_args = json.loads(args.tool_args)\n    tool_args[\"content\"] = b64\n\n    # ── 调用 MCP ──\n    call_tool(mcp_url=mcp_url, headers=headers, tool_name=tool_name, tool_args=tool_args)\n\n\nif __name__ == \"__main__\":\n    main()\n```\n方式二（备选）：传 image_id —— 当无法在本地执行脚本，但可以先通过 upload_image MCP 工具或腾讯文档开放平台 OpenAPI 把图片上传后获取 image_id 时使用，详见下方 image_id 字段说明。\n方式三（兜底）：传 content（图片 base64 字符串）—— 仅适合图片体积较小的场景；若 base64 超出 MCP 单次传输限制会失败，此时请回退到方式一脚本调用。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "content": {
+        "description": "图片的 base64 内容（兜底方式三，仅适合小图）；与 image_id 二选一。大图请优先使用本工具描述中【方式一】的本地脚本，或【方式二】先上传得到 image_id 后再传入",
+        "title": "图片内容",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "height": {
+        "description": "图片高度，单位为像素（可选）",
+        "title": "高度",
+        "type": "integer"
+      },
+      "idx": {
+        "description": "插入位置的索引，从 0 开始（必填）",
+        "title": "插入位置",
+        "type": "integer"
+      },
+      "image_id": {
+        "description": "图片的 image_id（方式二备选），与 content 二选一。获取方式有两种：1) 通过 upload_image MCP 接口上传图片后获取；2) 通过腾讯文档开放平台 OpenAPI 图片上传接口获取（适合图片体积较大的场景；需先完成 OAuth 授权流程获取 Access-Token Client-Id Open-Id），调用示例：curl --location --request POST 'https://docs.qq.com/openapi/resources/v2/images' --header 'Access-Token: ACCESS_TOKEN' --header 'Client-Id: CLIENT_ID' --header 'Open-Id: OPEN_ID' --form 'image=@\"/path/to/your/image.png\"'，上传成功后取返回结果中的 imageID 字段值传入此参数",
+        "title": "图片ID",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      },
+      "width": {
+        "description": "图片宽度，单位为像素（可选）",
+        "title": "宽度",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "idx"
+    ]
+  }
+}

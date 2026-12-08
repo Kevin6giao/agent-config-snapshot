@@ -1,0 +1,33 @@
+{
+  "name": "update_issue_note",
+  "description": "Modify an existing issue thread note",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "issue_iid": {
+        "type": "string",
+        "description": "The IID of an issue"
+      },
+      "discussion_id": {
+        "type": "string",
+        "description": "The ID of a thread"
+      },
+      "note_id": {
+        "type": "string",
+        "description": "The ID of a thread note"
+      },
+      "body": {
+        "type": "string",
+        "description": "The content of the note or reply"
+      },
+      "resolved": {
+        "type": "boolean",
+        "description": "Resolve or unresolve the note"
+      }
+    }
+  }
+}

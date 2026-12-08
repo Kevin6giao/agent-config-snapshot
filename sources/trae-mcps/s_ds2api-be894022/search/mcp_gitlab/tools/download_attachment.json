@@ -1,0 +1,30 @@
+{
+  "name": "download_attachment",
+  "description": "Download an uploaded file from a project (images returned as base64; use local_path to save to disk)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or URL-encoded path of the project"
+      },
+      "secret": {
+        "type": "string",
+        "description": "The 32-character secret of the upload"
+      },
+      "filename": {
+        "type": "string",
+        "description": "The filename of the upload"
+      },
+      "local_path": {
+        "type": "string",
+        "description": "Local path to save the file (optional, defaults to current directory)"
+      }
+    },
+    "required": [
+      "project_id",
+      "secret",
+      "filename"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "upload_markdown",
+  "description": "Upload a file for use in markdown content",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or URL-encoded path of the project"
+      },
+      "file_path": {
+        "type": "string",
+        "description": "Path to the file to upload"
+      }
+    },
+    "required": [
+      "project_id",
+      "file_path"
+    ]
+  }
+}

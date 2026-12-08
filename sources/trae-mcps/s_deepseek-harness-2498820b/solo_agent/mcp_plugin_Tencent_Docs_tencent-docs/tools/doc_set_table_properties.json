@@ -1,0 +1,223 @@
+{
+  "name": "doc_set_table_properties",
+  "description": "修改表格属性（DOC）。通过表格内任意 cell 的 GCP 位置 idx 定位表格，可同时设置边框、对齐、宽度、单元格内边距，以及按 9 种 condition 染色单元格。全部字段可选，未提供的属性沿用原表格设置。cell_fills 中 condition 取值：whole_table / first_row / last_row / first_col / last_col / band_row_odd / band_row_even / band_col_odd / band_col_even。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的位置索引。 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "alignment": {
+        "description": "对齐方式",
+        "type": "string"
+      },
+      "borders": {
+        "description": "边框",
+        "properties": {
+          "bottom": {
+            "properties": {
+              "color": {
+                "description": "颜色(hex)",
+                "type": "string"
+              },
+              "space": {
+                "description": "间距",
+                "type": "integer"
+              },
+              "sz": {
+                "description": "粗细(1/8磅)",
+                "type": "integer"
+              },
+              "val": {
+                "description": "边框样式",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "inside_h": {
+            "properties": {
+              "color": {
+                "description": "颜色(hex)",
+                "type": "string"
+              },
+              "space": {
+                "description": "间距",
+                "type": "integer"
+              },
+              "sz": {
+                "description": "粗细(1/8磅)",
+                "type": "integer"
+              },
+              "val": {
+                "description": "边框样式",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "inside_v": {
+            "properties": {
+              "color": {
+                "description": "颜色(hex)",
+                "type": "string"
+              },
+              "space": {
+                "description": "间距",
+                "type": "integer"
+              },
+              "sz": {
+                "description": "粗细(1/8磅)",
+                "type": "integer"
+              },
+              "val": {
+                "description": "边框样式",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "left": {
+            "properties": {
+              "color": {
+                "description": "颜色(hex)",
+                "type": "string"
+              },
+              "space": {
+                "description": "间距",
+                "type": "integer"
+              },
+              "sz": {
+                "description": "粗细(1/8磅)",
+                "type": "integer"
+              },
+              "val": {
+                "description": "边框样式",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "right": {
+            "properties": {
+              "color": {
+                "description": "颜色(hex)",
+                "type": "string"
+              },
+              "space": {
+                "description": "间距",
+                "type": "integer"
+              },
+              "sz": {
+                "description": "粗细(1/8磅)",
+                "type": "integer"
+              },
+              "val": {
+                "description": "边框样式",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "top": {
+            "properties": {
+              "color": {
+                "description": "颜色(hex)",
+                "type": "string"
+              },
+              "space": {
+                "description": "间距",
+                "type": "integer"
+              },
+              "sz": {
+                "description": "粗细(1/8磅)",
+                "type": "integer"
+              },
+              "val": {
+                "description": "边框样式",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "cell_fills": {
+        "description": "单元格填充",
+        "items": {
+          "properties": {
+            "color": {
+              "description": "颜色(hex)",
+              "type": "string"
+            },
+            "condition": {
+              "description": "条件",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "cell_margin": {
+        "description": "单元格内边距",
+        "properties": {
+          "bottom": {
+            "type": "integer"
+          },
+          "left": {
+            "type": "integer"
+          },
+          "right": {
+            "type": "integer"
+          },
+          "top": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "idx": {
+        "description": "表格内任意cell的GCP位置",
+        "type": "integer"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "width": {
+        "description": "表格宽度",
+        "properties": {
+          "type": {
+            "description": "宽度类型",
+            "type": "string"
+          },
+          "value": {
+            "description": "宽度值",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx"
+    ]
+  }
+}

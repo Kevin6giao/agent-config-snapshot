@@ -1,0 +1,48 @@
+{
+  "name": "copy_format",
+  "description": "格式刷（DOC）：将源范围的段落属性和文本属性复制到目标范围。读取 source_range 起始位置处生效的段落格式（对齐、缩进、间距、样式等）和文本格式（加粗、斜体、字号、字体、颜色等），然后应用到 target_ranges 指定的所有范围上。适用于快速统一多个段落/文本的格式。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的位置索引。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "copy_paragraph_format": {
+        "description": "是否复制段落格式（对齐、缩进、间距、样式等）。默认 true",
+        "title": "复制段落格式",
+        "type": "boolean"
+      },
+      "copy_text_format": {
+        "description": "是否复制文本格式（加粗、斜体、字号、字体、颜色等）。默认 true",
+        "title": "复制文本格式",
+        "type": "boolean"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "source_range": {
+        "description": "格式来源范围。工具将读取此范围起始位置处的段落属性和文本属性作为待应用的格式。包含 begin(integer) 和 end(integer) 字段",
+        "title": "源范围",
+        "type": "object"
+      },
+      "target_ranges": {
+        "description": "目标范围列表。源范围的格式将被应用到这些范围上。每项包含 begin 和 end（字符位置索引，半开区间 [begin, end)）",
+        "title": "目标范围",
+        "type": "array"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "source_range",
+      "target_ranges"
+    ]
+  }
+}

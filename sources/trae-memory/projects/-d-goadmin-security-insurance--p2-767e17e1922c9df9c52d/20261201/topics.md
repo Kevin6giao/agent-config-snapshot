@@ -1,0 +1,1 @@
+[session_id: 6b0d37943f79b4ba1904ee28 | topic_summary_time: 2026-12-01 16:22:08]用户明确约定后续当提到“测试一下项目”时，需要同时执行两个固定脚本：`d:/goadmin/security_insurance/scripts/测试边界.ps1`（后端go-arch-lint + 前端depcruise边界检查）和 `d:/goadmin/security_insurance/scripts/自动化浏览器测试.ps1`（E2E接口与浏览器自动化测试），该规则已同步写入项目规则文档。此前已完成审核/复审留痕逻辑的统一改造，后端重启过程中曾出现端口占用与外部进程终止的情况，当前服务运行正常，边界测试已通过，历史脏数据已通过MySQL MCP还原。

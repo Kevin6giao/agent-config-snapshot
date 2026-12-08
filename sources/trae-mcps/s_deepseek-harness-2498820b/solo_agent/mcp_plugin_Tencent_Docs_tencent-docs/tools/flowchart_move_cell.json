@@ -1,0 +1,30 @@
+{
+  "name": "flowchart_move_cell",
+  "description": "只调整流程图同 parent 兄弟的叠放顺序，不改 x/y 坐标。previous 填 @TOP 置顶（叠在最上面）、@BOTTOM 置底（叠在最下面），或已有兄弟 id（放到该兄弟后面，比它更靠上）。不能跨 parent。不要拿 XML 最后一个格子当锚点，除非它确实是同 parent 兄弟。改坐标/文案/样式请用 flowchart.update_cells。调用前先 flowchart.read。已在目标位置则成功且不提交；若提交了请再 flowchart.read。file_id 是 padId 不是 domain$padId；tab 默认 BB08J2。（FLOWCHART） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "cell_id": {
+        "description": "要调 z-order 的 cell id",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "流程图 padId，不要传 domain$padId",
+        "type": "string"
+      },
+      "previous": {
+        "description": "@TOP 置顶（叠在最上面）、@BOTTOM 置底（叠在最下面），或已有兄弟 id（放到它后面，比它更靠上）。不能跨 parent，不改坐标。",
+        "type": "string"
+      },
+      "tab_id": {
+        "description": "页签 ID，默认 BB08J2",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "cell_id",
+      "previous"
+    ]
+  }
+}

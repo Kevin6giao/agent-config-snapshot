@@ -1,0 +1,32 @@
+{
+  "name": "get_conditional_format",
+  "description": "获取在线表格指定子表上的条件格式列表（SHEET）。\n\n【两种过滤方式】\n- 只传 sheet_id（ranges 为空）：返回该子表上的全部条件格式；\n- 同时传 ranges：只返回与 ranges 中任一条相交的条件格式（多 ranges 取并集去重）。\n\n【返回字段（一期）】\ncf_id（条件格式 ID，可用于后续 update_conditional_format / remove_conditional_format）\npriority（优先级，0 表示最高，越小优先级越高）\nranges（该条件格式当前在子表上生效的全部区域，统一编码为 \"SheetID$A1:B100\"）\n\n注：规则内容（CELL_IS / 样式等）一期不返回，需要时通过单独接口获取。需要读权限。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "ranges": {
+        "description": "区域过滤列表（可选）。每项形如 \"BB08J2$A1:B100\" 或 \"A1:B100\"。留空或不传时返回该子表上的全部条件格式。",
+        "title": "区域过滤列表",
+        "type": "array"
+      },
+      "sheet_id": {
+        "description": "子表ID（ranges 字符串中未带 \"SheetID$\" 前缀时使用）",
+        "title": "子表ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "sheet_id"
+    ]
+  }
+}

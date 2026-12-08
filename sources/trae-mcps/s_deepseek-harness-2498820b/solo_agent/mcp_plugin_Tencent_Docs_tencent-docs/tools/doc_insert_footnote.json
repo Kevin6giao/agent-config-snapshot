@@ -1,0 +1,47 @@
+{
+  "name": "doc_insert_footnote",
+  "description": "在指定位置插入脚注或尾注（DOC）。脚注显示在页面底部，尾注显示在文档末尾。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的插入位置索引。⚠️ idx 应该使用目标文本的最后一个字符位置（即段落的 end_index - 1，段落分隔符 ¶ 之前），这样脚注/尾注引用标记会出现在文本末尾而非中间。例如：文本\"你好\"占据索引 5-7（5='你', 6='好', 7=¶），应传 idx=7 使引用标记出现在\"好\"之后。 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "content": {
+        "description": "脚注/尾注文本内容",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "idx": {
+        "description": "插入位置索引",
+        "type": "integer"
+      },
+      "type": {
+        "description": "类型：0=脚注，1=尾注",
+        "type": "integer"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx",
+      "content"
+    ]
+  }
+}

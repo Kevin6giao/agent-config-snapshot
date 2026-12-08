@@ -1,0 +1,68 @@
+{
+  "name": "smartsheet_list_records",
+  "description": "分页列出工作表记录，支持排序和筛选条件",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "field_titles": {
+        "description": "由字段标题组成的数组",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      },
+      "include_computed_values": {
+        "description": "可选，默认 false。为 true 时额外返回公式、查找引用、双向关联等计算列的计算结果（见 computed_value.text）。开启会增加请求耗时，建议配合 field_titles 只取需要的列；不需要读取这些列的结果时不要开启",
+        "type": "boolean"
+      },
+      "limit": {
+        "description": "分页大小，每页返回多少条数据；当不填写该参数或将该参数设置为0时，如果总数大于100，一次性返回100行记录，当总数小于100时，返回全部记录；limit最大值为100",
+        "type": "integer"
+      },
+      "offset": {
+        "description": "偏移量，初始值为0",
+        "type": "integer"
+      },
+      "record_ids": {
+        "description": "由记录ID组成的数组",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "sheet_id": {
+        "description": "工作表ID",
+        "type": "string"
+      },
+      "sort": {
+        "description": "对返回记录进行排序",
+        "items": {
+          "properties": {
+            "desc": {
+              "description": "是否进行降序排序，默认值为 false",
+              "type": "boolean"
+            },
+            "field_title": {
+              "description": "需要排序的字段标题",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "view_id": {
+        "description": "视图ID。决定返回记录的行顺序；有用户选区时必须传 selection.viewId。省略时按首个视图排序",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id"
+    ]
+  }
+}

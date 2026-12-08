@@ -1,0 +1,34 @@
+{
+  "name": "add_sheet",
+  "description": "在在线表格中添加一个新的子表，支持指定子表名称和位置（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "append_index": {
+        "description": "是否追加到末尾，为 true 时 index 字段将被忽略",
+        "title": "是否追加到末尾",
+        "type": "boolean"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "index": {
+        "description": "子表位置索引（0-based）",
+        "title": "子表位置索引",
+        "type": "integer"
+      },
+      "name": {
+        "description": "子表名称，长度限制为31个字符",
+        "title": "子表名称",
+        "type": "string"
+      }
+    }
+  }
+}

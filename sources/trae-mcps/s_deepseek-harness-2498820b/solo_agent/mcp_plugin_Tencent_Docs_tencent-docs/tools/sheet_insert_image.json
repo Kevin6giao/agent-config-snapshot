@@ -1,0 +1,37 @@
+{
+  "name": "sheet_insert_image",
+  "description": "在在线表格指定单元格插入一张图片，图片内容可通过 base64 或 image_id 传入（SHEET） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "col_index": {
+        "description": "目标列索引（0-based）",
+        "type": "integer"
+      },
+      "content": {
+        "description": "base64 编码后的图片内容，与 image_id 二选一；适合图片较小的场景",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "在线表格的唯一标识符",
+        "type": "string"
+      },
+      "image_id": {
+        "description": "图片的 image_id，与 content 二选一；适合图片较大的场景",
+        "type": "string"
+      },
+      "row_index": {
+        "description": "目标行索引（0-based）",
+        "type": "integer"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id"
+    ]
+  }
+}

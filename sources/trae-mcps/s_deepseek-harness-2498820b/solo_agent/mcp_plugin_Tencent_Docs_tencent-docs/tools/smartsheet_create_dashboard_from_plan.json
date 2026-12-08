@@ -1,0 +1,52 @@
+{
+  "name": "smartsheet_create_dashboard_from_plan",
+  "description": "根据规划文本创建一个智能表仪表盘，包含图表、表格、统计数字、文本、词云、布局和筛选条件；一次调用仅创建一个仪表盘 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "components": {
+        "description": "组件规划文本数组。每项使用仪表盘规划中的组件格式，例如：任务总数 | T3\\n- 数据源：tableId\\n- 数值轴：COUNT",
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "dashboard_name": {
+        "description": "仪表盘名称",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      },
+      "positions": {
+        "description": "JSON 格式的组件布局数组，每项为 [offsetX, offsetY, width, height]，项数与顺序必须和 components 一致。width 为 2~12，height 至少为 2（包括文本组件），offsetX/offsetY 不小于 0，且 offsetX+width 不超过 12；组件之间不得重叠，允许留白。示例：\"[[0,0,6,4],[6,0,6,4]]\"",
+        "type": "string"
+      },
+      "properties": {
+        "description": "仪表盘插入位置；可空，sheet_id 留空时由服务生成",
+        "properties": {
+          "index": {
+            "description": "工作表下标",
+            "type": "integer"
+          },
+          "sheet_id": {
+            "description": "工作表唯一标识符",
+            "type": "string"
+          },
+          "title": {
+            "description": "工作表标题",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "file_id",
+      "dashboard_name",
+      "components",
+      "positions"
+    ]
+  }
+}

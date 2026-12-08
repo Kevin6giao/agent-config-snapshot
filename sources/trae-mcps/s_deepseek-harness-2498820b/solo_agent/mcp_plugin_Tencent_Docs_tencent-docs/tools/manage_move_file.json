@@ -1,0 +1,21 @@
+{
+  "name": "manage_move_file",
+  "description": "移动文件到首页文件夹，支持将文档移动到指定的文件夹下 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文件ID",
+        "type": "string"
+      },
+      "target_folder_id": {
+        "description": "移动的目标文件夹唯一标识，必须显式传入；传 \"/\" 表示首页根目录，空值会被拒绝",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "target_folder_id"
+    ]
+  }
+}

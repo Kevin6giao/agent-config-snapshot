@@ -1,0 +1,42 @@
+{
+  "name": "insert_html_content",
+  "description": "在已存在的腾讯文档指定位置插入一段 HTML 富文本，引擎会按 HTML 标签/内联样式自动转为段落、标题、列表、表格、代码块、高亮块、引用块、文本框、艺术字、数学公式等富文本元素。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的插入位置索引（或使用 get_last_operable_pos 获取文档末尾位置）。HTML 内容可通过 html_text（明文）或 base64_html_text（base64 编码）传入，二选一；当 base64_html_text 非空时优先使用。已知支持：段落与标题(<p>/<h1>..<h6>)、文本样式(<b>/<i>/<u>/<s>/<sub>/<sup>/<span style>)、链接(<a>)、列表(<ul>/<ol><li>)、表格(<table><tr><td>)、代码块(<pre><code>)、高亮块/引用块、分隔(<br>/<hr>)、<style>标签（含 class 选择器与 CSS 变量 var()）、@page 页面模型（页眉页脚页码）、文本框、艺术字、数学公式。已知不支持：<script>标签、position/float/flex/grid等CSS布局属性。注意：idx 必须是有效的段落起始位置，确保 idx 落在真正的段落起始位置（\\r 之后），而不是 Field 域内部（DOC）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "base64_html_text": {
+        "description": "base64 编码的 HTML 字符串（与 html_text 二选一）。当此字段非空时优先使用，html_text 被忽略。适用于 HTML 内容较大或含特殊字符的场景",
+        "title": "Base64HTML内容",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "html_text": {
+        "description": "HTML内容（明文，与 base64_html_text 二选一）",
+        "title": "HTML内容",
+        "type": "string"
+      },
+      "idx": {
+        "description": "插入位置索引（必填）",
+        "title": "插入位置",
+        "type": "integer"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx"
+    ]
+  }
+}

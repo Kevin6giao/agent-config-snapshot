@@ -1,0 +1,42 @@
+{
+  "name": "slide_get_shape_info",
+  "description": "查询指定幻灯片中形状的详细信息（type / preset_geom / bounds / text / fill / border / 字体属性 等字段），支持批量与字段投影。仅 SHAPE / CONNECTOR / PICTURE 三种类型完整；其他类型（GROUP / TABLE / CHART）部分字段可能为空。\n【批量】传 shape_ids（同一页上的多个 shape_id 数组）一次返回全部，结果在 shapes[] 中；此时忽略 shape_id，顶层 shape 为空。\n【字段投影】传 fields 按需返回字段组降低 token：bounds / text / font / fill / border / body_pr；缺省返回全部。核心字段 id/parent_id/type/name/is_placeholder 恒返回（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "fields": {
+        "description": "字段投影：按需返回的字段组，降低响应体积。可选 bounds/text/font/fill/border/body_pr；缺省返回全部。核心字段 id/parent_id/type/name/is_placeholder 恒返回",
+        "title": "字段投影",
+        "type": "array"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始",
+        "title": "页索引",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "单形状查询：目标形状的 shape_id（shape_ids 非空时忽略）",
+        "title": "形状ID",
+        "type": "string"
+      },
+      "shape_ids": {
+        "description": "批量查询：同一页上的多个 shape_id 数组，一次返回全部（结果见 shapes[]）。非空时优先于 shape_id",
+        "title": "批量形状ID",
+        "type": "array"
+      }
+    },
+    "required": [
+      "page_index"
+    ]
+  }
+}

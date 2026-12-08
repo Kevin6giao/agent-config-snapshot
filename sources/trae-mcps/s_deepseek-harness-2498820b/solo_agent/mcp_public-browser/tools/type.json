@@ -1,0 +1,29 @@
+{
+  "name": "type",
+  "description": "Type text into an input identified by ref or CSS selector. For 2+ fields use fill_form; for special keys (Enter, Escape, Tab, arrows) or shortcuts (Ctrl+K) use press_key.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "ref": {
+        "type": "string",
+        "description": "Element ref (preferred)"
+      },
+      "selector": {
+        "type": "string",
+        "description": "CSS selector (fallback)"
+      },
+      "text": {
+        "type": "string",
+        "description": "Text to type"
+      },
+      "clear": {
+        "type": "boolean",
+        "default": false,
+        "description": "Clear the field first"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "delete_label",
+  "description": "Delete a label from a project",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or URL-encoded path"
+      },
+      "label_id": {
+        "type": "string",
+        "description": "The ID or title of a project's label"
+      }
+    },
+    "required": [
+      "project_id",
+      "label_id"
+    ]
+  }
+}

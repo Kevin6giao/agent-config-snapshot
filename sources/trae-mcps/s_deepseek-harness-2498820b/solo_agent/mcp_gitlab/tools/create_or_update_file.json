@@ -1,0 +1,60 @@
+{
+  "name": "create_or_update_file",
+  "description": "Create or update a file in a GitLab project. Use this for a single repository file when you know whether the target path is new or already exists; use `push_files` for a multi-file commit. Optional `encoding` (`text` or `base64`) defaults to `GITLAB_REPO_FILE_ENCODING` so existing callers stay unchanged. The operation creates or updates remote content in a commit, requires repository write permission, and returns the commit result or a conflict/validation error.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "file_path": {
+        "type": "string",
+        "description": "Path where to create/update the file"
+      },
+      "content": {
+        "type": "string",
+        "description": "Content of the file"
+      },
+      "commit_message": {
+        "type": "string",
+        "description": "Commit message"
+      },
+      "branch": {
+        "type": "string",
+        "description": "Branch to create/update the file in"
+      },
+      "previous_path": {
+        "description": "Path of the file to move/rename",
+        "type": "string"
+      },
+      "last_commit_id": {
+        "description": "Last known file commit ID",
+        "type": "string"
+      },
+      "commit_id": {
+        "description": "Current file commit ID (for update operations)",
+        "type": "string"
+      },
+      "encoding": {
+        "description": "Content encoding. Use 'base64' for binary files (content must already be base64-encoded). When omitted, GITLAB_REPO_FILE_ENCODING applies.",
+        "type": "string",
+        "enum": [
+          "text",
+          "base64"
+        ]
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id",
+      "file_path",
+      "content",
+      "commit_message",
+      "branch"
+    ]
+  }
+}

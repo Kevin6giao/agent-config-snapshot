@@ -1,0 +1,42 @@
+{
+  "name": "overwrite_doc_with_html",
+  "description": "用 HTML 内容整篇覆盖一个已存在的腾讯文档（DOC）。传入 base64 编码后的 HTML 字符串，服务端自动解码并完成 HTML→DOCX→关键帧 的转换，通过 File.Cover 入口整篇覆盖原文档内容（生成新关键帧并推进版本，旧版本仍可在历史中查看）。典型场景：把已经创建但内容为空 / 排版不佳的文档，用 AI 重新生成的高质量 HTML 整篇刷新。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "base64_html_text": {
+        "description": "base64 编码后的 HTML 字符串（必填）。客户端需先将原始 HTML 进行标准 base64 编码后传入，服务端解码后转为 docx 走 ImportDoc 链路还原为文档关键帧",
+        "title": "HTML 内容(base64)",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "keep_header_footer": {
+        "description": "是否保留原文档的页眉页脚（v1 暂未实现，预留字段；当前实现一律按 false 处理）",
+        "title": "保留页眉页脚",
+        "type": "boolean"
+      },
+      "title": {
+        "description": "新文档标题（v1 暂未实现，预留字段；当前实现保留原文档标题）",
+        "title": "标题",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "base64_html_text"
+    ]
+  }
+}

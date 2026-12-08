@@ -1,0 +1,29 @@
+{
+  "name": "search_repositories",
+  "description": "Search for GitLab projects. If the identifier is known, use a typed get or list tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "search": {
+        "description": "Search query",
+        "type": "string"
+      },
+      "query": {
+        "description": "Search query (alias for 'search')",
+        "type": "string"
+      },
+      "page": {
+        "description": "Page number (default 1)",
+        "type": "number"
+      },
+      "per_page": {
+        "description": "Items per page (max 100, default 20)",
+        "type": "number"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# 凭据
+**/.credentials.yaml
+**/trae-jwt-token
+**/auth.json
+*.pem
+*.key
+
+# 本机运行态
+__pycache__/
+*.pyc
+.playwright-cli/
+node_modules/

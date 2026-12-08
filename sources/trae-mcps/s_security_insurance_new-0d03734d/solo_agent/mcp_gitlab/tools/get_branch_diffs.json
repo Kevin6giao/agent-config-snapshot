@@ -1,0 +1,37 @@
+{
+  "name": "get_branch_diffs",
+  "description": "Get diffs between two branches or commits",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "from": {
+        "type": "string",
+        "description": "The base branch or commit SHA to compare from"
+      },
+      "to": {
+        "type": "string",
+        "description": "The target branch or commit SHA to compare to"
+      },
+      "straight": {
+        "type": "boolean",
+        "description": "Comparison method: false for '...' (default), true for '--'"
+      },
+      "excluded_file_patterns": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Array of regex patterns to exclude files from the diff results. Each pattern is a JavaScript-compatible regular expression that matches file paths to ignore. Examples: [\"^vendor/\", \"^test/mocks/\", \"\\.spec\\.ts$\", \"package-lock\\.json\"]"
+      }
+    },
+    "required": [
+      "from",
+      "to",
+      "project_id"
+    ]
+  }
+}

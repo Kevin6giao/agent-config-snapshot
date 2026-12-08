@@ -1,0 +1,44 @@
+{
+  "name": "fill_form",
+  "description": "Fill a complete form with one call — the preferred way to submit any form with 2+ fields. Each field needs ref or CSS selector plus value. Supports text inputs, <select> (by value or visible label), checkboxes (boolean), and radio buttons. Use this INSTEAD of multiple type calls or evaluate-setting select.value: one round-trip, partial errors do not abort, each field reports its own status. On per-field errors, call view_page and retry the failing fields — DO NOT escape to evaluate(querySelector) to patch individual fields; it bypasses framework state management (React, Vue) and hides real bugs.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "fields": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "type": "string",
+              "description": "A11y-Tree element ref (e.g. 'e5') — preferred over selector"
+            },
+            "selector": {
+              "type": "string",
+              "description": "CSS selector (e.g. '#email') — fallback when ref is not available"
+            },
+            "value": {
+              "type": [
+                "string",
+                "boolean",
+                "number"
+              ],
+              "description": "Value to set: string for text/select, boolean for checkbox/radio, number coerced to string"
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1,
+        "description": "Array of fields to fill. Each field needs ref or selector plus value."
+      }
+    },
+    "required": [
+      "fields"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

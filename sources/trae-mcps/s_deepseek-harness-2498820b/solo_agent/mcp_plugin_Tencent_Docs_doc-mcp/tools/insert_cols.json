@@ -1,0 +1,47 @@
+{
+  "name": "insert_cols",
+  "description": "在指定表格中批量插入多列（DOC）。通过 idx 定位目标表格（表格内任意单元格的 GCP 位置），cols 为要插入的多列描述列表，支持一次插入多列，所有插入相对于原表格列号生效（引擎会自动按降序依次应用，避免索引偏移）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "cells": {
+        "description": "可选：插入完成后为新增的行/列写入内容，一次调用完成「插入 + 填内容」，不必再单独调 set_table_cells。\n定位不用绝对行列号（批量插入的最终位置取决于所有插入点的累积偏移，调用方无从预知），改用「相对插入点」三元组：\n- insert_index：对应上面数组的下标（你给定的原始顺序，引擎内部的排序不影响它）；\n- offset：相对于该插入点产生的第一行/第一列的偏移（count>1 时用来区分第几行/列，从 0 开始）；\n- cross_pos：交叉轴位置，此处即行号（0-based）；\n- entry：单元格内容与样式，字段同 set_table_cells 的 cells 元素（text / runs / paragraphs / property / text_format / horizontal_align / link / image），其中 row / col 由引擎按上述三元组自动填充，无需填写。",
+        "title": "新列内容",
+        "type": "array"
+      },
+      "cols": {
+        "description": "要插入的列列表，至少 1 项。每项包含 col（参考列号，0-based，相对于表格内部）、insert_right（true: 在参考列右侧插入；false: 在参考列左侧插入）与 count（可选，在该参考列处连续插入的列数，不传或 0 视为 1）与 default_cell_format（可选，本插入点的默认单元格样式，字段同 set_table_cells 的 cell 的 property / text_format / horizontal_align；cells 中未设置的字段会继承它，用于避免每个 cell 重复写同一套样式）",
+        "title": "插入列列表",
+        "type": "array"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "idx": {
+        "description": "表格内任意 cell 的 GCP 位置（字符索引）。与 table_id 二选一，优先用 table_id；两者都不传会报错",
+        "title": "定位位置",
+        "type": "integer"
+      },
+      "table_id": {
+        "description": "表格稳定标识（8 字符），优先于 idx。可从 resolve_document_structure / get_table_info / insert_table 的返回中获取，不受编辑漂移影响；旧文档或 docx 导入的表可能没有，此时用 idx",
+        "title": "表格ID",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "cols"
+    ]
+  }
+}

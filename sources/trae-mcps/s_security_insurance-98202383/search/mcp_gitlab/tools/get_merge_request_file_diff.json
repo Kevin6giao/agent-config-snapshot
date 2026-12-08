@@ -1,0 +1,40 @@
+{
+  "name": "get_merge_request_file_diff",
+  "description": "Get diffs for specific files from a merge request (merge_request_iid or source_branch required).",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "description": "Project ID or URL-encoded path",
+        "type": "string"
+      },
+      "merge_request_iid": {
+        "description": "Merge request IID",
+        "type": "string"
+      },
+      "source_branch": {
+        "description": "Source branch name",
+        "type": "string"
+      },
+      "file_paths": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "List of file paths to retrieve diffs for (e.g. ['src/api/users.ts', 'src/repo/user.go']). Call list_merge_request_changed_files first to get the full list of changed paths."
+      },
+      "unidiff": {
+        "description": "Present diff in the unified diff format. Default is false.",
+        "type": "boolean"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id",
+      "file_paths"
+    ]
+  }
+}

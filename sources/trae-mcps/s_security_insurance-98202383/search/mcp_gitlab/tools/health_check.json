@@ -1,0 +1,13 @@
+{
+  "name": "health_check",
+  "description": "Check auth and versions. Always includes mcp_server_version. When authenticated, also GitLab version, revision, and enterprise from GET /api/v4/version. Version lookup failures omit those fields instead of failing.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    }
+  }
+}

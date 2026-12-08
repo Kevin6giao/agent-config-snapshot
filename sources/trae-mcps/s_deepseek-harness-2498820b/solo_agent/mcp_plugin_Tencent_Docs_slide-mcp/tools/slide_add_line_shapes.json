@@ -1,0 +1,33 @@
+{
+  "name": "slide_add_line_shapes",
+  "description": "批量在同一幻灯片插入多根线形 / 方向性箭头线条。lines 为对象数组，单元素字段含义同 slide_add_line_shape。长度必须 >= 1。这是批量绘制\"两点之间的方向性箭头线\"的正确工具（line_type=arrow / doubleArrow）；slide_add_shapes 不能批量画线条箭头，它只支持 rightArrow / leftArrow 两种图形预设块（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "lines": {
+        "description": "待插入的线形列表，单元素字段：x1 / y1 / x2 / y2 / line_type / color / dash / width",
+        "title": "线形列表",
+        "type": "array"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始",
+        "title": "页索引",
+        "type": "number"
+      }
+    },
+    "required": [
+      "page_index",
+      "lines"
+    ]
+  }
+}

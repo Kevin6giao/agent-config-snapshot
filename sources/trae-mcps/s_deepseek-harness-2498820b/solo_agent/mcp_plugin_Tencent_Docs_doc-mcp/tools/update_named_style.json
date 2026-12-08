@@ -1,0 +1,244 @@
+{
+  "name": "update_named_style",
+  "description": "修改命名样式定义（DOC），一次调用立即影响文档中所有使用该样式的段落，无需逐段修改。支持 upsert：样式不存在时，只要是已知内置样式名就按 Word 规范（规范小写 w:name + basedOn/next 继承链）自动创建而非报错，因此空白文档里尚未实例化的 TOC 1~TOC 9 也能提前设好，样式可在写正文前一次性配完，之后 insert_toc 会直接套用；样式名不在内置白名单时仍报 style not found（避免打错名字静默产生垃圾样式）。named_style_type 支持三种格式（大小写不敏感）：Google Docs 枚举名（NORMAL_TEXT/HEADING_1~9/TITLE/SUBTITLE，推荐）；OOXML 样式名（Heading 1/Normal/Title/TOC 3/header/footer 等，会做大小写不敏感匹配）；直接 styleId（如 000002）。paragraph_style 和 text_style 至少传一个。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "type": "string"
+      },
+      "file_url": {
+        "type": "string"
+      },
+      "named_style_type": {
+        "type": "string"
+      },
+      "paragraph_style": {
+        "properties": {
+          "first_line": {
+            "description": "首行缩进（pt）。C++ builder 层 ×20 转 twips 写入 w:ind@firstLine。",
+            "title": "首行缩进（pt）。C++ builder 层 ×20 转 twips 写入 w:ind@firstLine。",
+            "type": "number"
+          },
+          "first_line_chars": {
+            "description": "首行缩进（字符数，OOXML 单位：100=1字符），不参与 pt 换算。",
+            "title": "首行缩进（字符数，OOXML 单位：100=1字符），不参与 pt 换算。",
+            "type": "integer"
+          },
+          "first_line_chars_i": {
+            "type": "boolean"
+          },
+          "first_line_i": {
+            "type": "boolean"
+          },
+          "hanging_indent": {
+            "type": "number"
+          },
+          "hanging_indent_i": {
+            "type": "boolean"
+          },
+          "heading_lvl": {
+            "type": "integer"
+          },
+          "jc": {
+            "type": "integer"
+          },
+          "jc_i": {
+            "type": "boolean"
+          },
+          "keep_together": {
+            "type": "boolean"
+          },
+          "keep_together_i": {
+            "type": "boolean"
+          },
+          "keep_with_next": {
+            "type": "boolean"
+          },
+          "keep_with_next_i": {
+            "type": "boolean"
+          },
+          "left_indent": {
+            "description": "精确左右/悬挂缩进，单位 pt（C++ builder 层 ×20 转 twips）。",
+            "title": "精确左右/悬挂缩进，单位 pt（C++ builder 层 ×20 转 twips）。",
+            "type": "number"
+          },
+          "left_indent_i": {
+            "type": "boolean"
+          },
+          "p_style": {
+            "type": "string"
+          },
+          "p_style_i": {
+            "type": "boolean"
+          },
+          "page_break_before": {
+            "type": "boolean"
+          },
+          "page_break_before_i": {
+            "type": "boolean"
+          },
+          "right_indent": {
+            "type": "number"
+          },
+          "right_indent_i": {
+            "type": "boolean"
+          },
+          "spacing": {
+            "properties": {
+              "after": {
+                "type": "number"
+              },
+              "after_i": {
+                "type": "boolean"
+              },
+              "before": {
+                "type": "number"
+              },
+              "before_i": {
+                "type": "boolean"
+              },
+              "line": {
+                "type": "number"
+              },
+              "line_i": {
+                "type": "boolean"
+              },
+              "line_rule": {
+                "type": "integer"
+              },
+              "line_rule_i": {
+                "type": "boolean"
+              },
+              "spacing_unit": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "spacing_i": {
+            "type": "boolean"
+          },
+          "tabs": {
+            "properties": {
+              "tab_stops": {
+                "items": {
+                  "properties": {
+                    "alignment": {
+                      "type": "string"
+                    },
+                    "leader": {
+                      "type": "string"
+                    },
+                    "position_pt": {
+                      "type": "number"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object"
+          },
+          "tabs_i": {
+            "type": "boolean"
+          },
+          "widow_control": {
+            "type": "boolean"
+          },
+          "widow_control_i": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "text_style": {
+        "properties": {
+          "background_color": {
+            "type": "string"
+          },
+          "bold": {
+            "type": "boolean"
+          },
+          "clear_properties": {
+            "description": "清除指定属性（对应 CTRPrWml 的 xxx_i 字段，apply 时会把该字段从 rpr 中移除）。 语义与\"设置为默认值\"不同：设置默认值只是让当前 run 显示为默认；clear 则是彻底删除 该字段，使其重新走继承（段落/文档默认样式）。 取值白名单（与本消息其他字段一一对应）： bold / italic / underline / strikethrough / double_strike / small_caps / color / background_color / highlight / font_size / font_family / vertical_align 未识别的名称会被忽略。 与显式赋值互斥：同一字段既在本列表又给了显式值时，clear 优先（清除覆盖设置）。",
+            "items": {
+              "type": "string"
+            },
+            "title": "清除指定属性（对应 CTRPrWml 的 xxx_i 字段，apply 时会把该字段从 rpr 中移除）。  语义与\"设置为默认值\"不同：设置默认值只是让当前 run 显示为默认；clear 则是彻底删除  该字段，使其重新走继承（段落/文档默认样式）。  取值白名单（与本消息其他字段一一对应）：    bold / italic / underline / strikethrough / double_strike / small_caps /    color / background_color / highlight / font_size / font_family / vertical_align  未识别的名称会被忽略。  与显式赋值互斥：同一字段既在本列表又给了显式值时，clear 优先（清除覆盖设置）。",
+            "type": "array"
+          },
+          "color": {
+            "type": "string"
+          },
+          "double_strike": {
+            "description": "双删除线（OOXML w:dstrike），与 strikethrough（w:strike）是两个独立开关。",
+            "title": "双删除线（OOXML w:dstrike），与 strikethrough（w:strike）是两个独立开关。",
+            "type": "boolean"
+          },
+          "font_family": {
+            "description": "字体族，会同时写入 rFonts 的 ascii / hAnsi / eastAsia 三个字段",
+            "title": "字体族，会同时写入 rFonts 的 ascii / hAnsi / eastAsia 三个字段",
+            "type": "string"
+          },
+          "font_size": {
+            "description": "字号，单位为「磅(pt)」，例如 12 表示 12pt",
+            "title": "字号，单位为「磅(pt)」，例如 12 表示 12pt",
+            "type": "number"
+          },
+          "highlight": {
+            "description": "高亮文本颜色（如 yellow, cyan, none 等），与底纹(background_color)不同； 传入例如 \"yellow\" 设置高亮，\"none\" 清除高亮",
+            "title": "高亮文本颜色（如 yellow, cyan, none 等），与底纹(background_color)不同；  传入例如 \"yellow\" 设置高亮，\"none\" 清除高亮",
+            "type": "string"
+          },
+          "italic": {
+            "type": "boolean"
+          },
+          "small_caps": {
+            "type": "boolean"
+          },
+          "strikethrough": {
+            "type": "boolean"
+          },
+          "underline": {
+            "description": "兼容旧调用：true=single，false=none。需要指定线型时使用 underline_style。",
+            "title": "兼容旧调用：true=single，false=none。需要指定线型时使用 underline_style。",
+            "type": "boolean"
+          },
+          "underline_color": {
+            "description": "下划线颜色，6/8 位 hex 或 auto；与文字颜色相互独立。",
+            "title": "下划线颜色，6/8 位 hex 或 auto；与文字颜色相互独立。",
+            "type": "string"
+          },
+          "underline_style": {
+            "description": "Word/OOXML 下划线线型。取值：single/words/double/thick/dotted/dotted_heavy/ dash/dash_heavy/dash_long/dash_long_heavy/dot_dash/dot_dash_heavy/ dot_dot_dash/dot_dot_dash_heavy/wavy/wavy_heavy/wavy_double/none。 与 underline（bool）同时提供时以本字段为准（underline 只是旧调用的兼容入口）。",
+            "title": "Word/OOXML 下划线线型。取值：single/words/double/thick/dotted/dotted_heavy/  dash/dash_heavy/dash_long/dash_long_heavy/dot_dash/dot_dash_heavy/  dot_dot_dash/dot_dot_dash_heavy/wavy/wavy_heavy/wavy_double/none。  与 underline（bool）同时提供时以本字段为准（underline 只是旧调用的兼容入口）。",
+            "type": "string"
+          },
+          "vertical_align": {
+            "description": "上下标：0=baseline（默认）, 1=superscript（上标）, 2=subscript（下标） 未设置（VERTICAL_ALIGN_UNSPECIFIED=0）时保持原有 vertAlign 不动； 显式设为 baseline 可清除已有上下标。",
+            "title": "上下标：0=baseline（默认）, 1=superscript（上标）, 2=subscript（下标）  未设置（VERTICAL_ALIGN_UNSPECIFIED=0）时保持原有 vertAlign 不动；  显式设为 baseline 可清除已有上下标。",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "version_info": {
+        "properties": {
+          "base_version": {
+            "description": "base version for edit/query, 0 means not specified",
+            "title": "base version for edit/query, 0 means not specified",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "whether to operate on the latest version",
+            "title": "whether to operate on the latest version",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}

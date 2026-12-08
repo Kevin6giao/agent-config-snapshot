@@ -1,0 +1,21 @@
+{
+  "name": "smartsheet_delete_table",
+  "description": "删除指定的工作表，支持批量删除多个工作表 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "要删除的工作表ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id"
+    ]
+  }
+}

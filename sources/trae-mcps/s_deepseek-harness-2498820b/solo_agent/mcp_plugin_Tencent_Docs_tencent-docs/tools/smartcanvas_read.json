@@ -1,0 +1,28 @@
+{
+  "name": "smartcanvas_read",
+  "description": "获取智能文档指定页面的MDX格式内容，支持分页读取，用于阅读和理解文档全文。\n\n参数：file_id（必填，智能文档的唯一标识符）、page_id（可选，要读取的页面ID，为空时自动获取文档的第一个页面）、size（可选，每页返回的子节点数量，最大为20，为0或不传时默认为20）、next_token（可选，分页游标，首次请求为空，后续请求传入上次返回的next_token以获取下一页内容）。\n\n返回：content（页面内容的MDX格式文本）、next_token（分页游标，非空表示还有更多内容，客户端可传入此值继续拉取）。\n\n注意：本工具返回的是只读的MDX文本，如需编辑请配合smartcanvas.find和smartcanvas.edit使用。\n\n",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "智能文档的唯一标识符",
+        "type": "string"
+      },
+      "next_token": {
+        "description": "分页游标，首次请求为空，后续请求传入上次返回的next_token",
+        "type": "string"
+      },
+      "page_id": {
+        "description": "要读取的页面ID，为空时自动获取文档的第一个页面",
+        "type": "string"
+      },
+      "size": {
+        "description": "每页返回的子节点数量；size 小于等于 0 或大于 20 时，服务端统一按 20 处理",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "file_id"
+    ]
+  }
+}

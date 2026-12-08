@@ -1,0 +1,46 @@
+{
+  "name": "doc_insert_markdown",
+  "description": "在 Word 文档指定位置插入 Markdown 格式内容，引擎自动转换为富文本格式。推荐使用 base64_markdown 参数避免特殊字符问题。语义说明：按段落导入时，每个块级段落（如 <p>/标题/列表项）都会生成段落分隔符（\\r），因此最后一个段落通常也会以段落分隔符结束。注意：如需精确控制标题级别和列表样式，建议使用 insert_paragraph + insert_text 组合。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的插入位置索引（DOC） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "base64_markdown": {
+        "description": "base64 编码的 Markdown 内容，与 markdown 二选一；两者同时传入时 markdown 优先，仅当 markdown 为空时使用本字段",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "idx": {
+        "description": "插入位置索引",
+        "type": "integer"
+      },
+      "markdown": {
+        "description": "Markdown格式内容，与base64_markdown二选一",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "help",
+  "description": "Return a short GitLab workflow guide. Omit topic for the overview and topic list. Topics: code-review, merge-requests, issues, pipelines, search, token-saving. Prefer discover_tools over GITLAB_TOOLSETS=all. With OAUTH_STATELESS_MODE=true persist GITLAB_TOOLSETS instead.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "topic": {
+        "description": "Guide to return. Omit for the overview and the list of topics.",
+        "type": "string",
+        "enum": [
+          "overview",
+          "code-review",
+          "merge-requests",
+          "issues",
+          "pipelines",
+          "search",
+          "token-saving"
+        ]
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    }
+  }
+}

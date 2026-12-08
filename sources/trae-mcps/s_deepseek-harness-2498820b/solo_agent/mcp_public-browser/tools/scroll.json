@@ -1,0 +1,37 @@
+{
+  "name": "scroll",
+  "description": "Scroll the page, a container, or an element into view. Reports the position and content growth (scrollHeight delta — detects lazy-loaded content) and handles settle timing. Use container_ref/container_selector plus direction to scroll inside a container.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "ref": {
+        "type": "string",
+        "description": "Element ref to scroll into view"
+      },
+      "selector": {
+        "type": "string",
+        "description": "CSS selector to scroll into view"
+      },
+      "container_ref": {
+        "type": "string",
+        "description": "Scrollable container ref (scrolls it, not the page)"
+      },
+      "container_selector": {
+        "type": "string",
+        "description": "Scrollable container CSS selector"
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "up",
+          "down"
+        ],
+        "description": "up or down (default down); used when no ref/selector"
+      },
+      "amount": {
+        "type": "number",
+        "description": "Pixels per scroll (default 500); only with direction"
+      }
+    }
+  }
+}

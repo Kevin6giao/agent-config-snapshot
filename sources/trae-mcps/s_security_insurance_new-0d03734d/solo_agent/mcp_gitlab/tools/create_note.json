@@ -1,0 +1,35 @@
+{
+  "name": "create_note",
+  "description": "Create a new note (comment) to an issue or merge request",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or namespace/project_path"
+      },
+      "noteable_type": {
+        "type": "string",
+        "enum": [
+          "issue",
+          "merge_request"
+        ],
+        "description": "Type of noteable (issue or merge_request)"
+      },
+      "noteable_iid": {
+        "type": "string",
+        "description": "IID of the issue or merge request"
+      },
+      "body": {
+        "type": "string",
+        "description": "Note content"
+      }
+    },
+    "required": [
+      "noteable_type",
+      "body",
+      "project_id",
+      "noteable_iid"
+    ]
+  }
+}

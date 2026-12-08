@@ -1,0 +1,27 @@
+{
+  "name": "reverse_revision",
+  "description": "反向指定版本号(target_version)的 revision 改动（git revert 风格：取目标 revision 的反向命令，与之后的 revisions 做 OT 冲突处理后，作为新 revision 写入文档；不会真正删除任何历史 revision）。注意与\"回退到某个历史版本\"的能力区分：本工具只撤销单个版本的编辑效果。失败原因可能是：目标 revision 包含暂不支持反向计算的 mutation 类型 / OT 冲突无法解决 /反向命令在当前文档上无法合法执行 / 目标 revision 的全部改动已被后续编辑完全覆盖（SHEET）。需要编辑权限。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "target_version": {
+        "description": "待反向的目标版本号；必须 > 0 且 <= 当前最新版本。可通过 list_recent_ai_edits 拿到 AI 编辑记录中的 version 作为该字段的值",
+        "title": "目标版本号",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "target_version"
+    ]
+  }
+}

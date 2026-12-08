@@ -1,0 +1,32 @@
+{
+  "name": "get_word_art_info",
+  "description": "读取指定位置艺术字的属性（DOC）。返回字段：wordart_idx（锚点位置）、style（视觉效果名）、text（艺术字文字）、width_px / height_px（外框尺寸）、text_range: {begin, end}（艺术字文字的 GCP range，可传给 doc_update_text_property.ranges 修改字号/颜色/字体等；空框艺术字不返回此字段）。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "idx": {
+        "description": "艺术字锚点位置（doc_insert_word_art 返回的 wordart_idx）（必填）",
+        "title": "艺术字位置",
+        "type": "integer"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx"
+    ]
+  }
+}

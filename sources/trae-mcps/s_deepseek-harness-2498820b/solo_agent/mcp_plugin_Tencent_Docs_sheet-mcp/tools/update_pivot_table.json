@@ -1,0 +1,54 @@
+{
+  "name": "update_pivot_table",
+  "description": "更新已有透视表的字段配置（行分组、列分组、数据值、筛选、计算字段）（SHEET）。替换语义：每次调用整体替换字段配置，未传入的分类视为清空；推荐先调 get_pivot_table_detail 拉取当前配置后再下发。字段索引（source_data_column）为 0-based，相对于透视表的数据源区域起点。pivot_values 中 summarize_function 必填且不区分大小写，合法值：SUM/COUNT/COUNTA/AVERAGE/MAX/MIN/PRODUCT/COUNTNUMS/STDEV/STDEVP/VAR/VARP（COUNTA 等同于 COUNT）。calculated_values 中 name 和 formula 均不能为空。sheet_id 必须是 worksheet",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "calculated_values": {
+        "description": "计算字段列表（替换语义），每个元素包含 name(string: 字段名，必填) 和 formula(string: 计算公式，必填)",
+        "title": "计算字段",
+        "type": "array"
+      },
+      "column_groups": {
+        "description": "列分组字段列表（替换语义），每个元素包含 source_data_column(int: 源数据列索引, 0-based)",
+        "title": "列分组字段",
+        "type": "array"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "filters": {
+        "description": "页字段筛选器列表（替换语义），每个元素包含 source_data_column(int: 源数据列索引, 0-based) 和 visible_values(string[]: 保留可见的值列表，与 cache shared_items 显示文本匹配)",
+        "title": "页字段筛选器",
+        "type": "array"
+      },
+      "pivot_table_id": {
+        "description": "目标透视表ID（必填）",
+        "title": "透视表ID",
+        "type": "string"
+      },
+      "pivot_values": {
+        "description": "数据值字段列表（替换语义），每个元素包含 source_data_column(int: 源数据列索引, 0-based) 和 summarize_function(string: 聚合函数名称，不区分大小写，必填，合法值见工具描述)",
+        "title": "数据值字段",
+        "type": "array"
+      },
+      "row_groups": {
+        "description": "行分组字段列表（替换语义），每个元素包含 source_data_column(int: 源数据列索引, 0-based)",
+        "title": "行分组字段",
+        "type": "array"
+      },
+      "sheet_id": {
+        "description": "透视表所在子表ID（必填，必须是 worksheet）",
+        "title": "子表ID",
+        "type": "string"
+      }
+    }
+  }
+}

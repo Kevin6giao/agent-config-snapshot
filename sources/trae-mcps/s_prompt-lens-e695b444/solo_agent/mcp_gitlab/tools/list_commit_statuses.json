@@ -1,0 +1,65 @@
+{
+  "name": "list_commit_statuses",
+  "description": "List statuses for a commit",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "sha": {
+        "type": "string",
+        "description": "The commit hash or name of a repository branch or tag"
+      },
+      "ref": {
+        "type": "string",
+        "description": "Filter statuses by Git ref"
+      },
+      "stage": {
+        "type": "string",
+        "description": "Filter statuses by build stage"
+      },
+      "name": {
+        "type": "string",
+        "description": "Filter statuses by status name or context"
+      },
+      "pipeline_id": {
+        "type": "number",
+        "description": "Filter statuses by pipeline ID"
+      },
+      "order_by": {
+        "type": "string",
+        "enum": [
+          "id",
+          "pipeline_id"
+        ],
+        "description": "Field to order statuses by"
+      },
+      "sort": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "description": "Sort direction"
+      },
+      "all": {
+        "type": "boolean",
+        "description": "Return all statuses, not only latest ones"
+      },
+      "page": {
+        "type": "number",
+        "description": "Page number for pagination (default: 1)"
+      },
+      "per_page": {
+        "type": "number",
+        "description": "Number of items per page (max: 100, default: 20)"
+      }
+    },
+    "required": [
+      "sha",
+      "project_id"
+    ]
+  }
+}

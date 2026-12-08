@@ -1,0 +1,49 @@
+{
+  "name": "set_filter",
+  "description": "为在线表格指定数据区域设置筛选（SHEET），返回608691错误码或函数版本没有对齐的错误信息时无需重试或其他操作来验证，等待用户自行重试即可",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "end_col": {
+        "description": "数据区域结束列",
+        "title": "数据区域结束列",
+        "type": "integer"
+      },
+      "end_row": {
+        "description": "数据区域结束行",
+        "title": "数据区域结束行",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "filter_id": {
+        "description": "筛选 ID（可选，不传则自动生成）",
+        "title": "筛选 ID",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "数据区域起始列（0-based）",
+        "title": "数据区域起始列（0-based）",
+        "type": "integer"
+      },
+      "start_row": {
+        "description": "数据区域起始行（0-based）",
+        "title": "数据区域起始行（0-based）",
+        "type": "integer"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "create_smartcanvas_by_mdx",
+  "description": "【创建文档的首选工具】创建排版丰富的在线智能文档。\n\n【格式选择】通过content_format参数指定内容格式：\n- mdx（默认，强烈推荐）：支持分栏布局ColumnList、高亮块Callout、待办列表Todo、表格Table、带样式文本Mark等丰富排版组件，适用于需要复杂排版和视觉效果的场景。内容必须严格遵循mdx_references规范，生成后须对照规范逐条自校验，确保合规后再提交。\n- markdown：仅当用户明确要求时使用，mdx字段传入标准Markdown格式内容即可。\n\n【图片约束（两种格式通用）】所有图片禁止直接使用http/https外链，必须先调用upload_image工具上传获取image_id，再填入对应位置：\n- MDX格式：封面图 cover: image_id值，正文图片 <Image src='image_id值' alt='描述' />\n- Markdown格式：![描述](image_id值)\n如果图片过大导致上传失败，必须先本地压缩图片再重新上传，严禁回退使用URL。 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "content_format": {
+        "description": "内容格式。仅值为 markdown（不区分大小写）时按 Markdown 处理；其他任意值（包括空值、mdx 和非枚举值）均按 MDX 处理",
+        "type": "string"
+      },
+      "mdx": {
+        "description": "文档正文内容，不能为空。默认按 MDX 处理；content_format 为 markdown 时传标准 Markdown。图片可使用 upload_image 返回的 image_id，也支持 http/https 外链：服务端会下载并转存，单张外链图片最大 10MB",
+        "type": "string"
+      },
+      "title": {
+        "description": "文档标题，不能为空，最长 36 个字符（按 rune 计）。参数名必须为 title，不要使用 doc_title、name、file_name 等其他名称",
+        "type": "string"
+      }
+    },
+    "required": [
+      "title",
+      "mdx"
+    ]
+  }
+}

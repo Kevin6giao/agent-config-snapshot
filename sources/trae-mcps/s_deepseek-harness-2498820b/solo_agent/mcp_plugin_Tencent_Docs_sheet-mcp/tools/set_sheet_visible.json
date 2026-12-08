@@ -1,0 +1,33 @@
+{
+  "name": "set_sheet_visible",
+  "description": "设置在线表格中指定子表的显示/隐藏状态（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "要设置显示/隐藏的子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "visible": {
+        "description": "true 表示显示子表，false 表示隐藏子表",
+        "title": "是否显示",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "sheet_id",
+      "visible"
+    ]
+  }
+}

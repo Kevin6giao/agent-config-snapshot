@@ -1,0 +1,85 @@
+{
+  "name": "update_merge_request",
+  "description": "Update a merge request (merge_request_iid or source_branch required). Use the create tool for new resources and a note tool for comments.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "description": "Project ID or URL-encoded path",
+        "type": "string"
+      },
+      "merge_request_iid": {
+        "description": "Merge request IID",
+        "type": "string"
+      },
+      "source_branch": {
+        "description": "Source branch name",
+        "type": "string"
+      },
+      "title": {
+        "description": "MR title",
+        "type": "string"
+      },
+      "description": {
+        "description": "MR description",
+        "type": "string"
+      },
+      "target_branch": {
+        "description": "Target branch",
+        "type": "string"
+      },
+      "assignee_ids": {
+        "description": "Assignee user IDs",
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "reviewer_ids": {
+        "description": "Reviewer user IDs",
+        "type": "array",
+        "items": {
+          "type": "number"
+        }
+      },
+      "labels": {
+        "description": "MR labels",
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "state_event": {
+        "description": "close or reopen",
+        "type": "string",
+        "enum": [
+          "close",
+          "reopen"
+        ]
+      },
+      "remove_source_branch": {
+        "description": "Remove source branch on merge",
+        "type": "boolean"
+      },
+      "squash": {
+        "description": "Squash commits on merge",
+        "type": "boolean"
+      },
+      "draft": {
+        "description": "Draft / WIP",
+        "type": "boolean"
+      },
+      "milestone_id": {
+        "description": "Milestone ID. 0 unassigns. Null is omitted.",
+        "type": "string"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "fork_repository",
+  "description": "Fork a project to your account or specified namespace",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "namespace": {
+        "type": "string",
+        "description": "Namespace to fork to (full path)"
+      }
+    },
+    "required": [
+      "project_id"
+    ]
+  }
+}

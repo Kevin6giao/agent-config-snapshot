@@ -1,0 +1,29 @@
+{
+  "name": "list_projects",
+  "description": "List indexed projects with deterministic pagination",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "offset": {
+        "type": "integer",
+        "minimum": 0,
+        "default": 0
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "default": 50
+      },
+      "include_details": {
+        "type": "boolean",
+        "default": false,
+        "description": "Include branch, node/edge counts and database size. Slower."
+      },
+      "metadata_only": {
+        "type": "boolean",
+        "description": "Deprecated compatibility alias for include_details=false."
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "manage_folder_list",
+  "description": "拉取指定目录下的文件与文件夹列表 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "folder_id": {
+        "description": "文件夹ID，默认为空，表示查询根目录下的文件",
+        "type": "string"
+      },
+      "start": {
+        "description": "查询记录的起始位置，默认为0",
+        "type": "integer"
+      }
+    }
+  }
+}

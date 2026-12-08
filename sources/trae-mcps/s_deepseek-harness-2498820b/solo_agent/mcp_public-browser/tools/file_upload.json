@@ -1,0 +1,35 @@
+{
+  "name": "file_upload",
+  "description": "Upload file(s) to an <input type='file'> identified by ref or CSS selector; file paths must be absolute.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "ref": {
+        "type": "string",
+        "description": "Element ref of the file input"
+      },
+      "selector": {
+        "type": "string",
+        "description": "CSS selector of the file input; needed for hidden inputs (display:none, off-screen), which have no ref"
+      },
+      "path": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        ],
+        "description": "Absolute path(s) of the file(s) to upload"
+      }
+    },
+    "required": [
+      "path"
+    ]
+  }
+}

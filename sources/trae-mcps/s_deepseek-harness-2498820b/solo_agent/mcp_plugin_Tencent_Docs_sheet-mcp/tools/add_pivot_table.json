@@ -1,0 +1,82 @@
+{
+  "name": "add_pivot_table",
+  "description": "在在线表格中创建透视表（SHEET）。anchor 指定透视表放置位置（左上角单元格），source_range 指定数据源区域，pivot_table_id 由调用方生成并保持唯一。create_new_sheet=true 时由引擎新建子表放置，此时忽略 anchor_sheet_id；create_new_sheet=false（默认）时 anchor_sheet_id 必填，anchor_row/anchor_col 默认为 0",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "anchor_col": {
+        "description": "锚点列索引（0-based，默认 0）",
+        "title": "锚点列索引",
+        "type": "number"
+      },
+      "anchor_row": {
+        "description": "锚点行索引（0-based，默认 0）",
+        "title": "锚点行索引",
+        "type": "number"
+      },
+      "anchor_sheet_id": {
+        "description": "锚点（透视表左上角）所在子表ID。create_new_sheet=false 时必填；true 时忽略",
+        "title": "锚点子表ID",
+        "type": "string"
+      },
+      "create_new_sheet": {
+        "description": "是否新建子表放置透视表（可选，默认 false）",
+        "title": "是否新建子表",
+        "type": "boolean"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "name": {
+        "description": "透视表显示名称（可选）",
+        "title": "透视表显示名称",
+        "type": "string"
+      },
+      "new_sheet_id": {
+        "description": "新建子表的 ID（可选，create_new_sheet=true 时使用）",
+        "title": "新建子表ID",
+        "type": "string"
+      },
+      "pivot_table_id": {
+        "description": "透视表唯一ID（必填，由调用方生成并保持唯一）",
+        "title": "透视表唯一ID",
+        "type": "string"
+      },
+      "source_range": {
+        "description": "数据源区域（必填），包含 start_row(int: 起始行索引, 0-based), start_col(int: 起始列索引, 0-based), end_row(int: 结束行索引), end_col(int: 结束列索引)",
+        "properties": {
+          "end_col": {
+            "description": "结束列索引（0-based，必填）",
+            "type": "integer"
+          },
+          "end_row": {
+            "description": "结束行索引（0-based，必填）",
+            "type": "integer"
+          },
+          "start_col": {
+            "description": "起始列索引（0-based，必填）",
+            "type": "integer"
+          },
+          "start_row": {
+            "description": "起始行索引（0-based，必填）",
+            "type": "integer"
+          }
+        },
+        "title": "数据源区域",
+        "type": "object"
+      },
+      "source_sheet_id": {
+        "description": "数据源所在子表ID（必填）",
+        "title": "数据源子表ID",
+        "type": "string"
+      }
+    }
+  }
+}

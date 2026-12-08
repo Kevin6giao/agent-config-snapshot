@@ -1,0 +1,59 @@
+{
+  "name": "get_cell_data",
+  "description": "获取在线表格指定区域的单元格数据，支持返回CSV格式或结构化单元格数据。\n\t\t单次请求的单元格范围不得超过20000个（即(end_row-start_row+1)×(end_col-start_col+1)≤20000），\n\t\t超出将返回错误，如需获取更大范围请分多次请求（SHEET）。【超链接】结构化返回模式下（return_csv=false），若单元格挂有超链接（整格超链接、\n\t\t或富文本 run 内嵌链接），会额外返回 hyperlinks 数组，每项形如 {text, url}：- text: 该链接对应的显示文本片段。整格链接时等于\n\t\t该单元格完整 string_value；富文本 run 内链接时为该 run 的原文片段（可能是 string_value 的一部分）。- url : 目标 URL",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "end_col": {
+        "description": "结束列索引",
+        "title": "结束列索引",
+        "type": "integer"
+      },
+      "end_row": {
+        "description": "结束行索引",
+        "title": "结束行索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "include_formula": {
+        "description": "true时同时返回计算值和公式源串（值+公式一次拿回），仅return_csv=false时生效",
+        "title": "同时返回值和公式",
+        "type": "boolean"
+      },
+      "return_csv": {
+        "description": "是否以CSV格式返回数据，true返回csv_data，false返回cells结构化数据",
+        "title": "是否以CSV格式返回数据，true返回csv_data，false返回cells结构化数据",
+        "type": "boolean"
+      },
+      "return_formula": {
+        "description": "是否只获取函数公式内容，非函数单元格返回空",
+        "title": "是否只获取函数公式内容",
+        "type": "boolean"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "起始列索引（0-based）",
+        "title": "起始列索引（0-based）",
+        "type": "integer"
+      },
+      "start_row": {
+        "description": "起始行索引（0-based）",
+        "title": "起始行索引（0-based）",
+        "type": "integer"
+      }
+    }
+  }
+}

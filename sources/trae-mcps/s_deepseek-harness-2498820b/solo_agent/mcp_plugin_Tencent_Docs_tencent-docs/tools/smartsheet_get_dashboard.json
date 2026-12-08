@@ -1,0 +1,29 @@
+{
+  "name": "smartsheet_get_dashboard",
+  "description": "获取智能表仪表盘的标题和组件索引列表（组件ID、类型、标题、位置）。修改、更新或删除仪表盘组件前，先调用本工具获取组件ID和现有布局",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "dashboard_id": {
+        "description": "仪表盘子表ID",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      },
+      "limit": {
+        "description": "分页大小，每页返回多少条数据；当不填写该参数或将该参数设置为0时，默认返回100条；limit最大值为100",
+        "type": "integer"
+      },
+      "offset": {
+        "description": "偏移量，初始值为0",
+        "type": "integer"
+      }
+    },
+    "required": [
+      "file_id",
+      "dashboard_id"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "get_protected_branch",
+  "description": "Get details of a single protected branch (access levels, force push settings)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "branch_name": {
+        "type": "string",
+        "description": "Name of the protected branch"
+      }
+    },
+    "required": [
+      "branch_name",
+      "project_id"
+    ]
+  }
+}

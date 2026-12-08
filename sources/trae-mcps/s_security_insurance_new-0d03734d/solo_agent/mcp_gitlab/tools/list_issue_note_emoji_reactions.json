@@ -1,0 +1,30 @@
+{
+  "name": "list_issue_note_emoji_reactions",
+  "description": "List all emoji reactions on an issue note. Pass discussion_id for discussion thread replies.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "issue_iid": {
+        "type": "string",
+        "description": "The IID of an issue"
+      },
+      "note_id": {
+        "type": "string",
+        "description": "The ID of a note (comment or thread reply)"
+      },
+      "discussion_id": {
+        "type": "string",
+        "description": "The ID of a discussion thread. Required for notes that are discussion replies; omit for top-level notes."
+      }
+    },
+    "required": [
+      "project_id",
+      "issue_iid",
+      "note_id"
+    ]
+  }
+}

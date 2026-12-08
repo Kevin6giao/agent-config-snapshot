@@ -1,0 +1,36 @@
+{
+  "name": "wait_for",
+  "description": "Wait for a condition: element visible, network idle, or JS expression true",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "condition": {
+        "type": "string",
+        "enum": [
+          "element",
+          "network_idle",
+          "js"
+        ],
+        "description": "What to wait for: element visibility, network idle, or JS expression returning true"
+      },
+      "selector": {
+        "type": "string",
+        "description": "CSS selector or element ref (e.g. 'e5') — required when condition is 'element'"
+      },
+      "expression": {
+        "type": "string",
+        "description": "JavaScript expression that should evaluate to true — required when condition is 'js'"
+      },
+      "timeout": {
+        "type": "number",
+        "default": 10000,
+        "description": "Maximum wait time in milliseconds (default: 10000)"
+      }
+    },
+    "required": [
+      "condition"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

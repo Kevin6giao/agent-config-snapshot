@@ -1,0 +1,39 @@
+{
+  "name": "smartsheet_create_table_from_plan",
+  "description": "根据规划文本创建一张智能表工作表，保留字段、视图、主键、描述和字段编组；一次调用仅创建一张工作表，若规划文本包含多张表格，请拆分后分别调用 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      },
+      "properties": {
+        "description": "工作表插入位置；可空，sheet_id 和 title 留空时由规划文本补齐",
+        "properties": {
+          "index": {
+            "description": "工作表下标",
+            "type": "integer"
+          },
+          "sheet_id": {
+            "description": "工作表唯一标识符",
+            "type": "string"
+          },
+          "title": {
+            "description": "工作表标题",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "table_plan": {
+        "description": "智能表规划文本，描述要创建的工作表结构（含表格标题、字段列表、视图列表等）；一次调用仅创建一张工作表，若规划文本包含多张表格，请将每张表格的规划文本拆分后分别调用本工具",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "table_plan"
+    ]
+  }
+}

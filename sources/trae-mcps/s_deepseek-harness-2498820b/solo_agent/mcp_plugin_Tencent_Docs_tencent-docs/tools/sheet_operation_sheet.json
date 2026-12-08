@@ -1,0 +1,25 @@
+{
+  "name": "sheet_operation_sheet",
+  "description": "通过JS脚本精细化操作在线表格，支持读写单元格值、设置公式、设置背景色/字体色、插入删除行列、设置行高列宽、查询子表信息等 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "在线表格的唯一标识符",
+        "type": "string"
+      },
+      "js_script": {
+        "description": "在沙箱中执行的JS脚本。行列索引从0开始。通过Spreadsheet对象访问表格数据，进行各种操作",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "要操作的子表ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "js_script"
+    ]
+  }
+}

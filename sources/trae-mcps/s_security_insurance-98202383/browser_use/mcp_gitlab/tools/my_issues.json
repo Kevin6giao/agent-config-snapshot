@@ -1,0 +1,61 @@
+{
+  "name": "my_issues",
+  "description": "List issues assigned to the authenticated user",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or URL-encoded path (optional to search across all accessible projects)"
+      },
+      "state": {
+        "type": "string",
+        "enum": [
+          "opened",
+          "closed",
+          "all"
+        ],
+        "description": "Return issues with a specific state (default: opened)"
+      },
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Array of label names to filter by"
+      },
+      "milestone": {
+        "type": "string",
+        "description": "Milestone title to filter by"
+      },
+      "search": {
+        "type": "string",
+        "description": "Search for specific terms in title and description"
+      },
+      "created_after": {
+        "type": "string",
+        "description": "Return issues created after the given time (ISO 8601)"
+      },
+      "created_before": {
+        "type": "string",
+        "description": "Return issues created before the given time (ISO 8601)"
+      },
+      "updated_after": {
+        "type": "string",
+        "description": "Return issues updated after the given time (ISO 8601)"
+      },
+      "updated_before": {
+        "type": "string",
+        "description": "Return issues updated before the given time (ISO 8601)"
+      },
+      "per_page": {
+        "type": "number",
+        "description": "Number of items per page (default: 20, max: 100)"
+      },
+      "page": {
+        "type": "number",
+        "description": "Page number for pagination (default: 1)"
+      }
+    }
+  }
+}

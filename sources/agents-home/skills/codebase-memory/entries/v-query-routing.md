@@ -1,0 +1,6 @@
+---
+summary: 六类问题各有唯一第一枪，起点不是 grep/glob，而是"这个问题属于哪一类"
+confidence: observed
+detail: 触发条件：用户提出一个关于代码的问题，手上没图坐标。根因：图的强项是**结构与关系**（定义位置、调用链、影响面、扇入扇出），弱项是字面文本匹配；用错入口会拿到一堆无关节点再人工筛。正确做法按类：①X 在哪定义 → `search_graph({ name_pattern: ".*X.*" })`，再 `get_file_outline` → `get_code_snippet`；②这个文件里有什么 → `get_file_outline({ file_path })`，只看需要的符号再取片段；③谁调用 X / X 调了谁 → `trace_path({ function_name: "X", mode: "calls", direction: "both", depth: 2 })`，关键帧再降到 depth 1；④参数怎么传下去 → `trace_path({ mode: "data_flow", parameter_name: "..." })`；⑤改这里会炸到谁 → `detect_changes({ scope: "impact", direction: "inbound", depth: 2, via: true })`，回归面用 `scope: "tests"`；⑥架构/分层/入口/包依赖/循环 → `get_architecture({ aspects: [...] })`；⑦热点/深循环/循环内分配 → `query_graph`（Cypher 模板见 references/tools.md）；⑧跨服务链路 → 先 `index_repository({ mode: "cross-repo-intelligence" })` 再 `trace_path({ mode: "cross_service" })`。拿到的 qualified_name 直接拼返回里的 `qn_prefix` + `qn_rule`，不要自己猜命名规则。试过但不行：①从 grep/glob 起步再人工读文件，大图上这一步就吃掉主要预算；②用 `query` 传精确符号名（见 x-query-param）；③`get_code_snippet` 默认 full 拉整函数体，应先用 auto/outline 看骨架。
+evidence: 参数语义取自 tools/list 的 inputSchema（search_graph / trace_path / detect_changes / get_architecture / query_graph 各自含 mode、aspects、depth、scope 字段）；返回结构含 qn_prefix + qn_rule
+---

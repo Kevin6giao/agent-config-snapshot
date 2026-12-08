@@ -1,0 +1,48 @@
+{
+  "name": "create_or_update_file",
+  "description": "Create or update a file in a GitLab project",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "file_path": {
+        "type": "string",
+        "description": "Path where to create/update the file"
+      },
+      "content": {
+        "type": "string",
+        "description": "Content of the file"
+      },
+      "commit_message": {
+        "type": "string",
+        "description": "Commit message"
+      },
+      "branch": {
+        "type": "string",
+        "description": "Branch to create/update the file in"
+      },
+      "previous_path": {
+        "type": "string",
+        "description": "Path of the file to move/rename"
+      },
+      "last_commit_id": {
+        "type": "string",
+        "description": "Last known file commit ID"
+      },
+      "commit_id": {
+        "type": "string",
+        "description": "Current file commit ID (for update operations)"
+      }
+    },
+    "required": [
+      "file_path",
+      "content",
+      "commit_message",
+      "branch",
+      "project_id"
+    ]
+  }
+}

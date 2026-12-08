@@ -1,0 +1,39 @@
+{
+  "name": "slide_set_text_body_properties",
+  "description": "设置指定普通文本框的自动换行与自适应，page_index 从 0 开始；wrap 取值 square（换行）或 none（不换行）；autofit_type 取值 spAutoFit（形状随文字缩放）、normAutofit（文字随形状缩放）或 noAutofit（不自适应）；仅传入的字段会被修改，wrap 与 autofit_type 至少传一个（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "autofit_type": {
+        "description": "自适应：spAutoFit / normAutofit / noAutofit；空串不修改",
+        "title": "自适应：spAutoFit / normAutofit / noAutofit；空串不修改",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "shape ID",
+        "title": "shape ID",
+        "type": "string"
+      },
+      "wrap": {
+        "description": "自动换行：square=换行，none=不换行；空串不修改",
+        "title": "自动换行：square=换行，none=不换行；空串不修改",
+        "type": "string"
+      }
+    }
+  }
+}

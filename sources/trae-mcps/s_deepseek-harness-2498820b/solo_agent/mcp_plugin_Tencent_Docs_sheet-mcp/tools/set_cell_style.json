@@ -1,0 +1,109 @@
+{
+  "name": "set_cell_style",
+  "description": "设置在线表格指定范围单元格的样式，包括字体、颜色、对齐等（SHEET）。支持三种清除场景：(1) is_clear=true 清除区域内所有样式；(2) format 中 bool 字段传 false / 字符串字段传空串 / 字号传 0 单独清除对应属性；(3) 未传字段保持原值不变",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "bg_color": {
+        "description": "背景色，ARGB hex，如 \"FFFFFFFF\"；传空字符串表示清除背景色",
+        "title": "背景色",
+        "type": "string"
+      },
+      "bold": {
+        "description": "粗体；传 false 表示清除粗体",
+        "title": "粗体",
+        "type": "boolean"
+      },
+      "end_col": {
+        "description": "结束列索引",
+        "title": "结束列索引",
+        "type": "integer"
+      },
+      "end_row": {
+        "description": "结束行索引",
+        "title": "结束行索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "font_color": {
+        "description": "字体颜色，ARGB hex，如 \"FF000000\"；传空字符串表示清除字体颜色",
+        "title": "字体颜色",
+        "type": "string"
+      },
+      "font_family": {
+        "description": "字体名称；传空字符串表示清除字体",
+        "title": "字体名称",
+        "type": "string"
+      },
+      "font_size": {
+        "description": "字号（pt）；传 0 表示清除字号",
+        "title": "字号",
+        "type": "integer"
+      },
+      "horizontal_align": {
+        "description": "水平对齐：general/left/center/right/fill/justify；传空字符串表示清除水平对齐",
+        "title": "水平对齐",
+        "type": "string"
+      },
+      "is_clear": {
+        "description": "若为 true，则清除指定区域内单元格的所有样式（字体、对齐、背景、数字格式等），并忽略其余 format 字段",
+        "title": "是否整体清除样式",
+        "type": "boolean"
+      },
+      "italic": {
+        "description": "斜体；传 false 表示清除斜体",
+        "title": "斜体",
+        "type": "boolean"
+      },
+      "number_format_pattern": {
+        "description": "Excel 数字格式代码（Number Format Code），只影响显示格式，不会把字符串自动转换为数值。常用示例：General（常规）、@（文本）、#,##0（整数千分位）、#,##0.00（两位小数）、0% / 0.00%（百分比）、yyyy/m/d 或 yyyy-mm-dd（日期）、hh:mm:ss（时间）、yyyy\"年\"m\"月\"d\"日\"（中文日期）。可使用分号分段定义正数/负数/零/文本格式，如 #,##0.00;[Red]-#,##0.00;0;@。若数据需要参与计算或图表表达，请先确保单元格值本身为 number/date 类型。传空字符串表示清除数字格式",
+        "title": "数字格式",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "起始列索引（0-based）",
+        "title": "起始列索引（0-based）",
+        "type": "integer"
+      },
+      "start_row": {
+        "description": "起始行索引（0-based）",
+        "title": "起始行索引（0-based）",
+        "type": "integer"
+      },
+      "strike_through": {
+        "description": "删除线；传 false 表示清除删除线",
+        "title": "删除线",
+        "type": "boolean"
+      },
+      "underline": {
+        "description": "下划线：none/single/double/single_accounting/double_accounting；传空字符串表示清除下划线",
+        "title": "下划线",
+        "type": "string"
+      },
+      "vertical_align": {
+        "description": "垂直对齐：top/center/bottom/justify；传空字符串表示清除垂直对齐",
+        "title": "垂直对齐",
+        "type": "string"
+      },
+      "wrap_text": {
+        "description": "自动换行；传 false 表示清除自动换行",
+        "title": "自动换行",
+        "type": "boolean"
+      }
+    }
+  }
+}

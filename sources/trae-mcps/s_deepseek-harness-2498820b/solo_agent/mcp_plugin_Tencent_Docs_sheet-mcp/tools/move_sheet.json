@@ -1,0 +1,29 @@
+{
+  "name": "move_sheet",
+  "description": "移动在线表格中子表的顺序，按源位置和目标位置（均为0-based索引）调整子表排列（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "dest_index": {
+        "description": "目标位置子表索引（0-based，必填）",
+        "title": "目标位置索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "src_index": {
+        "description": "源位置子表索引（0-based，必填）",
+        "title": "源位置索引",
+        "type": "integer"
+      }
+    }
+  }
+}

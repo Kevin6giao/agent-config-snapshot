@@ -1,0 +1,61 @@
+{
+  "name": "slide_update_chart_data",
+  "description": "替换指定图表的内嵌数据（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "categories": {
+        "description": "分类标签（字符串数组），如 [\"Q1\",\"Q2\",\"Q3\"]",
+        "items": {
+          "type": "string"
+        },
+        "title": "分类标签",
+        "type": "array"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "integer"
+      },
+      "series": {
+        "description": "数据系列（对象数组）。单元素字段：name（系列名） / values（数值数组）",
+        "items": {
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "values": {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            }
+          },
+          "type": "object"
+        },
+        "title": "数据系列",
+        "type": "array"
+      },
+      "shape_id": {
+        "description": "图表 shape ID",
+        "title": "图表 shape ID",
+        "type": "string"
+      },
+      "sub_chart_index": {
+        "description": "子图表索引",
+        "title": "子图表索引",
+        "type": "integer"
+      }
+    }
+  }
+}

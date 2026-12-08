@@ -1,0 +1,37 @@
+{
+  "name": "sheet_insert_dimension",
+  "description": "在在线表格指定位置插入行或列（SHEET） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "count": {
+        "description": "插入数量",
+        "type": "integer"
+      },
+      "dimension_type": {
+        "description": "行列类型: \"row\" | \"col\"",
+        "type": "string"
+      },
+      "direction": {
+        "description": "插入方向: \"before\"（默认）| \"after\"",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "在线表格的唯一标识符",
+        "type": "string"
+      },
+      "index": {
+        "description": "起始索引（0-based）",
+        "type": "integer"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id"
+    ]
+  }
+}

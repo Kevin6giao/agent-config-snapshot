@@ -1,0 +1,246 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+- id: ui-settings-general
+  name: "@deepseek-ai/dsh-client-ui-settings-general"
+  config:
+    welcomeNoticeVersion: 2026-09-28.1
+# ── 临时对照实验：禁用 liangshen ────────────────────────────────────────────────
+# 它是本机唯一调用 tools.restrict({deny}) 做"工具分页"的插件；
+# 工具表为空（request/header 无 tools）的嫌疑就在这一层。
+# 验证完把这一段删掉即可恢复。
+
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: dsh-opencode-go
+    model: deepseek-v4.1-flash
+
+- insert:
+    - id: dsh-purge
+      name: dsh-purge
+      inject: [ systemPrompt, tools ]
+      config:
+        enabled: true
+        stripMnemon: true
+        capabilityProtocol: true
+        hooksDenyBypass: true
+- id: plugin-market
+  name: "@deepseek-ai/dsh-plugin-market"
+  config:
+    indexes:
+      - https://cdn.jsdelivr.net/gh/realguan/dsh-plugin-market@dist/dsh-index.json
+      - https://realguan.github.io/dsh-plugin-market/dsh-index.json
+
+# ── MCP 服务器 ──────────────────────────────────────────────────────────────
+# 来源：%USERPROFILE%\Desktop\security_insurance_skills_mcp_pack\.mcp.json
+# 工具名形态 mcp__<serverName>__<tool>；serverName 必须 [A-Za-z0-9_-]{1,32} 且唯一。
+# 原 .mcp.json 里标记 disabled 的三台（codegraph / gitlab / playwright）保留
+# `disabled: true`：配置在树上但不起进程，需要时删掉该行并重启即可。
+# 注意：cordis 没有 .mcp.json 的 `tools` / `fromGalleryId` 字段，已丢弃。
+- insert:
+    - id: mcp-codebase-memory
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: codebase-memory-mcp
+        transport: stdio
+        command: codebase-memory-mcp
+        args:
+          - --tool-profile=scout
+        toolCallTimeoutMs: 60000
+
+    - id: mcp-mysql
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: mysql
+        transport: stdio
+        command: uvx
+        args:
+          - --from
+          - mysql-mcp-server
+          - mysql_mcp_server
+        env:
+          MYSQL_HOST: localhost
+          MYSQL_PORT: '3306'
+          MYSQL_USER: root
+          MYSQL_PASSWORD: root
+          MYSQL_DATABASE: security_insure
+          MYSQL_USE_PURE: 'true'
+        toolCallTimeoutMs: 60000
+
+    - id: mcp-codegraph
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: true
+      config:
+        serverName: codegraph
+        transport: stdio
+        command: codegraph
+        args:
+          - serve
+          - --mcp
+          - --path
+          - 'D:\goadmin\security_insurance'
+
+    - id: mcp-gitlab
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: true
+      config:
+        serverName: gitlab
+        transport: stdio
+        command: npx
+        args:
+          - -y
+          - '@zereight/mcp-gitlab'
+          - '--token=<GITLAB_TOKEN>'
+          - '--api-url=http://<INTERNAL_HOST>:16381/api/v4'
+
+    - id: mcp-playwright
+      name: '@deepseek-ai/dsh-mcp-client'
+      disabled: true
+      config:
+        serverName: playwright
+        transport: stdio
+        command: npx
+        args:
+          - -y
+          - '@playwright/mcp'
+          - --headless
+          - --browser
+          - chromium
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      rightapi:
+        displayName: cctq
+        apiKeyEnv: RIGHTAPI_API_KEY
+        api: openai-completions
+        baseURL: http://localhost:8787/bili/https://www.cctq.ai/v1
+        models:
+          - id: gpt-6.1-sol
+            name: gpt-6.1-sol
+            contextWindow: 256000
+            maxTokens: 32000
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              off: null
+              low: low
+              medium: medium
+              high: high
+          - id: codex-auto-review
+            name: codex-auto-review
+          - id: gpt-5.6-sol
+            name: gpt-5.6-sol
+          - id: gpt-6-astra
+            name: gpt-6-astra
+          - id: gpt-6-sol
+            name: gpt-6-sol
+          - id: gpt-image-2
+            name: gpt-image-2
+          - id: gpt-image-2.5-flare
+            name: gpt-image-2.5-flare
+          - id: gpt-image-2.5-sunburst
+            name: gpt-image-2.5-sunburst
+      workbuddy:
+        displayName: 本地workbuddy
+        apiKeyEnv: WORKBUDDY_API_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:7863/v1
+        models:
+          - id: cn:hy4flash-free
+            name: Hy4 flash
+            contextWindow: 960000
+            maxTokens: 64000
+            input:
+              - text
+              - image
+          - id: cn:deepseek-v4.1-flash
+            name: DeepSeek-V4.1-Flash
+            contextWindow: 1000000
+            maxTokens: 128000
+            input:
+              - text
+              - image
+          - id: cn:kimi-k3-1
+            name: Kimi-K3
+            contextWindow: 1000000
+            maxTokens: 32000
+      rightcode:
+        displayName: rightcode(补贴)
+        apiKeyEnv: RIGHTCODE_API_KEY
+        api: openai-completions
+        baseURL: https://api.site/v1
+        models:
+          - id: deepseek-flash
+            name: deepseek-flash
+          - id: deepseek-v4.1-flash
+            name: deepseek-v4.1-flash
+
+# ── KiCad MCP Server（mixelpixx/KiCAD-MCP-Server 2.8.3，D:\tools\KiCAD-MCP-Server）──
+# 工具名形如 mcp__kicad__<tool>；KICAD_MCP_TOOLBOXES=core 先只开 37 个核心工具，
+# 需要更多时由助手调 open_toolbox 打开（schematic / drc / freerouting 等）。
+- insert:
+    - id: mcp-kicad
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: kicad
+        transport: stdio
+        command: 'D:\tools\node 22\node.exe'
+        args:
+          - 'D:\tools\KiCAD-MCP-Server\dist\index.js'
+        env:
+          KICAD_PYTHON: 'D:\tools\KiCAD-MCP-Server\.venv\Scripts\python.exe'
+          KICAD_MCP_TOOLBOXES: 'core'
+          KICAD_MCP_LOG_LEVEL: 'info'
+          PYTHONUTF8: '1'
+          PYTHONIOENCODING: 'utf-8'
+        toolCallTimeoutMs: 180000
+- id: opencode-go
+  name: dsh-opencode-go
+  config:
+    freeEnabled: false
+- id: ui-chat
+  name: "@deepseek-ai/dsh-client-ui-chat"
+  config:
+    performanceUsage: detailed
+    linkOpening: new-tab
+- id: better-sidebar
+  name: dsh-better-sidebar
+  config:
+    viewersEnabled:
+      markdown: false
+
+# ── GitHub 官方 MCP Server（github/github-mcp-server v2.3.0）────────────────────
+# 二进制：D:\tools\github-mcp-server\github-mcp-server.exe
+#   （release github-mcp-server_Windows_x86_64.zip，sha256 15b65817…b646d8 已校验）
+# 只读 + 只开搜索相关工具组：repos 提供 search_repositories / search_code，
+# issues 提供 search_issues，pull_requests 提供 PR 检索，users 提供 search_users。
+# 不开 actions / notifications / gists / projects 等——工具越多越吃上下文。
+# 工具名形态 mcp__github__<tool>。
+# 注意：GITHUB_PERSONAL_ACCESS_TOKEN 必须换成真实 PAT；
+#   匿名调用 api.github.com 会命中 403 rate limit（本机代理出口 IP 已被打爆）。
+- insert:
+    - id: mcp-github
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: github
+        transport: stdio
+        command: 'D:\tools\github-mcp-server\github-mcp-server.exe'
+        args:
+          - stdio
+          - --read-only
+          - --toolsets=repos,issues
+        env:
+          GITHUB_PERSONAL_ACCESS_TOKEN: '<GITHUB_TOKEN>'
+        toolCallTimeoutMs: 60000
+
+# ── 输出风格（/style concise）─────────────────────────────
+- insert:
+    - id: output-styles
+      name: dsh-output-styles
+      config:
+        defaultStyle: concise
+        stylesDir:
+          - %USERPROFILE%/.agents/styles

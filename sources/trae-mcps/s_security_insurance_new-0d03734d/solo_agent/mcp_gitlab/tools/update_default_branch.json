@@ -1,0 +1,21 @@
+{
+  "name": "update_default_branch",
+  "description": "Change the default branch of a project",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "default_branch": {
+        "type": "string",
+        "description": "The new default branch name for the project"
+      }
+    },
+    "required": [
+      "default_branch",
+      "project_id"
+    ]
+  }
+}

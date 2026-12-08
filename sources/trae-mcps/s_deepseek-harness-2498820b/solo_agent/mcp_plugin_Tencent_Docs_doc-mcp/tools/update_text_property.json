@@ -1,0 +1,38 @@
+{
+  "name": "update_text_property",
+  "description": "更新 Word 文档指定范围内文本的属性（仅修改样式，不改变文档内容长度）。ranges 的 begin/end 优先直接使用 find 返回的坐标，不要手算（DOC）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "property": {
+        "description": "要设置的文本属性（必填），支持字段：bold(bool)加粗、italic(bool)斜体、underline(bool)下划线、strikethrough(bool)删除线、small_caps(bool)小型大写、color(string)文字颜色如\"FF0000\"、background_color(string)底纹颜色如\"FFFF00\"、highlight(string)高亮颜色如\"yellow\"/\"cyan\"/\"none\"(清除)、font_size(number)字号(单位磅pt,如12表示12pt)、font_family(string)字体名(如'Arial'/'宋体')、vertical_align(string)上下标(baseline/superscript/subscript)、underline_style(string)下划线线型(single/words/double/thick/dotted/dotted_heavy/dash/dash_heavy/dash_long/dash_long_heavy/dot_dash/dot_dash_heavy/dot_dot_dash/dot_dot_dash_heavy/wavy/wavy_heavy/wavy_double/none)、underline_color(string)下划线颜色(6/8位hex或auto,与文字颜色独立)、double_strike(bool)双删除线、clear_properties(string数组)彻底清除指定属性使其恢复继承。所有字段均为可选，未传保持原样。\n注意：（1）background_color是底纹，highlight是高亮文本，二者不同，同时设置时高亮会覆盖底纹；（2）underline_style 与 underline 同时给时以 underline_style 为准（后者只是\"有无下划线\"的简化入口）；（3）double_strike(w:dstrike) 与 strikethrough(w:strike) 是两个独立开关，不能互相替代；（4）clear_properties 是\"删除该属性、恢复继承段落/文档默认样式\"，与\"设为默认值\"语义不同；可选名称：bold/italic/underline/strikethrough/double_strike/small_caps/color/background_color/highlight/font_size/font_family/vertical_align；同一属性既在 clear_properties 又给了显式值时，清除优先",
+        "title": "文本属性",
+        "type": "object"
+      },
+      "ranges": {
+        "description": "需要更新属性的文本范围列表（必填），格式为对象数组，如 [{\"begin\": 68, \"end\": 75}]",
+        "title": "文本范围",
+        "type": "array"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "ranges",
+      "property"
+    ]
+  }
+}

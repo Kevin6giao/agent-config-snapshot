@@ -1,0 +1,54 @@
+{
+  "name": "slide_set_default_font",
+  "description": "设置演示文稿默认字体（SLIDE）。仅修改显式传入的字段，未传或空串/0 视为「不修改」；font_color 必须 6 位 hex（不含 # 前缀，如 \"FF0000\"）；font_size 单位 pt（>0）；bold / italic / spacing 直接传即可（内部自动映射到 options 子结构） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "bold": {
+        "description": "粗体（true/false；未传=不修改）",
+        "title": "粗体（true/false；未传=不修改）",
+        "type": "boolean"
+      },
+      "ea_font": {
+        "description": "东亚字体名（空串=不修改）",
+        "title": "东亚字体名（空串=不修改）",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "font_color": {
+        "description": "字体颜色，6 位 hex（不含 # 前缀，如 \"FF0000\"；空串=不修改）",
+        "title": "字体颜色，6 位 hex（不含 # 前缀，如 \"FF0000\"；空串=不修改）",
+        "type": "string"
+      },
+      "font_size": {
+        "description": "默认字号（pt，>0；0 或省略=不修改）",
+        "title": "默认字号（pt，>0；0 或省略=不修改）",
+        "type": "number"
+      },
+      "italic": {
+        "description": "斜体（true/false；未传=不修改）",
+        "title": "斜体（true/false；未传=不修改）",
+        "type": "boolean"
+      },
+      "latin_font": {
+        "description": "西文字体名（空串=不修改）",
+        "title": "西文字体名（空串=不修改）",
+        "type": "string"
+      },
+      "spacing": {
+        "description": "字符间距（单位 1/100 pt；0 或省略=不修改）",
+        "title": "字符间距（单位 1/100 pt；0 或省略=不修改）",
+        "type": "number"
+      }
+    }
+  }
+}

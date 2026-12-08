@@ -1,0 +1,19 @@
+{
+  "name": "capture_image",
+  "description": "Pixel-level screenshot (WebP, max 800px, <100KB). Only for canvas or chart content without DOM text, pixel-level rendering or animation checks, or when the user explicitly asks for a screenshot. Returns no refs and reads no text — that is view_page.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "full_page": {
+        "type": "boolean",
+        "default": false,
+        "description": "Capture the full scrollable page, not just the viewport"
+      },
+      "som": {
+        "type": "boolean",
+        "default": false,
+        "description": "Overlay numbered labels matching view_page refs (Set-of-Mark)"
+      }
+    }
+  }
+}

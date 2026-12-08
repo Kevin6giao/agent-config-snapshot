@@ -1,0 +1,29 @@
+{
+  "name": "get_pivot_table_detail",
+  "description": "读取指定透视表的详细配置（数据源、行/列/值/筛选、锚点位置、ID 等），用于展示或回显，不会修改文档（SHEET）。pivot_table_id 与 pivot_table_name 至少传一个，id 优先",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "pivot_table_id": {
+        "description": "目标透视表ID（与 pivot_table_name 二选一，id 优先）",
+        "title": "透视表ID",
+        "type": "string"
+      },
+      "pivot_table_name": {
+        "description": "目标透视表显示名称（与 pivot_table_id 二选一）",
+        "title": "透视表名称",
+        "type": "string"
+      }
+    }
+  }
+}

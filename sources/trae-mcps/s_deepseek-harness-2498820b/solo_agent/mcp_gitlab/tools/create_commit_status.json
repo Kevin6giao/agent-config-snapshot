@@ -1,0 +1,71 @@
+{
+  "name": "create_commit_status",
+  "description": "Create or update the status of a commit. Use this for a new resource or action; choose the corresponding update or edit tool when the resource already exists. It changes remote GitLab state and requires the necessary project or group permission; GitLab returns validation, conflict, permission, or rate-limit errors instead of silently applying an invalid request. When `project_id` or `group_id` is accepted, provide the numeric ID or complete URL-encoded path described by the schema; use required identifiers and pagination fields exactly as documented.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "sha": {
+        "type": "string",
+        "description": "The commit hash to set the status on"
+      },
+      "state": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "running",
+          "success",
+          "failed",
+          "canceled",
+          "skipped"
+        ],
+        "description": "Commit status state"
+      },
+      "ref": {
+        "description": "The branch or tag ref",
+        "type": "string",
+        "maxLength": 255
+      },
+      "name": {
+        "description": "Status name. GitLab defaults to 'default' when omitted.",
+        "type": "string",
+        "maxLength": 255
+      },
+      "context": {
+        "description": "Alias for name. Provide either name or context, not both.",
+        "type": "string",
+        "maxLength": 255
+      },
+      "target_url": {
+        "description": "Target URL associated with this status",
+        "type": "string",
+        "maxLength": 255
+      },
+      "description": {
+        "description": "Short status description",
+        "type": "string",
+        "maxLength": 255
+      },
+      "coverage": {
+        "description": "Total code coverage for this status",
+        "type": "number"
+      },
+      "pipeline_id": {
+        "description": "Pipeline ID to attach the status to",
+        "type": "number"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id",
+      "sha",
+      "state"
+    ]
+  }
+}

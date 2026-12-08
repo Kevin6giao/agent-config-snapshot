@@ -1,0 +1,52 @@
+{
+  "name": "insert_paragraph",
+  "description": "在指定 idx 处插入一个「段落分隔符」（paragraph break），并对「该分隔符之前的文本」应用段落级样式。⚠️ 本接口不写入任何文本内容，仅修饰段落属性。正确工作流：先调 insert_text 写入文本，再调 insert_paragraph 把上述文本所在段落标为指定样式。当 type=\"1\"或\"2\"时必须同时传 numbering_lvl。相关接口：「插入带文本的标题/编号段落」请使用 insert_paragraph_with_text（一步完成）；「只写入纯文本」请使用 insert_text；「批量插入富文本」请使用 insert_html_content 或 insert_markdown；「改变现有段落样式」请使用 modify_paragraph。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的插入位置索引（DOC）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "idx": {
+        "description": "插入位置的索引，从 0 开始（必填）",
+        "title": "插入位置",
+        "type": "integer"
+      },
+      "indent_count": {
+        "description": "缩进数量（可选）",
+        "title": "缩进数量",
+        "type": "integer"
+      },
+      "level": {
+        "description": "标题级别（可选），取值：\"0\"未指定，\"1\"~\"9\"一级~九级标题，\"10\"正文，\"11\"标题，\"12\"副标题",
+        "title": "标题级别",
+        "type": "string"
+      },
+      "numbering_lvl": {
+        "description": "编号级别（当 type=\"1\"或\"2\"时必填），取值\"1\"~\"9\"表示列表层级",
+        "title": "编号级别",
+        "type": "string"
+      },
+      "type": {
+        "description": "编号类别（可选），取值：\"0\"无编号，\"1\"圆点列表（无序），\"2\"数字编号列表（有序）。\n\t\t\t当 type=\"1\"或\"2\"时必须同时传 numbering_lvl，否则报 invalid numbering level",
+        "title": "编号类别",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx"
+    ]
+  }
+}

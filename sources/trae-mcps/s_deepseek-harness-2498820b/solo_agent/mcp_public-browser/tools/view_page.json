@@ -1,0 +1,33 @@
+{
+  "name": "view_page",
+  "description": "See what is on the page: text plus stable element refs for click/type/fill_form. Default filter 'interactive' lists actionable elements; for paragraphs or table cells call view_page(ref, filter: 'all'). Collapsed containers show as [eXX role, N items] — expand with view_page(ref: 'eXX', filter: 'all').",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "depth": {
+        "type": "number",
+        "default": 3,
+        "description": "Tree levels shown; indentation only, hidden sections need a click"
+      },
+      "ref": {
+        "type": "string",
+        "description": "Element ref for a subtree"
+      },
+      "filter": {
+        "type": "string",
+        "enum": [
+          "interactive",
+          "all",
+          "landmark",
+          "visual"
+        ],
+        "default": "interactive",
+        "description": "interactive | all | landmark | visual (bounds, click point, visibility)"
+      },
+      "max_tokens": {
+        "type": "integer",
+        "description": "Token budget; content downsampled. Omit for full output"
+      }
+    }
+  }
+}

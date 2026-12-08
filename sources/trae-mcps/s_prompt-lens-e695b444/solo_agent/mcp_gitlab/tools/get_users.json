@@ -1,0 +1,19 @@
+{
+  "name": "get_users",
+  "description": "Get GitLab user details by usernames",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "usernames": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Array of usernames to search for"
+      }
+    },
+    "required": [
+      "usernames"
+    ]
+  }
+}

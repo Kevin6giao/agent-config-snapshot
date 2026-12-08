@@ -1,0 +1,26 @@
+{
+  "name": "smartsheet_get_dashboard_component",
+  "description": "获取智能表仪表盘中指定组件的类型、标题、位置和数据配置",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "component_id": {
+        "description": "仪表盘组件ID",
+        "type": "string"
+      },
+      "dashboard_id": {
+        "description": "仪表盘子表ID",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "智能表格文档的唯一标识符",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "dashboard_id",
+      "component_id"
+    ]
+  }
+}

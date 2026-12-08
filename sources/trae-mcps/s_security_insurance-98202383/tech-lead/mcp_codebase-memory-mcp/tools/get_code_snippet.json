@@ -1,0 +1,68 @@
+{
+  "name": "get_code_snippet",
+  "description": "Read a search_graph symbol. auto bounds source and outlines large containers; full restores up to 500 lines. Source/outline pages continue; coverage_note marks gaps.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "qualified_name": {
+        "type": "string",
+        "description": "search_graph qn, or short name."
+      },
+      "project": {
+        "type": "string"
+      },
+      "include_neighbors": {
+        "type": "boolean",
+        "default": false
+      },
+      "source_mode": {
+        "type": "string",
+        "enum": [
+          "auto",
+          "full",
+          "outline"
+        ],
+        "default": "auto",
+        "description": "auto outlines 200+ line containers; full returns source; outline lists members."
+      },
+      "member_limit": {
+        "type": "integer",
+        "default": 50,
+        "minimum": 1,
+        "maximum": 500
+      },
+      "member_offset": {
+        "type": "integer",
+        "default": 0,
+        "minimum": 0
+      },
+      "start_line": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "max_lines": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 500
+      },
+      "max_output_tokens": {
+        "type": "integer",
+        "minimum": 128,
+        "maximum": 1000000,
+        "description": "auto/outline sizing hint (default 2500), hard ceiling 4 UTF-8 bytes/token. Lines stay whole; explicit full is uncapped unless set."
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "tree",
+          "json"
+        ],
+        "default": "tree"
+      }
+    },
+    "required": [
+      "qualified_name",
+      "project"
+    ]
+  }
+}

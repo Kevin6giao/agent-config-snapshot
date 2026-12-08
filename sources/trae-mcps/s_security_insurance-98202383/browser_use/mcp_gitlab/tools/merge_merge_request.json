@@ -1,0 +1,48 @@
+{
+  "name": "merge_merge_request",
+  "description": "Merge a merge request",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "auto_merge": {
+        "type": "boolean",
+        "default": false,
+        "description": "If true, the merge request merges when the pipeline succeeds."
+      },
+      "merge_commit_message": {
+        "type": "string",
+        "description": "Custom merge commit message"
+      },
+      "merge_when_pipeline_succeeds": {
+        "type": "boolean",
+        "default": false,
+        "description": "If true, the merge request merges when the pipeline succeeds. Deprecated in GitLab 17.11. Use `auto_merge` instead."
+      },
+      "should_remove_source_branch": {
+        "type": "boolean",
+        "default": false,
+        "description": "Remove source branch after merge"
+      },
+      "squash_commit_message": {
+        "type": "string",
+        "description": "Custom squash commit message"
+      },
+      "squash": {
+        "type": "boolean",
+        "default": false,
+        "description": "Squash commits into a single commit when merging"
+      }
+    },
+    "required": [
+      "project_id"
+    ]
+  }
+}

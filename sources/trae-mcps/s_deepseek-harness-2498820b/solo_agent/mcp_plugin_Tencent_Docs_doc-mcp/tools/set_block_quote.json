@@ -1,0 +1,38 @@
+{
+  "name": "set_block_quote",
+  "description": "设置或取消段落引用（DOC）。引用块是段落级属性（左侧蓝色竖线 + block_quote 标记），每段独立设置、不合并区间。\n【定位方式】只支持 paragraph_ids —— paragraph_id 的解析在服务端内部完成，调用方无需感知 GCP 坐标，也不怕编辑漂移。\n【enable】true=设置引用，false=取消引用。必填（本工具不存在\"不修改\"的中间态）。\n【与 modify_paragraph 的关系】modify_paragraph 的 block_quote 参数功能等价，但用 ranges（GCP 坐标）定位。已知 paragraph_id 时优先用本工具（更稳）；需要连带修改对齐 / 间距等其他段落属性时用 modify_paragraph（一次调用改多项）。\n【示例】{\"paragraph_ids\":[\"0F7A3331\",\"0F7A3332\"],\"enable\":true}",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "enable": {
+        "description": "必填。true=设置引用（左侧蓝色竖线），false=取消引用",
+        "title": "启用引用",
+        "type": "boolean"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "paragraph_ids": {
+        "description": "必填。目标段落 ID 列表（至少 1 个）。推荐直接使用 insert_paragraph_with_text 回包中的 paragraph_id（插入即返回）；定位历史段落时用 resolve_document_structure 的 paragraph_id 字段。每个 ID 独立处理；找不到或 ID 重复时整次操作报错。⚠️ paragraph_id 的生命周期限制：不跨 editor 实例，请在同一轮会话内获取后立即使用",
+        "title": "段落ID列表",
+        "type": "array"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "paragraph_ids",
+      "enable"
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "name": "list_ci_catalog_resources",
+  "description": "List GitLab CI/CD Catalog resources/components visible to the user",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "search": {
+        "type": "string",
+        "description": "Search catalog resources by name or description"
+      },
+      "first": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100,
+        "description": "Number of resources to return (default: 20, max: 100)"
+      },
+      "after": {
+        "type": "string",
+        "description": "GraphQL cursor for the next page"
+      },
+      "group_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Filter to catalog resources in these group IDs"
+      },
+      "scope": {
+        "type": "string",
+        "enum": [
+          "ALL",
+          "NAMESPACES"
+        ],
+        "description": "Catalog resource scope"
+      },
+      "sort": {
+        "type": "string",
+        "enum": [
+          "CREATED_ASC",
+          "CREATED_DESC",
+          "LATEST_RELEASED_AT_ASC",
+          "LATEST_RELEASED_AT_DESC",
+          "NAME_ASC",
+          "NAME_DESC",
+          "STAR_COUNT_ASC",
+          "STAR_COUNT_DESC",
+          "USAGE_COUNT_ASC",
+          "USAGE_COUNT_DESC"
+        ],
+        "description": "Sort order"
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Filter by project topic names"
+      },
+      "verification_level": {
+        "type": "string",
+        "enum": [
+          "GITLAB_MAINTAINED",
+          "GITLAB_PARTNER_MAINTAINED",
+          "UNVERIFIED",
+          "VERIFIED_CREATOR_MAINTAINED",
+          "VERIFIED_CREATOR_SELF_MANAGED"
+        ],
+        "description": "Filter by verification level"
+      }
+    }
+  }
+}

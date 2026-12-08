@@ -1,0 +1,41 @@
+{
+  "name": "fill_form",
+  "description": "Fill a whole form in one call: text inputs, <select> (by value or visible label), checkboxes (boolean) and radio buttons. One round-trip; partial errors do not abort and each field reports its own status. On per-field errors call view_page and retry the failing fields.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "fields": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "type": "string",
+              "description": "Element ref (preferred)"
+            },
+            "selector": {
+              "type": "string",
+              "description": "CSS selector (fallback)"
+            },
+            "value": {
+              "type": [
+                "string",
+                "boolean",
+                "number"
+              ],
+              "description": "string for text/select, boolean for checkbox/radio; number → string"
+            }
+          },
+          "required": [
+            "value"
+          ]
+        },
+        "minItems": 1,
+        "description": "Each needs ref or selector plus value"
+      }
+    },
+    "required": [
+      "fields"
+    ]
+  }
+}

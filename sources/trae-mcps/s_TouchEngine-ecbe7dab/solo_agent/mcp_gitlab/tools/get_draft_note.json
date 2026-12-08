@@ -1,0 +1,26 @@
+{
+  "name": "get_draft_note",
+  "description": "Get a single draft note from a merge request",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "draft_note_id": {
+        "type": "string",
+        "description": "The ID of the draft note"
+      }
+    },
+    "required": [
+      "project_id",
+      "merge_request_iid",
+      "draft_note_id"
+    ]
+  }
+}

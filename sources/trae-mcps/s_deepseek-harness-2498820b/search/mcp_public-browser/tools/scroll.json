@@ -1,0 +1,39 @@
+{
+  "name": "scroll",
+  "description": "Scroll the page, a container, or an element into view. Returns position and content-growth tracking (scrollHeight grew by Npx — useful for detecting lazy-loaded content). Do NOT scroll with evaluate(window.scrollTo/scrollBy) — scroll handles position tracking and settle timing automatically. Use container_ref/container_selector + direction to scroll inside a specific container.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "ref": {
+        "type": "string",
+        "description": "Element ref to scroll into view (e.g. 'e42')"
+      },
+      "selector": {
+        "type": "string",
+        "description": "CSS selector to scroll into view (e.g. '#item-30')"
+      },
+      "container_ref": {
+        "type": "string",
+        "description": "Scrollable container ref — scroll this container instead of the page (e.g. 'e10')"
+      },
+      "container_selector": {
+        "type": "string",
+        "description": "Scrollable container CSS selector (e.g. '.sidebar-list')"
+      },
+      "direction": {
+        "type": "string",
+        "enum": [
+          "up",
+          "down"
+        ],
+        "description": "Scroll direction (when no ref/selector given). Default: down"
+      },
+      "amount": {
+        "type": "number",
+        "description": "Pixels to scroll (default: 500). Only used with direction."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

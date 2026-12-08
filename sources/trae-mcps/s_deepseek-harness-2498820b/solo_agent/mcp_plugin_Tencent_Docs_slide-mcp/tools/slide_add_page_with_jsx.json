@@ -1,0 +1,32 @@
+{
+  "name": "slide_add_page_with_jsx",
+  "description": "通过 JSX 代码生成一页幻灯片并插入到指定位置。\\n\\n流程：\\n① 并行执行：\\n  (a) 调用 convertengine 将 JSX 转换为原始 mutations（mutations 内 updateResourceMap.imageDescriptor.src 保持 JSX 中的 origin_src 原值，convertengine 不做任何图片替换）\\n  (b) 把 base64_replacements 中的 base64 图片上传 uploadpic 拿到 image url\\n② 两步都完成后：合并 image_replacements 与 base64 上传结果为 origin_src→image_url 映射\\n③ 进入 cgo：按映射替换 mutations 中 updateResourceMap.imageDescriptor.src，按 page_index 插入文档，cgo 侧生成 page_id 与最终 revision\\n④ 提交修订\\n\\njsx_code 为单页 JSX 字符串；image_replacements 传入已有 URL 的替换（original→image_url，前端已上传）；base64_replacements 传入需要服务端上传的 base64 图片（original_src→base64_data，服务端上传后替换为 image url）（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "文档URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "jsx_code": {
+        "description": "单页 JSX 代码字符串",
+        "title": "JSX代码",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "插入位置（0-based）；不传则追加到末尾；不允许传 -1",
+        "title": "插入位置",
+        "type": "number"
+      }
+    },
+    "required": [
+      "jsx_code"
+    ]
+  }
+}

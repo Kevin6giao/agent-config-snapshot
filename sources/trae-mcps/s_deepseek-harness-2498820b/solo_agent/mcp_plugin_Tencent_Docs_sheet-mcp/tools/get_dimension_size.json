@@ -1,0 +1,34 @@
+{
+  "name": "get_dimension_size",
+  "description": "读取在线表格指定行的行高或指定列的列宽，返回单位为像素。未显式设置时会按当前子表的默认值兜底（行高默认 20px，列宽默认 100px，与 Apps Script 行为一致）（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "dimension_type": {
+        "description": "行列类型: \"row\"(行高) | \"col\"(列宽)",
+        "title": "行列类型",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "index": {
+        "description": "行或列的索引（0-based，必须 >= 0）",
+        "title": "索引",
+        "type": "number"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      }
+    }
+  }
+}

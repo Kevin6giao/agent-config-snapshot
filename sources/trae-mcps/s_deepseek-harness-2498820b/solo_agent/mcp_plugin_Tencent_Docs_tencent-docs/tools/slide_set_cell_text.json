@@ -1,0 +1,44 @@
+{
+  "name": "slide_set_cell_text",
+  "description": "向表格 shape 的单个单元格写入纯文本。row 和 col 从 0 开始计数；文本可为空，不需要传入段落结束符（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "col": {
+        "description": "目标单元格列索引，从 0 开始",
+        "title": "列索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始计数",
+        "title": "幻灯片页索引",
+        "type": "integer"
+      },
+      "row": {
+        "description": "目标单元格行索引，从 0 开始",
+        "title": "行索引",
+        "type": "integer"
+      },
+      "shape_id": {
+        "description": "目标表格 shape id",
+        "title": "表格 shape id",
+        "type": "string"
+      },
+      "text": {
+        "description": "写入单元格的纯文本，可为空",
+        "title": "文本",
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "flowchart_add_cells",
+  "description": "向流程图追加新 mxCell，成功后立即提交协同。id 必须是新的；已存在请改用 flowchart.update_cells。parent 必须已在画布上或出现在本批输入的任意格子中，不能为 0，顶层格子使用 1。不要填 previous，服务端按同 parent 接到末尾。改已有格子的文案/坐标/样式请用 flowchart.update_cells；只调 z-order 请用 flowchart.move_cell。调用前先 flowchart.read，提交后再 flowchart.read。xml 为裸 mxCell，不要 mxfile/mxGraphModel/root。file_id 是 padId 不是 domain$padId；tab_id 未传时由 flowchartengine 决定。（FLOWCHART） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "流程图 padId，不要传 domain$padId",
+        "type": "string"
+      },
+      "tab_id": {
+        "description": "页签 ID，默认 BB08J2",
+        "type": "string"
+      },
+      "xml": {
+        "description": "一个或多个完整 mxCell，不要 mxfile/mxGraphModel/root。id 必须是新的；parent 必须已在画布上或出现在本批输入的任意格子中，不能为 0，顶层格子使用 1。不要填 previous，服务端按同 parent 接到末尾。形状示例：<mxCell id=\"n1\" parent=\"1\" vertex=\"1\" value=\"开始\" style=\"rounded=1;whiteSpace=wrap;html=1;\"><mxGeometry x=\"80\" y=\"80\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell>。连线用 edge=\"1\" 加 source/target，不要 vertex。id/坐标按当前图画，不要照抄示例数字。",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "xml"
+    ]
+  }
+}

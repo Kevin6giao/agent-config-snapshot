@@ -1,0 +1,42 @@
+{
+  "name": "insert_markdown",
+  "description": "在 Word 文档指定位置插入 Markdown 格式内容，引擎自动转换为富文本格式。推荐使用 base64_markdown 参数避免特殊字符问题。语义说明：按段落导入时，每个块级段落（如 <p>/标题/列表项）都会生成段落分隔符（\\r），因此最后一个段落通常也会以段落分隔符结束。注意：如需精确控制标题级别和列表样式，建议使用 insert_paragraph + insert_text 组合。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的插入位置索引（DOC）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "base64_markdown": {
+        "description": "base64编码的Markdown内容（⭐推荐），与 markdown 二选一",
+        "title": "base64编码的Markdown",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "idx": {
+        "description": "插入位置（必填）",
+        "title": "插入位置",
+        "type": "integer"
+      },
+      "markdown": {
+        "description": "Markdown格式内容，与 base64_markdown 二选一",
+        "title": "Markdown内容",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx"
+    ]
+  }
+}

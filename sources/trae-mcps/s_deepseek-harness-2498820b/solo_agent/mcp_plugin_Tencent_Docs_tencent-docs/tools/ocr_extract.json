@@ -1,0 +1,30 @@
+{
+  "name": "ocr_extract",
+  "description": "识别单张图片中的文字内容。图片输入二选一：image_url（后端可直接下载的公网 http(s) URL）或 image_base64（纯 base64 数据，无 data URI 前缀）；单张图片最大 10MB。extract_type 仅支持 basic（默认）/accurate/efficient if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "extract_type": {
+        "description": "文字提取类型，可选值：basic（默认）/accurate/efficient",
+        "enum": [
+          "basic",
+          "accurate",
+          "efficient"
+        ],
+        "type": "string"
+      },
+      "image_base64": {
+        "description": "单张图片的 base64 编码字符串（仅在图片无公网 URL 时使用）。必须是纯 base64 数据，不接受 URL；单张大小不超过 10MB。与 image_url 二选一，不能同时填写",
+        "type": "string"
+      },
+      "image_url": {
+        "description": "图片的公网 http(s) URL（首选）。URL 必须可被后端直接下载，不支持内网地址、需要鉴权的地址、已过期的临时签名地址。与 image_base64 二选一，不能同时填写",
+        "type": "string"
+      },
+      "with_positions": {
+        "description": "是否返回带坐标的文字识别结果(text_detections字段)，默认 false。仅在需要文字在图片中位置坐标时设置为 true",
+        "type": "boolean"
+      }
+    }
+  }
+}

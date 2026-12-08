@@ -1,0 +1,26 @@
+{
+  "name": "create_issue_emoji_reaction",
+  "description": "Add an emoji reaction to an issue (e.g. thumbsup, rocket, eyes)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "issue_iid": {
+        "type": "string",
+        "description": "The IID of an issue"
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the emoji without colons (e.g. 'thumbsup', 'rocket', 'eyes')"
+      }
+    },
+    "required": [
+      "name",
+      "project_id",
+      "issue_iid"
+    ]
+  }
+}

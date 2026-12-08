@@ -1,0 +1,57 @@
+{
+  "name": "index_repository",
+  "description": "Index a repository. full/moderate add semantics; fast omits them; cross-repo-intelligence links services. Reports coverage gaps. Waits for the whole index by default; a large repo can exceed a client's per-call deadline. async:true starts (or joins) the index in the daemon and returns at once; poll with status:true (same repo_path) until state is succeeded, failed or cancelled. async needs a daemon that outlives the call: an MCP session or `daemon start`.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "repo_path": {
+        "type": "string",
+        "description": "Repository path"
+      },
+      "mode": {
+        "type": "string",
+        "enum": [
+          "full",
+          "moderate",
+          "fast",
+          "cross-repo-intelligence"
+        ],
+        "default": "full",
+        "description": "full: all+semantic; moderate: filtered+semantic; fast: filtered only; cross-repo-intelligence: link services."
+      },
+      "target_projects": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Cross-repo targets; [\"*\"] means all."
+      },
+      "name": {
+        "type": "string",
+        "description": "Name override; Non-ASCII bytes are encoded; unsafe characters normalized."
+      },
+      "persistence": {
+        "type": "boolean",
+        "default": false,
+        "description": "Write .codebase-memory/graph.db.zst."
+      },
+      "doc_candidates": {
+        "type": "boolean",
+        "description": "Doc-code candidates; default: the doc_candidates setting, else on for full, off for moderate/fast."
+      },
+      "async": {
+        "type": "boolean",
+        "default": false,
+        "description": "Start the index in the background and return immediately; it keeps running if this call is cancelled or times out. Not with status or cross-repo-intelligence. Refused for a one-shot cli call that is the only client of a temporary daemon (run daemon start)."
+      },
+      "status": {
+        "type": "boolean",
+        "default": false,
+        "description": "Report the running or last index job (queued/running/succeeded/failed/cancelled) instead of indexing. Pass the same repo_path (and name, if any) as the index call."
+      }
+    },
+    "required": [
+      "repo_path"
+    ]
+  }
+}

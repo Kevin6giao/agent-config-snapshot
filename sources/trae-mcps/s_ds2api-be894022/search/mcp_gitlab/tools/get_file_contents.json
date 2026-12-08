@@ -1,0 +1,25 @@
+{
+  "name": "get_file_contents",
+  "description": "Get contents of a file or directory from a GitLab project",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or URL-encoded path (optional; falls back to env)"
+      },
+      "file_path": {
+        "type": "string",
+        "description": "Path to the file or directory. Takes precedence over 'path' when both are provided"
+      },
+      "path": {
+        "type": "string",
+        "description": "Alias of file_path"
+      },
+      "ref": {
+        "type": "string",
+        "description": "Branch/tag/commit to get contents from"
+      }
+    }
+  }
+}

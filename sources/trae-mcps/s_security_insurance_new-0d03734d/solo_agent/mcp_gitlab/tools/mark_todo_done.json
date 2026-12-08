@@ -1,0 +1,16 @@
+{
+  "name": "mark_todo_done",
+  "description": "Mark a GitLab to-do item as done",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "number",
+        "description": "The ID of the to-do item"
+      }
+    },
+    "required": [
+      "id"
+    ]
+  }
+}

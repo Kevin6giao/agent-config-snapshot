@@ -1,0 +1,39 @@
+{
+  "name": "clear_link",
+  "description": "清除在线表格指定单元格的超链接（SHEET）。不传 link_id 时清除该单元格所有链接；传入 link_id 时只清除匹配链接。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "col": {
+        "description": "单元格列（0-based）",
+        "title": "列",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "link_id": {
+        "description": "链接 ID（可选）；不传/为空则清除该单元格所有链接",
+        "title": "链接 ID",
+        "type": "string"
+      },
+      "row": {
+        "description": "单元格行（0-based）",
+        "title": "行",
+        "type": "integer"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      }
+    }
+  }
+}

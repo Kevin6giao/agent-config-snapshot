@@ -1,0 +1,88 @@
+{
+  "name": "doc_replace_bookmarks",
+  "description": "替换 Word 文档中书签标记范围的内容，支持文本和图片类型替换（DOC） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "samples": {
+        "description": "书签替换样本列表",
+        "items": {
+          "properties": {
+            "bookmark_name": {
+              "description": "书签名",
+              "type": "string"
+            },
+            "doc_id": {
+              "description": "适用于Document类型的文档ID",
+              "type": "string"
+            },
+            "image_info": {
+              "description": "适用于Image类型的图片信息",
+              "properties": {
+                "height": {
+                  "description": "图片高度",
+                  "type": "integer"
+                },
+                "image_url": {
+                  "description": "图片URL",
+                  "type": "string"
+                },
+                "width": {
+                  "description": "图片宽度",
+                  "type": "integer"
+                }
+              },
+              "type": "object"
+            },
+            "keyframe": {
+              "description": "适用于Document类型的基准关键帧(base64)",
+              "type": "string"
+            },
+            "revisions": {
+              "description": "适用于Document类型的增量命令(base64)",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "text": {
+              "description": "适用于Text类型的替换文本",
+              "type": "string"
+            },
+            "type": {
+              "description": "替换类型",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "samples"
+    ]
+  }
+}

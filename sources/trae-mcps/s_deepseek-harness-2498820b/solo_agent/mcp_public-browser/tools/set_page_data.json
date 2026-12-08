@@ -1,0 +1,71 @@
+{
+  "name": "set_page_data",
+  "description": "Write a payload larger than 1 MB into window.__pb_data[key], chunked past the CDP 1 MB message limit. Source: inline (`data`) or file (absolute `path`, read as binary). The page reads window.__pb_data[key] (string or ArrayBuffer per encoding) and window.__pb_data[key + '__complete'] === true. Never write one key from parallel calls — they race. Under ~200 KB use evaluate; for a real <input type=file> use file_upload.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "key": {
+        "type": "string",
+        "pattern": "^[a-zA-Z_][a-zA-Z0-9_]*$",
+        "description": "Property name under window.__pb_data (JS identifier, see pattern)"
+      },
+      "source": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "inline"
+              },
+              "data": {
+                "type": "string",
+                "description": "Payload string (base64 or utf-8)"
+              }
+            },
+            "required": [
+              "type",
+              "data"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "file"
+              },
+              "path": {
+                "type": "string",
+                "description": "Absolute file path"
+              }
+            },
+            "required": [
+              "type",
+              "path"
+            ]
+          }
+        ],
+        "description": "inline: pass data. file: pass an absolute path, read as binary"
+      },
+      "encoding": {
+        "type": "string",
+        "enum": [
+          "base64",
+          "utf8",
+          "binary"
+        ],
+        "description": "utf8 (inline default) keeps a string; binary (file default) gives an ArrayBuffer for FileReader/Blob/fetch; base64 keeps the base64 string"
+      },
+      "chunkSize": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "description": "Raw bytes per chunk before base64 (default 500000; max 700000)"
+      }
+    },
+    "required": [
+      "key",
+      "source"
+    ]
+  }
+}

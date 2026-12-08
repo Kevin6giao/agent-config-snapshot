@@ -1,0 +1,227 @@
+{
+  "name": "create_merge_request_thread",
+  "description": "Create a new thread on a merge request",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "body": {
+        "type": "string",
+        "description": "The content of the thread"
+      },
+      "position": {
+        "type": "object",
+        "properties": {
+          "base_sha": {
+            "type": "string",
+            "description": "REQUIRED: Base commit SHA in the source branch. Get this from merge request diff_refs.base_sha."
+          },
+          "head_sha": {
+            "type": "string",
+            "description": "REQUIRED: SHA referencing HEAD of the source branch. Get this from merge request diff_refs.head_sha."
+          },
+          "start_sha": {
+            "type": "string",
+            "description": "REQUIRED: SHA referencing the start commit of the source branch. Get this from merge request diff_refs.start_sha."
+          },
+          "position_type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "image",
+              "file"
+            ],
+            "description": "REQUIRED: Position type. Use 'text' for code diffs, 'image' for image diffs, 'file' for file-level comments."
+          },
+          "new_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "File path after changes. REQUIRED for most diff comments. Use same as old_path if file wasn't renamed."
+          },
+          "old_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "File path before changes. REQUIRED for most diff comments. Use same as new_path if file wasn't renamed."
+          },
+          "new_line": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Line number in modified file (after changes). Use for added lines or context lines. NULL for deleted lines. For single-line comments on new lines."
+          },
+          "old_line": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Line number in original file (before changes). Use for deleted lines or context lines. NULL for added lines. For single-line comments on old lines."
+          },
+          "line_range": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "start": {
+                    "type": "object",
+                    "properties": {
+                      "line_code": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "CRITICAL: Line identifier in format '{file_path_sha1_hash}_{old_line_number}_{new_line_number}'. USUALLY REQUIRED for GitLab diff comments despite being optional in schema. Example: 'a1b2c3d4e5f6_10_15'. Get this from GitLab diff API response, never fabricate."
+                      },
+                      "type": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "new",
+                              "old",
+                              "expanded",
+                              "logic",
+                              "style"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Line type: 'old' = deleted/original line, 'new' = added/modified line, null = unchanged context. MUST match the line_code format and old_line/new_line values."
+                      },
+                      "old_line": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Line number in original file (before changes). REQUIRED when type='old', NULL when type='new' (for purely added lines), can be present for context lines."
+                      },
+                      "new_line": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Line number in modified file (after changes). REQUIRED when type='new', NULL when type='old' (for purely deleted lines), can be present for context lines."
+                      }
+                    },
+                    "description": "Start line position for multiline comment range. MUST specify either old_line OR new_line (or both for context), never neither."
+                  },
+                  "end": {
+                    "type": "object",
+                    "properties": {
+                      "line_code": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "CRITICAL: Line identifier in format '{file_path_sha1_hash}_{old_line_number}_{new_line_number}'. USUALLY REQUIRED for GitLab diff comments despite being optional in schema. Example: 'a1b2c3d4e5f6_12_17'. Must be from same file as start.line_code."
+                      },
+                      "type": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "new",
+                              "old",
+                              "expanded",
+                              "logic",
+                              "style"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ],
+                        "description": "Line type: 'old' = deleted/original line, 'new' = added/modified line, null = unchanged context. SHOULD MATCH start.type for consistent ranges (don't mix old/new types)."
+                      },
+                      "old_line": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Line number in original file (before changes). REQUIRED when type='old', NULL when type='new' (for purely added lines), can be present for context lines. MUST be >= start.old_line if both specified."
+                      },
+                      "new_line": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Line number in modified file (after changes). REQUIRED when type='new', NULL when type='old' (for purely deleted lines), can be present for context lines. MUST be >= start.new_line if both specified."
+                      }
+                    },
+                    "description": "End line position for multiline comment range. MUST specify either old_line OR new_line (or both for context), never neither. Range must be valid (end >= start)."
+                  }
+                },
+                "required": [
+                  "start",
+                  "end"
+                ],
+                "description": "Line range for multiline comments on GitLab merge request diffs. VALIDATION RULES: 1) line_code is critical for GitLab API success, 2) start/end must have consistent types, 3) line numbers must form valid range, 4) get line_code from GitLab diff API, never generate manually."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "MULTILINE COMMENTS: Specify start/end line positions for commenting on multiple lines. Alternative to single old_line/new_line."
+          },
+          "width": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "IMAGE DIFFS ONLY: Width of the image (for position_type='image')."
+          },
+          "height": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "IMAGE DIFFS ONLY: Height of the image (for position_type='image')."
+          },
+          "x": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "IMAGE DIFFS ONLY: X coordinate on the image (for position_type='image')."
+          },
+          "y": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "IMAGE DIFFS ONLY: Y coordinate on the image (for position_type='image')."
+          }
+        },
+        "required": [
+          "base_sha",
+          "head_sha",
+          "start_sha",
+          "position_type"
+        ],
+        "description": "Position when creating a diff note"
+      },
+      "created_at": {
+        "type": "string",
+        "description": "Date the thread was created at (ISO 8601 format)"
+      }
+    },
+    "required": [
+      "body",
+      "project_id",
+      "merge_request_iid"
+    ]
+  }
+}

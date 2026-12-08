@@ -1,0 +1,427 @@
+{
+  "name": "doc_insert_numbering",
+  "description": "在 Word 文档中插入项目列表（编号/项目符号）（DOC） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "abstract_num_id": {
+        "description": "模板id",
+        "type": "string"
+      },
+      "end_idx": {
+        "description": "替换文本的结束位置",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "在线文档DOC的文档唯一标识符（与file_url二选一）",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的URL链接（推荐），与file_id二选一",
+        "type": "string"
+      },
+      "numbering_lvl": {
+        "description": "编号级别",
+        "type": "string"
+      },
+      "p_idx": {
+        "description": "当前段落的结束位置",
+        "type": "integer"
+      },
+      "property": {
+        "description": "段落属性",
+        "properties": {
+          "ind": {
+            "properties": {
+              "end": {
+                "description": "结束缩进",
+                "type": "number"
+              },
+              "end_i": {
+                "type": "boolean"
+              },
+              "firstLine": {
+                "description": "首行缩进",
+                "type": "number"
+              },
+              "firstLine_i": {
+                "type": "boolean"
+              },
+              "start": {
+                "description": "起始缩进",
+                "type": "number"
+              },
+              "start_i": {
+                "type": "boolean"
+              }
+            },
+            "type": "object"
+          },
+          "ind_i": {
+            "type": "boolean"
+          },
+          "jc": {
+            "description": "段落对齐方式",
+            "type": "string"
+          },
+          "jc_i": {
+            "type": "boolean"
+          },
+          "keep_lines": {
+            "type": "boolean"
+          },
+          "keep_lines_i": {
+            "type": "boolean"
+          },
+          "keep_next": {
+            "type": "boolean"
+          },
+          "keep_next_i": {
+            "type": "boolean"
+          },
+          "pStyle": {
+            "description": "段落样式名称",
+            "type": "string"
+          },
+          "pStyle_i": {
+            "type": "boolean"
+          },
+          "paragraphBorder": {
+            "properties": {
+              "between": {
+                "properties": {
+                  "color": {
+                    "description": "边框颜色(hex)",
+                    "type": "string"
+                  },
+                  "color_i": {
+                    "type": "boolean"
+                  },
+                  "space": {
+                    "description": "间距",
+                    "type": "integer"
+                  },
+                  "space_i": {
+                    "type": "boolean"
+                  },
+                  "sz": {
+                    "description": "边框粗细",
+                    "type": "integer"
+                  },
+                  "sz_i": {
+                    "type": "boolean"
+                  },
+                  "val": {
+                    "description": "边框样式",
+                    "type": "string"
+                  },
+                  "val_i": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              },
+              "between_i": {
+                "type": "boolean"
+              },
+              "bottom": {
+                "properties": {
+                  "color": {
+                    "description": "边框颜色(hex)",
+                    "type": "string"
+                  },
+                  "color_i": {
+                    "type": "boolean"
+                  },
+                  "space": {
+                    "description": "间距",
+                    "type": "integer"
+                  },
+                  "space_i": {
+                    "type": "boolean"
+                  },
+                  "sz": {
+                    "description": "边框粗细",
+                    "type": "integer"
+                  },
+                  "sz_i": {
+                    "type": "boolean"
+                  },
+                  "val": {
+                    "description": "边框样式",
+                    "type": "string"
+                  },
+                  "val_i": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              },
+              "bottom_i": {
+                "type": "boolean"
+              },
+              "left": {
+                "properties": {
+                  "color": {
+                    "description": "边框颜色(hex)",
+                    "type": "string"
+                  },
+                  "color_i": {
+                    "type": "boolean"
+                  },
+                  "space": {
+                    "description": "间距",
+                    "type": "integer"
+                  },
+                  "space_i": {
+                    "type": "boolean"
+                  },
+                  "sz": {
+                    "description": "边框粗细",
+                    "type": "integer"
+                  },
+                  "sz_i": {
+                    "type": "boolean"
+                  },
+                  "val": {
+                    "description": "边框样式",
+                    "type": "string"
+                  },
+                  "val_i": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              },
+              "left_i": {
+                "type": "boolean"
+              },
+              "right": {
+                "properties": {
+                  "color": {
+                    "description": "边框颜色(hex)",
+                    "type": "string"
+                  },
+                  "color_i": {
+                    "type": "boolean"
+                  },
+                  "space": {
+                    "description": "间距",
+                    "type": "integer"
+                  },
+                  "space_i": {
+                    "type": "boolean"
+                  },
+                  "sz": {
+                    "description": "边框粗细",
+                    "type": "integer"
+                  },
+                  "sz_i": {
+                    "type": "boolean"
+                  },
+                  "val": {
+                    "description": "边框样式",
+                    "type": "string"
+                  },
+                  "val_i": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              },
+              "right_i": {
+                "type": "boolean"
+              },
+              "top": {
+                "properties": {
+                  "color": {
+                    "description": "边框颜色(hex)",
+                    "type": "string"
+                  },
+                  "color_i": {
+                    "type": "boolean"
+                  },
+                  "space": {
+                    "description": "间距",
+                    "type": "integer"
+                  },
+                  "space_i": {
+                    "type": "boolean"
+                  },
+                  "sz": {
+                    "description": "边框粗细",
+                    "type": "integer"
+                  },
+                  "sz_i": {
+                    "type": "boolean"
+                  },
+                  "val": {
+                    "description": "边框样式",
+                    "type": "string"
+                  },
+                  "val_i": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              },
+              "top_i": {
+                "type": "boolean"
+              }
+            },
+            "type": "object"
+          },
+          "paragraphBorder_i": {
+            "type": "boolean"
+          },
+          "shd": {
+            "properties": {
+              "color": {
+                "description": "底纹颜色(hex)",
+                "type": "string"
+              },
+              "color_i": {
+                "type": "boolean"
+              }
+            },
+            "type": "object"
+          },
+          "shd_i": {
+            "type": "boolean"
+          },
+          "spacing": {
+            "properties": {
+              "after": {
+                "description": "段后间距",
+                "type": "number"
+              },
+              "after_i": {
+                "type": "boolean"
+              },
+              "before": {
+                "description": "段前间距",
+                "type": "number"
+              },
+              "before_i": {
+                "type": "boolean"
+              },
+              "line": {
+                "description": "行间距",
+                "type": "number"
+              },
+              "line_i": {
+                "type": "boolean"
+              },
+              "line_rule": {
+                "description": "行间距规则：1=auto, 2=exact, 3=atLeast",
+                "type": "integer"
+              },
+              "line_rule_i": {
+                "type": "boolean"
+              },
+              "spacing_unit": {
+                "description": "间距单位：pt/in/cm/mm/line",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "spacing_i": {
+            "type": "boolean"
+          },
+          "tabs": {
+            "properties": {
+              "tab": {
+                "items": {
+                  "properties": {
+                    "pos": {
+                      "type": "number"
+                    },
+                    "pos_i": {
+                      "type": "boolean"
+                    },
+                    "val": {
+                      "description": "对齐方式",
+                      "type": "string"
+                    },
+                    "val_i": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "tab_op": {
+                "properties": {
+                  "op_index": {
+                    "type": "integer"
+                  },
+                  "op_type": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            },
+            "type": "object"
+          },
+          "tabs_i": {
+            "type": "boolean"
+          },
+          "textAlignment": {
+            "properties": {
+              "val": {
+                "type": "string"
+              },
+              "val_i": {
+                "type": "boolean"
+              }
+            },
+            "type": "object"
+          },
+          "textAlignment_i": {
+            "type": "boolean"
+          },
+          "textDirection": {
+            "properties": {
+              "val": {
+                "type": "string"
+              },
+              "val_i": {
+                "type": "boolean"
+              }
+            },
+            "type": "object"
+          },
+          "textDirection_i": {
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "start_idx": {
+        "description": "替换文本的开始位置",
+        "type": "integer"
+      },
+      "type": {
+        "description": "编号类别",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本参数",
+        "properties": {
+          "base_version": {
+            "description": "基准版本号，0 表示不指定；仅支持 int32 范围",
+            "type": "integer"
+          },
+          "is_latest": {
+            "description": "是否操作最新版本",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      }
+    }
+  }
+}

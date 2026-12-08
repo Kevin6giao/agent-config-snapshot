@@ -1,0 +1,39 @@
+{
+  "name": "slide_delete_text",
+  "description": "删除指定 shape 文本区间（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "count": {
+        "description": "删除长度",
+        "title": "删除长度",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "index": {
+        "description": "起始位置",
+        "title": "起始位置",
+        "type": "number"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "shape ID",
+        "title": "shape ID",
+        "type": "string"
+      }
+    }
+  }
+}

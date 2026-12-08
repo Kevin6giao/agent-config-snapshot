@@ -1,0 +1,21 @@
+{
+  "name": "delete_branch",
+  "description": "Delete branch from project",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "branch_name": {
+        "type": "string",
+        "description": "Name of the branch to delete"
+      }
+    },
+    "required": [
+      "branch_name",
+      "project_id"
+    ]
+  }
+}

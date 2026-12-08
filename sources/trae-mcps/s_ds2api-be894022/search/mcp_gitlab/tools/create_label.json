@@ -1,0 +1,37 @@
+{
+  "name": "create_label",
+  "description": "Create a new label in a project",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or URL-encoded path"
+      },
+      "name": {
+        "type": "string",
+        "description": "The name of the label"
+      },
+      "color": {
+        "type": "string",
+        "description": "The color of the label given in 6-digit hex notation with leading '#' sign"
+      },
+      "description": {
+        "type": "string",
+        "description": "The description of the label"
+      },
+      "priority": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The priority of the label"
+      }
+    },
+    "required": [
+      "name",
+      "color",
+      "project_id"
+    ]
+  }
+}

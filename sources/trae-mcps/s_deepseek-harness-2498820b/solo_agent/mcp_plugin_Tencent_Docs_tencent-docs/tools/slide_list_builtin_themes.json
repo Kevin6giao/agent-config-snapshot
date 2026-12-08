@@ -1,0 +1,14 @@
+{
+  "name": "slide_list_builtin_themes",
+  "description": "列出服务端所有内置（预置）主题，返回每个主题的 theme_id 和 theme_name；不依赖文档状态，可在调用 slide_set_theme 前用于查询可用的内置主题 ID（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "可选，仅用于 trace/log",
+        "title": "文档ID",
+        "type": "string"
+      }
+    }
+  }
+}

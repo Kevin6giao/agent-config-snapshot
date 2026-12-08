@@ -1,0 +1,13 @@
+{
+  "name": "check_skill_update",
+  "description": "检查技能更新",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "version": {
+        "description": "当前版本",
+        "type": "string"
+      }
+    }
+  }
+}

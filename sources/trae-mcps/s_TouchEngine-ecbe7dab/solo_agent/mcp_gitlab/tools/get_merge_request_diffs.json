@@ -1,0 +1,39 @@
+{
+  "name": "get_merge_request_diffs",
+  "description": "Get the changes/diffs of a merge request (mergeRequestIid or branchName required)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "source_branch": {
+        "type": "string",
+        "description": "Source branch name"
+      },
+      "view": {
+        "type": "string",
+        "enum": [
+          "inline",
+          "parallel"
+        ],
+        "description": "Diff view type"
+      },
+      "excluded_file_patterns": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Array of regex patterns to exclude files from the diff results. Each pattern is a JavaScript-compatible regular expression that matches file paths to ignore. Examples: [\"^vendor/\", \"^test/mocks/\", \"\\.spec\\.ts$\", \"package-lock\\.json\"]"
+      }
+    },
+    "required": [
+      "project_id"
+    ]
+  }
+}

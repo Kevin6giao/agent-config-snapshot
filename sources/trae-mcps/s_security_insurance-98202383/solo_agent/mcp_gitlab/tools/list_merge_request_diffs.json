@@ -1,0 +1,44 @@
+{
+  "name": "list_merge_request_diffs",
+  "description": "List merge request diffs with pagination (merge_request_iid or source_branch required). For one known resource, use the matching get tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "description": "Project ID or URL-encoded path",
+        "type": "string"
+      },
+      "merge_request_iid": {
+        "description": "Merge request IID",
+        "type": "string"
+      },
+      "source_branch": {
+        "description": "Source branch name",
+        "type": "string"
+      },
+      "page": {
+        "description": "Page number for pagination (default: 1)",
+        "type": "number"
+      },
+      "per_page": {
+        "description": "Number of items per page (max: 100, default: 20)",
+        "type": "number"
+      },
+      "unidiff": {
+        "description": "Present diffs in the unified diff format. Default is false. Introduced in GitLab 16.5.",
+        "type": "boolean"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      },
+      "summary": {
+        "type": "boolean",
+        "description": "If true, return only high-signal fields (id, iid, title, state, web_url, …). Default false keeps the full GitLab JSON."
+      }
+    },
+    "required": [
+      "project_id"
+    ]
+  }
+}

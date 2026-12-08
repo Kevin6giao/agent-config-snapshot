@@ -1,0 +1,46 @@
+{
+  "name": "sheet_set_dimension_size",
+  "description": "设置在线表格指定行的行高或指定列的列宽，支持批量设置多个行列的尺寸，也支持清除自定义尺寸恢复默认值（SHEET） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "dimensions": {
+        "description": "行高/列宽参数列表",
+        "items": {
+          "properties": {
+            "dimension_type": {
+              "description": "行列类型: \"row\" | \"col\"",
+              "type": "string"
+            },
+            "index": {
+              "description": "行或列的索引（0-based）",
+              "type": "integer"
+            },
+            "is_clear": {
+              "description": "是否清除自定义行高/列宽并恢复默认值，为true时size字段将被忽略",
+              "type": "boolean"
+            },
+            "size": {
+              "description": "行高或列宽的值，行高单位为pt，列宽单位为像素",
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "type": "array"
+      },
+      "file_id": {
+        "description": "在线表格的唯一标识符",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id"
+    ]
+  }
+}

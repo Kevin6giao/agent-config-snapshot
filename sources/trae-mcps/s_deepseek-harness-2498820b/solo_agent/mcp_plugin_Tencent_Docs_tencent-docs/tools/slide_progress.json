@@ -1,0 +1,16 @@
+{
+  "name": "slide_progress",
+  "description": "查询AI幻灯片生成进度，与create_slide配合使用。通常由create_slide.js脚本自动调用，无需手动轮询。状态说明：status=in_progress进行中；status=completed已完成，幻灯片已生成，响应file_url；status=failed失败；status=not_found未找到(session_id不正确)。当status=completed时，直接将file_url结果输出给用户即可，不要再继续调用其他任何工具 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "session_id": {
+        "description": "create_slide返回的session_id",
+        "type": "string"
+      }
+    },
+    "required": [
+      "session_id"
+    ]
+  }
+}

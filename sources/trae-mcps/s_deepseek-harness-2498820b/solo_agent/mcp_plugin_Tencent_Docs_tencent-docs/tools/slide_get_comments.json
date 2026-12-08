@@ -1,0 +1,24 @@
+{
+  "name": "slide_get_comments",
+  "description": "获取全部批注或指定页批注。⚠️ page_index 未传时按 0 处理（仅返回第 1 页的批注），如需获取全部页批注务必显式传 -1（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "页索引（0-based）；显式传 -1 表示全部页；未传或 0 仅返回第 1 页",
+        "title": "页索引（0-based）；显式传 -1 表示全部页；未传或 0 仅返回第 1 页",
+        "type": "integer"
+      }
+    }
+  }
+}

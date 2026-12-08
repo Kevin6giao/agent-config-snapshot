@@ -1,0 +1,79 @@
+{
+  "name": "find",
+  "description": "在表格中搜索指定文本，返回匹配的单元格位置。支持大小写敏感、整单元格匹配、正则表达式、搜索公式等选项。（SHEET）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "end_col": {
+        "description": "结束列索引（0-based，不传表示到最后一列）",
+        "title": "结束列索引",
+        "type": "integer"
+      },
+      "end_row": {
+        "description": "结束行索引（0-based，不传表示到最后一行）",
+        "title": "结束行索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "match_case": {
+        "description": "大小写敏感（默认: false）",
+        "title": "大小写敏感",
+        "type": "boolean"
+      },
+      "match_entire_cell": {
+        "description": "整单元格匹配（默认: false）",
+        "title": "整单元格匹配",
+        "type": "boolean"
+      },
+      "match_formulas": {
+        "description": "搜索公式内容（默认: false）",
+        "title": "搜索公式",
+        "type": "boolean"
+      },
+      "max_results": {
+        "description": "每页最大结果数（默认: 50）",
+        "title": "最大结果数",
+        "type": "integer"
+      },
+      "offset": {
+        "description": "分页偏移量（默认: 0）",
+        "title": "分页偏移量",
+        "type": "integer"
+      },
+      "search_term": {
+        "description": "要搜索的文本（必填）",
+        "title": "搜索文本",
+        "type": "string"
+      },
+      "sheet_name": {
+        "description": "限定搜索的子表名称，不指定则全表搜索",
+        "title": "子表名称",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "起始列索引（0-based，不传表示从 0 开始）",
+        "title": "起始列索引",
+        "type": "integer"
+      },
+      "start_row": {
+        "description": "起始行索引（0-based，不传表示从 0 开始）",
+        "title": "起始行索引",
+        "type": "integer"
+      },
+      "use_regex": {
+        "description": "将搜索文本作为正则表达式（默认: false）",
+        "title": "使用正则",
+        "type": "boolean"
+      }
+    }
+  }
+}

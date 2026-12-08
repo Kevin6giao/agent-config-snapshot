@@ -1,0 +1,27 @@
+{
+  "name": "create_doc_with_html",
+  "description": "用 HTML 内容创建一篇新的腾讯文档，支持完整 CSS 排版（DOC）。传入 base64 编码后的 HTML 字符串，服务端自动解码并完成 HTML→DOCX→关键帧 的转换，落库为新文档。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "base64_html_text": {
+        "description": "base64 编码后的 HTML 字符串（必填）。客户端需先将原始 HTML 进行标准 base64 编码后传入，服务端解码后转为 docx 走 ImportDoc 链路还原为文档关键帧",
+        "title": "HTML 内容(base64)",
+        "type": "string"
+      },
+      "file_name": {
+        "description": "文件名（可选）。仅用于推导标题的 fallback，不影响落库",
+        "title": "文件名",
+        "type": "string"
+      },
+      "title": {
+        "description": "文档标题（可选）。为空时使用 file_name 去扩展名，都为空则使用\"无标题文档\"",
+        "title": "标题",
+        "type": "string"
+      }
+    },
+    "required": [
+      "base64_html_text"
+    ]
+  }
+}

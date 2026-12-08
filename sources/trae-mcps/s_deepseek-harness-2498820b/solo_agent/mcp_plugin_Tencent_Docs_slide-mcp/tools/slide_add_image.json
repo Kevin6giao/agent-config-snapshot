@@ -1,0 +1,57 @@
+{
+  "name": "slide_add_image",
+  "description": "在指定幻灯片插入一张图片。\n\n【图片来源选择优先级】\n方式一（⭐首选）：本地脚本（insert_image.py）通过 HTTP 直接调用 MCP endpoint 插入图片，\n避免大图触发上下文/传输限制。\n用法：python3 insert_image.py --mcp-url \"<endpoint>\" --image-path /tmp/chart.png --tool-args '{\"file_url\":\"...\",\"page_index\":0,\"x\":50,\"y\":50,\"w\":400,\"h\":300}'\n认证：优先 --auth 参数 → WorkBuddy 连接器自动发现。脚本完整代码见 skill 参考文档。\n\n方式二（备选）：传 image_id —— 通过 upload_image MCP 工具或开放平台 OpenAPI 上传后获取。\n\n方式三（兜底）：传 content（图片 base64，不含 data URI 前缀）—— 仅适合小图。\n\n【限制】单张 ≤ 10MB；支持 PNG/JPG/JPEG/GIF/BMP/WEBP/SVG。\n\n【⭐图片等比缩放（强制，禁止违反）】\n- w / h 必须严格保持原始宽高比，禁止非等比拉伸；\n- 推荐：s = min(W/origW, H/origH)，w = origW*s，h = origH*s；\n- 仅指定 w 则 h = w*origH/origW；仅指定 h 同理；w/h ≤ 0 用原始尺寸；\n- 放不下时重新设计页面布局，禁止非等比拉伸强行填满；\n- 画布默认 960×540 pt（16:9），用 slide_get_page_info 获取实际尺寸。\n\n（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "content": {
+        "description": "图片的 base64 编码内容（不含 data URI 前缀，兜底方式三，仅适合小图）；与 image_id 二选一。大图请优先使用本工具描述中【方式一】的本地脚本（slide_add_image 工具名），或【方式二】通过 upload_image / 开放平台 OpenAPI 上传后传 image_id",
+        "title": "图片内容",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "h": {
+        "description": "图片高度（磅 pt，1pt = 12700 EMU），<=0 时使用图片自身原始高度。⭐必须与 w 严格保持图片原始宽高比（w/h == origW/origH），禁止单独缩放导致变形",
+        "title": "高度",
+        "type": "number"
+      },
+      "image_id": {
+        "description": "已上传图片的加密 ID（有效期一天，方式二备选），与 content 二选一。适合图片体积较大、base64 内容超出 MCP 单次传输限制的场景；如果可以在本地执行脚本，建议优先使用本工具描述中【方式一】的 insert_image.py。\n\n【推荐获取方式】调用 tencent-docs MCP 的 `upload_image` 工具，传入：\n- `image_base64`：图片文件的实际 base64 编码内容（不含 data URI 前缀，不要传文件路径或 URL），≤10MB；\n- `file_name`：带扩展名的图片文件名（如 `photo.png`），支持 PNG / JPG / JPEG / GIF / BMP / WEBP / SVG。\n返回结构 `{\"image_id\": \"...\", \"error\": \"\", \"trace_id\": \"...\"}`，将 `image_id` 字段值传入此处。\n\n【兜底获取方式】如果图片体积过大，连 `upload_image` 的 `image_base64` 入参也超出 MCP 单次传输限制，请引导用户走腾讯文档开放平台 OpenAPI 上传图片：\n1. 提示用户访问 [https://docs.qq.com/open/developers/?nlc=1#/login](https://docs.qq.com/open/developers/?nlc=1#/login) 登录开放平台后台，完成 OAuth 授权流程后获取以下 3 个凭证并交给本工具调用方：`Access-Token`、`Client-Id`、`Open-Id`；\n2. 调用方拿到 3 个凭证后，使用 multipart/form-data 形式直接传图片文件（无需 base64 编码，不受 MCP 单次传输限制约束），示例命令：\n```bash\ncurl --location --request POST 'https://docs.qq.com/openapi/resources/v2/images' \\\n  --header 'Access-Token: ACCESS_TOKEN' \\\n  --header 'Client-Id: CLIENT_ID' \\\n  --header 'Open-Id: OPEN_ID' \\\n  --form 'image=@\"/path/to/your/image.png\"'\n```\n3. 从返回 JSON 中取 `imageID` 字段值传入此处即可。\n\n【限制】image_id 仅对当前账号有效，自上传起 1 天后过期；过期后需重新上传。",
+        "title": "图片ID",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始",
+        "title": "页索引",
+        "type": "number"
+      },
+      "w": {
+        "description": "图片宽度（磅 pt，1pt = 12700 EMU），<=0 时使用图片自身原始宽度。⭐必须与 h 严格保持图片原始宽高比（w/h == origW/origH），禁止单独缩放导致变形；若占位框尺寸与原图比例不匹配，应按 min(W/origW, H/origH) 推算等比 w/h 并居中，或重新设计页面布局（参见 description）",
+        "title": "宽度",
+        "type": "number"
+      },
+      "x": {
+        "description": "图片左上角横坐标（磅 pt，1pt = 12700 EMU）",
+        "title": "X",
+        "type": "number"
+      },
+      "y": {
+        "description": "图片左上角纵坐标（磅 pt，1pt = 12700 EMU）",
+        "title": "Y",
+        "type": "number"
+      }
+    },
+    "required": [
+      "page_index"
+    ]
+  }
+}

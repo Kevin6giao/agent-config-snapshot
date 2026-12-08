@@ -1,0 +1,89 @@
+{
+  "name": "sheet_set_cell_style",
+  "description": "设置在线表格指定范围单元格的样式，包括字体、颜色、对齐等（SHEET） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "bg_color": {
+        "description": "背景色，ARGB hex，如 \"FFFFFFFF\"",
+        "type": "string"
+      },
+      "bold": {
+        "description": "粗体",
+        "type": "boolean"
+      },
+      "end_col": {
+        "description": "结束列索引",
+        "type": "integer"
+      },
+      "end_row": {
+        "description": "结束行索引",
+        "type": "integer"
+      },
+      "file_id": {
+        "description": "在线表格的唯一标识符",
+        "type": "string"
+      },
+      "font_color": {
+        "description": "字体颜色，ARGB hex，如 \"FF000000\"",
+        "type": "string"
+      },
+      "font_family": {
+        "description": "字体名称",
+        "type": "string"
+      },
+      "font_size": {
+        "description": "字号（pt）",
+        "type": "integer"
+      },
+      "horizontal_align": {
+        "description": "水平对齐：general/left/center/right/fill/justify",
+        "type": "string"
+      },
+      "is_clear": {
+        "description": "若为 true，则清除格式",
+        "type": "boolean"
+      },
+      "italic": {
+        "description": "斜体",
+        "type": "boolean"
+      },
+      "number_format_pattern": {
+        "description": "数字格式，如 \"0.00%\"",
+        "type": "string"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "type": "string"
+      },
+      "start_col": {
+        "description": "起始列索引（0-based）",
+        "type": "integer"
+      },
+      "start_row": {
+        "description": "起始行索引（0-based）",
+        "type": "integer"
+      },
+      "strike_through": {
+        "description": "删除线",
+        "type": "boolean"
+      },
+      "underline": {
+        "description": "下划线：none/single/double/single_accounting/double_accounting",
+        "type": "string"
+      },
+      "vertical_align": {
+        "description": "垂直对齐：top/center/bottom/justify",
+        "type": "string"
+      },
+      "wrap_text": {
+        "description": "自动换行",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "file_id",
+      "sheet_id"
+    ]
+  }
+}

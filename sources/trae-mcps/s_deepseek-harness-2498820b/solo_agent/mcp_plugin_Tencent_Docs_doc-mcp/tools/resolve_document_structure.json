@@ -1,0 +1,64 @@
+{
+  "name": "resolve_document_structure",
+  "description": "获取文档结构树（DOC），返回扁平节点列表，用于在调用需要 idx/index/ranges 的写类工具前定位位置。DOC 的 idx/start_index/end_index 是 UTF-16 code unit 坐标，包含段落结束符、表格、图片、字段等结构占位；不要按肉眼字符数、段落序号或行号手算。\n节点 type：Paragraph / Heading（heading_level 1..9）/ Title / Subtitle / Table / TextBox / CodeBlock / HighlightBlock / NumberingList；Title/Subtitle 是 Word 独立的顶级身份样式，不归到 Heading。编号段的 numbering_type 与写接口一致，可为 bullet / decimal_comma / task / decimal / bullet_arrow / bullet_hollow_circle / multilevel_decimal / chinese_numbering / upper_letter。文字下划线/删除线/高亮通过 has_highlights 标志位 + highlight_spans 嵌入在 Paragraph 内。\nparagraph_index（全局 1-based 节点序号）标注第几段（含标题）。paragraph_id 在段属性携带 ID 时返回，没有或为空时省略；该 ID 只保证在当前打开的 editor 实例内用于定位，不保证保存后或重新打开文档仍保持不变，重开后必须重新调用本工具获取。\nTable 节点额外输出 table_index（1-based 表格序号，非表格节点省略本字段）/ table_id（8 字符稳定标识，可直接传给 set_table_cells.table_id；旧文档或 docx 导入的表可能为空）/ first_row_texts（首行各单元格文本预览）；表格占据的坐标区间即 [start_index, end_index] 闭区间。\n三档 mode（默认 compact）：outline=只给 Heading / (Sub)Title 节点出 preview，骨架级；compact=每节点 10 字符 preview + has_highlights / row_count×col_count / children_count / is_numbering 等轻量信号位；full=highlight_spans / table cells / numbering 详情全部回填。\n定位单段传 idx（自动按 full 回包，跳过分页）；超长文档用 offset/limit 分页（默认 limit=150）。\n注意：如果只需要查找/操作表格，请优先使用 get_table_info（更精准、更轻量）；本工具适用于需要了解整体文档布局或定位非表格元素的场景。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "idx": {
+        "description": "字符位置索引（GCP 坐标，同 insert_text / find 等）。传入则只返回包含该位置的单块，自动按 full 回填，跳过分页。注意是字符偏移量，不是段落序号。",
+        "title": "位置索引",
+        "type": "integer"
+      },
+      "include_highlights": {
+        "description": "compact/outline 下回填 highlight_spans 详情（has_highlights 信号位始终输出）。",
+        "title": "包含强调详情",
+        "type": "boolean"
+      },
+      "include_table_cells": {
+        "description": "compact/outline 下回填 Table.table_rows[].cells[]（row_count/col_count 始终输出）。",
+        "title": "包含表格 cells",
+        "type": "boolean"
+      },
+      "include_textbox_children": {
+        "description": "compact/outline 下回填 TextBox/CodeBlock/HighlightBlock.children[]（children_count 始终输出）。",
+        "title": "包含 TextBox 子节点",
+        "type": "boolean"
+      },
+      "limit": {
+        "description": "顶层 nodes 最大数量，默认 150；0=不分页。idx 模式忽略。",
+        "title": "分页大小",
+        "type": "number"
+      },
+      "mode": {
+        "description": "信息密度档位，默认 compact。",
+        "title": "信息密度",
+        "type": "string"
+      },
+      "offset": {
+        "description": "顶层 nodes 起始下标，默认 0。idx 模式忽略。",
+        "title": "分页偏移",
+        "type": "number"
+      },
+      "text_preview_length": {
+        "description": "text_preview 字符上限。不传走 mode 默认（outline=20 / compact=10 / full=50）；0=关闭；上限 200。",
+        "title": "预览长度",
+        "type": "number"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    }
+  }
+}

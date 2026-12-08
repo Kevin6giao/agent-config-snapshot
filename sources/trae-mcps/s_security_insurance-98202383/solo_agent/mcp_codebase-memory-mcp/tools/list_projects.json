@@ -1,0 +1,47 @@
+{
+  "name": "list_projects",
+  "description": "List projects with stable paging. Identity is lean; stats adds graph sizes.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "format": {
+        "type": "string",
+        "enum": [
+          "tree",
+          "json"
+        ],
+        "default": "tree"
+      },
+      "detail": {
+        "type": "string",
+        "enum": [
+          "identity",
+          "stats"
+        ],
+        "default": "identity",
+        "description": "stats adds node/edge/database-size counts."
+      },
+      "include_details": {
+        "type": "boolean",
+        "default": false,
+        "description": "Alias for detail=stats: include branch, node/edge counts and database size. Slower."
+      },
+      "limit": {
+        "type": "integer",
+        "default": 50,
+        "minimum": 1,
+        "maximum": 500
+      },
+      "offset": {
+        "type": "integer",
+        "default": 0,
+        "minimum": 0
+      },
+      "metadata_only": {
+        "type": "boolean",
+        "default": false,
+        "description": "Compatibility: omit counts, size, and branch."
+      }
+    }
+  }
+}

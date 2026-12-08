@@ -1,0 +1,67 @@
+{
+  "name": "slide_add_shapes",
+  "description": "批量在同一幻灯片插入多个形状。shapes 为对象数组，单个对象的字段含义同 slide_add_shape（不再接受 file_id 等顶层字段）。长度必须 >= 1。【重要】每个形状必须设置 fill_color 或 border_color 中的至少一个，否则形状对用户不可见，调用会被拒绝；每个形状的 fill_alpha 仅支持 0~50，如需 51~100 请在创建后使用 slide_set_shape_properties 修改。【重要 — 箭头消歧，与 slide_add_shape 完全一致】本工具仅支持 rightArrow / leftArrow 这两种图形预设箭头块；批量画\"从起点到终点的箭头线\"请改用 slide_add_line_shapes 并设置 line_type=arrow / doubleArrow。用户说\"加箭头\"时请先确认要\"线条箭头\"还是\"图形箭头\"（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引,从 0 开始",
+        "title": "页索引",
+        "type": "integer"
+      },
+      "shapes": {
+        "description": "待插入的形状列表（对象数组）。单元素字段：x / y / w / h / shape_type / fill_color / fill_alpha / border_color / border_dash / border_width / border_alpha。shape_type 可选 rect / ellipse / triangle / rightArrow / leftArrow 等；方向性箭头线条请改用 slide_add_line_shapes",
+        "items": {
+          "properties": {
+            "border_alpha": {
+              "type": "integer"
+            },
+            "border_color": {
+              "type": "string"
+            },
+            "border_dash": {
+              "type": "string"
+            },
+            "border_width": {
+              "type": "number"
+            },
+            "fill_alpha": {
+              "type": "integer"
+            },
+            "fill_color": {
+              "type": "string"
+            },
+            "h": {
+              "type": "number"
+            },
+            "shape_type": {
+              "type": "string"
+            },
+            "w": {
+              "type": "number"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "title": "形状列表",
+        "type": "array"
+      }
+    }
+  }
+}

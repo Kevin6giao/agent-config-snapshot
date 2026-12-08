@@ -1,0 +1,70 @@
+{
+  "name": "slide_add_texts",
+  "description": "批量在同一张幻灯片插入多个文本框，单次产生一个 SlideCommand（一次广播），比循环调用 slide_add_text 更高效。texts 为对象数组，单元素字段含义同 slide_add_text（不再接受 file_id 等顶层字段）。长度必须 >= 1（SLIDE） if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始",
+        "title": "页索引",
+        "type": "integer"
+      },
+      "texts": {
+        "description": "待插入的文本框列表（对象数组）。单元素字段：x / y / w / h / text / font_color / font_name / font_size / fill_color / border_color / border_dash / border_width",
+        "items": {
+          "properties": {
+            "border_color": {
+              "type": "string"
+            },
+            "border_dash": {
+              "type": "string"
+            },
+            "border_width": {
+              "type": "number"
+            },
+            "fill_color": {
+              "type": "string"
+            },
+            "font_color": {
+              "type": "string"
+            },
+            "font_name": {
+              "type": "string"
+            },
+            "font_size": {
+              "type": "integer"
+            },
+            "h": {
+              "type": "number"
+            },
+            "text": {
+              "type": "string"
+            },
+            "w": {
+              "type": "number"
+            },
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          },
+          "type": "object"
+        },
+        "title": "文本框列表",
+        "type": "array"
+      }
+    }
+  }
+}

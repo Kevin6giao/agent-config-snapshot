@@ -1,0 +1,31 @@
+{
+  "name": "resolve_merge_request_thread",
+  "description": "Resolve a thread on a merge request",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "discussion_id": {
+        "type": "string",
+        "description": "The ID of a thread"
+      },
+      "resolved": {
+        "type": "boolean",
+        "description": "Whether to resolve the thread"
+      }
+    },
+    "required": [
+      "project_id",
+      "merge_request_iid",
+      "discussion_id",
+      "resolved"
+    ]
+  }
+}

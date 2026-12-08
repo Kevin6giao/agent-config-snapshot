@@ -1,0 +1,42 @@
+{
+  "name": "insert_toc",
+  "description": "插入目录（Table of Contents，DOC）。在 idx 位置插入一个自动目录域，收集文档中的标题段落生成条目。\n【⚠️ 前置条件】文档中必须已有设置过 heading 级别的标题段落，否则生成的目录为空。设置标题的方式：apply_named_style(named_style_type=\"HEADING_1\") 或 modify_paragraph(heading_lvl=1)。建议先调 get_outline 确认文档已有标题结构。\n【max_level】收集的最大标题级别（1-9），默认 3 —— 即只收 HEADING_1~3，更深层级的标题不进目录。想收全部层级传 9。\n【插入位置】idx 是 GCP 坐标，建议先调 get_last_operable_pos（插到文末）或 resolve_document_structure（插到指定段落前后）确认，不要手算。目录通常插在文档开头（封面之后、正文之前）。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "hide_page_number": {
+        "description": "是否隐藏页码，默认 false（显示页码）",
+        "title": "隐藏页码",
+        "type": "boolean"
+      },
+      "idx": {
+        "description": "插入位置（GCP 坐标）。须先调 get_last_operable_pos 或 resolve_document_structure 获取，不要手算",
+        "title": "插入位置",
+        "type": "integer"
+      },
+      "max_level": {
+        "description": "收集的最大标题级别（1-9）；0 或不传=默认 3。传 9 表示收集全部层级的标题",
+        "title": "最大标题级别",
+        "type": "integer"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx"
+    ]
+  }
+}

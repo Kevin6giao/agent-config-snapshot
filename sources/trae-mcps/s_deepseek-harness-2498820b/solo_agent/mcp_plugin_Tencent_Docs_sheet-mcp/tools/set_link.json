@@ -1,0 +1,44 @@
+{
+  "name": "set_link",
+  "description": "为在线表格指定单个单元格设置超链接（SHEET）。display_text 可选；传入时作为链接显示文本，不传/传空时沿用该单元格原有文本作为链接显示文本。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "col": {
+        "description": "单元格列（0-based）",
+        "title": "列",
+        "type": "integer"
+      },
+      "display_text": {
+        "description": "链接显示文本（可选）；传入时作为链接显示文本，不传/传空时沿用该单元格原有文本",
+        "title": "显示文本",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "row": {
+        "description": "单元格行（0-based）",
+        "title": "行",
+        "type": "integer"
+      },
+      "sheet_id": {
+        "description": "子表 ID(必填)",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "url": {
+        "description": "超链接 URL",
+        "title": "超链接 URL",
+        "type": "string"
+      }
+    }
+  }
+}

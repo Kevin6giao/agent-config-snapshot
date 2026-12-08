@@ -1,0 +1,7 @@
+{
+  "name": "get_user_info",
+  "description": "查询当前登录用户的个人信息，返回用户ID、昵称和头像链接",
+  "arguments": {
+    "type": "object"
+  }
+}

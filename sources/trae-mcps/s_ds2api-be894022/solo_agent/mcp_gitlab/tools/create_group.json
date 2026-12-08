@@ -1,0 +1,38 @@
+{
+  "name": "create_group",
+  "description": "Create new group or subgroup",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "The name of the group"
+      },
+      "path": {
+        "type": "string",
+        "description": "The path of the group"
+      },
+      "description": {
+        "type": "string",
+        "description": "The group's description"
+      },
+      "visibility": {
+        "type": "string",
+        "enum": [
+          "private",
+          "internal",
+          "public"
+        ],
+        "description": "The group's visibility level"
+      },
+      "parent_id": {
+        "type": "number",
+        "description": "The parent group ID for creating a subgroup"
+      }
+    },
+    "required": [
+      "name",
+      "path"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "capture_image",
+  "description": "Pixel-level visual screenshot (WebP, max 800px, <100KB). Do NOT call this to see what is on the page — call view_page instead (10-30x cheaper, returns text + refs you can click). capture_image cannot drive click/type and cannot read text. The ONLY valid uses: (1) canvas/chart content that has no DOM text, (2) pixel-level animation or rendering comparison, (3) the user explicitly asks for a screenshot. If you are unsure, use view_page.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "full_page": {
+        "type": "boolean",
+        "default": false,
+        "description": "Capture full scrollable page instead of just viewport"
+      },
+      "som": {
+        "type": "boolean",
+        "default": false,
+        "description": "Overlay numbered labels on interactive elements matching view_page ref IDs (Set-of-Mark)"
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

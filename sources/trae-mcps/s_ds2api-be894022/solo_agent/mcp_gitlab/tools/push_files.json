@@ -1,0 +1,49 @@
+{
+  "name": "push_files",
+  "description": "Push multiple files in a single commit",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "branch": {
+        "type": "string",
+        "description": "Branch to push to"
+      },
+      "files": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "file_path": {
+              "type": "string",
+              "description": "Path where to create the file"
+            },
+            "content": {
+              "type": "string",
+              "description": "Content of the file"
+            }
+          },
+          "required": [
+            "file_path",
+            "content"
+          ],
+          "additionalProperties": false
+        },
+        "description": "Array of files to push"
+      },
+      "commit_message": {
+        "type": "string",
+        "description": "Commit message"
+      }
+    },
+    "required": [
+      "branch",
+      "files",
+      "commit_message",
+      "project_id"
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "replace_bookmarks",
+  "description": "替换 Word 文档中书签标记范围的内容，支持文本和图片类型替换（DOC）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "samples": {
+        "description": "书签替换样本列表（必填），每个元素包含 bookmark_name(string)书签名、type(string)替换类型、text(string)文本内容等。\n\t\t\ttype 支持的值：\"text\"(文本替换)、\"image\"(图片替换)、\"document\"(文档替换)，大小写不敏感",
+        "title": "书签替换样本",
+        "type": "array"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "samples"
+    ]
+  }
+}

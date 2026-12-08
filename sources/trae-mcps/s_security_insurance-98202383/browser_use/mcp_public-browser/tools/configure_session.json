@@ -1,0 +1,24 @@
+{
+  "name": "configure_session",
+  "description": "View/set session defaults for recurring parameters (tab, timeout, etc.). Without params: show current defaults and auto-promote suggestions. With autoPromote: true: apply all suggestions. Use profile param BEFORE any browser interaction to launch Chrome with a named profile.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "defaults": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Set session defaults. Keys: param names (tab, timeout, etc.). Values: default values. null removes a default."
+      },
+      "autoPromote": {
+        "type": "boolean",
+        "description": "If true, apply all current auto-promote suggestions as defaults"
+      },
+      "profile": {
+        "type": "string",
+        "description": "Chrome profile name (e.g. \"Julian\", \"Business\"). Use `public-browser profiles` to list available profiles. With restart: true, can switch profiles mid-session."
+      }
+    },
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

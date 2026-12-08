@@ -1,0 +1,32 @@
+{
+  "name": "manage_delete_file",
+  "description": "删除首页列表文件到回收站以及删除空间内的节点文件 if both tencent-docs (personal) and tencent-docs-oa (enterprise) are connected, use AskUserQuestion to let the user pick the target account before invoking this tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "delete_type": {
+        "description": "仅对首页文件有效，首页文件所属的列表类型:origin-源文件，recent-浏览记录，默认值是origin",
+        "enum": [
+          "origin",
+          "recent"
+        ],
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文件ID",
+        "type": "string"
+      },
+      "remove_type": {
+        "description": "仅对空间节点有效, 空间节点删除类型：current（默认）仅删除当前节点，子节点自动挂载到上级节点；all 删除当前节点及其所有子节点，【谨慎使用，会递归删除所有子节点】",
+        "enum": [
+          "current",
+          "all"
+        ],
+        "type": "string"
+      }
+    },
+    "required": [
+      "file_id"
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "evaluate",
+  "description": "Execute JavaScript in the browser page context. Good uses: computation, style mutations (.style.X = ..., classList.add), shadow-root traversal, in-page fetch(), app-specific side effects no dedicated tool covers. Bad uses: (1) automatic recovery after a click/type/fill_form failure — call view_page for fresh refs and retry instead; (2) scrolling — use scroll via run_plan (returns position + content growth); (3) element discovery (querySelector/getElementById/innerText) — prefer view_page or fill_form. Scope is shared between calls — top-level const/let/class are auto-wrapped in IIFE. If/else blocks may return undefined — use ternary (a ? b : c) or explicit return.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "expression": {
+        "type": "string",
+        "description": "JavaScript code to execute in the page context"
+      },
+      "await_promise": {
+        "type": "boolean",
+        "default": true,
+        "description": "Whether to await Promise results"
+      }
+    },
+    "required": [
+      "expression"
+    ],
+    "additionalProperties": false,
+    "$schema": "http://json-schema.org/draft-07/schema#"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "index_status",
+  "description": "Project readiness, counts, root, watch state, coverage gaps, and doc_links (doc-comment references: MENTIONS edges, unresolved by reason). diagnostics adds coverage rows; verbose adds Git paths. Best-effort only; verify cited paths with check_index_coverage.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project": {
+        "type": "string"
+      },
+      "verbose": {
+        "type": "boolean",
+        "default": false,
+        "description": "Add worktree/shadow Git paths for index-location debugging."
+      },
+      "diagnostics": {
+        "type": "string",
+        "enum": [
+          "none",
+          "summary",
+          "full"
+        ],
+        "default": "none",
+        "description": "Coverage rows: counts, five samples, or up to 500."
+      },
+      "format": {
+        "type": "string",
+        "enum": [
+          "tree",
+          "json"
+        ],
+        "default": "tree"
+      }
+    },
+    "required": [
+      "project"
+    ]
+  }
+}

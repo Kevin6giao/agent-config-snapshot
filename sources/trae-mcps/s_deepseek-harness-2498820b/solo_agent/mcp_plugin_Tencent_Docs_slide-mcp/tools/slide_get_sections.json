@@ -1,0 +1,19 @@
+{
+  "name": "slide_get_sections",
+  "description": "获取演示文稿中的全部节（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      }
+    }
+  }
+}

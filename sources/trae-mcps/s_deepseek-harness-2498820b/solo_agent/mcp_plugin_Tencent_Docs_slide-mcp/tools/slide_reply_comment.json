@@ -1,0 +1,39 @@
+{
+  "name": "slide_reply_comment",
+  "description": "向已有批注分组追加一条回复（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "author_name": {
+        "description": "作者名称",
+        "title": "作者名称",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "group_id": {
+        "description": "批注分组 ID",
+        "title": "批注分组 ID",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "页索引",
+        "title": "页索引",
+        "type": "number"
+      },
+      "text": {
+        "description": "回复文本",
+        "title": "回复文本",
+        "type": "string"
+      }
+    }
+  }
+}

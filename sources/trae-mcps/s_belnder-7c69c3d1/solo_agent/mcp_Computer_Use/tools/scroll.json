@@ -1,0 +1,70 @@
+{
+  "name": "scroll",
+  "description": "Scroll an element in a direction by a number of pages.\nUse element_id from get_app_state for semantic scrolling. With x/y, pass the screenshot window root id; unmatched roots use the last returned screenshot. Delta scrolling is not exposed on Windows.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "pid": {
+        "description": "PID of the target app (from list_apps or get_app_state). Preferred on Windows.",
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+      },
+      "app": {
+        "description": "Target app name. Optional on Windows when pid or previous get_app_state context is available.",
+        "type": "string"
+      },
+      "element_id": {
+        "description": "Element id from get_app_state (element_index, e.g. '42')",
+        "type": "string",
+        "pattern": "^(?:0|[1-9]\\d*)$"
+      },
+      "x": {
+        "description": "Optional X coordinate within the element, from screenshot (image pixel)",
+        "type": "number"
+      },
+      "y": {
+        "description": "Optional Y coordinate within the element, from screenshot (image pixel)",
+        "type": "number"
+      },
+      "coordinate_space": {
+        "type": "object",
+        "properties": {
+          "width": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Width of the custom screenshot-relative coordinate space."
+          },
+          "height": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991,
+            "description": "Height of the custom screenshot-relative coordinate space."
+          }
+        },
+        "required": [
+          "width",
+          "height"
+        ],
+        "description": "Coordinate space of the supplied coordinates, not the physical image size. Pass explicitly for fixed-space model coordinates (e.g. width=1000, height=1000 for a 0-999 model). Overrides model metadata and server configuration. If omitted, valid model metadata or the configured legacy default applies."
+      },
+      "direction": {
+        "description": "Scroll direction.",
+        "type": "string",
+        "enum": [
+          "up",
+          "down",
+          "left",
+          "right"
+        ]
+      },
+      "pages": {
+        "description": "Number of pages to scroll. Fractional values are rounded up.",
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema"
+  }
+}

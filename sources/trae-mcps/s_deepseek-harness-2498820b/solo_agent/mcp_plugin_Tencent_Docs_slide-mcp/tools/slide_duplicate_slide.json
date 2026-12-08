@@ -1,0 +1,32 @@
+{
+  "name": "slide_duplicate_slide",
+  "description": "深拷贝一张或多张幻灯片，副本插入在各自原始页的紧后方（或 target_page_index 指定的位置），保留所有形状、文本、动画和样式。page_indexes 和 target_page_index 均为 0-based 索引（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_indexes": {
+        "description": "待复制幻灯片的 0-based 页索引列表（整数数组），长度 >= 1",
+        "title": "页索引列表",
+        "type": "array"
+      },
+      "target_page_index": {
+        "description": "副本插入位置（0-based 索引），不传或 -1 表示默认（紧跟在被复制页后方）",
+        "title": "目标页索引",
+        "type": "number"
+      }
+    },
+    "required": [
+      "page_indexes"
+    ]
+  }
+}

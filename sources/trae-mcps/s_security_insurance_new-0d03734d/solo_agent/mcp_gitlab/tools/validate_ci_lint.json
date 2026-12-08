@@ -1,0 +1,33 @@
+{
+  "name": "validate_ci_lint",
+  "description": "Validate provided GitLab CI/CD YAML content for a project",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or URL-encoded path"
+      },
+      "content": {
+        "type": "string",
+        "description": "GitLab CI/CD YAML content to validate"
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "Run pipeline creation simulation"
+      },
+      "include_jobs": {
+        "type": "boolean",
+        "description": "Include jobs in the lint response"
+      },
+      "ref": {
+        "type": "string",
+        "description": "Branch or tag context for dry_run validation"
+      }
+    },
+    "required": [
+      "content",
+      "project_id"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "console_logs",
+  "description": "Read collected browser console logs; filter by level (info/warning/error/debug) and/or regex; optionally clear the buffer after reading.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "level": {
+        "type": "string",
+        "enum": [
+          "info",
+          "warning",
+          "error",
+          "debug"
+        ],
+        "description": "Filter by log level"
+      },
+      "pattern": {
+        "type": "string",
+        "description": "Regex matched against log text"
+      },
+      "clear": {
+        "type": "boolean",
+        "default": false,
+        "description": "Clear the buffer after reading"
+      }
+    }
+  }
+}

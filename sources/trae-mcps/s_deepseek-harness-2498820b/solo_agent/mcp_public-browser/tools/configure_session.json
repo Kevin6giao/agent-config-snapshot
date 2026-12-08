@@ -1,0 +1,26 @@
+{
+  "name": "configure_session",
+  "description": "View or set session defaults for recurring parameters (tab, timeout, …). Without params: show current defaults and auto-promote suggestions; autoPromote: true applies them. Set profile BEFORE any browser interaction to launch Chrome with a named profile.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "defaults": {
+        "type": "object",
+        "additionalProperties": {},
+        "description": "Param name → default value; null removes a default"
+      },
+      "autoPromote": {
+        "type": "boolean",
+        "description": "Apply all current auto-promote suggestions"
+      },
+      "profile": {
+        "type": "string",
+        "description": "Chrome profile name (list them with: public-browser profiles); restart: true switches mid-session"
+      },
+      "restart": {
+        "type": "boolean",
+        "description": "Restart Chrome with the new profile even if running; closes all tabs"
+      }
+    }
+  }
+}

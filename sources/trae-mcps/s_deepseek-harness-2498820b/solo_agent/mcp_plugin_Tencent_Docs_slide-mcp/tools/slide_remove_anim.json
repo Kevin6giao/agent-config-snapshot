@@ -1,0 +1,39 @@
+{
+  "name": "slide_remove_anim",
+  "description": "移除指定形状的某个动画。index 为动画在形状动画序列中的位置（0-based）（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "index": {
+        "description": "要移除的动画索引（0-based）",
+        "title": "动画索引",
+        "type": "number"
+      },
+      "page_index": {
+        "description": "目标幻灯片页索引，从 0 开始",
+        "title": "页索引",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "目标形状的 shape_id",
+        "title": "形状ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "page_index",
+      "shape_id",
+      "index"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "get_commit",
+  "description": "Get details of a specific commit. To find resources, use the matching list or search tool.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "sha": {
+        "type": "string",
+        "description": "The commit hash or name of a repository branch or tag"
+      },
+      "stats": {
+        "description": "Include commit stats",
+        "type": "boolean"
+      },
+      "jmespath": {
+        "type": "string",
+        "description": "Optional JMESPath expression filtering the JSON result before return."
+      }
+    },
+    "required": [
+      "project_id",
+      "sha"
+    ]
+  }
+}

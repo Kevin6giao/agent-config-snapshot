@@ -1,0 +1,37 @@
+{
+  "name": "remove_conditional_format",
+  "description": "删除条件格式规则（SHEET）。\n\n【两种用法】\n- 按 cf_id 删除一条：is_remove_all=false（默认），传入 cf_id；\n- 清空当前子表的全部条件格式：is_remove_all=true，此时 cf_id 字段会被忽略。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "cf_id": {
+        "description": "要删除的规则ID。is_remove_all=false 时必填；is_remove_all=true 时忽略",
+        "title": "规则ID",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "文档URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "is_remove_all": {
+        "description": "是否清空当前子表的所有条件格式。为 true 时忽略 cf_id；默认 false",
+        "title": "清空全部",
+        "type": "boolean"
+      },
+      "sheet_id": {
+        "description": "子表ID",
+        "title": "子表ID",
+        "type": "string"
+      }
+    },
+    "required": [
+      "sheet_id"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+---
+summary: 工具 schema 按注册计费且与调用次数无关；cbm 默认 17 工具 5,199 tok，--tool-profile=scout 降到 2,371，维护类工具走 CLI 零税
+confidence: observed
+detail: 触发条件：把 cbm 挂成常驻 MCP，每轮对话都在为工具定义付 token。根因：schema 税按"注册的工具"计算，不调用也照付；17 个工具里 8 个维护类（index_repository / delete_project / compare_graphs / manage_adr / ingest_traces / get_graph_schema / index_status / check_index_coverage）合计 2,828 tok，日常查询根本不进调用路径。正确做法：①注册参数加 `--tool-profile=scout`（8 工具 / 2,371 tok），需要 query_graph / search_code / detect_changes 时临时升 `--tool-profile=analysis`（13 / 4,042）；②维护类改走 `codebase-memory-mcp cli --json <tool>`，完全不进工具表；③cwd→project 映射写死（references/projects.md），省掉每会话探查——MCP 侧 list_projects 实测 4,062 ms、cli 冷启动 5,985 ms。**DSH 的真实落点是 `~/.dsh/profiles/desktop/cordis.patch.yml` 里 `mcp-codebase-memory` 的 `args`**，改完要重启 DSH。试过但不行：①靠"少调用工具"省这笔——税是注册即付；②用 cli 替掉全部 MCP 调用——单次冷启动 6 s，高频查询慢一个量级；③改 `~/.claude.json` 的 args——那是 Claude Code 的注册点，DSH 不读它，改了不生效。
+evidence: $ node mcp-schema-cost.mjs → 17 tools / 5,199 tok（最贵 detect_changes 571、index_repository 499、trace_path 491）；$ node mcp-profile-probe.mjs → default 17/5,199、analysis 13/4,042、scout 8/2,371；$ codebase-memory-mcp cli --json list_projects → 5,985 ms / 1,007 chars；$ cordis.patch.yml L49 → - --tool-profile=scout
+---

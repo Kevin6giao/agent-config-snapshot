@@ -1,0 +1,97 @@
+{
+  "name": "modify_paragraph",
+  "description": "修改已有段落的属性（DOC），支持设置对齐方式、行间距、段前段后间距、段落样式、缩进、引用、编号等。本工具用于在原有段落上修改属性，如需添加新的待办事项内容请使用 insert_tasks_with_content，如需添加新的列表项目请使用 insert_paragraph。ranges 为段落范围列表，每项包含 begin 和 end（字符位置索引）。所有属性均为可选，只传入需要修改的字段即可，未传入的字段保持原样。使用前请先调用 resolve_document_structure 获取文档结构以确定正确的位置索引。注意：indent、block_quote、numbering、highlight_block 为独立操作，与其他属性互斥，不可同时传入。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "block_quote": {
+        "description": "设置/取消引用样式（可选）。true=设置(左侧蓝色竖线)，false=取消。与 indent/numbering/highlight_block 互斥",
+        "title": "引用",
+        "type": "boolean"
+      },
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "first_line_indent": {
+        "description": "首行缩进（可选，磅pt）。仅影响段落首行，不影响后续行。例如 24 表示首行缩进 24pt。传 0 或负值表示取消首行缩进。与 first_line_indent_chars 二选一，同时传入时 chars 优先。与 indent/block_quote/numbering/highlight_block 互斥",
+        "title": "首行缩进",
+        "type": "number"
+      },
+      "first_line_indent_chars": {
+        "description": "首行缩进（可选，字符数）。例如 2 表示首行缩进 2 个字符（中文排版常用）。传 0 或负值表示取消首行缩进。与 first_line_indent 二选一，本参数优先。与 indent/block_quote/numbering/highlight_block 互斥",
+        "title": "首行缩进字符数",
+        "type": "integer"
+      },
+      "heading_lvl": {
+        "description": "段落样式级别（可选）：1~9=Heading1..Heading9（一级~九级标题）；10=正文(Normal，把段落恢复为正文)；11=标题(Title)；12=副标题(Subtitle)。用于把段落设置为对应的内置段落样式；不传则不修改。设置引用请用 block_quote 参数",
+        "title": "段落样式级别",
+        "type": "number"
+      },
+      "highlight_block": {
+        "description": "高亮块/提示块（可选），含 bg_color 和 border_color(十六进制)。与 indent/block_quote/numbering 互斥",
+        "title": "高亮块",
+        "type": "object"
+      },
+      "indent": {
+        "description": "缩进操作（可选）：increase/decrease。修改的是段落左缩进（w:left），不是首行缩进。如需设置首行缩进请使用 first_line_indent 或 first_line_indent_chars。与 block_quote、numbering、highlight_block 互斥",
+        "title": "缩进操作",
+        "type": "string"
+      },
+      "jc": {
+        "description": "段落对齐方式（可选）：left/center/right/both/distribute",
+        "title": "对齐方式",
+        "type": "string"
+      },
+      "line_spacing": {
+        "description": "行间距数值（可选），含义取决于 line_spacing_rule：rule=1(auto)时为倍数(如1.0/1.5/2.0，切勿自行乘以240)；rule=2(exact)/3(atLeast)时为磅值。不传 rule 则默认 auto。",
+        "title": "行间距",
+        "type": "number"
+      },
+      "line_spacing_rule": {
+        "description": "行间距规则：1=auto（多倍行距）/2=exact（固定值）/3=atLeast（最小值）。设置行间距时建议同时传入。",
+        "title": "行间距规则",
+        "type": "number"
+      },
+      "numbering": {
+        "description": "编号/列表样式（可选）：bullet/decimal/task/none。取消编号只需一个 range 覆盖连续段落。与 indent/block_quote/highlight_block 互斥",
+        "title": "编号类型",
+        "type": "string"
+      },
+      "numbering_level": {
+        "description": "编号层级（可选，1-9），默认1。仅在设置 numbering 时有效",
+        "title": "编号层级",
+        "type": "number"
+      },
+      "ranges": {
+        "description": "段落范围列表（必填），每项包含 begin 和 end（字符位置索引），如 [{\"begin\": 0, \"end\": 15}]",
+        "title": "段落范围",
+        "type": "array"
+      },
+      "spacing_after": {
+        "description": "段后间距（可选），单位磅(pt)",
+        "title": "段后间距",
+        "type": "number"
+      },
+      "spacing_before": {
+        "description": "段前间距（可选），单位磅(pt)",
+        "title": "段前间距",
+        "type": "number"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "ranges"
+    ]
+  }
+}

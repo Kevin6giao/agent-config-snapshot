@@ -1,0 +1,34 @@
+{
+  "name": "slide_get_page_info",
+  "description": "获取幻灯片上所有形状的摘要信息和动画列表，支持批量与字段投影。\n返回数据包含：\n  - shapes: 每个形状的 id / 类型 / 位置 / 尺寸 / 文本 / 填充色 / 边框等字段\n  - animations: 该页动画序列，每个动画含 shape_id / index / seq_type / category / preset_id / preset_subtype\n\n【批量获取多页】传 page_indices（0-based 页索引数组）即可一次拉取多页，结果在 pages[] 中逐页返回（各含 page_index / page_id / shapes / animations）；此时顶层 shapes/animations 为空。page_indices 非空时忽略 page_index。要拿全部页，先用 slide_get_info 取总页数再传 [0..n-1]。\n\n【字段投影】传 fields 数组按需返回字段组，显著降低响应体积与 token 消耗；缺省返回全部。\n  可选值：bounds（位置尺寸） / text（文本） / font（字体颜色字号） / fill（填充） / border（边框） / body_pr（文本框换行与自适应） / anim（动画）。核心字段 id/parent_id/type/name/is_placeholder 恒返回。\n  例：只要每页形状的位置与文本，传 fields=[\"bounds\",\"text\"]。\n\n【单页】只需一页时直接传 page_index 即可；只需总页数/页列表时先调 slide_get_info。\n【限制】大演示文稿（100+ 页）建议分批传 page_indices，避免单次响应过大；(SLIDE)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "fields": {
+        "description": "字段投影：按需返回的字段组，降低响应体积。可选 bounds/text/font/fill/border/body_pr/anim；缺省返回全部。核心字段 id/parent_id/type/name/is_placeholder 恒返回",
+        "title": "字段投影",
+        "type": "array"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "单页查询：目标幻灯片页索引，从 0 开始（page_indices 非空时忽略）",
+        "title": "页索引",
+        "type": "number"
+      },
+      "page_indices": {
+        "description": "批量查询：0-based 页索引数组，一次返回多页（结果见 pages[]）。非空时优先于 page_index",
+        "title": "批量页索引",
+        "type": "array"
+      }
+    }
+  }
+}

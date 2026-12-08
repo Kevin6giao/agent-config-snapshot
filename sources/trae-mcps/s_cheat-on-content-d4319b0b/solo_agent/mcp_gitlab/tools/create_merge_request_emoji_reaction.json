@@ -1,0 +1,26 @@
+{
+  "name": "create_merge_request_emoji_reaction",
+  "description": "Add an emoji reaction to a merge request (e.g. thumbsup, rocket, eyes)",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "merge_request_iid": {
+        "type": "string",
+        "description": "The IID of a merge request"
+      },
+      "name": {
+        "type": "string",
+        "description": "Name of the emoji without colons (e.g. 'thumbsup', 'rocket', 'eyes')"
+      }
+    },
+    "required": [
+      "name",
+      "project_id",
+      "merge_request_iid"
+    ]
+  }
+}

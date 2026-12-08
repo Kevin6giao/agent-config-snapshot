@@ -1,0 +1,42 @@
+{
+  "name": "apply_named_style",
+  "description": "把命名样式应用到已有段落（DOC）。应用样式时会先清除段落直接格式（run 属性 + 段落覆盖）再设 pStyle，确保样式真正生效（不被 run 直设格式覆盖），文档大纲 / 导航窗格能正确显示层级。\n【named_style_type 取值】TITLE（标题）/ SUBTITLE（副标题）/ HEADING_1 ~ HEADING_9（1~9 级标题）/ NORMAL_TEXT（正文）\n【定位方式二选一，paragraph_ids 优先】\n  - paragraph_ids（⭐推荐）：不怕坐标漂移，直接用 insert_paragraph_with_text 回包的 paragraph_id 或 resolve_document_structure 的 paragraph_id 字段\n  - ranges：GCP 范围列表，仅在拿不到 paragraph_id 时使用\n【与 update_named_style 的区别】本工具把已有样式**应用**到段落；update_named_style 修改**样式定义本身**（改 Heading1 长什么样，影响全文所有 Heading1）。\n【示例】{\"paragraph_ids\":[\"0F7A3331\"],\"named_style_type\":\"HEADING_1\"}",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "named_style_type": {
+        "description": "必填。样式类型：TITLE / SUBTITLE / HEADING_1 ~ HEADING_9 / NORMAL_TEXT",
+        "title": "样式类型",
+        "type": "string"
+      },
+      "paragraph_ids": {
+        "description": "目标段落 ID 列表（至少 1 个）。推荐直接使用 insert_paragraph_with_text 回包中的 paragraph_id（插入即返回）；定位历史段落时用 resolve_document_structure 的 paragraph_id 字段。每个 ID 独立处理；找不到或 ID 重复时整次操作报错。⚠️ paragraph_id 的生命周期限制：不跨 editor 实例，请在同一轮会话内获取后立即使用。与 ranges 二选一，本参数优先",
+        "title": "段落ID列表",
+        "type": "array"
+      },
+      "ranges": {
+        "description": "GCP 范围列表（仅在 paragraph_ids 为空时使用）。每项为 {begin: integer, end: integer}，区间左闭右开。坐标须先调 resolve_document_structure 获取，不要手算",
+        "title": "GCP范围",
+        "type": "array"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "named_style_type"
+    ]
+  }
+}

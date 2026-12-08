@@ -1,0 +1,38 @@
+{
+  "name": "replace_text",
+  "description": "替换 Word 文档中指定范围内的文本为新文本；文本匹配规则与 find 一致。begin/end 直接使用 find 返回的坐标，不要手算。建议先用 find 查找定位后再调用此工具精确替换（DOC）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "ranges": {
+        "description": "需要替换的文本范围列表（必填），格式为对象数组，如 [{\"begin\": 68, \"end\": 75}]",
+        "title": "替换范围",
+        "type": "array"
+      },
+      "text": {
+        "description": "替换后的文本内容（必填）",
+        "title": "替换文本",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "text",
+      "ranges"
+    ]
+  }
+}

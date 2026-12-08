@@ -1,0 +1,32 @@
+{
+  "name": "get_paragraph_property",
+  "description": "读取 DOC 文档指定位置 index 所在「段落」的属性（与 insert_paragraph 字段对称）：段落样式名（如 heading 1 / Title / Normal）、大纲级别、heading_level (1..9, 0=非标题)、是否带编号及编号级别 (1..9)、对齐方式、缩进(pt)、段前/后间距 (pt) 与行距。字段不存在表示未显式设置（继承默认值）。主要用于在修改段落属性前先了解当前状态（DOC）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "idx": {
+        "description": "要查询的字符位置（0-based，必填），会返回该位置所在段落的属性，建议通过 resolve_document_structure 获取段落 start_index",
+        "title": "字符位置",
+        "type": "integer"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx"
+    ]
+  }
+}

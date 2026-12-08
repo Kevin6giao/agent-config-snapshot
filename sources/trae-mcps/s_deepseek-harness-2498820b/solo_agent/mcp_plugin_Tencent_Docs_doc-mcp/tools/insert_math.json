@@ -1,0 +1,38 @@
+{
+  "name": "insert_math",
+  "description": "在指定位置插入由 LaTeX 渲染出的数学公式（DOC）。引擎将 LaTeX 解析为 OOXML OMML 后展开为完整公式：如 \"\\\\frac{1}{2}\"、\"x^{2}\"、\"\\\\sqrt{x+1}\"、\"\\\\sum_{i=1}^{n} i\"、\"\\\\begin{matrix}1 & 2\\\\\\\\3 & 4\\\\end{matrix}\" 等。【行为】插入按 OMML 结构展开的 \\x16/\\x17 占位符序列 + 公式文本字面 + 各层 CTOMathPr 属性（分式 f、根号 rad、上下标 sSup/sSub、N 元运算 nary、矩阵 m、参数 e/num/den/sup/sub 等）。公式总长由实际 OMML 结构决定，下一个可写位置由 last_index 字段返回。【错误处理】latex 为空 / 语法错误 / OMML 解析失败 ⇒ 返回错误，不会写入文档。使用前请先调用 resolve_document_structure 或 get_outline 获取文档结构以确定正确的位置索引。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "idx": {
+        "description": "公式插入位置（GCP 字符索引）（必填）",
+        "title": "插入位置",
+        "type": "integer"
+      },
+      "latex": {
+        "description": "LaTeX 数学表达式（必填，非空）。支持常用语法：\\frac{a}{b}（分式）、x^{2}（上标）、x_{i}（下标）、\\sqrt{x}（根号）、\\sum_{i=1}^{n}（求和）、\\int（积分）、\\alpha/\\beta（希腊字母）、嵌套结构如 \\frac{x^{2}}{\\sqrt{y+1}}。空字符串或无效语法 ⇒ 返回错误，不会写入文档。",
+        "title": "LaTeX 表达式",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "idx",
+      "latex"
+    ]
+  }
+}

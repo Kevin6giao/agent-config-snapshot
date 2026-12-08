@@ -1,0 +1,37 @@
+{
+  "name": "slide_move_slide",
+  "description": "将一个或多个幻灯片页面移动至演示文稿中的新位置。请务必首先调用 slide_get_sections 和 slide_get_info，以获取当前的章节列表和幻灯片索引。请在 before_slide_index 和 after_section_id 这两个参数中仅选择其中一个进行提供，以指定被移动幻灯片的最终落点位置。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "after_section_id": {
+        "description": "现有幻灯片的 ID。适用于非空和空的幻灯片节 —— 当目标节还没有幻灯片时，请使用 after_section_id（空节没有 first_slide_index，因此 before_slide_index 无法准确地定位它们）。传递空字符串 \\\"\\\" 可以将幻灯片移动到演示文稿的最开头。与 before_slide_index 互斥。",
+        "title": "目标节",
+        "type": "string"
+      },
+      "before_slide_index": {
+        "description": "基于 0 的幻灯片索引。被移动的幻灯片将被插入到当前位于该索引位置的幻灯片之前（即，被移动的第一张幻灯片最终将占据该索引位置）。若要将幻灯片移动至第i个章节的开头，请传入该章节的 first_slide_index（此时，被移动的幻灯片将成为该章节新的首张幻灯片，并将原有的首张幻灯片向后顺延）。取值范围：[0, slide_count]；若传入 slide_count，则表示将幻灯片追加至整个演示文稿的末尾。与 after_section_id 互斥",
+        "title": "目标页索引",
+        "type": "number"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_indices": {
+        "description": "待移动幻灯片的 0-based 页索引列表（整数数组），长度 >= 1",
+        "title": "页索引列表",
+        "type": "array"
+      }
+    },
+    "required": [
+      "page_indices"
+    ]
+  }
+}

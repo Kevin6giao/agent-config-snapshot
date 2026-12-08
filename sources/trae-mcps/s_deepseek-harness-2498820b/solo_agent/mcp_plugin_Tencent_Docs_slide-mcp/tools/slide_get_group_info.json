@@ -1,0 +1,29 @@
+{
+  "name": "slide_get_group_info",
+  "description": "获取指定 group shape 的子 shape 列表（SLIDE）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "group_id": {
+        "description": "group shape ID",
+        "title": "group shape ID",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "number"
+      }
+    }
+  }
+}

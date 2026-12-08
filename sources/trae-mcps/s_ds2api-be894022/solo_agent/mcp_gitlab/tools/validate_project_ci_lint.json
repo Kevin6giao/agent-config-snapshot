@@ -1,0 +1,32 @@
+{
+  "name": "validate_project_ci_lint",
+  "description": "Validate an existing .gitlab-ci.yml configuration for a project",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or URL-encoded path"
+      },
+      "content_ref": {
+        "type": "string",
+        "description": "Commit SHA, branch, or tag to read the existing CI config from"
+      },
+      "dry_run": {
+        "type": "boolean",
+        "description": "Run pipeline creation simulation"
+      },
+      "dry_run_ref": {
+        "type": "string",
+        "description": "Branch or tag context for dry_run validation"
+      },
+      "include_jobs": {
+        "type": "boolean",
+        "description": "Include jobs in the lint response"
+      }
+    },
+    "required": [
+      "project_id"
+    ]
+  }
+}

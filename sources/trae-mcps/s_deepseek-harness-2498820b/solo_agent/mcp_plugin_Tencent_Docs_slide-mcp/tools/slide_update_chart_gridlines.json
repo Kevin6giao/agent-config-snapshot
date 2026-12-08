@@ -1,0 +1,39 @@
+{
+  "name": "slide_update_chart_gridlines",
+  "description": "控制图表主网格线显示（SLIDE）。\n\n⚠️ 不适用：饼图（pie）/ 圆环图（doughnut）/ 雷达图（radar）—— 这些类型没有坐标轴/网格线，调用会返回错误并提示先用 slide_change_chart_type 切换图表类型。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "axis": {
+        "description": "网格线绑定到哪根坐标轴：value（默认；水平横线，值轴主网格线）/ category（垂直竖线，类别轴主网格线）",
+        "title": "网格线绑定到哪根坐标轴：value（默认；水平横线，值轴主网格线）/ category（垂直竖线，类别轴主网格线）",
+        "type": "string"
+      },
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "图表 shape ID",
+        "title": "图表 shape ID",
+        "type": "string"
+      },
+      "show_major": {
+        "description": "是否显示该轴的主网格线（true=显示；false=隐藏）",
+        "title": "是否显示该轴的主网格线（true=显示；false=隐藏）",
+        "type": "boolean"
+      }
+    }
+  }
+}

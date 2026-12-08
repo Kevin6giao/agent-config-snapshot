@@ -1,0 +1,25 @@
+{
+  "name": "get_commit_diff",
+  "description": "Get changes/diffs of a specific commit",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "project_id": {
+        "type": "string",
+        "description": "Project ID or complete URL-encoded path to project"
+      },
+      "sha": {
+        "type": "string",
+        "description": "The commit hash or name of a repository branch or tag"
+      },
+      "full_diff": {
+        "type": "boolean",
+        "description": "Whether to return the full diff or only first page (default: false)"
+      }
+    },
+    "required": [
+      "sha",
+      "project_id"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "compare_graphs",
+  "description": "Compare two indexed snapshots: deterministic target-only additions and base-only removals of stable node/edge identities; each set capped by limit and a 512 KiB budget with exact totals and truncation reasons.",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "base_project": {
+        "type": "string",
+        "minLength": 1
+      },
+      "target_project": {
+        "type": "string",
+        "minLength": 1
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 1000,
+        "default": 200
+      },
+      "scan_limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 10000000,
+        "default": 2000000
+      }
+    },
+    "required": [
+      "base_project",
+      "target_project"
+    ]
+  }
+}

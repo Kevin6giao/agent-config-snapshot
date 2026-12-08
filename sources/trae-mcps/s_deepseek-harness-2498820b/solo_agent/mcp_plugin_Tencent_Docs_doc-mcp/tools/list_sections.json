@@ -1,0 +1,24 @@
+{
+  "name": "list_sections",
+  "description": "列出文档中所有 section 的摘要（DOC）。一次调用拿全全部节的定位 + 常用属性，避免逐个 get_section_property。\n【返回字段】每个 section 含 section_index（0-based）、section_id（稳定标识，可回传给 modify_section / insert_header / insert_footer / set_page_number 做稳定定位）、range（GCP 范围）、page（宽高+方向）、margins（页边距）、start_type（分节起始类型）、different_first_page（首页页眉页脚是否不同）、header_footer_refs（该节引用的 header/footer 列表，含 linked 状态——linked=true 表示链接到前一节，改它前需先 insert_header/insert_footer 断链）。\n【冷门字段】doc_grid_* 等留给 get_section_property。\n【section_id 空串】旧文档尚未分配稳定 id 时该字段为空串，此时请继续用 section_index 定位 —— 本工具是只读接口，不会为文档补 id。做一次 modify_section / insert_section_break 等写操作后，下一次调用即可拿到非空 section_id。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    }
+  }
+}

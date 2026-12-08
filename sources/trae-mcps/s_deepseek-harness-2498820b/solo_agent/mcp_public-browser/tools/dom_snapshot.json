@@ -1,0 +1,13 @@
+{
+  "name": "dom_snapshot",
+  "description": "Structured layout data: bounding boxes, computed styles, paint order, colors; refs match view_page. Only for spatial questions view_page cannot answer (is A above B? what color?).",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "ref": {
+        "type": "string",
+        "description": "Element ref for a subtree snapshot"
+      }
+    }
+  }
+}

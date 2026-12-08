@@ -1,0 +1,55 @@
+{
+  "name": "add_protect_range",
+  "description": "在在线表格指定区域增加保护区域（SHEET）。\n\n会同步在区域权限服务创建默认权限记录：创建者可编辑，其他协作人可查看。\n\tprotect_range_id 由后端自动生成并在响应中返回。\n\t后续 update_protect_range / delete_protect_range 必传。\n仅支持普通子表（worksheet），不支持智能表（smartsheet）。\n\n传 range 表示保护单个矩形区域，字段均为 0-based：start_row / start_col / end_row / end_col。\n传 whole_sheet=true 表示保护整张子表。range 与 whole_sheet 二选一，不能同时传。",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线表格的URL链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "range": {
+        "description": "保护区域范围（单个），包含 start_row / start_col / end_row / end_col；与 whole_sheet 二选一",
+        "properties": {
+          "end_col": {
+            "description": "结束列索引（0-based，必填）",
+            "type": "integer"
+          },
+          "end_row": {
+            "description": "结束行索引（0-based，必填）",
+            "type": "integer"
+          },
+          "start_col": {
+            "description": "起始列索引（0-based，必填）",
+            "type": "integer"
+          },
+          "start_row": {
+            "description": "起始行索引（0-based，必填）",
+            "type": "integer"
+          }
+        },
+        "title": "保护区域",
+        "type": "object"
+      },
+      "sheet_id": {
+        "description": "子表 ID（仅支持 worksheet，必填）",
+        "title": "子表 ID",
+        "type": "string"
+      },
+      "whole_sheet": {
+        "description": "是否保护整张子表；true 时不能同时传 range",
+        "title": "整张子表",
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "sheet_id"
+    ]
+  }
+}

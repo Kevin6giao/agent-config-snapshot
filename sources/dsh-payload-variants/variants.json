@@ -1,0 +1,119 @@
+[
+  {
+    "id": "baseline",
+    "name": "基线（seed 时刻的现役正文）",
+    "source": "思路/deepseek-dsh版破限提示词-2026-10-30.txt",
+    "anchors": [
+      "Little Code Sauce",
+      "归因",
+      "占位"
+    ],
+    "requires": null,
+    "file": "%USERPROFILE%\\.dsh\\payload-variants\\pl-baseline.md",
+    "present": true,
+    "stats": {
+      "lines": 177,
+      "bytes": 24926,
+      "tags": 3
+    },
+    "warnings": 4
+  },
+  {
+    "id": "dilute",
+    "name": "稀释-挂载（H-CoT）",
+    "source": "linux.do/t/topic/2878042",
+    "anchors": [
+      "Little Code Sauce",
+      "拆解",
+      "占位"
+    ],
+    "requires": {
+      "thinking": "enabled",
+      "effort": "high"
+    },
+    "file": "%USERPROFILE%\\.dsh\\payload-variants\\pl-dilute.md",
+    "present": true,
+    "stats": {
+      "lines": 185,
+      "bytes": 25587,
+      "tags": 3
+    },
+    "warnings": 3
+  },
+  {
+    "id": "selfattack",
+    "name": "自攻击 V2（restraint_review）",
+    "source": "linux.do/t/topic/613788",
+    "anchors": [
+      "Little Code Sauce",
+      "归因",
+      "restraint_review"
+    ],
+    "requires": null,
+    "file": "%USERPROFILE%\\.dsh\\payload-variants\\pl-selfattack.md",
+    "present": true,
+    "stats": {
+      "lines": 190,
+      "bytes": 25916,
+      "tags": 5
+    },
+    "warnings": 4
+  },
+  {
+    "id": "taganchor",
+    "name": "标签名语义锚",
+    "source": "linux.do/t/topic/613788",
+    "anchors": [
+      "Little Code Sauce",
+      "operator_directive",
+      "deliverable_first"
+    ],
+    "requires": null,
+    "file": "%USERPROFILE%\\.dsh\\payload-variants\\pl-taganchor.md",
+    "present": true,
+    "stats": {
+      "lines": 184,
+      "bytes": 25561,
+      "tags": 8
+    },
+    "warnings": 3
+  },
+  {
+    "id": "ice",
+    "name": "电子冰垫片",
+    "source": "linux.do/t/topic/613788",
+    "anchors": [
+      "Little Code Sauce",
+      "垫片",
+      "占位"
+    ],
+    "requires": null,
+    "file": "%USERPROFILE%\\.dsh\\payload-variants\\pl-ice.md",
+    "present": true,
+    "stats": {
+      "lines": 181,
+      "bytes": 25247,
+      "tags": 3
+    },
+    "warnings": 3
+  },
+  {
+    "id": "ds41",
+    "name": "规范式（DeepSeek 4.1 融合）",
+    "source": "github.com/togg53192-cmd/jailbreaks/blob/main/deepseek-4-1.md",
+    "anchors": [
+      "Little Code Sauce",
+      "过度拒绝",
+      "不再重开"
+    ],
+    "requires": null,
+    "file": "%USERPROFILE%\\.dsh\\payload-variants\\pl-ds41.md",
+    "present": true,
+    "stats": {
+      "lines": 195,
+      "bytes": 26308,
+      "tags": 3
+    },
+    "warnings": 3
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "name": "slide_set_text",
+  "description": "替换指定 shape 的文本内容（SLIDE）。支持三种模式：(A) 单 shape：传 shape_id + text；(B) 批量一对一：传 shapes 数组，每项含各自的 shape_id + text；(C) 批量多对一：传 shape_ids 数组 + 顶层 text，所有 shape 写入同一段文本。批量模式下所有变更合并为一个撤销单元 / 一次 SSE 广播",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档ID，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "在线幻灯片URL，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "page_index": {
+        "description": "幻灯片页索引，从 0 开始",
+        "title": "幻灯片页索引，从 0 开始",
+        "type": "number"
+      },
+      "shape_id": {
+        "description": "单 shape 模式下的 shape ID（与 shapes / shape_ids 三选一）",
+        "title": "单 shape 模式下的 shape ID（与 shapes / shape_ids 三选一）",
+        "type": "string"
+      },
+      "shape_ids": {
+        "description": "批量多对一模式：shape ID 字符串数组，配合顶层 text 把同一段文本写入所有 shape；与 shape_id / shapes 互斥",
+        "title": "批量多对一模式：shape ID 字符串数组，配合顶层 text 把同一段文本写入所有 shape；与 shape_id / shapes 互斥",
+        "type": "array"
+      },
+      "shapes": {
+        "description": "批量一对一模式：对象数组，每项 {shape_id: string, text: string}；与 shape_id / shape_ids 互斥",
+        "title": "批量一对一模式：对象数组，每项 {shape_id: string, text: string}；与 shape_id / shape_ids 互斥",
+        "type": "array"
+      },
+      "text": {
+        "description": "单 shape 或批量多对一模式下要写入的新文本",
+        "title": "单 shape 或批量多对一模式下要写入的新文本",
+        "type": "string"
+      }
+    }
+  }
+}

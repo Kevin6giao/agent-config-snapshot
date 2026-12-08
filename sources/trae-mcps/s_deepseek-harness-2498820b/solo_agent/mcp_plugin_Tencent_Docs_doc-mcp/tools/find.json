@@ -1,0 +1,32 @@
+{
+  "name": "find",
+  "description": "在 Word 文档中查找指定文本，返回所有匹配位置的 begin/end 及上下文；不跨段落/表格/图片等结构边界。返回的 begin/end 可直接用于 replace_text / update_text_property，不要手算坐标。建议替换前先用 find 定位，再用 replace_text 精确替换（DOC）",
+  "arguments": {
+    "type": "object",
+    "properties": {
+      "file_id": {
+        "description": "文档唯一标识符，与 file_url 二选一",
+        "title": "文档ID",
+        "type": "string"
+      },
+      "file_url": {
+        "description": "腾讯文档的文档链接，与 file_id 二选一",
+        "title": "文档URL",
+        "type": "string"
+      },
+      "text": {
+        "description": "要查找的文本内容（必填）",
+        "title": "查找文本",
+        "type": "string"
+      },
+      "version_info": {
+        "description": "版本控制参数（可选）",
+        "title": "版本参数",
+        "type": "object"
+      }
+    },
+    "required": [
+      "text"
+    ]
+  }
+}
