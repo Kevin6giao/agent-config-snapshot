@@ -36,7 +36,7 @@ RESTORE.md                 还原步骤（按源逐条列出映射）
 | 删除 | `dsh-home\.credentials.yaml`、`trae-cn\trae-jwt-token`（明文凭据） |
 | 替换 `<GITLAB_TOKEN>` | `dsh-profile-desktop\cordis.patch.yml` 里 mcp-gitlab 的 `--token=glpat-…` |
 | 替换 `<GITHUB_TOKEN>` | 同上文件 `GITHUB_PERSONAL_ACCESS_TOKEN: gho_…` |
-| 替换 `<INTERNAL_HOST>` | 同上文件 `--api-url=http://192.168.0.163:16381/api/v4` 的内网地址 |
+| 替换 `<INTERNAL_HOST>` | 同上文件 `--api-url=http://192.168.*.*:16381/api/v4` 的内网地址 |
 | 替换 `%USERPROFILE%` | 所有文本文件里的 `C:\Users\<用户名>` 绝对路径 |
 | 替换 `%COMPUTERNAME%` | 主机名 |
 | 替换 `you@example.com` | git 提交邮箱 |
