@@ -46,12 +46,25 @@ RESTORE.md                 还原步骤（按源逐条列出映射）
 
 ## 不含的内容
 
-- **DSH 插件本体**（`~/.dsh/profiles/desktop/node_modules`，23 包 / 8558 文件 / 68.6 MB）：用 `package.json` + `pnpm-lock.yaml` 跑 `pnpm install` 重装
+- **DSH 插件本体**：**已收录**，见下方「插件包」一节（`plugins\agent-plugins-20261208-162857.zip`）
 - trae 的 `builtin\`、`builtin_skills\`、`extensions\`、`plugins\`、`tools\`：随安装包，或按 `installed-plugins.json` 重装
 - 会话、缓存、日志、快照、ttachments、plugins-data：运行态，不具移植价值
 - ~/.agents/memory/state/ 与 memory/bin/_patch-*.cjs：由上游 sources/agents-home/.gitignore 主动排除（machine-local runtime state）
 
 本仓库 2783 个文件，磁盘上另有 20 个被 .gitignore 挡掉（上述 9 个 + __pycache__ / .pyc 等）。
+
+## 插件包
+
+```
+plugins\agent-plugins-20261208-162857.zip   19.33 MB / 8564 条目
+```
+
+DSH 桌面端 profile 的 `node_modules` 实体（23 个包 + 依赖，68.6 MB 原始）。解压覆盖到
+`%USERPROFILE%\.dsh\profiles\desktop\` 即可离线还原；也可以跳过它，改为
+`cd $env:USERPROFILE\.dsh\profiles\desktop && pnpm install`（`pnpm-lock.yaml` 已锁定版本）。
+
+zip 内含 `restore-plugins.ps1` / `plugins.json` / `MANIFEST.md` / `profile-cordis.patch.yml`。
+其中 `profile-cordis.patch.yml` 里的 GitLab token、GitHub token、内网地址已替换为占位符 —— 用它还原后要自己填回。
 
 ## 还原
 
