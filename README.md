@@ -51,7 +51,15 @@ RESTORE.md                 还原步骤（按源逐条列出映射）
 - 会话、缓存、日志、快照、ttachments、plugins-data：运行态，不具移植价值
 - ~/.agents/memory/state/ 与 memory/bin/_patch-*.cjs：由上游 sources/agents-home/.gitignore 主动排除（machine-local runtime state）
 
-本仓库 2813 个文件，磁盘上另有 20 个被 .gitignore 挡掉（上述 9 个 + __pycache__ / .pyc 等）。
+本仓库 2814 个文件，磁盘上另有 20 个被 .gitignore 挡掉（上述 9 个 + __pycache__ / .pyc 等）。
+
+## 增量同步
+
+快照之后对 `~/.agents` 的改动不重跑全量快照，只覆盖 `sources\agents-home\skills\` 下对应目录再提交。
+
+| 日期 | 内容 |
+|---|---|
+| 2026-12-10 | `agents-home\skills\github-search\`（常驻体积 -21%，references 补 E45–E52 实测，新增 `gs_dump.ps1 -Confidence`）、`agents-home\skills\prd\SKILL.md`（plan/review/ship 合成一条六段流水线）、`agents-home\.gitignore`（排除 `skills/.superseded/`） |
 
 ## 插件包
 

@@ -16,6 +16,7 @@ evidence: evidence.md E4-E18
 | `type=` 拼错（`type=user` 单数、`type=repo`） | **静默回落 `repositories`**，标题仍写 "Repository search results"，计数看着正常 | 只在 SKILL.md 的 type 表里取值；标题 + `h2.sr-only` 双确认 |
 | `is:internal` 在 github.com | 恒 0 results（文档也限定 GHES/GHEC） | 公网放弃这个想法；私有环境再用 |
 | `environment:local` / `environment:github` 在 github.com | 恒 0 results（GHES 统一搜索专用前缀） | 同上；0 结果先怀疑这条 |
+| **`is:issue`** | **空操作**：带不带都是 `1.6k results`；挂到 `type=pullrequests` 上仍返回 82 条 PR，没排除任何东西（E49） | 切类型**只认 URL 的 `type=`**（`issues` / `pullrequests` / `repositories`）；`is:pr` / `is:open` / `is:closed` 在对应 `type` 页内是有效的附加限定符 |
 | `type=marketplace` | 页面在，结果区 `Unable to load page. Please reload page and try again`，无 `[data-testid=results-list]` | 改开 `github.com/marketplace?query=<词>` |
 | 查询 >256 字符 | **静默截断**（252→147 条，302→140 条） | 拆成多次搜，或先收窄再细分 |
 | 布尔运算符 >5 个 | 不报错，结果不稳（5 个→5.9k，6 个→156+） | 用括号压成 ≤5 个，或分轮 |
@@ -50,6 +51,7 @@ evidence: evidence.md E4-E18
 | 双向词对裸搜（markdown↔pdf） | 混入反方向工具（32 条里前四全是 PDF→markdown） | 看 description 的动词方向；直接 `in:name` / `topic:` |
 | 代码搜索翻第 6 页 | h2 仍报总数（如 `10.6k files`），列表区却是 `Your search did not match any code` → **看起来像没结果** | 只有 5 页 / 100 条；翻到第 6 页要判成"截断"，不是"无结果" |
 | `NOT` 用在数字/日期 | 无效（只对字符串关键字生效） | 数字/日期用 `-qualifier` |
+| **引号短语里带数字/版本号**（`"targetSdkVersion 34"`） | 引号失效、退化成裸词级召回：**744k results**；同期 `"targetSdk"` 只有 13.5k（E51）。结果多到"看起来搜到了"，实际全无关 | 短语里去掉数字再试；或拆成 `"targetSdkVersion"` + 单独的关键词，不要指望引号锁定数字 |
 | `@me` / `@copilot` 单独当搜索词 | 无效 | 必须跟限定符：`assignee:@me`、`reviewed-by:@copilot` |
 
 ## 4. 抓取层：拿到的是假数
@@ -59,7 +61,7 @@ evidence: evidence.md E4-E18
 | 从 `body.innerText` 找计数 | 拿到左侧 Filter 栏 Code 分区计数（3 条结果 → 返回 0） | 计数只认 `h2.sr-only` |
 | 用 `slice(1)` 跳首行 | 提示行不必然存在，盲跳丢第一条（仓库 3→2；代码 1→0） | 过滤 `duplicateInfoBar` 后不跳行 |
 | 在 gist 页找 `h2.sr-only` | 那里没有 → 空 | gist 计数在 `h3`：`N gist results` |
-| `Pwc-Go gist.github.com` 后立刻 eval | `Execution context was destroyed` / `location.href` 是 `chrome-error://`（页面其实在加载） | 隔 1 秒重跑 eval |
+| `Pwc-Go gist.github.com` 后 eval 得到 `chrome-error://chromewebdata/` | 过去判成"导航竞态、重跑就好"。**实测本机到该域根本不通**：`Test-NetConnection gist.github.com -Port 443` → `False`，HTTPS 20s 超时，而 `github.com` 同时 200。重试 4 次 × 3s 全部 chrome-error | **先判连通性**：443 不通就是本机网络到该域不可达，别再重试、别当竞态；gist 检索放弃或改走 `type=code`/`repositories`（E48） |
 | 只看页面标题判断 type | type 拼错时标题照样 "Repository search results" | 标题 + 计数双确认 |
 | `Pwc-Go -TimeoutSec 90` | **参数不存在**，整条命令失败但后面的 eval 仍会跑，看起来"没输出" | `Pwc-Go` 只接 `-Url`；超时交给上层工具 timeoutMs |
 | 打开 `raw.githubusercontent.com` 取源码 | **导航 180s 超时**被移入后台，白等一轮 | 在 blob 页里取 `a[href*="/raw/"]` 的 href 再页内 `fetch`（`v-exec` §6 路 1） |
@@ -80,3 +82,13 @@ evidence: evidence.md E4-E18
 6 放宽到 in:readme        裸词不搜 README，方案说明都在那里（第 3 个词开始就该用它）
 7 两三种说法仍为 0        此时才可判"没人做过"，并在回答里写明试过哪几种说法
 ```
+
+**结果非 0 但前 5 条全无关**（独立分支，别和上面的 0 结果混起来）：
+
+```text
+8 换维度     立刻改 in:name 或 topic:，不要在原串上继续加词
+9 换类型     语义可能是 issue/PR 而不是 repo（运行时行为、报错现象 → type=issues）
+10 两轮即停   两轮仍无关就记 x- 文件，detail 里写清试过的说法与各自结果数
+```
+
+实测反例：搜 `EXIT_SELF android process` 66 条、`android serversocket loopback` 67 条，前 5 条全是别的语义（自签名安装失败 / 游戏崩溃 / 端口冲突），**当场判「没人做过」是错的**——应先走第 8–9 档再判。

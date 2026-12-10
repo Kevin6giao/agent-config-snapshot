@@ -17,3 +17,6 @@ __pycache__/
 # local backups / archives (never sync)
 memory-backup-*/
 *.7z
+
+# skill archives (local only)
+skills/.superseded/

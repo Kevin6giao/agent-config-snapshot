@@ -1,9 +1,9 @@
 ---
-summary: 从一句话需求走到一组查询——四层路径（项目→README→issue/PR→代码）、入口三档（in:name / topic: / star 兜底）、换词优先级，附实测命中率对照。
+summary: 从一句话需求走到一组查询——四层路径（项目→README→issue/PR/discussions→代码）、入口三档（in:name / topic: / star 兜底）、换词优先级与中文检索的实际表现，附实测命中率对照、in:name 词数上限、in:readme 的前置条件、code search 反查文档路径、以及何时该收手。
 confidence: observed
-load_when: 需求还不确定该搜哪一层 / 不知道该用 repositories 还是 code / 第一次搜就 0 结果要换词 / 结果非 0 但前 5 条全无关（裸词落进 topics、双向词对混入反向工具、in:readme 全是 awesome 清单）/ 进了仓库不知道先看哪。
+load_when: 需求还不确定该搜哪一层 / 不知道该用 repositories 还是 code / 第一次搜就 0 结果要换词 / 结果非 0 但前 5 条全无关（裸词落进 topics、双向词对混入反向工具、in:readme 全是 awesome 清单）/ 进了仓库不知道先看哪 / 中文关键词搜不出东西 / 想问"社区正在做什么"。
 skip_when: 已经明确要在某仓库内搜代码（直接 v-code-search），或已经在照抄模板。
-detail: 本文件管"搜什么、往哪层搜"；怎么拼 URL、怎么抓数见 v-exec；某参数是否失效见 x-failures。命中率数字全部来自 evidence.md E1-E3。
+detail: 本文件管"搜什么、往哪层搜"；怎么拼 URL、怎么抓数见 v-exec；某参数是否失效见 x-failures。命中率数字全部来自 evidence.md E1-E3，外加 2026-12-10 火警视觉场景实测（in:name 词数、in:readme 失控、discussions 957 条、code search 反查路径）。
 evidence: evidence.md E1-E3
 ---
 
@@ -34,6 +34,20 @@ evidence: evidence.md E1-E3
 
 两个目标分开搜：`in:name` 找"具体做这件事"的工具；`stars:>N sort:stars` 找"生态里最成熟的方案"（star 最高的常是通用大工具）。star 序直接写 `sort:stars`（文档没列，实测有效，见 x-failures §2）。
 
+**`in:name` 最多 2 词。** 它只搜**仓库名**，词越多＝要求越多词同时出现在名字里，比裸词更严。3 词起必须拆，或换 `topic:`／`in:readme`。
+
+| 写法 | 结果数 | 说明 |
+|---|---|---|
+| `fire detection in:name stars:>50` | 22 | 2 词成立 |
+| `fire smoke detection video in:name stars:>50` | **0** | 4 词要全进仓库名 |
+
+**猜仓库名一律先裸词一次。** 你要找的项目未必叫你以为的名字（要 `frigate`，不叫 `frigate nvr`）：
+
+| 写法 | 结果数 |
+|---|---|
+| `frigate nvr in:name stars:>1000` | 0 |
+| `frigate stars:>1000` | 4 ✓ |
+
 ## 3. 一句话需求 → 查询（换词表）
 
 **0 结果通常是你用了自己的词，不是没人做过。**
@@ -50,6 +64,8 @@ evidence: evidence.md E1-E3
 | 「官方包怎么写」 | — | `type=registrypackages 关键词` |
 
 **换词优先级**：中文 → 英文通用术语 → 该领域库名/API 名（拿到一个具体名字，就能顺 README、依赖、被引用一路挖下去）。
+
+**中文检索的实际表现（别指望中文查询）：** 中文词几乎只命中中文 README 项目；**带引号的中文短语基本无效**（中文不分词，引号短语被当成一整串去匹配）。实测 `"误报" fire` → 2.7k，全是跑到 `fire` 广义的无关结果，加少量中文项目的 issue。做法：中文意图**一律先翻成英文术语**再搜；中文词只用在"已经在项目内部、要搜中文文档"的场合（`repo:owner/name 报错`）。
 
 ## 4. 同一需求四种搜法，命中率差 10 倍（实测）
 
@@ -82,6 +98,7 @@ repo:owner/name path:docs/                      ← 设计文档、ADR
 repo:owner/name is:issue 关键词 sort:comments    ← 为什么不用另一个方案
 repo:owner/name is:pr is:merged 关键词           ← 某功能具体怎么改的
 "完整报错片段" is:issue                          ← 全局可以，但只认原文
+repo:owner/name 关键词 + type=discussions        ← 最高价值：正在做的实验、还没做的 feature request
 
 # 套路4 看代码落地（D 层）—— 不带 repo: 就是白搜
 symbol:/^Handler.*/ language:go repo:owner/name
@@ -93,7 +110,20 @@ gist.github.com/search?q=user:NAME 关键词
 gist.github.com/search?q=关键词 language:yaml
 ```
 
+**`type=discussions` 是 C 层最被低估的一档。** issue 记的是"坏了"，discussion 记的是"我们正在试什么"和"还没做的功能"——设计意图密度最高。实测：`repo:blakeblackshear/frigate false positive` + `type=discussions` → **957 条**，直接命中 two-stage 检测管线实验（[#24941](https://github.com/blakeblackshear/frigate/discussions/24941)，附可用代码分支与"为什么不能按分数挑复核样本"的反例）与一键忽略误报的 feature request（[#25137](https://github.com/blakeblackshear/frigate/discussions/25137)，含维护者回复"这功能其实已有，在哪个菜单"）；同一批关键词走 `type=issues` 只有噪音。
+
 ## 6. 拿到仓库之后：六处按顺序挖
+
+**不知道文档在哪个文件时，用 code search 反查路径，别猜文件名。** 猜错的特征很明确：blob 页 404，页面上取不到 `a[href*="/raw/"]`。
+
+```text
+repo:owner/name 关键词 path:docs          （type=code → 直接给文件路径）
+实测：repo:blakeblackshear/frigate min_score path:docs → 10 files，一次命中
+      docs/docs/configuration/object_filters.md（阈值与误报抑制的权威文档）
+对照：猜 docs/docs/configuration/reference.md → 404，白跑一轮
+```
+
+拿不准目录名时先列 tree 页（`https://github.com/owner/name/tree/main/docs`），取 `a[href*="/blob/"]` 的 href 去重，比 `react-directory` 类名稳。
 
 | 顺序 | 看哪里 | 挖什么 | 定位 |
 |---|---|---|---|
@@ -133,3 +163,22 @@ android game cheat frida memory scanner
 ```
 
 对照组：`popcap save decrypt in:readme` → 14 条，第 2 条就是目标仓库，目标算法（RTON 解密）直接拿到。**同一个意图，长句 0 条、短句+正文 14 条。**
+
+## 8. `in:readme` 的前提：查询里要有一个领域特异复合词
+
+`in:readme` 能放大召回，前提是查询里有"写在一起才成立"的复合词——`fire-detection` / `recapture` / `moire` / `socketpair`。**纯日常词组合会失控到几十万条，前 8 条全是 awesome 清单**：那不是有货，是换词失败。
+
+| 写法 | 结果数 | 前几条 |
+|---|---|---|
+| `fire like in:readme` | 523k | hacker-scripts / awesome-aws / interview |
+| `early smoke detection in:readme` | 196k | 混入水印工具、视频翻译 |
+| `audio fire detection in:readme` | 49k | Wav2Lip / 语音识别 |
+| `topic:fire-detection` | 317 | 全是火焰检测项目 ✓ |
+
+**判据**：`in:readme` 结果 > 5k 且前 5 条落在不同领域 → 立刻回退 `topic:` 或 `in:name`，别在原串上加词。
+
+## 9. 何时收手：两轮零增量即停
+
+同一意图连续 **2 轮换词**（累计 ≥6 条查询）没有任何增量命中，就停：判"没有现成实现"，落 `x-` 文件，INDEX 的「已失效」表加一行。
+
+实测（火警场景第 3 轮）：thermal / flicker / frequency domain / coincidence / replay attack / screen detection 六个方向共 12 次查询，全是 0 或纯噪音——继续换词只是在给同一个结论加证据，边际收益为零。**停下来的成本远低于继续搜**，而且"试过哪几种说法、各自多少结果"本身就是回答里必须交代的部分。
