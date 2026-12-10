@@ -20,6 +20,9 @@ importers:
       dsh-fact-bootstrap:
         specifier: link:D:/hermes/dsh-fact-bootstrap
         version: link:D:/hermes/dsh-fact-bootstrap
+      dsh-mcp-manager-plus:
+        specifier: 0.5.2
+        version: 0.5.2
       dsh-opencode-go:
         specifier: 0.5.0
         version: 0.5.0(@deepseek-ai/schemastery@3.19.0)(ws@8.22.0)(zod@4.6.6)
@@ -36,8 +39,8 @@ importers:
         specifier: 1.17.11
         version: 1.17.11
       dshmarket:
-        specifier: 1.86.1
-        version: 1.86.1(@deepseek-ai/schemastery@3.19.0)
+        specifier: 1.87.1
+        version: 1.87.1(@deepseek-ai/schemastery@3.19.0)
 
 packages:
 
@@ -175,6 +178,14 @@ packages:
       '@deepseek-ai/dsh-mcp-client': '>=0.2.0-rc.2'
     peerDependenciesMeta:
       '@deepseek-ai/dsh-mcp-client':
+        optional: true
+
+  dsh-mcp-manager-plus@0.5.2:
+    resolution: {integrity: sha512-YY6YmJVcZT6PqLtvK/I3eNHR0X4Gv3UwSxW89mwezpB+ZwTCE5N9T9tFvnHI9DTBgyqbNFJ4Yxj96w+4JJshgA==}
+    peerDependencies:
+      '@deepseek-ai/dsh': '>=0.1.6-alpha.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0'
+    peerDependenciesMeta:
+      '@deepseek-ai/dsh':
         optional: true
 
   dsh-opencode-go@0.5.0:
@@ -344,11 +355,11 @@ packages:
     resolution: {integrity: sha512-0g4ijMplqyq2pZ2bbfuzkRWh9SIzQv7M0mTQMrm6qUb//6dpiqgDDPkHn9pvx2J1wyTqzLnYMYkdMw7Xl0hbbA==}
     engines: {dsh: '>=0.2.0-rc.1'}
 
-  dshmarket@1.86.1:
-    resolution: {integrity: sha512-vKCuH26LlIkSeFHqYXUEJ25vKRyVBTzjVenS4ijZeLZRMkjpfzG78b44yLXAm0Nh58/xvDQbXThthBnvOZpjLA==}
+  dshmarket@1.87.1:
+    resolution: {integrity: sha512-kYZN/oF/NTGQRxH6wgSyWGpg7qYYY+EbWsGEI4PQqYozWEQssty7xt3Y8OwnkMY7YdQ3n7PZ3BJ2cMxbvjTThA==}
     peerDependencies:
       '@deepseek-ai/cordis': ^4.0.1
-      '@deepseek-ai/dsh-settings': ^0.1.0-rc.7 || ^0.1.1-rc.2 || ^0.1.2-alpha.2 || ^0.2.0-rc.1 || ^0.2.1-alpha.3 || ^0.2.1-rc.1 || ^0.2.2-rc.1
+      '@deepseek-ai/dsh-settings': ^0.1.0-rc.7 || ^0.1.1-rc.2 || ^0.1.2-alpha.2 || ^0.2.0-rc.1 || ^0.2.1-alpha.3 || ^0.2.1-rc.1 || ^0.2.2-rc.1 || ^0.2.3-alpha.1
       '@deepseek-ai/schemastery': ^3.18.1
     peerDependenciesMeta:
       '@deepseek-ai/dsh-settings':
@@ -500,6 +511,10 @@ snapshots:
 
   dsh-craft-anything@0.6.1: {}
 
+  dsh-mcp-manager-plus@0.5.2:
+    dependencies:
+      js-yaml: 4.3.2
+
   dsh-opencode-go@0.5.0(@deepseek-ai/schemastery@3.19.0)(ws@8.22.0)(zod@4.6.6):
     dependencies:
       '@anthropic-ai/sdk': 0.129.0(zod@4.6.6)
@@ -539,7 +554,7 @@ snapshots:
 
   dsh-unlag@1.17.11: {}
 
-  dshmarket@1.86.1(@deepseek-ai/schemastery@3.19.0):
+  dshmarket@1.87.1(@deepseek-ai/schemastery@3.19.0):
     dependencies:
       js-yaml: 4.3.2
       undici: 7.30.2

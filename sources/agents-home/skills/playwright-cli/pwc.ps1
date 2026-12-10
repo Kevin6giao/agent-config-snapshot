@@ -1,4 +1,4 @@
-﻿# pwc.ps1 v2 — playwright-cli 封装：多会话隔离 + tab 组自动回收
+﻿# pwc.ps1 v3 — playwright-cli 封装：多会话隔离 + tab 组自动回收
 #
 # 用法（同一进程内 dot-source，所有命令共享状态）：
 #
@@ -12,9 +12,11 @@
 #
 # 也可以当脚本跑：  powershell -File pwc.ps1 gc|done|groups|status|ensure|go|eval ...
 #
-# ─── v2 的两个硬事实（2026-11-30 在 extension 0.6.0 + @playwright/cli 0.1.22 上实测）─────
+# ─── v3 的两个硬事实（2026-12-09 在 extension 0.6.0 + @playwright/cli 0.1.25 上重测）─────
 #  A) 每次新连接 = 一个新 client session = 新 tab + 一个 tab 组。
-#     组标题固定是 `Playwright · playwright-cli`；会话断开时扩展只把组染成灰色(orphan)，
+#     **组标题 = session 名**（0.1.23+ 起；`--no-tab-group` 可关闭建组，`--session-color` 指定颜色）。
+#     0.1.22 及更早是固定标题 `Playwright · playwright-cli`，所以匹配条件必须两种都认。
+#     会话断开时扩展只把组染成灰色(orphan)，
 #     既不关 tab 也不删组。所以「跑一次多一个灰组」，攒到最后删不过来。
 #     对策：① 会话名按 agent 自动派生（DSH_SESSION_ID），一个 agent 只对应一个组；
 #           ② 收尾 Pwc-Done 关掉自己拥有的 tab —— 组空了 Chrome 自动删组；
@@ -32,12 +34,17 @@
 #  4) 扩展模式下用户 Chrome 没在跑时 relay 会拉一个临时实例，命令结束就没了。修法：Pwc-RealChrome。
 
 param(
+  # 脚本模式：pwc <verb> <args...>。dot-source 时忽略。
+  [Parameter(Position = 0)][string]$Verb,
+  [Parameter(Position = 1, ValueFromRemainingArguments = $true)][string[]]$VerbArgs,
   # extension = 驱动用户真实 Chrome（默认，带登录态）；cdp = 每个会话一台独立 Chrome
   [ValidateSet('extension', 'cdp')][string]$Mode = 'extension',
   [int]$Port = 0,                 # 0 = 按会话名自动挑空闲端口（cdp 模式）
   [string]$Session,               # 空 = 按 PWC_SESSION / DSH_SESSION_ID / cwd 自动派生
   [string]$Profile,               # 空 = %LOCALAPPDATA%\pwc\sessions\<session>\...
-  [switch]$NoAutoGc               # 关掉 revive 后的自动扫灰组
+  [string]$Root,                  # 项目根（.playwright-cli / 快照都落这里）；空 = $env:PWC_ROOT，再退回 cwd
+  [switch]$NoAutoGc,               # 关掉 revive 后的自动扫灰组
+  [switch]$Json                    # 脚本模式：结果包成 {"ok":…,"value":…} / 失败 {"ok":false,"error":…} + exit 1
 )
 
 $env:NODE_NO_WARNINGS = '1'
@@ -87,6 +94,7 @@ if (-not $Session) {
 $script:PwcSession = ConvertTo-PwcSlug $Session
 $script:PwcMode = $Mode
 $script:PwcNoAutoGc = [bool]$NoAutoGc
+$script:PwcJson = [bool]$Json
 $script:PwcInGc = $false
 
 if (-not $env:PLAYWRIGHT_MCP_EXTENSION_TOKEN) {
@@ -109,6 +117,18 @@ if (-not $Profile) {
 }
 $script:PwcProfile = $Profile
 
+# 项目根：playwright-cli 的 cwd 决定 .playwright-cli 落点，固定住它，cwd 漂移也把快照写回项目
+if (-not $Root) { $Root = $env:PWC_ROOT }
+if (-not $Root) { $Root = (Get-Location).Path }
+if (-not (Test-Path -LiteralPath $Root)) { throw "PWC root not found: $Root" }
+$script:PwcRoot = (Resolve-Path -LiteralPath $Root).Path
+
+# 组标题：0.1.22 = `Playwright · playwright-cli`（固定）；0.1.25 = session 名。两种都认（janitor/Pwc-Groups 里的 isPw）。
+# 固定会话颜色（0.1.23+）：让本 agent 的组在标签栏里一眼可辨；grey 是断开后的状态色，不能选
+$script:PwcSessionColors = @('blue', 'red', 'yellow', 'green', 'pink', 'purple', 'cyan', 'orange')
+$script:PwcSessionColor = $script:PwcSessionColors[
+  ([Convert]::ToInt32((Get-PwcShortHash $script:PwcSession).Substring(0, 4), 16)) % $script:PwcSessionColors.Count]
+
 $script:PwcExtId = 'mmlmfjhmonkocbjadbfplnigmagldckm'
 $script:PwcExtUrl = "https://chromewebstore.google.com/detail/playwright-extension/$($script:PwcExtId)"
 $script:PwcExtPage = "chrome-extension://$($script:PwcExtId)/manage.html"
@@ -120,7 +140,7 @@ if (Test-Path $script:PwcConfigPath) {
 }
 if (-not $script:PwcRealProfile) { $script:PwcRealProfile = Join-Path $env:LOCALAPPDATA 'Google\Chrome\User Data' }
 
-$script:PwcWork = Join-Path (Get-Location).Path '.playwright-cli'
+$script:PwcWork = Join-Path $script:PwcRoot '.playwright-cli'
 New-Item -ItemType Directory -Force -Path $script:PwcWork | Out-Null
 $script:PwcStateDir = Join-Path $script:PwcWork 'sessions'
 New-Item -ItemType Directory -Force -Path $script:PwcStateDir | Out-Null
@@ -136,16 +156,127 @@ function Pwc-SaveState {
   try { $state | ConvertTo-Json -Compress | Set-Content -Path $script:PwcStateFile -Encoding utf8 } catch { }
 }
 
+function Pwc-Prune {
+  <# 产物保留：每个 root 的 page-*.yml / shot-*.png 只留最近 Keep 个（默认 20，$env:PWC_KEEP 覆盖）。
+     这样 .playwright-cli 不随任务数增长（历史遗留：10 个仓库攒了 3450 个文件）。返回删除个数。 #>
+  param([int]$Keep = 0)
+  if ($Keep -le 0) { $Keep = if ($env:PWC_KEEP) { [int]$env:PWC_KEEP } else { 20 } }
+  $files = Get-ChildItem -LiteralPath $script:PwcWork -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.Name -like 'page-*.yml' -or $_.Name -like 'shot-*.png' -or $_.Name -like 'console-*.log' -or $_.Name -like 'text-*.txt' }
+  if (-not $files) { return 0 }
+  $old = @($files | Sort-Object LastWriteTime -Descending | Select-Object -Skip $Keep)
+  foreach ($f in $old) { Remove-Item -LiteralPath $f.FullName -Force -ErrorAction SilentlyContinue }
+  return $old.Count
+}
+
+function Enter-PwcLock {
+  <# 同名会话串行化：两个命令同时驱动一个 daemon 会把会话弄卡。
+     用命名 Mutex（进程崩溃自动释放），抢不到就明确报错，而不是挂住。 #>
+  param([int]$WaitMs = 1500)
+  $name = 'Local\pwc-' + ($script:PwcSession -replace '[^A-Za-z0-9_-]', '_')
+  $script:PwcMutex = [Threading.Mutex]::new($false, $name)
+  if (-not $script:PwcMutex.WaitOne($WaitMs)) {
+    $script:PwcMutex.Dispose(); $script:PwcMutex = $null
+    throw "session '$($script:PwcSession)' busy: 另一条命令正用同一会话名（等 ${WaitMs}ms 仍未释放）。并行时换 -Session <name>"
+  }
+}
+
+function Exit-PwcLock {
+  if ($script:PwcMutex) {
+    try { $script:PwcMutex.ReleaseMutex() } catch { }
+    try { $script:PwcMutex.Dispose() } catch { }
+    $script:PwcMutex = $null
+  }
+}
+
+function Pwc-Doctor {
+  <# 一条命令回答「为什么不通」：node / CLI / 扩展 / token / Chrome / 残留进程 / 产物体积 / 活跃会话 #>
+  $warn = @()
+  $lines = @()
+
+  $lines += "node      : $(& $script:PwcNode -v)  $script:PwcNode"
+  $lines += "pwsh      : $($PSVersionTable.PSVersion)"
+  $lines += "cli       : $(& $script:PwcNode $script:PwcCli --version)"
+  $lines += "root      : $($script:PwcRoot)"
+  $lines += "session   : $($script:PwcSession)  mode=$($script:PwcMode)  color=$($script:PwcSessionColor)"
+
+  $ext = Pwc-ExtProfile
+  $extVer = if ($ext) {
+    (Get-ChildItem (Join-Path $ext.FullName "Extensions\$($script:PwcExtId)") -Directory -ErrorAction SilentlyContinue |
+      Sort-Object Name -Descending | Select-Object -First 1).Name
+  }
+  $lines += "extension : $(if ($ext) { "installed in $($ext.Name) $(if ($extVer) { "(v$extVer)" })" } else { "MISSING -> $($script:PwcExtUrl)" })"
+  if (-not $ext) { $warn += 'extension missing' }
+
+  $hasTok = [bool]($env:PLAYWRIGHT_MCP_EXTENSION_TOKEN -or [Environment]::GetEnvironmentVariable('PLAYWRIGHT_MCP_EXTENSION_TOKEN', 'User'))
+  $lines += "token     : $(if ($hasTok) { 'set' } else { 'unset (attach 时扩展会弹确认)' })"
+  if (-not $hasTok) { $warn += 'extension token unset' }
+
+  $chrome = @(Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { -not ([string]$_.CommandLine).Contains('--type=') })
+  $lines += "chrome    : $(if ($chrome.Count) { "$($chrome.Count) window process, profile=$([IO.Path]::GetFileName($script:PwcRealProfile))" } else { 'not running (首次 grab 会拉起，约 8–10s)' })"
+
+  $zombies = @(Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { ([string]$_.CommandLine) -like '*playwright-cli.js*' })
+  $lines += "zombies   : $($zombies.Count) stale CLI client(s)"
+  if ($zombies.Count) { $warn += "kill $($zombies.Count) stale CLI client(s)" }
+
+  $files = @(Get-ChildItem -LiteralPath $script:PwcWork -File -ErrorAction SilentlyContinue)
+  $keep = if ($env:PWC_KEEP) { [int]$env:PWC_KEEP } else { 20 }
+  $lines += "artifacts : $($files.Count) file(s) in $($script:PwcWork) (keep last $keep)"
+  if ($files.Count -gt $keep) { $warn += "run 'pwc.ps1 prune' to trim $($files.Count - $keep)" }
+
+  $sessions = Pwc-RawCli @('list') 2>$null
+  $lines += "sessions  : $(if ($sessions -match '(?m)^-\s+(\S+):') { 'open' } else { 'none' })"
+
+  $lines += "timeout   : $(if ($env:PWC_TIMEOUT_MS) { $env:PWC_TIMEOUT_MS } else { 90000 })ms"
+
+  $lines -join "`n"
+  if ($warn.Count) { "status    : WARN — $($warn -join '; ')" } else { 'status    : OK' }
+}
+
 function Pwc-RawCli {
-  param([string[]]$CliArgs)
-  (& $script:PwcNode $script:PwcCli @CliArgs 2>&1 | Out-String)
+  <# 所有 CLI 调用都在 $script:PwcRoot 下执行：快照/录像/下载的落点与 Pwc-Snap 找文件的位置一致。
+     带超时（默认 90000ms，$env:PWC_TIMEOUT_MS 覆盖）：卡住的 CLI 直接杀掉并抛错，避免整轮命令挂死。 #>
+  param([string[]]$CliArgs, [int]$TimeoutMs = 0)
+  if ($TimeoutMs -le 0) {
+    $TimeoutMs = if ($env:PWC_TIMEOUT_MS) { [int]$env:PWC_TIMEOUT_MS } else { 90000 }
+  }
+  Push-Location -LiteralPath $script:PwcRoot
+  try {
+    $psi = [Diagnostics.ProcessStartInfo]::new()
+    $psi.FileName = $script:PwcNode
+    $psi.UseShellExecute = $false
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $psi.StandardOutputEncoding = [Text.Encoding]::UTF8
+    $psi.StandardErrorEncoding = [Text.Encoding]::UTF8
+    $psi.WorkingDirectory = $script:PwcRoot
+    if ($psi.PSObject.Properties['ArgumentList']) {
+      $psi.ArgumentList.Add($script:PwcCli)
+      foreach ($a in $CliArgs) { $psi.ArgumentList.Add([string]$a) }
+    } else {
+      $psi.Arguments = '"' + $script:PwcCli + '" ' +
+        (($CliArgs | ForEach-Object { '"' + ([string]$_).Replace('"', '\"') + '"' }) -join ' ')
+    }
+    $proc = [Diagnostics.Process]::Start($psi)
+    $outTask = $proc.StandardOutput.ReadToEndAsync()
+    $errTask = $proc.StandardError.ReadToEndAsync()
+    if (-not $proc.WaitForExit($TimeoutMs)) {
+      try { $proc.Kill($true) } catch { }
+      throw "playwright-cli timed out after ${TimeoutMs}ms (pwc … $($CliArgs -join ' ')); 增加 PWC_TIMEOUT_MS 或先 pwc.ps1 reap 清僵尸"
+    }
+    $out = $outTask.GetAwaiter().GetResult()
+    $err = $errTask.GetAwaiter().GetResult()
+    if ($err) { $out + $err } else { $out }
+  } finally { Pop-Location }
 }
 
 function Pwc-SessionChrome {
   <# 本会话（cdp）自己那台 Chrome 的 PID，按 profile 路径精确匹配，绝不误杀别的会话 #>
   $needle = $script:PwcProfile.TrimEnd('\')
   Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" -ErrorAction SilentlyContinue |
-    Where-Object { -not $_.CommandLine.Contains('--type=') -and $_.CommandLine.Contains($needle) } |
+    Where-Object { -not ([string]$_.CommandLine).Contains('--type=') -and ([string]$_.CommandLine).Contains($needle) } |
     Select-Object -ExpandProperty ProcessId
 }
 
@@ -190,7 +321,10 @@ function Pwc-ExtProfile {
 
 function Pwc-Attach {
   if ($script:PwcMode -eq 'extension') {
-    Pwc-RawCli @('--session', $script:PwcSession, 'attach', '--extension=chrome') | Out-Null
+    # attach 参数保持最小集：--extension + --session-color。本机（扩展 0.6.0 + CLI 0.1.25）上
+    # 加 --no-tab-group 会让 attach 停在连接阶段；要零组请用配置 "tabGroup": false。
+    Pwc-RawCli @('--session', $script:PwcSession, 'attach', '--extension=chrome',
+                 "--session-color=$($script:PwcSessionColor)") | Out-Null
   } else {
     Pwc-RawCli @('--session', $script:PwcSession, 'attach', "--cdp=http://127.0.0.1:$($script:PwcPort)") | Out-Null
   }
@@ -199,7 +333,7 @@ function Pwc-Attach {
 function Pwc-RealChromeAlive {
   $real = $script:PwcRealProfile.TrimEnd('\')
   return [bool](Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" -ErrorAction SilentlyContinue |
-    Where-Object { -not $_.CommandLine.Contains('--type=') -and $_.CommandLine.Contains($real) })
+    Where-Object { -not ([string]$_.CommandLine).Contains('--type=') -and ([string]$_.CommandLine).Contains($real) })
 }
 
 function Pwc-RealChrome {
@@ -256,7 +390,8 @@ function Pwc-Revive {
     }
     Pwc-RealChrome
     Pwc-Attach
-    if (-not $script:PwcNoAutoGc -and -not $script:PwcInGc) {
+    # 一次性 grab 不需要顺手扫灰组（那是 done 的事），跳过可省 5–8s
+    if (-not $script:PwcNoAutoGc -and -not $script:PwcInGc -and -not $script:PwcInGrab) {
       $script:PwcInGc = $true
       try { $null = Pwc-Gc -Sweep grey -Blank } catch { } finally { $script:PwcInGc = $false }
     }
@@ -274,11 +409,11 @@ function Pwc-Revive {
 function Pwc-Cli {
   param([string[]]$CliArgs, [switch]$Quiet)
   Pwc-RestoreTab
-  $out = (& $script:PwcNode $script:PwcCli @CliArgs 2>&1 | Out-String)
+  $out = Pwc-RawCli $CliArgs
   if ($out -match 'is not open') {
     Pwc-Revive
     Pwc-RestoreTab
-    $out = (& $script:PwcNode $script:PwcCli @CliArgs 2>&1 | Out-String)
+    $out = Pwc-RawCli $CliArgs
   }
   if ($out -match 'is not open') {
     throw "session '$($script:PwcSession)' unavailable (mode=$($script:PwcMode), port $($script:PwcPort))`n$out"
@@ -318,14 +453,24 @@ function New-PwcJanitorJs {
 async () => {
   const SWEEP = '__SWEEP__';
   const BLANK = __BLANK__;
+  const OWN = '__OWN__';
+  const EXT = '__EXT__';
   const self = await chrome.tabs.getCurrent();
   const selfId = self ? self.id : undefined;
   const ownGroup = self && typeof self.groupId === 'number' && self.groupId >= 0 ? self.groupId : undefined;
-  const isPw = (g) => (g.title || '').startsWith('Playwright');
+  const tabs = await chrome.tabs.query({});
+  const byGroup = new Map();
+  for (const t of tabs) { const a = byGroup.get(t.groupId) || []; a.push(t); byGroup.set(t.groupId, a); }
+  // 组标题 = session 名（0.1.23+，任意名字）或固定 `Playwright …`（≤0.1.22）；
+  // 兜底认扩展页特征：Playwright 扩展建的组里必有一个 chrome-extension://<id>/ 连接页。
+  const isPw = (g) => {
+    const t = g.title || '';
+    if (t === OWN || /^(Playwright|pwc-)/.test(t)) return true;
+    return (byGroup.get(g.id) || []).some((x) => String(x.url || '').startsWith(EXT));
+  };
   const before = (await chrome.tabGroups.query({})).filter(isPw);
   const victims = before.filter((g) => SWEEP === 'all' ? g.id !== ownGroup : (SWEEP === 'grey' ? g.color === 'grey' : false));
   const victimIds = new Set(victims.map((g) => g.id));
-  const tabs = await chrome.tabs.query({});
   const kill = tabs
     .filter((t) => !t.pinned && t.id !== selfId && (victimIds.has(t.groupId) || (BLANK && t.groupId === -1 && t.url === 'about:blank')))
     .map((t) => t.id);
@@ -348,7 +493,7 @@ async () => {
   return JSON.stringify(result);
 }
 '@
-  return $tpl.Replace('__SWEEP__', $Sweep).Replace('__BLANK__', $(if ($Blank) { 'true' } else { 'false' }))
+  return $tpl.Replace('__SWEEP__', $Sweep).Replace('__BLANK__', $(if ($Blank) { 'true' } else { 'false' })).Replace('__OWN__', $script:PwcSession).Replace('__EXT__', ($script:PwcExtPage -replace 'manage\.html$', ''))
 }
 
 function Pwc-CloseExtPageTabs {
@@ -374,8 +519,10 @@ function Pwc-CloseExtPageTabs {
 
 function Pwc-ExtEval {
   <# 在本会话的一个新 tab 里打开扩展页面并执行 JS；执行完把该 tab 关掉。
-     注意：这里刻意不走 Pwc-Cli，否则 Pwc-RestoreTab 会把当前 tab 拨回目标页。 #>
-  param([Parameter(Mandatory)][string]$Js)
+     注意：这里刻意不走 Pwc-Cli，否则 Pwc-RestoreTab 会把当前 tab 拨回目标页。
+     -DetachAfter：清理类调用（调用前本来没有会话）用 `detach --close-tabs` 一次关光再断开，
+     这样临时会话不会留下一个「组里还有 about:blank」的残组 —— 逐 tab-close 关不空组。 #>
+  param([Parameter(Mandatory)][string]$Js, [switch]$DetachAfter)
   if ($script:PwcMode -ne 'extension') { throw 'extension page eval 只在 extension 模式可用（cdp 没有扩展也没有组）' }
   Pwc-Cli @('--session', $script:PwcSession, 'tab-new', $script:PwcExtPage) -Quiet | Out-Null
   $carrier = ConvertTo-PwcCarrier $Js
@@ -385,7 +532,23 @@ function Pwc-ExtEval {
     Pwc-Cli @('--session', $script:PwcSession, 'tab-new', $script:PwcExtPage) -Quiet | Out-Null
     $json = Pwc-RawCli @('--session', $script:PwcSession, '--raw', 'eval', $carrier)
   }
-  Pwc-CloseExtPageTabs | Out-Null
+  if ($DetachAfter) {
+    Pwc-RawCli @('--session', $script:PwcSession, 'detach', '--close-tabs') | Out-Null
+    Remove-Item $script:PwcTargetFile -Force -ErrorAction SilentlyContinue
+  } else {
+    Pwc-CloseExtPageTabs | Out-Null
+    # 关键：manage.html 关掉后「当前 tab」可能仍指向它（Playwright 记着上次选中项），
+    # 下一条命令就会读到扩展页而不是业务页。显式拨回业务 tab。
+    $list = Pwc-TabList
+    if ($list -notmatch 'is not open') {
+      $cur = $null
+      foreach ($m in [regex]::Matches($list, '(?m)^-\s+(\d+):\s+(\(current\)\s*)?\[[^\]]*\]\(([^)]*)\)')) {
+        if (-not $m.Groups[2].Success -and -not $m.Groups[3].Value.StartsWith('chrome-extension://')) { $cur = $m.Groups[1].Value; break }
+      }
+      if ($null -ne $cur) { Pwc-RawCli @('--session', $script:PwcSession, 'tab-select', $cur) | Out-Null }
+      Pwc-RestoreTab
+    }
+  }
   return $json.Trim()
 }
 
@@ -405,8 +568,11 @@ function Pwc-Gc {
   param([ValidateSet('grey', 'all')][string]$Sweep = 'grey', [switch]$Blank, [switch]$Raw)
   if ($script:PwcMode -ne 'extension') { return 'cdp 模式没有 tab 组，无需回收' }
   $js = New-PwcJanitorJs -Sweep $Sweep -Blank ([bool]$Blank)
-  # 注意：局部变量不能叫 $raw —— PowerShell 变量名不区分大小写，会覆盖 -Raw 开关参数
-  $json = Pwc-ExtEval $js
+  # 调用前本来没有会话 → 这次 eval 自己 revive 一个临时会话：不建组（观察不改变状态），收尾 detach --close-tabs
+  $list = Pwc-TabList
+  $hadSession = ($list -notmatch 'is not open') -and [bool]([regex]::IsMatch($list, '(?m)^-\s+\d+:'))
+  # 局部变量用 $got / $opt 这类名字：PS 变量名不区分大小写，$raw 会覆盖 -Raw 开关参数
+  $json = Pwc-ExtEval $js -DetachAfter:(-not $hadSession)
   if ($Raw) { return $json }
   $inner = Expand-PwcJsonString $json
   if (-not $inner) { return $json }
@@ -417,22 +583,44 @@ function Pwc-Gc {
 }
 
 function Pwc-Groups {
-  <# 列出现存 Playwright tab 组（id / 颜色 / tab）；grey = 死会话残留，可直接 Pwc-Gc #>
+  <# 列出现存 Playwright tab 组（id / 颜色 / 标题 / tab）；grey = 死会话残留，可直接 Pwc-Gc #>
   $js = @'
 async () => {
-  const groups = (await chrome.tabGroups.query({})).filter((g) => (g.title || '').startsWith('Playwright'));
+  const OWN = '__OWN__';
+  const EXT = '__EXT__';
   const tabs = await chrome.tabs.query({});
+  const byGroup = new Map();
+  for (const t of tabs) { const a = byGroup.get(t.groupId) || []; a.push(t); byGroup.set(t.groupId, a); }
+  const isPw = (g) => {
+    const t = g.title || '';
+    if (t === OWN || /^(Playwright|pwc-)/.test(t)) return true;
+    return (byGroup.get(g.id) || []).some((x) => String(x.url || '').startsWith(EXT));
+  };
+  const groups = (await chrome.tabGroups.query({})).filter(isPw);
   const out = groups.map((g) => ({
-    id: g.id, color: g.color, title: g.title,
-    tabs: tabs.filter((t) => t.groupId === g.id).map((t) => (t.url || '').slice(0, 100))
+    id: g.id, color: g.color, title: g.title, orphan: g.color === 'grey',
+    tabs: (byGroup.get(g.id) || []).map((t) => (t.url || '').slice(0, 100))
   }));
   return JSON.stringify(out);
 }
 '@
-  $raw = Pwc-ExtEval $js
+  $js = $js.Replace('__OWN__', $script:PwcSession).Replace('__EXT__', ($script:PwcExtPage -replace 'manage\.html$', ''))
+  $list = Pwc-TabList
+  $hadSession = ($list -notmatch 'is not open') -and [bool]([regex]::IsMatch($list, '(?m)^-\s+\d+:'))
+  $raw = Pwc-ExtEval $js -DetachAfter:(-not $hadSession)
   if (-not $raw -or $raw -eq '""') { return 'no Playwright tab groups' }
   $inner = Expand-PwcJsonString $raw
-  try { ($inner | ConvertFrom-Json) | ConvertTo-Json -Depth 5 } catch { $inner }
+  if ($script:PwcJson) { return ($inner | ConvertFrom-Json | ConvertTo-Json -Depth 5 -Compress) }
+  # 默认紧凑：一行一组 + tab 缩进。orphan=yes 就是灰组（死会话残留，Pwc-Gc 可清）
+  try {
+    $arr = @($inner | ConvertFrom-Json)
+    if (-not $arr.Count) { return 'no Playwright tab groups' }
+    $out = foreach ($g in $arr) {
+      "id=$($g.id) color=$($g.color) title=$($g.title) orphan=$(if ($g.orphan) { 'yes' } else { 'no' }) tabs=$(@($g.tabs).Count)"
+      foreach ($u in $g.tabs) { "  - $u" }
+    }
+    return ($out -join "`n")
+  } catch { return $inner }
 }
 
 function Pwc-Reap {
@@ -441,7 +629,7 @@ function Pwc-Reap {
   $mine = $script:PwcProfile.TrimEnd('\')
   $killed = @()
   Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" -ErrorAction SilentlyContinue |
-    Where-Object { -not $_.CommandLine.Contains('--type=') -and $_.CommandLine.Contains($root) -and -not $_.CommandLine.Contains($mine) } |
+    Where-Object { -not ([string]$_.CommandLine).Contains('--type=') -and ([string]$_.CommandLine).Contains($root) -and -not ([string]$_.CommandLine).Contains($mine) } |
     ForEach-Object { try { Stop-Process -Id $_.ProcessId -Force -ErrorAction Stop; $killed += $_.ProcessId } catch { } }
   if ($killed.Count) { "reaped cdp chrome: $($killed -join ',')" } else { 'no zombie cdp chrome' }
 }
@@ -449,27 +637,48 @@ function Pwc-Reap {
 function Pwc-Done {
   <# ★ 收尾（extension 模式每条任务都必须跑）：扫灰组 → 关掉自己的 tab（组随之消失）→ 断开会话。
      不跑就会攒灰组；攒到删不过来就是这个函数没执行。 #>
-  param([switch]$Quiet, [switch]$PurgeProfile)
+  param([switch]$Quiet, [switch]$PurgeProfile, [switch]$Fast)
   $report = [ordered]@{ session = $script:PwcSession; mode = $script:PwcMode }
-  if ($script:PwcMode -eq 'extension') {
+  # -Fast：跳过扫灰组（一次性 grab 用，省 4–5s）。正常 detach 不会产生灰组，异常退出留下的由下次 gc 收
+  if ($script:PwcMode -eq 'extension' -and -not $Fast) {
     try { $report.gc = (Pwc-Gc -Sweep grey -Blank | Out-String).Trim() } catch { $report.gc = "skipped: $($_.Exception.Message)" }
   }
   # cdp：先把本会话 Chrome 的 PID 记下来（detach 前后进程可能已经退出，事后查不到）
   $cdpPids = @()
   if ($script:PwcMode -eq 'cdp') { $cdpPids = @(Pwc-SessionChrome) }
+
   $closed = 0
-  for ($i = 0; $i -lt 6; $i++) {
+  if ($script:PwcMode -eq 'extension') {
+    # 0.1.23+: `detach --close-tabs` 一次关掉本会话所有 page 再断开，
+    # 比逐个 tab-close 干净（不会撞上 "No open tabs" 后惰性补 about:blank 的老坑）。
     $list = Pwc-TabList
-    if ($list -match 'is not open') { break }
-    if (-not ([regex]::IsMatch($list, '(?m)^-\s+\d+:'))) { break }
-    # 关到最后 Playwright 会回一句 "No open tabs." 并惰性补一个 about:blank（不加入任何组），
-    # 这时再 tab-close 就是空转，必须停。
-    $out = Pwc-RawCli @('--session', $script:PwcSession, 'tab-close', '0')
-    $closed++
-    if ($out -match 'No open tabs') { break }
+    if ($list -notmatch 'is not open') { $closed = ([regex]::Matches($list, '(?m)^-\s+\d+:')).Count }
+    $out = Pwc-RawCli @('--session', $script:PwcSession, 'detach', '--close-tabs')
+    if ($out -match 'works only|Unknown|invalid|Error') {
+      # 老版本 / 参数不认 → 回退逐个关（见到 "No open tabs" 必须 break）
+      for ($i = 0; $i -lt 8; $i++) {
+        $l = Pwc-TabList
+        if ($l -match 'is not open') { break }
+        if (-not ([regex]::IsMatch($l, '(?m)^-\s+\d+:'))) { break }
+        $o = Pwc-RawCli @('--session', $script:PwcSession, 'tab-close', '0')
+        if ($o -match 'No open tabs') { break }
+      }
+      Pwc-RawCli @('--session', $script:PwcSession, 'detach') | Out-Null
+    }
+  } else {
+    for ($i = 0; $i -lt 6; $i++) {
+      $list = Pwc-TabList
+      if ($list -match 'is not open') { break }
+      if (-not ([regex]::IsMatch($list, '(?m)^-\s+\d+:'))) { break }
+      # 关到最后 Playwright 会回一句 "No open tabs." 并惰性补一个 about:blank（不加入任何组），
+      # 这时再 tab-close 就是空转，必须停。
+      $out = Pwc-RawCli @('--session', $script:PwcSession, 'tab-close', '0')
+      $closed++
+      if ($out -match 'No open tabs') { break }
+    }
+    Pwc-RawCli @('--session', $script:PwcSession, 'detach') | Out-Null
   }
   $report.tabsClosed = $closed
-  Pwc-RawCli @('--session', $script:PwcSession, 'detach') | Out-Null
   if ($script:PwcMode -eq 'cdp') {
     $killed = @($cdpPids + @(Pwc-SessionChrome) | Sort-Object -Unique)
     foreach ($p in $killed) { try { Stop-Process -Id $p -Force -ErrorAction Stop } catch { } }
@@ -502,12 +711,73 @@ function Pwc-Status {
     $p = Pwc-ExtProfile
     "real chrome: $($script:PwcRealProfile)"
     "extension  : $(if ($p) { 'installed in ' + $p.Name } else { 'MISSING -> ' + $script:PwcExtUrl })"
+    "group color: $($script:PwcSessionColor)  (组标题 = 会话名)"
   } else {
     "cdp chrome : http://127.0.0.1:$($script:PwcPort)  pid=$(($(Pwc-SessionChrome)) -join ',')"
     "profile    : $($script:PwcProfile)"
   }
+  "root       : $($script:PwcRoot)"
   "work dir   : $($script:PwcWork)"
   if ($Groups -and $script:PwcMode -eq 'extension') { '--- groups ---'; Pwc-Groups }
+}
+
+function ConvertFrom-PwcValue {
+  <# CLI 的 --raw 结果是 JSON 字面量：字符串会带引号和 \n 转义。这里解码成真实文本 #>
+  param([string]$Text)
+  $t = ([string]$Text).Trim()
+  if ($t.Length -ge 2 -and $t.StartsWith('"') -and $t.EndsWith('"')) {
+    try { return [string]($t | ConvertFrom-Json) } catch { return ($t -replace '^"|"$', '') }
+  }
+  return $t
+}
+
+function Pwc-Start {
+  <# 冷启动一步到位：确保会话 →（可选）导航到自己的 tab → 回一行现场摘要。
+     返回 "<title> | <url> | session=<name> <mode> [组色]"；后续直接用 Pwc-Eval / Pwc-Snap / Pwc-Click。 #>
+  param([string]$Url, [switch]$Quiet)
+  Pwc-Revive
+  $where = if ($Url) { Pwc-Go $Url } else { Pwc-Eval '()=>document.title+" | "+location.href' }
+  $where = ConvertFrom-PwcValue $where
+  $line = "$where | session=$($script:PwcSession) $($script:PwcMode)$(if ($script:PwcMode -eq 'extension') { ' [' + $script:PwcSessionColor + ']' })"
+  $others = @(Get-PwcOtherSessions)
+  if (-not $Quiet -and $others.Count) {
+    "note: 另有 $($others.Count) 个活跃 pwc 会话 -> $($others -join ', ')；并行时用 -Mode cdp 或换 -Session"
+  }
+  return $line
+}
+
+function Get-PwcOtherSessions {
+  <# 本机其他活着的 pwc 会话（state 文件里的 pid 仍在） #>
+  if (-not (Test-Path $script:PwcStateDir)) { return @() }
+  $mine = $PID
+  Get-ChildItem $script:PwcStateDir -Filter *.json -ErrorAction SilentlyContinue | ForEach-Object {
+    try { $s = Get-Content $_.FullName -Raw | ConvertFrom-Json } catch { return }
+    if ($s.session -eq $script:PwcSession) { return }
+    if ($s.pid -and $s.pid -ne $mine -and (Get-Process -Id $s.pid -ErrorAction SilentlyContinue)) { $s.session }
+  }
+}
+
+function Pwc-Who {
+  <# 本机所有 pwc 会话状态：谁在跑、在哪个页面、多久前更新的。冷启动先看这个 #>
+  if (-not (Test-Path $script:PwcStateDir)) { return "no sessions under $($script:PwcStateDir)" }
+  $rows = Get-ChildItem $script:PwcStateDir -Filter *.json -ErrorAction SilentlyContinue | ForEach-Object {
+    try { $s = Get-Content $_.FullName -Raw | ConvertFrom-Json } catch { return }
+    $alive = [bool]($s.pid -and (Get-Process -Id $s.pid -ErrorAction SilentlyContinue))
+    $age = -1
+    if ($s.updated) { try { $age = [int]((Get-Date) - [datetime]$s.updated).TotalMinutes } catch { } }
+    $tgt = Join-Path $script:PwcStateDir ($s.session + '.target')
+    [pscustomobject]@{
+      session = $s.session; mode = $s.mode; alive = $alive; ageMin = $age
+      target  = $(if (Test-Path $tgt) { (Get-Content $tgt -Raw).Trim() } else { '' })
+      updated = $s.updated; me = ($s.session -eq $script:PwcSession)
+    }
+  }
+  if (-not $rows) { return "no sessions under $($script:PwcStateDir)" }
+  if ($script:PwcJson) { return (@($rows) | ConvertTo-Json -Compress -Depth 4) }
+  $out = foreach ($r in ($rows | Sort-Object ageMin | Sort-Object me -Descending)) {
+    "session=$($r.session)$(if ($r.me) { ' (me)' }) mode=$($r.mode) lastCmd=$($r.ageMin)m-ago target=$($r.target)"
+  }
+  return ($out -join "`n")
 }
 
 function Pwc-NewTab {
@@ -536,12 +806,15 @@ function Pwc-Go {
 function Pwc-Snap {
   <# snapshot 的 stdout 全部吞掉：只回 yml 路径，或 -Grep 匹配行（带 1 行上下文） #>
   param([string]$Grep, [switch]$Full)
+  Pwc-Prune | Out-Null
   Pwc-Cli @('--session', $script:PwcSession, 'snapshot') -Quiet | Out-Null
   $f = (Get-ChildItem (Join-Path $script:PwcWork 'page-*.yml') |
         Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName
   if ($Grep) {
     $f
-    Select-String -Path $f -Pattern $Grep -Context 1, 1 | ForEach-Object {
+    $hits = @(Select-String -Path $f -Pattern $Grep -Context 1, 1)
+    if (-not $hits.Count) { return "(no match for '$Grep')" }
+    $hits | ForEach-Object {
       $_.Context.PreContext | ForEach-Object { $_.Trim() }
       $_.Line.Trim()
       $_.Context.PostContext | ForEach-Object { $_.Trim() }
@@ -582,29 +855,221 @@ function Pwc-Fill {
 }
 function Pwc-Shot {
   param([string]$OutFile)
+  Pwc-Prune | Out-Null
   if (-not $OutFile) { $OutFile = Join-Path $script:PwcWork ("shot-$($script:PwcSession).png") }
   Pwc-Cli @('--session', $script:PwcSession, 'screenshot', $OutFile) -Quiet | Out-Null
   $OutFile
 }
 
-# ─── 脚本模式：powershell -File pwc.ps1 <verb> [args...] ─────────────────────────────────
+function Pwc-Find {
+  <# 大页面只搜不打全量快照：回匹配行（像 grep -C），-Max 截断 #>
+  param([Parameter(Mandatory)][string]$Text, [switch]$Regex, [int]$Max = 60)
+  $a = @('--session', $script:PwcSession, 'find', $Text)
+  if ($Regex) { $a += '--regex' }
+  $o = [string](Pwc-Cli $a)
+  $lines = $o -split "`r?`n"
+  if ($lines.Count -gt $Max) { ($lines[0..($Max - 1)] -join "`n") + "`n…[+$($lines.Count - $Max) lines, use -Max]" }
+  else { $o }
+}
+
+function Pwc-WaitFor {
+  <# 等到页面真的可用：一次 eval 里轮询，不产生多次往返。
+     -Selector '#list' 走 querySelector；-Js 'document.readyState==="complete"' 走表达式。 #>
+  param([string]$Selector, [string]$Js, [int]$TimeoutMs = 10000)
+  if (-not $Selector -and -not $Js) { return $true }
+  $condJs = if ($Selector) {
+    '()=>!!document.querySelector(' + ($Selector | ConvertTo-Json -Compress) + ')'
+  } else {
+    '()=>{ try { return !!(' + $Js + ') } catch(e) { return false } }'
+  }
+  $script:__pwcWait = "async () => { const cond = $condJs; const limit = $TimeoutMs; const t0 = Date.now(); while (Date.now() - t0 < limit) { try { if (await cond()) return 'ready'; } catch (e) {} await new Promise(r => setTimeout(r, 250)); } return 'timeout'; }"
+  $r = ConvertFrom-PwcValue (Pwc-Eval $script:__pwcWait)
+  if ($r -ne 'ready') { throw "waitFor timed out after ${TimeoutMs}ms ($(if ($Selector) { "selector=$Selector" } else { "js=$Js" }))" }
+  return $true
+}
+
+function Pwc-XhrHook {
+  <# 装 fetch/XHR 记录器：走 run-code + context.addInitScript，所以每次导航都会自动注入（reload 之后依然有效），
+     只记 JSON/text 响应。业务页 window 上留 __pwcXhr 供 Pwc-XhrResult 读取。 #>
+  $hookJs = @'
+() => {
+  if (window.__pwcXhrHooked) return;
+  window.__pwcXhrHooked = true;
+  window.__pwcXhr = [];
+  const push = (url, body, ct) => {
+    if (!ct || !/json|text\/plain|javascript/i.test(ct)) return;
+    try { window.__pwcXhr.push({ url: String(url), ct: String(ct), body: String(body).slice(0, 200000) }); } catch (e) {}
+  };
+  try {
+    const of = window.fetch;
+    window.fetch = async function (...a) {
+      const r = await of.apply(this, a);
+      try { push(r.url, await r.clone().text(), r.headers.get('content-type') || ''); } catch (e) {}
+      return r;
+    };
+  } catch (e) {}
+  try {
+    const os = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.send = function (...a) {
+      this.addEventListener('load', () => { try { push(this.responseURL, this.responseText, this.getResponseHeader('content-type') || ''); } catch (e) {} });
+      return os.apply(this, a);
+    };
+  } catch (e) {}
+}
+'@
+  $code = "async (page) => { await page.context().addInitScript($hookJs); return 'installed'; }"
+  Pwc-Cli @('--session', $script:PwcSession, 'run-code', $code) -Quiet | Out-Null
+  return 'installed'
+}
+
+function Pwc-XhrResult {
+  <# 取 hook 记录里匹配 pattern 的响应体：默认只回最后一条（多数需求）、body 截 30000 字符，
+     这样整体是可解析的 JSON；要看多条用 -Take。 #>
+  param([string]$Pattern = '', [int]$Take = 1, [int]$Max = 60000)
+  $patJson = $Pattern | ConvertTo-Json -Compress
+  $js = "() => { const pat = new RegExp($patJson, 'i'); const a = (window.__pwcXhr || []).filter(x => pat.test(x.url)); return JSON.stringify(a.slice(-$Take)); }"
+  $raw = ConvertFrom-PwcValue (Pwc-Eval $js)
+  if ($raw.Length -gt $Max) { $raw = $raw.Substring(0, $Max) + "`n…[truncated at $Max; 调小 -XhrTake 或加更精确的 -Xhr pattern]" }
+  return $raw
+}
+
+function Pwc-Grab {
+  <# 一次性取页面内容：起会话 → 导航 →（可选）等条件/抓接口 → 取值 → 收尾。一条命令完事，不留 tab 不留组。
+        pwc grab https://x -Text
+        pwc grab https://x -Expr "()=>document.querySelectorAll('p').length"
+        pwc grab https://x -WaitFor '#list' -Text        # SPA：先等元素出现再取
+        pwc grab https://x -Xhr 'api/v1/list'            # 抓接口 JSON（返回 [{url,ct,body}]）
+     -Keep 不自动收尾，留着继续 Pwc-Click / Pwc-Fill 多步操作（等于 Pwc-Start）。 #>
+  param(
+    [Parameter(Mandatory, Position = 0)][string]$Url,
+    [string]$Js,
+    [switch]$Text,
+    [switch]$Html,
+    [switch]$Links,
+    [string]$Xhr,
+    [int]$XhrTake = 1,
+    [string]$WaitFor,
+    [string]$WaitForJs,
+    [int]$WaitMs = 10000,
+    [string]$Shot,
+    [int]$Max = 20000,
+    [switch]$Keep
+  )
+  $script:PwcInGrab = $true
+  try {
+    Pwc-Revive
+    # XHR 记录器用 addInitScript 装：必须先装再导航，否则页面启动时的接口抓不到
+    if ($Xhr) { Pwc-XhrHook | Out-Null }
+    Pwc-Go $Url | Out-Null
+    if ($Xhr) {
+      # init script 只对之后的导航生效，当前页重载一次让它接管（这一步的请求也会进记录）
+      Pwc-RawCli @('--session', $script:PwcSession, 'reload') | Out-Null
+    }
+    if ($WaitFor -or $WaitForJs) { Pwc-WaitFor -Selector $WaitFor -Js $WaitForJs -TimeoutMs $WaitMs | Out-Null }
+    $out =
+      if ($Xhr) { Pwc-XhrResult -Pattern $Xhr -Take $XhrTake -Max $Max }
+      elseif ($Js) { Pwc-Eval $Js }
+      elseif ($Text) { Pwc-Eval '()=>document.body.innerText' }
+      elseif ($Html) { Pwc-Eval '()=>document.documentElement.outerHTML' }
+      elseif ($Links) { Pwc-Links }
+      else { Pwc-Eval '()=>document.title+" | "+location.href' }
+    $value = ConvertFrom-PwcValue $out
+    if ($Shot) { $value = $value + "`n" + (Pwc-Shot $Shot) }
+    if ($value.Length -gt $Max) { $value = $value.Substring(0, $Max) + "`n…[truncated at $Max chars, raise with -Max]" }
+    if (-not $Keep) { try { Pwc-Done -Quiet -Fast | Out-Null } catch { } }
+    return $value
+  } finally { $script:PwcInGrab = $false }
+}
+
+# ─── 脚本模式：pwc <verb> [位置参数] [-Flag]  （不 dot-source，每次独立进程；最省事的入口）──
+#   pwc grab https://x -Text          一次性取正文并自动收尾
+#   pwc start https://x               建长会话，后续用 eval/click/fill/snap
+#   pwc -Session job2 grab ...        并行第二个任务（会话名不同，互不抢 tab）
 $dotSourced = $MyInvocation.InvocationName -eq '.'
-if (-not $dotSourced -and $args.Count -gt 0) {
-  $v = $args[0]; $rest = @($args | Select-Object -Skip 1)
-  switch ($v) {
-    'ensure'  { Pwc-Ensure }
-    'status'  { Pwc-Status }
-    'done'    { Pwc-Done }
-    'gc'      { if ($rest -contains '--all') { Pwc-Gc -Sweep all } else { Pwc-Gc } }
-    'groups'  { Pwc-Groups }
-    'reap'    { Pwc-Reap }
-    'go'      { Pwc-Go $rest[0] }
-    'newtab'  { Pwc-NewTab $rest[0] }
-    'eval'    { Pwc-Eval ($rest -join ' ') }
-    'text'    { Pwc-Text $rest[0] }
-    'snap'    { Pwc-Snap }
-    'links'   { Pwc-Links $rest[0] }
-    'tabs'    { Pwc-Tabs }
-    default   { 'verbs: ensure status done gc [--all] groups reap go newtab eval text snap links tabs  (prefer dot-sourcing)' }
+if (-not $dotSourced -and $Verb) {
+  # keep 有两种用法：grab -Keep（开关）/ prune -Keep 5（数值），靠「后面跟不跟值」区分
+  $optNames = @('expr', 'shot', 'max', 'grep', 'url', 'xhr', 'waitfor', 'waitforjs', 'waitms', 'keep', 'xhrtake')
+  $flags = @{}; $pos = @(); $i = 0
+  $argv = @($VerbArgs | Where-Object { $null -ne $_ })
+  while ($i -lt $argv.Count) {
+    $a = [string]$argv[$i]
+    if ($a -match '^-([A-Za-z][A-Za-z0-9]*)$') {
+      $n = $Matches[1].ToLower()
+      if (($optNames -contains $n) -and ($i + 1) -lt $argv.Count -and -not ([string]$argv[$i + 1]).StartsWith('-')) {
+        $flags[$n] = [string]$argv[$i + 1]; $i += 2; continue
+      }
+      $flags[$n] = $true; $i++; continue
+    }
+    $pos += $a; $i++
+  }
+  $v = $Verb
+  $rest = @($pos)
+  $sw = [Diagnostics.Stopwatch]::StartNew()
+  # 只读命令不抢会话锁，其余串行化，避免两条命令把同一 daemon 弄卡
+  $needLock = @('status', 'who', 'doctor', 'prune') -notcontains $v
+  try {
+    if ($needLock) { Enter-PwcLock }
+    $result = switch ($v) {
+      'grab' {
+        $p = @{ Url = $(if ($rest.Count) { $rest[0] } elseif ($flags['url'] -is [string]) { $flags['url'] } else { throw 'grab needs a url' }) }
+        if ($flags['expr'] -is [string]) { $p.Js = $flags['expr'] }
+        if ($flags['text']) { $p.Text = $true }
+        if ($flags['html']) { $p.Html = $true }
+        if ($flags['links']) { $p.Links = $true }
+        if ($flags['xhr'] -is [string]) { $p.Xhr = $flags['xhr'] }
+        if ($flags['xhrtake'] -is [string]) { $p.XhrTake = [int]$flags['xhrtake'] }
+        if ($flags['waitfor'] -is [string]) { $p.WaitFor = $flags['waitfor'] }
+        if ($flags['waitforjs'] -is [string]) { $p.WaitForJs = $flags['waitforjs'] }
+        if ($flags['waitms'] -is [string]) { $p.WaitMs = [int]$flags['waitms'] }
+        if ($flags['shot'] -is [string]) { $p.Shot = $flags['shot'] }
+        elseif ($flags['shot']) { $p.Shot = Join-Path $script:PwcWork ('shot-' + $script:PwcSession + '.png') }
+        if ($flags['keep']) { $p.Keep = $true }
+        if ($flags['max'] -is [string]) { $p.Max = [int]$flags['max'] }
+        Pwc-Grab @p
+      }
+      'doctor'  { Pwc-Doctor }
+      'prune'   { "pruned $((Pwc-Prune $(if ($flags['keep'] -is [string]) { [int]$flags['keep'] } else { 0 }))) artifact(s)" }      'start'   { if ($rest.Count) { Pwc-Start $rest[0] } else { Pwc-Start } }
+      'ensure'  { Pwc-Ensure }
+      'status'  { Pwc-Status }
+      'who'     { Pwc-Who }
+      'done'    { Pwc-Done }
+      'go'      { Pwc-Go $rest[0] }
+      'newtab'  { Pwc-NewTab $rest[0] }
+      'eval'    { if (-not $rest.Count) { throw 'eval needs a js expression, e.g. pwc.ps1 eval "()=>document.title"' } ; Pwc-Eval ($rest -join ' ') }
+      'find'    { Pwc-Find -Text ($rest -join ' ') -Regex:($flags['regex'] -or $flags['r']) }
+      'snap'    { Pwc-Snap -Grep $flags['grep'] }
+      'text'    { Pwc-Text }
+      'links'   { Pwc-Links $rest[0] }
+      'shot'    { Pwc-Shot $rest[0] }
+      'click'   { Pwc-Click $rest[0] }
+      'press'   { Pwc-Press $rest[0] }
+      'fill'    { Pwc-Fill $rest[0] ($rest | Select-Object -Skip 1) }
+      'tabs'    { Pwc-Tabs }
+      'groups'  { Pwc-Groups }
+      'gc'      { if ($flags['all']) { Pwc-Gc -Sweep all } else { Pwc-Gc } }
+      'reap'    { Pwc-Reap }
+      default   {
+        'verbs: grab start ensure status who doctor done go newtab eval find snap text links shot click press fill tabs groups gc reap prune' + "`n" +
+        'grab flags: -Text -Html -Links -Expr <js> -Xhr <pattern> -WaitFor <selector> -WaitForJs <expr> -WaitMs <ms> -Max <n> -Shot [path] -Keep'
+      }
+    }
+    $text = if ($result -is [array]) { ($result | ForEach-Object { [string]$_ }) -join "`n" } else { [string]$result }
+    $sw.Stop()
+    if ($script:PwcJson) {
+      # 值本身是 JSON 对象/数组就原样嵌进去，别让 agent 再解一层转义
+      $payload = [ordered]@{ ok = $true; verb = $v; elapsedMs = [int]$sw.Elapsed.TotalMilliseconds }
+      $trimmed = $text.Trim()
+      if ($trimmed.Length -gt 1 -and ($trimmed[0] -eq '{' -or $trimmed[0] -eq '[')) {
+        try { $payload.value = ($trimmed | ConvertFrom-Json) } catch { $payload.value = $text }
+      } else { $payload.value = $text }
+      $payload | ConvertTo-Json -Compress -Depth 12
+    } else { $text }
+    exit 0
+  } catch {
+    $m = $_.Exception.Message
+    if ($script:PwcJson) { @{ ok = $false; verb = $v; error = $m } | ConvertTo-Json -Compress } else { "ERROR: $m" }
+    exit 1
+  } finally {
+    Exit-PwcLock
   }
 }

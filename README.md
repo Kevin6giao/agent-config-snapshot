@@ -2,7 +2,7 @@
 
 DSH（DeepSeek Harness）桌面端 + trae-cn + 全局 `~/.agents` 的配置快照，用于换机还原。
 
-快照 ID `20261208-162857`。**2801 个文件 / 5.95 MB**（不含 DSH 插件本体）。
+快照 ID `20261210-110000`。**2825 个文件 / 6.12 MB**（不含 DSH 插件本体）。
 
 ## 目录
 
@@ -42,11 +42,11 @@ RESTORE.md                 还原步骤（按源逐条列出映射）
 | 替换 `you@example.com` | git 提交邮箱 |
 | 未发布 | `MANIFEST.md` / `MANIFEST.json` / `FILES.tsv` / `RESTORE-MAP.json`（含脱敏前的 SHA256、主机名与逐文件路径，脱敏后已失真） |
 
-共改写 60 个文件；另有 1 个文件（`cordis.patch.yml`）做了 token / 内网地址替换。所有凭据、令牌、数据库口令都不在本仓库内；还原后需要自己填回。
+共改写 31 个文件；另有 1 个文件（`cordis.patch.yml`）做了 token / 内网地址替换。所有凭据、令牌、数据库口令都不在本仓库内；还原后需要自己填回。
 
 ## 不含的内容
 
-- **DSH 插件本体**：**已收录**，见下方「插件包」一节（`plugins\agent-plugins-20261208-162857.zip`）
+- **DSH 插件本体**：**已收录**，见下方「插件包」一节（`plugins\agent-plugins-20261210-110000.zip`）
 - trae 的 `builtin\`、`builtin_skills\`、`extensions\`、`plugins\`、`tools\`：随安装包，或按 `installed-plugins.json` 重装
 - 会话、缓存、日志、快照、ttachments、plugins-data：运行态，不具移植价值
 - ~/.agents/memory/state/ 与 memory/bin/_patch-*.cjs：由上游 sources/agents-home/.gitignore 主动排除（machine-local runtime state）
@@ -56,10 +56,10 @@ RESTORE.md                 还原步骤（按源逐条列出映射）
 ## 插件包
 
 ```
-plugins\agent-plugins-20261208-162857.zip   19.33 MB / 8564 条目
+plugins\agent-plugins-20261210-110000.zip   19.46 MB / 8576 条目
 ```
 
-DSH 桌面端 profile 的 `node_modules` 实体（23 个包 + 依赖，68.6 MB 原始）。解压覆盖到
+DSH 桌面端 profile 的 `node_modules` 实体（24 个包 + 依赖，69.0 MB 原始）。解压覆盖到
 `%USERPROFILE%\.dsh\profiles\desktop\` 即可离线还原；也可以跳过它，改为
 `cd $env:USERPROFILE\.dsh\profiles\desktop && pnpm install`（`pnpm-lock.yaml` 已锁定版本）。
 

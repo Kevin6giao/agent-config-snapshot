@@ -6,6 +6,7 @@
   "global": {
     "initialized": true,
     "workspaceIds": [
+      "362e19d6-4a5a-453d-a5d8-164fbfec0e74",
       "f156d601-d378-41cc-a399-af67dfea903c",
       "14af482a-84ac-4351-b64a-5bcae8b20161",
       "f13d4797-6fdc-4fe0-83a4-d451008c711a",
@@ -116,7 +117,45 @@
       "session-dd289c6e-f9d7-4854-88fb-a7c0b2ca182d",
       "session-019aa0ee-c62f-4e84-a021-cd5c8a1328a0",
       "session-0eb1662f-08b3-4923-a1cb-096915ab6d8c",
-      "session-eb57b7e4-985e-43a5-8d06-ffb12890e8f4"
+      "session-eb57b7e4-985e-43a5-8d06-ffb12890e8f4",
+      "session-fb66086c-450d-475b-8e21-3c1d86fe68f6",
+      "session-b6a9e0bb-c89e-4522-a6ed-b2a3323beb65",
+      "session-ea97c3a9-0d94-40c5-9a14-0b5e0faea179",
+      "session-3b2d88a8-e3f1-4329-8a23-da7d227ead96",
+      "session-ac8f7f45-833c-4731-b535-866c19237880",
+      "session-270c7508-afc9-4b0c-b146-c1c5e909ab3c",
+      "session-f20fe525-f718-4878-98a7-42dccbb935c7",
+      "session-5f2aad25-f230-4b12-8210-cbcf6e771045",
+      "session-c5f75713-ca11-42f9-a6cd-e78dbc1de6ee",
+      "session-30918486-3008-44b6-bb87-51f735f077a6",
+      "session-8a260d1d-ef85-4599-a24b-df1381eefdab",
+      "session-77f409b0-57b9-4929-a8c3-77f71ef4dfb6",
+      "session-874b6956-2948-4e5e-92fd-221d533d5444",
+      "session-d488de54-339b-4f62-9e31-0e967691cc1a",
+      "session-eaf5fc4b-26ed-464a-9de3-178e0bd0bb5c",
+      "session-70c3a15e-8606-4868-a013-ad06e54743a4",
+      "session-cde80225-c048-407c-9fea-f396258e1ff5",
+      "session-08434220-444a-41b2-9202-996b365f86f0",
+      "session-a98cc1eb-0f98-4b5f-96f2-10c3c824b5bd",
+      "session-3722cf51-4440-4975-a752-edfac5e38186",
+      "session-652204f7-f087-4d5e-b517-1363822e3023",
+      "session-5da8b5c7-0553-403b-a786-571adf476ffa",
+      "session-3dca0179-549c-496c-8d2b-35a0b8cc7897",
+      "session-95aee8ea-352a-4e8d-9d63-cef5222b5734",
+      "session-f147efe1-900a-4062-9518-53a6cd306d43",
+      "session-b29bd479-8bc3-403e-8565-2c01d8a7d4ee",
+      "session-442b09f0-6f62-483f-9cfb-a9be795ff078",
+      "session-2b568d42-1ae3-4875-a1e3-f22b86144ead",
+      "session-09c42c01-e953-4290-92bb-e76d0f76b4d5",
+      "session-4be1b2ee-13a8-48c4-a10d-e4a77bb124da",
+      "session-4f75a3f2-4d18-4850-b2ea-c63776ec5cfa",
+      "session-c28585bf-a9a5-479e-9463-2389c56ddfa4",
+      "session-5b4e1210-7957-48a0-a0a8-3ca082b124c2",
+      "session-1bb5a4db-9ff7-4eeb-98cf-8a87cc9ffd56",
+      "session-2919b1a2-c7f1-4a85-9fa0-fac9404ff576",
+      "session-7750338c-905d-4c5b-9018-a53f8b103463",
+      "session-dc112478-024d-4483-adf4-38a237f957b6",
+      "session-c461899f-4e3c-49a8-bb90-9b5b9d94cce3"
     ],
     "pinnedSessionIds": []
   },
@@ -281,6 +320,7 @@
         "path": "D:\\hermes\\记忆审核",
         "title": "记忆审核",
         "sessionIds": [
+          "session-e2e8fd1d-704c-4b6f-baea-132e0634ed9a",
           "session-ea97c3a9-0d94-40c5-9a14-0b5e0faea179",
           "session-3b2d88a8-e3f1-4329-8a23-da7d227ead96",
           "session-ac8f7f45-833c-4731-b535-866c19237880",
@@ -301,12 +341,13 @@
           "session-3722cf51-4440-4975-a752-edfac5e38186"
         ],
         "createdAt": "2026-12-03T03:38:30.170Z",
-        "updatedAt": "2026-12-07T09:45:35.275Z"
+        "updatedAt": "2026-12-09T09:36:54.987Z"
       },
       "abdcf320-769a-4408-96c6-bff2ae38a828": {
         "path": "D:\\hermes\\agent配置",
         "title": "agent配置",
         "sessionIds": [
+          "session-84d199c3-3fe1-4ecd-bc22-d02c9db60a51",
           "session-24f5e784-2230-4f8d-a0e5-9427bf40ca9d",
           "session-bd510499-c740-4577-b6db-3a47910cbebc",
           "session-26b9c4ea-b9c4-4d06-a881-c1edc256970f",
@@ -314,12 +355,15 @@
           "session-93e56264-72a6-476a-bbfb-5e2638368191"
         ],
         "createdAt": "2026-12-03T07:32:09.770Z",
-        "updatedAt": "2026-12-08T07:47:19.619Z"
+        "updatedAt": "2026-12-09T06:11:34.331Z"
       },
       "f13d4797-6fdc-4fe0-83a4-d451008c711a": {
         "path": "D:\\hermes\\zhiwu",
         "title": "zhiwu",
         "sessionIds": [
+          "session-a8fd6d83-3edd-4013-af43-49379e985454",
+          "session-111ec613-f09f-4b5f-b7eb-732b0c66704b",
+          "session-fb66086c-450d-475b-8e21-3c1d86fe68f6",
           "session-d9db8b99-4308-445e-b0df-fa775c4568b6",
           "session-d198df80-42e7-409d-b7cf-30a336559f29",
           "session-6b339d7f-f362-4a21-9366-a0d96245b981",
@@ -333,17 +377,19 @@
           "session-860d399f-679c-4154-9b29-e7c773b4103d"
         ],
         "createdAt": "2026-12-04T01:20:47.903Z",
-        "updatedAt": "2026-12-07T04:16:57.468Z"
+        "updatedAt": "2026-12-09T08:46:47.101Z"
       },
       "14af482a-84ac-4351-b64a-5bcae8b20161": {
         "path": "D:\\hermes\\浏览器搜索",
         "title": "浏览器搜索",
         "sessionIds": [
+          "session-d46d2775-4d24-4315-8af6-45054f581fce",
+          "session-158c2de9-ce25-480e-a373-e49ab5592c3b",
           "session-29e1bee7-5229-4940-93b1-5d8b8da58c7d",
           "session-b6a9e0bb-c89e-4522-a6ed-b2a3323beb65"
         ],
         "createdAt": "2026-12-08T01:27:08.765Z",
-        "updatedAt": "2026-12-08T03:30:55.175Z"
+        "updatedAt": "2026-12-10T01:53:03.157Z"
       },
       "f156d601-d378-41cc-a399-af67dfea903c": {
         "path": "D:\\hermes\\项目\\AI智能应用",
@@ -354,6 +400,16 @@
         ],
         "createdAt": "2026-12-08T02:13:44.690Z",
         "updatedAt": "2026-12-08T06:37:41.028Z"
+      },
+      "362e19d6-4a5a-453d-a5d8-164fbfec0e74": {
+        "path": "D:\\hermes\\上下文管理",
+        "title": "上下文管理",
+        "sessionIds": [
+          "session-a987ad46-17cf-4648-addf-9e998288a501",
+          "session-0c1392b1-9f0a-4258-b235-7c6cd55b37ca"
+        ],
+        "createdAt": "2026-12-10T01:55:10.302Z",
+        "updatedAt": "2026-12-10T02:58:10.508Z"
       }
     }
   }

@@ -13,6 +13,9 @@
 - playwright-cli 登录态 state 文件固定为项目根 `.playwright-cli/state.json`，避免多项目登录态互相串用
 - 调用 `/api/v1/login` 触发刷脸登录时，`platform` 请求体字段必须传字符串 `"1"`，同时请求头必须携带 `X-Client-Face-Login: 1`，二者缺一不可
 - 人脸底照上传操作会被通用操作日志中间件自动记录到 `sys_opera_log` 表，包含操作者、操作时间、请求路径等完整审计信息
+- 所有列表筛选条件必须覆盖到 filter-contract.spec.js 测试用例，新增筛选项需同步补充对应测试
+- 分页参数 pageSize 必须设置上限，统一限制为 500，避免超大值导致数据库查询卡死
+- 所有接口的非法参数（非数字分页值、空 body、类型错乱等）必须返回 400 语义化错误，禁止返回 500 并暴露内部错误栈信息
 
 ## Engineering Conventions
 - Hidden danger type labels use VALUE_TYPE_LABEL mapping: minor/general → general hidden danger, major/critical → major hidden danger
@@ -36,6 +39,7 @@
 - 代码注释应清理冗余复述性注释、被注释的死代码、装饰分隔线，仅保留核心必要信息，减少agent阅读token消耗
 - 所有列表筛选条件必须严格匹配结果行字段，禁止使用 `taskType IN (2,3) OR 条件` 逻辑放行普通任务/自查任务，保单相关筛选仅对保单任务生效
 - 「将超期天数」筛选口径统一为「未来 N 天内到期且未处理完成的任务」，与首页「将超期待服务」统计口径保持一致
+- 筛选条件测试采用表驱动模式，每个筛选项必须覆盖两条断言：传入不存在的值必须返回0条结果，传入合法值必须所有结果行对应字段符合条件
 
 ## Lessons Learned
 - Using NormalRisk=0 && ImportantRisk=0 to judge rectified enterprises is misleading, as it includes enterprises with no hidden dangers from the start
@@ -49,3 +53,5 @@
 - PowerShell 脚本文件如果存在重复的 UTF-8 BOM 头（连续两个 EF BB BF 字节），会导致脚本解析失败，出现 Unexpected token 错误
 - 开发环境下使用 webpack 动态 import 配合 babel-plugin-dynamic-import-node 会导致异步路由组件无法解析，页面无限加载，需按环境分流懒加载逻辑
 - 筛选条件如果使用「普通任务/自查任务 OR 保单条件」的逻辑，会导致筛选结果混入不相关数据，必须改为仅对对应任务类型生效
+- 隐患整改页「整改截止」筛选如果传入带时分秒的时间格式会触发后端参数验证失败报错，需改为字符串直接由SQL比较
+- 筛选接口如果对非法值静默不做过滤会返回全量数据，正确处理逻辑应为非空且非法时返回0条结果，空值表示不过滤

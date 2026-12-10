@@ -3,16 +3,16 @@
   "message": "success",
   "data": {
     "runtime": "local",
-    "generated_at": 1796692958819,
+    "generated_at": 1796778810945,
     "marketplaces": [
       {
         "marketplace": {
           "name": "trae-remote-official"
         },
         "page": {
-          "total": 10,
+          "total": 11,
           "page": 1,
-          "page_size": 10
+          "page_size": 11
         },
         "plugins": [
           {
@@ -37,7 +37,7 @@
             ],
             "source": {
               "type": "trae",
-              "path": "c:\\Users\\lwk\\.trae-cn\\plugins\\trae-remote-official\\chrome\\1.0.5"
+              "path": "%USERPROFILE%\\.trae-cn\\plugins\\trae-remote-official\\chrome\\1.0.5"
             },
             "interface": {
               "display_name": "",
@@ -68,7 +68,7 @@
             ],
             "source": {
               "type": "trae",
-              "path": "c:\\Users\\lwk\\.trae-cn\\plugins\\trae-remote-official\\code-review-report-plugin\\0.1.12"
+              "path": "%USERPROFILE%\\.trae-cn\\plugins\\trae-remote-official\\code-review-report-plugin\\0.1.12"
             },
             "interface": {
               "display_name": "",
@@ -101,7 +101,7 @@
             ],
             "source": {
               "type": "trae",
-              "path": "c:\\Users\\lwk\\.trae-cn\\plugins\\trae-remote-official\\computer-use\\0.0.5"
+              "path": "%USERPROFILE%\\.trae-cn\\plugins\\trae-remote-official\\computer-use\\0.0.5"
             },
             "interface": {
               "display_name": ""
@@ -131,7 +131,7 @@
             ],
             "source": {
               "type": "trae",
-              "path": "c:\\Users\\lwk\\.trae-cn\\plugins\\trae-remote-official\\deep-research-assistant\\0.1.0"
+              "path": "%USERPROFILE%\\.trae-cn\\plugins\\trae-remote-official\\deep-research-assistant\\0.1.0"
             },
             "interface": {
               "display_name": "",
@@ -163,7 +163,7 @@
             ],
             "source": {
               "type": "trae",
-              "path": "c:\\Users\\lwk\\.trae-cn\\plugins\\trae-remote-official\\deployment\\0.0.43"
+              "path": "%USERPROFILE%\\.trae-cn\\plugins\\trae-remote-official\\deployment\\0.0.43"
             },
             "interface": {
               "display_name": "",
@@ -194,7 +194,7 @@
             ],
             "source": {
               "type": "trae",
-              "path": "c:\\Users\\lwk\\.trae-cn\\plugins\\trae-remote-official\\html-report-presentation\\0.1.0"
+              "path": "%USERPROFILE%\\.trae-cn\\plugins\\trae-remote-official\\html-report-presentation\\0.1.0"
             },
             "interface": {
               "display_name": "",
@@ -231,13 +231,13 @@
             ],
             "source": {
               "type": "trae",
-              "path": "c:\\Users\\lwk\\.trae-cn\\plugins\\trae-remote-official\\lark\\1.0.10"
+              "path": "%USERPROFILE%\\.trae-cn\\plugins\\trae-remote-official\\lark\\1.0.10"
             },
             "interface": {
               "display_name": "",
               "logo": "./assets/app-icon.svg"
             },
-            "manifest_json": "{\"name\":\"lark\",\"version\":\"1.0.10\",\"description\":\"Feishu/Lark workflows for messaging, documents, spreadsheets, calendar, tasks, meetings, and enterprise collaboration.\",\"author\":{\"name\":\"Lark\",\"url\":\"https://www.larksuite.com\"},\"keywords\":[\"lark\",\"feishu\",\"collaboration\",\"documents\",\"spreadsheets\",\"calendar\",\"messaging\",\"tasks\",\"meetings\"],\"interface\":{\"display_name\":null,\"logo\":\"./assets/app-icon.svg\"},\"skills\":\"./skills/\",\"connector\":\"./connector.json\",\"env\":{\"LARKSUITE_CLI_USER_ACCESS_TOKEN\":[\"${connector.feishu.ACCESS_TOKEN}\",\"${connector.lark.ACCESS_TOKEN}\"],\"LARKSUITE_CLI_APP_ID\":[\"${connector.feishu.CLIENT_ID}\",\"${connector.lark.CLIENT_ID}\"],\"LARKSUITE_CLI_BRAND\":[\"${connector.feishu.Provider}\",\"${connector.lark.Provider}\"]},\"mcpServers\":null,\"binaries\":[{\"name\":\"lark-cli\",\"path\":\"bin/lark-cli\",\"required\":true,\"executable\":true,\"platforms\":{\"darwin-x64\":{\"sha256\":\"6184d9b0e3041e1b327c471741fdb943d2b0fc30a2c51e1908228d8ecd9ed6c3\",\"file_size\":15467226,\"urls\":[{\"source_group\":\"cn\",\"url\":\"https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/binaries/lark-cli/1.0.100-trae.4/darwin-x64-1796193637813032898.zip\"},{\"source_group\":\"sg\",\"url\":\"https://p16-market-sg.ibyteimg.com/tos-alisg-i-qmhakdvxf5-sg/binaries/lark-cli/1.0.100-trae.4/darwin-x64-1796199722896547771.zip\"}]},\"linux-arm64\":{\"sha256\":\"9f8b0748264a8fd009c7fb2b7a28a8d10304525d49bb8a1ff25ca1bc4669eb06\",\"file_size\":13516808,\"urls\":[{\"source_group\":\"cn\",\"url\":\"https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/binaries/lark-cli/1.0.100-trae.4/linux-arm64-1796193641624199291.zip\"},{\"source_group\":\"sg\",\"url\":\"https://p16-market-sg.ibyteimg.com/tos-alisg-i-qmhakdvxf5-sg/binaries/lark-cli/1.0.100-trae.4/linux-arm64-1796199752604990547.zip\"}]},\"linux-x64\":{\"sha256\":\"3736898af5a1b0257c94bb674fbceb7fb3a8e680397286b772ddd3ece1afcc0e\",\"file_size\":14687810,\"urls\":[{\"source_group\":\"cn\",\"url\":\"https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/binaries/lark-cli/1.0.100-trae.4/linux-x64-1796193640267256613.zip\"},{\"source_group\":\"sg\",\"url\":\"https://p16-market-sg.ibyteimg.com/tos-alisg-i-qmhakdvxf5-sg/binaries/lark-cli/1.0.100-trae.4/linux-x64-1796199741658488784.zip\"}]},\"win32-x64\":{\"sha256\":\"6eb9aa46efd119d1e422d3718b0498642a1aafab718792d304d709c4a0f74333\",\"file_size\":15080177,\"urls\":[{\"source_group\":\"cn\",\"url\":\"https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/binaries/lark-cli/1.0.100-trae.4/windows-x64-1796193642549881386.zip\"},{\"source_group\":\"sg\",\"url\":\"https://p16-market-sg.ibyteimg.com/tos-alisg-i-qmhakdvxf5-sg/binaries/lark-cli/1.0.100-trae.4/windows-x64-1796199764674322775.zip\"}]},\"darwin-arm64\":{\"sha256\":\"ac90080841ff7a9fffe5e03b6e97df8d80bafcf6952e476211cd641e496e01ef\",\"file_size\":14280798,\"urls\":[{\"source_group\":\"cn\",\"url\":\"https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/binaries/lark-cli/1.0.100-trae.4/darwin-arm64-1796193639225970949.zip\"},{\"source_group\":\"sg\",\"url\":\"https://p16-market-sg.ibyteimg.com/tos-alisg-i-qmhakdvxf5-sg/binaries/lark-cli/1.0.100-trae.4/darwin-arm64-1796199732027405418.zip\"}]},\"win32-arm64\":{\"sha256\":\"e57af790fd8403da3306e36d1f5b35437ba130b477246765330025c72403a4b7\",\"file_size\":13635457,\"urls\":[{\"source_group\":\"cn\",\"url\":\"https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/binaries/lark-cli/1.0.100-trae.4/windows-arm64-1796193643815604292.zip\"},{\"source_group\":\"sg\",\"url\":\"https://p16-market-sg.ibyteimg.com/tos-alisg-i-qmhakdvxf5-sg/binaries/lark-cli/1.0.100-trae.4/windows-arm64-1796199776736099317.zip\"}]}}}],\"instructions\":null,\"environments\":null}",
+            "manifest_json": "{\"name\":\"lark\",\"version\":\"1.0.10\",\"description\":\"Feishu/Lark workflows for messaging, documents, spreadsheets, calendar, tasks, meetings, and enterprise collaboration.\",\"author\":{\"name\":\"Lark\",\"url\":\"https://www.larksuite.com\"},\"keywords\":[\"lark\",\"feishu\",\"collaboration\",\"documents\",\"spreadsheets\",\"calendar\",\"messaging\",\"tasks\",\"meetings\"],\"interface\":{\"display_name\":null,\"logo\":\"./assets/app-icon.svg\"},\"skills\":\"./skills/\",\"connector\":\"./connector.json\",\"env\":{\"LARKSUITE_CLI_USER_ACCESS_TOKEN\":[\"${connector.feishu.ACCESS_TOKEN}\",\"${connector.lark.ACCESS_TOKEN}\"],\"LARKSUITE_CLI_BRAND\":[\"${connector.feishu.Provider}\",\"${connector.lark.Provider}\"],\"LARKSUITE_CLI_APP_ID\":[\"${connector.feishu.CLIENT_ID}\",\"${connector.lark.CLIENT_ID}\"]},\"mcpServers\":null,\"binaries\":[{\"name\":\"lark-cli\",\"path\":\"bin/lark-cli\",\"required\":true,\"executable\":true,\"platforms\":{\"win32-arm64\":{\"sha256\":\"e57af790fd8403da3306e36d1f5b35437ba130b477246765330025c72403a4b7\",\"file_size\":13635457,\"urls\":[{\"source_group\":\"cn\",\"url\":\"https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/binaries/lark-cli/1.0.100-trae.4/windows-arm64-1796193643815604292.zip\"},{\"source_group\":\"sg\",\"url\":\"https://p16-market-sg.ibyteimg.com/tos-alisg-i-qmhakdvxf5-sg/binaries/lark-cli/1.0.100-trae.4/windows-arm64-1796199776736099317.zip\"}]},\"linux-arm64\":{\"sha256\":\"9f8b0748264a8fd009c7fb2b7a28a8d10304525d49bb8a1ff25ca1bc4669eb06\",\"file_size\":13516808,\"urls\":[{\"source_group\":\"cn\",\"url\":\"https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/binaries/lark-cli/1.0.100-trae.4/linux-arm64-1796193641624199291.zip\"},{\"source_group\":\"sg\",\"url\":\"https://p16-market-sg.ibyteimg.com/tos-alisg-i-qmhakdvxf5-sg/binaries/lark-cli/1.0.100-trae.4/linux-arm64-1796199752604990547.zip\"}]},\"darwin-x64\":{\"sha256\":\"6184d9b0e3041e1b327c471741fdb943d2b0fc30a2c51e1908228d8ecd9ed6c3\",\"file_size\":15467226,\"urls\":[{\"source_group\":\"cn\",\"url\":\"https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/binaries/lark-cli/1.0.100-trae.4/darwin-x64-1796193637813032898.zip\"},{\"source_group\":\"sg\",\"url\":\"https://p16-market-sg.ibyteimg.com/tos-alisg-i-qmhakdvxf5-sg/binaries/lark-cli/1.0.100-trae.4/darwin-x64-1796199722896547771.zip\"}]},\"win32-x64\":{\"sha256\":\"6eb9aa46efd119d1e422d3718b0498642a1aafab718792d304d709c4a0f74333\",\"file_size\":15080177,\"urls\":[{\"source_group\":\"cn\",\"url\":\"https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/binaries/lark-cli/1.0.100-trae.4/windows-x64-1796193642549881386.zip\"},{\"source_group\":\"sg\",\"url\":\"https://p16-market-sg.ibyteimg.com/tos-alisg-i-qmhakdvxf5-sg/binaries/lark-cli/1.0.100-trae.4/windows-x64-1796199764674322775.zip\"}]},\"linux-x64\":{\"sha256\":\"3736898af5a1b0257c94bb674fbceb7fb3a8e680397286b772ddd3ece1afcc0e\",\"file_size\":14687810,\"urls\":[{\"source_group\":\"cn\",\"url\":\"https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/binaries/lark-cli/1.0.100-trae.4/linux-x64-1796193640267256613.zip\"},{\"source_group\":\"sg\",\"url\":\"https://p16-market-sg.ibyteimg.com/tos-alisg-i-qmhakdvxf5-sg/binaries/lark-cli/1.0.100-trae.4/linux-x64-1796199741658488784.zip\"}]},\"darwin-arm64\":{\"sha256\":\"ac90080841ff7a9fffe5e03b6e97df8d80bafcf6952e476211cd641e496e01ef\",\"file_size\":14280798,\"urls\":[{\"source_group\":\"cn\",\"url\":\"https://p11-market.byteimg.com/tos-cn-i-17oceyzymr/binaries/lark-cli/1.0.100-trae.4/darwin-arm64-1796193639225970949.zip\"},{\"source_group\":\"sg\",\"url\":\"https://p16-market-sg.ibyteimg.com/tos-alisg-i-qmhakdvxf5-sg/binaries/lark-cli/1.0.100-trae.4/darwin-arm64-1796199732027405418.zip\"}]}}}],\"instructions\":null,\"environments\":null}",
             "connector_json": "{\n  \"connectors\": {\n    \"feishu\": {\n      \"type\": \"oauth\",\n      \"auth_policy\": \"ON_INVOKE\"\n    },\n    \"lark\": {\n      \"type\": \"oauth\", \n      \"auth_policy\": \"ON_INVOKE\"\n    }\n  }\n}\n",
             "mcp_servers_json": "",
             "skills_json": ""
@@ -262,7 +262,7 @@
             ],
             "source": {
               "type": "trae",
-              "path": "c:\\Users\\lwk\\.trae-cn\\plugins\\trae-remote-official\\office-plugin\\0.1.0"
+              "path": "%USERPROFILE%\\.trae-cn\\plugins\\trae-remote-official\\office-plugin\\0.1.0"
             },
             "interface": {
               "display_name": "",
@@ -294,13 +294,46 @@
             ],
             "source": {
               "type": "trae",
-              "path": "c:\\Users\\lwk\\.trae-cn\\plugins\\trae-remote-official\\record-and-replay\\0.0.4"
+              "path": "%USERPROFILE%\\.trae-cn\\plugins\\trae-remote-official\\record-and-replay\\0.0.4"
             },
             "interface": {
               "display_name": "",
               "logo": "./assets/logo.svg"
             },
             "manifest_json": "{\"name\":\"record-and-replay\",\"version\":\"0.0.4\",\"description\":\"由 TraeWork 官方提供，可录制用户在桌面端的操作流程，并将其生成可复用的个人技能，适用于报销、报表处理、工单创建等重复性工作。\",\"author\":{\"name\":\"TRAE\",\"url\":\"\"},\"keywords\":[\"record-and-replay\",\"record&replay\",\"record-replay\",\"录制技能\"],\"interface\":{\"display_name\":null,\"logo\":\"./assets/logo.svg\"},\"skills\":null,\"connector\":null,\"env\":null,\"mcpServers\":null,\"binaries\":null,\"instructions\":null,\"environments\":null}",
+            "connector_json": "",
+            "mcp_servers_json": "",
+            "skills_json": ""
+          },
+          {
+            "plugin_id": "trae-remote-official:topic-tracking",
+            "registry": "trae-remote-official",
+            "name": "trae-remote-official:topic-tracking",
+            "origin_plugin_name": "topic-tracking",
+            "display_name": "topic-tracking",
+            "description": "话题追踪、持续关注、订阅与定期简报技能：把零散资讯按事件整理成可核验的日报。",
+            "version": "0.1.5",
+            "author": {
+              "name": "TRAE",
+              "url": ""
+            },
+            "category": "",
+            "keywords": [
+              "topic-tracking",
+              "news",
+              "briefing",
+              "subscription",
+              "daily-report"
+            ],
+            "source": {
+              "type": "trae",
+              "path": "%USERPROFILE%\\.trae-cn\\plugins\\trae-remote-official\\topic-tracking\\0.1.5"
+            },
+            "interface": {
+              "display_name": "",
+              "logo": "./assets/logo.png"
+            },
+            "manifest_json": "{\"name\":\"topic-tracking\",\"version\":\"0.1.5\",\"description\":\"话题追踪、持续关注、订阅与定期简报技能：把零散资讯按事件整理成可核验的日报。\",\"author\":{\"name\":\"TRAE\",\"url\":\"\"},\"keywords\":[\"topic-tracking\",\"news\",\"briefing\",\"subscription\",\"daily-report\"],\"interface\":{\"display_name\":null,\"logo\":\"./assets/logo.png\"},\"skills\":\"./skills/\",\"connector\":null,\"env\":null,\"mcpServers\":null,\"binaries\":null,\"instructions\":null,\"environments\":[{\"command\":\"python3\",\"version\":\">=3.9\"}]}",
             "connector_json": "",
             "mcp_servers_json": "",
             "skills_json": ""
@@ -325,7 +358,7 @@
             ],
             "source": {
               "type": "trae",
-              "path": "c:\\Users\\lwk\\.trae-cn\\plugins\\trae-remote-official\\trae-capabilities\\0.2.15"
+              "path": "%USERPROFILE%\\.trae-cn\\plugins\\trae-remote-official\\trae-capabilities\\0.2.15"
             },
             "interface": {
               "display_name": "",

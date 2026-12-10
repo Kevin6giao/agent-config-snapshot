@@ -244,3 +244,13 @@
         defaultStyle: concise
         stylesDir:
           - %USERPROFILE%/.agents/styles
+- id: mcp-gitlab
+  disabled: true
+- id: mcp-kicad
+  disabled: true
+- id: mcp-playwright
+  disabled: true
+- id: mcp-github
+  disabled: true
+- id: mcp-codegraph
+  disabled: true

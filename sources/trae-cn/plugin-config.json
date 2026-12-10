@@ -1,6 +1,16 @@
 {
   "plugins": {
+    "trae-remote-official:computer-use": {
+      "user_enabled": true,
+      "app_origin_enabled": true
+    },
     "trae-remote-official:chrome": {
+      "app_origin_enabled": true
+    },
+    "trae-remote-official:office-plugin": {
+      "app_origin_enabled": true
+    },
+    "trae-remote-official:html-report-presentation": {
       "app_origin_enabled": true
     },
     "trae-remote-official:deep-research-assistant": {
@@ -10,18 +20,12 @@
       "user_enabled": true,
       "app_origin_enabled": true
     },
-    "trae-remote-official:office-plugin": {
-      "app_origin_enabled": true
-    },
-    "trae-remote-official:computer-use": {
-      "user_enabled": true,
-      "app_origin_enabled": true
-    },
     "trae-remote-official:lark": {
       "user_enabled": false,
       "app_origin_enabled": true
     },
-    "trae-remote-official:html-report-presentation": {
+    "trae-remote-official:topic-tracking": {
+      "user_enabled": false,
       "app_origin_enabled": true
     }
   }
