@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 
 const HOME = process.env.USERPROFILE || os.homedir();
 
-const ROOT = path.join(HOME, '.agents', 'memory');
+const ROOT = process.env.AM_ROOT ? path.resolve(process.env.AM_ROOT) : path.join(HOME, '.agents', 'memory');
 const DIR_ENTRIES = path.join(ROOT, 'entries');
 const DIR_STATE = path.join(ROOT, 'state');
 const DIR_EXPORT = path.join(ROOT, 'export');
@@ -18,6 +18,9 @@ const FILE_INDEX = path.join(ROOT, 'INDEX.md');
 const FILE_MEMORY = path.join(ROOT, 'MEMORY.md');
 const FILE_BRIEF = path.join(ROOT, 'BRIEF.md');
 const FILE_USAGE = path.join(DIR_STATE, 'usage.json');
+const FILE_CONFIG = path.join(DIR_STATE, 'config.json');
+const FILE_SEARCHLOG = path.join(DIR_STATE, 'search-log.jsonl');
+const DEFAULT_HALF_LIFE_DAYS = 30;
 const MACHINE = String(process.env.COMPUTERNAME || os.hostname() || 'unknown').toUpperCase();
 
 const BOM = '\uFEFF';
@@ -66,6 +69,7 @@ function parseEntryText(file, raw) {
     machine: meta.machine || '',
     status: meta.status || 'active',
     supersededBy: meta.superseded_by || '',
+    supersedes: meta.supersedes || '',
     title, body
   };
 }
@@ -86,6 +90,106 @@ function bump(id, n = 1) {
   const cur = u[id] || { hits: 0, last: '' };
   cur.hits += n; cur.last = nowIso();
   u[id] = cur; saveUsage(u);
+}
+function loadConfig() { try { return JSON.parse(readText(FILE_CONFIG, '{}')) || {}; } catch { return {}; } }
+function halfLifeDays() {
+  const n = Number(loadConfig().half_life_days);
+  return Number.isFinite(n) && n > 0 ? n : DEFAULT_HALF_LIFE_DAYS;
+}
+function splitIds(v) {
+  if (v === undefined || v === null || v === true || v === false) return [];
+  return String(v).split(/[,\s]+/).map(s => s.trim()).filter(Boolean);
+}
+function logSearch(query, hits) {
+  ensureDirs();
+  const row = { ts: nowIso(), query: String(query || '').slice(0, 200), ids: hits.slice(0, 10).map(h => h.e.id) };
+  try { fs.appendFileSync(FILE_SEARCHLOG, JSON.stringify(row) + '\n', 'utf8'); } catch {}
+}
+const SYNONYMS_DEFAULT = {
+  '报错': ['error', 'exception'], '错误': ['error', '报错', 'exception'], '异常': ['error', 'exception', '报错'],
+  '失败': ['fail', 'error'], '超时': ['timeout'], '权限': ['permission', 'denied'], '端口': ['port'],
+  '路径': ['path'], '目录': ['dir', 'directory'], '环境变量': ['env', 'environment'], '配置': ['config'],
+  '依赖': ['dependency'], '安装': ['install'], '构建': ['build'], '测试': ['test'], '登录': ['login'],
+  '授权': ['auth', 'authorize'], '证书': ['cert', 'certificate'], '代理': ['proxy'], '缓存': ['cache'],
+  '进程': ['process'], '文件': ['file'], '乱码': ['garbled', 'encoding'], '编码': ['encoding'],
+  '失败路径': ['failed', 'deadend'], '命令不存在': ['command not found', 'not found']
+};
+function synonymsMap() {
+  const out = {};
+  for (const [k, v] of Object.entries(SYNONYMS_DEFAULT)) out[k.toLowerCase()] = v.map(x => String(x).toLowerCase());
+  const extra = loadConfig().synonyms;
+  if (extra && typeof extra === 'object') {
+    for (const [k, v] of Object.entries(extra)) {
+      if (!Array.isArray(v)) continue;
+      const key = String(k).toLowerCase();
+      out[key] = [...new Set([...(out[key] || []), ...v.map(x => String(x).toLowerCase())])];
+    }
+  }
+  return out;
+}
+function parseQuery(q) {
+  const phrase = String(q || '').toLowerCase().trim();
+  const pieces = phrase.split(/[\s,，。；;:：!！?？()（）\[\]【】{}<>"'`|/\\]+/).filter(Boolean);
+  const primary = new Set(pieces);
+  const syn = synonymsMap();
+  for (const t of [...primary]) {
+    for (const [k, vs] of Object.entries(syn)) {
+      if (t === k || vs.includes(t)) {
+        primary.add(k);
+        for (const v of vs) primary.add(v);
+      }
+    }
+  }
+  const soft = new Set();
+  for (const t of [...primary]) {
+    for (const w of t.match(/[a-z0-9_]+/g) || []) if (w.length >= 3) primary.add(w);
+    for (const seg of t.match(/[\u4e00-\u9fff]+/g) || []) {
+      for (let i = 0; i + 1 < seg.length; i++) soft.add(seg.slice(i, i + 2));
+    }
+  }
+  for (const s of primary) soft.delete(s);
+  return { phrase, primary: [...primary].filter(Boolean), soft: [...soft] };
+}
+function scoreEntry(e, query) {
+  const q = typeof query === 'string' ? parseQuery(query) : query;
+  const title = e.title.toLowerCase();
+  const tags = e.tags.join(' ').toLowerCase();
+  const body = e.body.toLowerCase();
+  let s = 0;
+  for (const t of q.primary) {
+    if (title.includes(t)) s += 10;
+    if (tags.includes(t)) s += 5;
+    if (body.includes(t)) s += 1;
+  }
+  for (const t of q.soft) {
+    if (title.includes(t)) s += 2;
+    if (tags.includes(t)) s += 1;
+    if (body.includes(t)) s += 0.5;
+  }
+  if (q.phrase && q.phrase.length >= 2 && body.includes(q.phrase)) s += 15;
+  return s;
+}
+function usageScore(e, usage) {
+  const u = usage[e.id] || {};
+  const hits = Number(u.hits) || 0;
+  const used = Number(u.used) || 0;
+  const t = Date.parse(u.usedLast || u.last || e.created || '');
+  const ageDays = Number.isNaN(t) ? 1e9 : Math.max(0, (Date.now() - t) / 86400000);
+  const w = Math.pow(0.5, ageDays / halfLifeDays());
+  return (used * 200 + hits * 50) * w + (Date.parse(e.created || 0) || 0) / 1e10;
+}
+function searchEntries(raw, limit, includeAll) {
+  const q = parseQuery(raw);
+  const usage = loadUsage();
+  return listEntries()
+    .filter(e => includeAll || e.status === 'active')
+    .map(e => ({ e, s: scoreEntry(e, q) }))
+    .filter(x => x.s > 0)
+    .sort((a, b) => (b.s - a.s) ||
+      (((usage[b.e.id] && Number(usage[b.e.id].used)) || 0) - ((usage[a.e.id] && Number(usage[a.e.id].used)) || 0)) ||
+      (usageScore(b.e, usage) - usageScore(a.e, usage)) ||
+      String(b.e.created).localeCompare(String(a.e.created)))
+    .slice(0, limit);
 }
 function section(body, name) {
   const re = new RegExp('^##\\s+' + name + '\\s*$', 'm');
@@ -148,7 +252,7 @@ function rebuildIndex() {
 function rebuildMemory(projectDir) {
   const list = listEntries();
   const usage = loadUsage();
-  const score = e => ((usage[e.id] && usage[e.id].hits) || 0) * 100 + Date.parse(e.created || 0) / 1e10;
+  const score = e => usageScore(e, usage);
   const active = list.filter(e => e.status === 'active');
   const lessons = active.filter(e => e.type === 'lesson' || e.type === 'deadend');
   const frequent = lessons.filter(e => (usage[e.id] && usage[e.id].hits) || 0).sort((a, b) => score(b) - score(a)).slice(0, 6);
@@ -168,6 +272,13 @@ function rebuildMemory(projectDir) {
   L.push('');
   L.push('root: ' + ROOT + ' | entries: ' + list.length + ' | machine: ' + MACHINE + ' | updated: ' + nowIso());
   L.push('commands: am search "<kw>" | am add lesson "<title>" -symptom ... -fix ... | am handoff -note ...');
+  L.push('');
+  L.push('## 0. 冷启动序列（新会话必做；global memory + project fact 联动）');
+  L.push('1. 读 BRIEF.md（全局规矩正文）；本文件是热区索引。');
+  L.push('2. 在当前项目跑 `fact`（全局命令，向上找 fact/）；无 fact/ → 在项目根 `fact init` 一次 → 再 `fact`。读 STATUS（doing/next/blocked）、PENDING、FACTS。');
+  L.push('3. 报错先 `am search "<原文错误片段>"` + `fact grep "<关键词>"`；命中并按此解决后记 `am used <id>`（全局）。');
+  L.push('4. 项目结论写入：`fact new <slug>` 建壳 → 四字段（见 fact/_TEMPLATE.md）→ `fact check` ERR=0 → 回复绝对路径后停手等用户审。跨项目通用且用户批准 → `am add`；取代旧结论 `-supersedes <旧id>`，同主题多条 `am merge "<标题>" --ids id1,id2 ...`。');
+  L.push('5. 收尾：覆盖写项目 `fact/STATUS.md`（doing/next/blocked，`fact status new` 建壳）→ `am handoff -note ... -failed ... -next ...`。');
   L.push('');
   L.push('## 1. 高频坑（踩过多次，动手前先看）');
   if (frequent.length) for (const e of frequent) L.push(compact(e));
@@ -194,6 +305,9 @@ function rebuildMemory(projectDir) {
   }
   L.push('## 6. 使用纪律');
   L.push('- 报错第一动作：am search "<错误片段>"，命中就照做，别再试错。');
+  L.push('- 沿用了哪条：am used <id>（记为已采纳；热区按 used/hits 时间衰减排序）。');
+  L.push('- 结论过时：am add ... -supersedes <旧id>（旧条目保留并标 superseded，退出热区）。');
+  L.push('- 同主题多条：am merge "<标题>" --ids id1,id2 ...（合并成一条观察条目，旧条目标 superseded）。');
   L.push('- 真踩到坑：am add lesson ... 必须写"失败路径"，只写结论等于没写。');
   L.push('- 收工前：am handoff -note "..." -failed "..." -next "..."。');
   writeText(FILE_MEMORY, L.join('\n'));
@@ -236,6 +350,13 @@ function rebuildBrief(list) {
   B.push('本文件是**规矩正文**，不是索引：会话第一条消息前读完它，再动手。');
   B.push('要细节：`am search "<关键词或 id>"`。完整热区与上一会话交接见 MEMORY.md。');
   B.push('');
+  B.push('## 0. 冷启动序列（每次新会话先做；不依赖人工记忆）');
+  B.push('1. 读完本文件（全局规矩正文）。');
+  B.push('2. 项目侧：在当前项目跑 `fact`（向上找 fact/）。无 fact/ → 项目根 `fact init` 一次 → `fact`；读 STATUS / PENDING / FACTS。');
+  B.push('3. 报错先 `am search "<原文错误片段>"` 与 `fact grep "<关键词>"`；命中并将要采用时记 `am used <id>`。');
+  B.push('4. 新结论：只对本仓库成立 → `fact new <slug>`，填四字段（见 fact/_TEMPLATE.md）→ `fact check` ERR 清零 → 回复绝对路径后停手等审；跨项目且用户批准 → `am add`（取代旧条目 `-supersedes`，同主题多条 `am merge`）。');
+  B.push('5. 收尾：项目 `fact/STATUS.md` 覆盖写（doing/next/blocked，`fact status new` 建壳）→ `am handoff -note ... -failed ... -next ...`。');
+  B.push('');
   B.push('## 1. 硬规矩（用户拍板，违反=返工）');
   if (decisions.length) {
     for (const e of decisions) {
@@ -264,7 +385,8 @@ function rebuildBrief(list) {
   } else B.push('- (none yet)');
   B.push('');
   B.push('## 4. 纪律');
-  B.push('- 报错第一动作 `am search "<错误片段>"`；命中就照做，别再试错。');
+  B.push('- 报错第一动作 `am search "<错误片段>"`；命中就照做，别再试错；沿用后 `am used <id>`。');
+  B.push('- 结论过时：新增一条并带 `-supersedes <旧id>`（旧条目保留、标 superseded、退出热区）；同主题多条用 `am merge "<标题>" --ids id1,id2 ...`。');
   B.push('- 真踩到坑：`am add lesson ... -failed "..."`（只写结论等于没写）。');
   B.push('- 收工：`am handoff -note "..." -failed "..." -next "..."`。');
   writeText(FILE_BRIEF, B.join('\n'));
@@ -282,31 +404,32 @@ function parseFlags(argv) {
   }
   return { pos, flags };
 }
-function scoreEntry(e, terms, phrase) {
-  let s = 0;
-  const title = e.title.toLowerCase();
-  const tags = e.tags.join(' ').toLowerCase();
-  const body = e.body.toLowerCase();
-  for (const t of terms) {
-    if (title.includes(t)) s += 10;
-    if (tags.includes(t)) s += 5;
-    if (body.includes(t)) s += 1;
-  }
-  if (phrase && body.includes(phrase)) s += 15;
-  return s;
+function setMetaField(text, key, value) {
+  const m = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/.exec(text);
+  if (!m) return text;
+  const eol = /\r\n/.test(m[1]) ? '\r\n' : '\n';
+  let fm = m[1];
+  const re = new RegExp('^' + key + ':[^\\r\\n]*$', 'm');
+  if (re.test(fm)) fm = fm.replace(re, key + ': ' + value);
+  else fm = fm + eol + key + ': ' + value;
+  return '---' + eol + fm + eol + '---' + eol + text.slice(m[0].length);
 }
-function renderEntry(e) {
-  const out = ['--- id: ' + e.id + ' | ' + e.type + ' | ' + e.created + ' ---'];
-  out.push(e.body.trim());
-  return out.join('\n');
+function markSuperseded(oldId, newId) {
+  const file = path.join(DIR_ENTRIES, oldId + '.md');
+  if (!fs.existsSync(file)) throw new Error('no such entry: ' + oldId);
+  let text = readText(file, '');
+  text = setMetaField(text, 'status', 'superseded');
+  text = setMetaField(text, 'superseded_by', newId);
+  writeText(file, text);
 }
-
-function cmdAdd(pos, flags) {
+function createEntry(type, title, flags, extraSection, extraMeta) {
   ensureDirs();
-  const type = (pos[0] || 'lesson').toLowerCase();
+  type = String(type || 'lesson').toLowerCase();
   if (!TYPES.includes(type)) throw new Error('unknown type: ' + type + ' (allowed: ' + TYPES.join(',') + ')');
-  const title = pos.slice(1).join(' ').trim();
-  if (!title) throw new Error('usage: am add <type> "<title>" -symptom ... -root ... -fix ... -verify ... -tags a,b');
+  if (!title) throw new Error('title is required');
+  const known = new Set(listEntries().map(e => e.id));
+  const supIds = splitIds(flags.supersedes);
+  for (const sid of supIds) if (!known.has(sid)) throw new Error('cannot supersede, no such entry: ' + sid);
   const id = (PREFIX[type] || 'L') + '-' + stamp() + '-' + rid();
   const B = [];
   B.push('# ' + title);
@@ -320,6 +443,7 @@ function cmdAdd(pos, flags) {
   sec('依据', flags.evidence);
   sec('失败路径（试过但不行的）', flags.failed || flags.wrong);
   sec('被否决的选项', flags.rejected);
+  if (extraSection) { B.push(''); B.push(String(extraSection).trim()); }
   const tags = String(flags.tags || '').split(',').map(s => s.trim()).filter(Boolean);
   const fm = [
     '---',
@@ -330,29 +454,112 @@ function cmdAdd(pos, flags) {
     'created: ' + nowIso(),
     'machine: ' + MACHINE,
     'title: ' + title,
-    'status: active',
-    '---',
-    ''
-  ].join('\n');
+    'status: active'
+  ];
+  if (supIds.length) fm.push('supersedes: ' + supIds.join(','));
+  if (extraMeta) for (const [k, v] of Object.entries(extraMeta)) if (v !== '' && v !== undefined) fm.push(k + ': ' + v);
+  fm.push('---', '');
   const file = path.join(DIR_ENTRIES, id + '.md');
-  fs.writeFileSync(file, BOM + fm + B.join('\n') + '\n', 'utf8');
+  fs.writeFileSync(file, BOM + fm.join('\n') + B.join('\n') + '\n', 'utf8');
+  for (const sid of supIds) markSuperseded(sid, id);
+  return { id, file };
+}
+function cmdAdd(pos, flags) {
+  const type = (pos[0] || 'lesson').toLowerCase();
+  const title = pos.slice(1).join(' ').trim();
+  if (!title) throw new Error('usage: am add <type> "<title>" -symptom ... -root ... -fix ... -verify ... -tags a,b [-supersedes id1,id2]');
+  if (flags.supersedes === true) throw new Error('-supersedes needs ids: -supersedes id1,id2');
+  const made = createEntry(type, title, flags);
   rebuildIndex(); rebuildMemory();
-  console.log('added ' + id + ' -> ' + file);
+  const supIds = splitIds(flags.supersedes);
+  console.log('added ' + made.id + ' -> ' + made.file + (supIds.length ? ' (supersedes ' + supIds.join(',') + ')' : ''));
+  return 0;
+}
+function cmdMerge(pos, flags) {
+  const title = pos.join(' ').trim();
+  const ids = splitIds(flags.ids);
+  if (!title) throw new Error('usage: am merge "<title>" --ids id1,id2 [add flags]');
+  if (ids.length < 2) throw new Error('merge needs at least 2 ids: --ids id1,id2');
+  if (new Set(ids).size !== ids.length) throw new Error('duplicate ids in --ids');
+  const map = new Map(listEntries().map(e => [e.id, e]));
+  for (const id of ids) if (!map.has(id)) throw new Error('no such entry: ' + id);
+  const type = typeof flags.type === 'string' ? flags.type : map.get(ids[0]).type;
+  const source = '## 合并来源\n' + ids.map(id => '- ' + id + ' ' + map.get(id).title).join('\n');
+  const mergedFlags = Object.assign({}, flags, { supersedes: ids.join(',') });
+  const made = createEntry(type, title, mergedFlags, source, { merged_from: ids.join(',') });
+  rebuildIndex(); rebuildMemory();
+  console.log('merged ' + ids.join(', ') + ' -> ' + made.id + ' -> ' + made.file);
+  return 0;
+}
+function cmdSupersede(pos, flags) {
+  const oldId = String(pos[0] || '').trim();
+  const newId = flags.by && flags.by !== true ? String(flags.by).trim() : '';
+  if (!oldId || !newId) throw new Error('usage: am supersede <old-id> --by <new-id>');
+  if (oldId === newId) throw new Error('old and new are the same entry');
+  const known = new Set(listEntries().map(e => e.id));
+  if (!known.has(oldId)) throw new Error('no such entry: ' + oldId);
+  if (!known.has(newId)) throw new Error('no such entry: ' + newId);
+  markSuperseded(oldId, newId);
+  const nf = path.join(DIR_ENTRIES, newId + '.md');
+  let nt = readText(nf, '');
+  const ne = parseEntryText(nf, nt);
+  const sup = splitIds(ne.supersedes);
+  if (!sup.includes(oldId)) { nt = setMetaField(nt, 'supersedes', [...sup, oldId].join(',')); writeText(nf, nt); }
+  rebuildIndex(); rebuildMemory();
+  console.log('superseded ' + oldId + ' -> ' + newId);
   return 0;
 }
 function cmdSearch(pos, flags) {
   const q = pos.join(' ').trim();
-  if (!q) throw new Error('usage: am search "<query>" [--limit 5]');
-  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-  const list = listEntries();
-  const hits = list.map(e => ({ e, s: scoreEntry(e, terms, q.toLowerCase()) }))
-                   .filter(x => x.s > 0).sort((a, b) => b.s - a.s);
-  const limit = Number(flags.limit || 6);
-  if (!hits.length) { console.log('NO HIT for: ' + q + '  (库里没有 -> 踩完坑先按 add 技能 4.5 写 fact/pending-<slug>.md 待审草稿，别直接 am add)'); return 1; }
-  for (const h of hits.slice(0, limit)) bump(h.e.id);
-  console.log('== ' + hits.length + ' hit(s), showing ' + Math.min(limit, hits.length) + ' ==');
-  for (const h of hits.slice(0, limit)) { console.log(''); console.log(renderEntry(h.e)); }
+  if (!q) throw new Error('usage: am search "<query>" [--limit 5] [--all]');
+  const rawLimit = Number(flags.limit);
+  const limit = Number.isFinite(rawLimit) && rawLimit > 0 ? Math.floor(rawLimit) : 6;
+  const allHits = searchEntries(q, Infinity, !!flags.all);
+  logSearch(q, allHits);
+  if (!allHits.length) { console.log('NO HIT for: ' + q + '  (库里没有 -> 踩完坑先按 add 技能 4.5 写 fact/pending-<slug>.md 待审草稿，别直接 am add)'); return 1; }
+  const shown = allHits.slice(0, limit);
+  for (const h of shown) bump(h.e.id);
+  console.log('== ' + allHits.length + ' hit(s), showing ' + shown.length + ' ==');
+  for (const h of shown) { console.log(''); console.log(renderEntry(h.e)); }
+  console.log('\n# 沿用了哪条就记：am used <id>   结论过时：am add ... -supersedes <id>');
   return 0;
+}
+function recordUsed(id) {
+  const list = listEntries();
+  const e = list.find(x => x.id === id);
+  if (!e) throw new Error('no such entry: ' + id);
+  const u = loadUsage();
+  const cur = u[id] || { hits: 0, last: '' };
+  cur.used = (Number(cur.used) || 0) + 1;
+  cur.usedLast = nowIso();
+  u[id] = cur;
+  saveUsage(u);
+  rebuildMemory();
+  return 'used: ' + id + ' (used=' + cur.used + ')';
+}
+function cmdUsed(pos) {
+  const id = String(pos[0] || '').trim();
+  if (!id) throw new Error('usage: am used <id>');
+  console.log(recordUsed(id));
+  return 0;
+}
+function cmdSearches(pos, flags) {
+  const lines = readText(FILE_SEARCHLOG, '').split(/\r?\n/).filter(Boolean);
+  const n = Number(pos[0] || flags.limit);
+  const take = Number.isFinite(n) && n > 0 ? Math.floor(n) : 10;
+  if (!lines.length) { console.log('no searches logged yet'); return 0; }
+  for (const l of lines.slice(-take)) {
+    try {
+      const x = JSON.parse(l);
+      console.log(x.ts + '  ' + JSON.stringify(x.query) + '  -> ' + (x.ids && x.ids.length ? x.ids.join(',') : '(no hit)'));
+    } catch {}
+  }
+  return 0;
+}
+function renderEntry(e) {
+  const out = ['--- id: ' + e.id + ' | ' + e.type + ' | ' + e.created + (e.status !== 'active' ? ' | ' + e.status : '') + ' ---'];
+  out.push(e.body.trim());
+  return out.join('\n');
 }
 function cmdBrief(pos, flags) {
   const projectDir = flags.project && flags.project !== true ? String(flags.project) : process.cwd();
@@ -361,7 +568,10 @@ function cmdBrief(pos, flags) {
   console.log(mem.trim());
   const terms = path.basename(projectDir).toLowerCase().split(/[^a-z0-9]+/).filter(x => x.length > 2);
   if (terms.length) {
-    const hits = listEntries().filter(e => scoreEntry(e, terms, '') > 0).slice(0, 5);
+    const query = parseQuery(terms.join(' '));
+    const hits = listEntries().filter(e => e.status === 'active')
+      .map(e => ({ e, s: scoreEntry(e, query) })).filter(x => x.s > 0)
+      .sort((a, b) => b.s - a.s).slice(0, 5).map(x => x.e);
     if (hits.length) {
       console.log('');
       console.log('## 7. 与本项目名相关的历史条目 (' + path.basename(projectDir) + ')');
@@ -369,6 +579,27 @@ function cmdBrief(pos, flags) {
     }
   }
   return 0;
+}
+function ensureUtf8Bom(file) {
+  const b = fs.readFileSync(file);
+  if (b.length >= 3 && b[0] === 0xEF && b[1] === 0xBB && b[2] === 0xBF) return;
+  fs.writeFileSync(file, BOM + b.toString('utf8'), 'utf8');
+}
+function projectFactBlock(cwd) {
+  const factDir = path.join(cwd, 'fact');
+  if (!fs.existsSync(factDir)) return '';
+  const cli = path.join(ROOT, 'bin', 'fact.ps1');
+  if (!fs.existsSync(cli)) return '## 8. project fact\n- fact/ exists at ' + factDir + '; CLI missing: ' + cli;
+  try { ensureUtf8Bom(cli); } catch {}
+  const q = (s) => String(s).replace(/'/g, "''");
+  const psCmd = '[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false); & \'' + q(cli) + '\' -Project \'' + q(cwd) + '\'';
+  try {
+    const out = execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', psCmd], { encoding: 'utf8', timeout: 20000, windowsHide: true });
+    if (out && out.trim()) return '## 8. project fact (cwd: ' + cwd + ')\n' + out.trim();
+  } catch (e) {
+    return '## 8. project fact (cwd: ' + cwd + ')\n- fact CLI failed: ' + String((e && (e.stderr || e.message)) || e).split(/\r?\n/)[0];
+  }
+  return '';
 }
 function cmdHook(pos, flags) {
   const ev = pos[0] || 'session-start';
@@ -384,6 +615,10 @@ function cmdHook(pos, flags) {
     // probe key must skip it too, otherwise every session gets the handoff injected twice.
     const hoKey = flat(ho.replace(/^#\s+handoff[^\n]*/i, '')).slice(0, 300);
     if (ho && hoKey && !flat(ctx).includes(hoKey)) ctx += '\n\n' + ho;
+  }
+  if (ev === 'session-start') {
+    const pf = projectFactBlock(process.cwd());
+    if (pf) ctx += '\n\n' + pf;
   }
   if (flags.plain) { console.log(ctx); return 0; }
   console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: ctx } }));
@@ -468,6 +703,13 @@ function cmdStats() {
                   .filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]).slice(0, 8);
   if (!top.length) console.log('  (no usage yet)');
   for (const t of top) console.log('  ' + t[2] + 'x  ' + t[0] + '  ' + t[1]);
+  const topUsed = list.map(e => [e.id, e.title, (usage[e.id] && usage[e.id].used) || 0])
+                      .filter(x => x[2] > 0).sort((a, b) => b[2] - a[2]).slice(0, 8);
+  console.log('top used  :');
+  if (!topUsed.length) console.log('  (no adopted hits yet - run am used <id> after following a search hit)');
+  for (const t of topUsed) console.log('  ' + t[2] + 'x  ' + t[0] + '  ' + t[1]);
+  const logLines = readText(FILE_SEARCHLOG, '').split(/\r?\n/).filter(Boolean);
+  console.log('searches  : ' + logLines.length + ' logged in ' + FILE_SEARCHLOG);
   console.log('files     : INDEX.md=' + fs.existsSync(FILE_INDEX) + ' MEMORY.md=' + fs.existsSync(FILE_MEMORY) + ' BRIEF.md=' + fs.existsSync(FILE_BRIEF));
   return 0;
 }
@@ -490,6 +732,19 @@ function cmdDoctor(pos, flags) {
   }
   for (const [t, v] of Object.entries(byTitle)) {
     if (v.length > 1) rows.push({ level: 'ERROR', kind: 'duplicate-title', detail: v.join(' = ') + '  (' + t.slice(0, 60) + ')', fixable: false });
+  }
+
+  for (const e of list) {
+    if (e.supersededBy && !ids.has(e.supersededBy)) {
+      rows.push({ level: 'ERROR', kind: 'broken-superseded-by', detail: e.id + ' -> ' + e.supersededBy, fixable: false });
+    }
+    if (e.supersededBy && e.status === 'active') {
+      rows.push({ level: 'WARN', kind: 'status-mismatch', detail: e.id + ' has superseded_by but status active', fixable: false });
+    }
+    for (const sid of splitIds(e.supersedes)) {
+      if (!ids.has(sid)) rows.push({ level: 'ERROR', kind: 'broken-supersedes', detail: e.id + ' <- ' + sid, fixable: false });
+      else if (sid === e.id) rows.push({ level: 'ERROR', kind: 'self-supersede', detail: e.id, fixable: false });
+    }
   }
 
   for (const e of list) {
@@ -533,8 +788,9 @@ function cmdDoctor(pos, flags) {
 // ---------- MCP stdio server ----------
 const MCP_TOOLS = [
   { name: 'am_brief', description: 'Load global agent memory hot zone: high-frequency pitfalls, decisions, env facts, last handoff. CALL THIS FIRST at session start.', inputSchema: { type: 'object', properties: { project: { type: 'string' } } } },
-  { name: 'am_search', description: 'Search the global memory store. Call before debugging any error; a hit means the fix is already known.', inputSchema: { type: 'object', properties: { query: { type: 'string' }, limit: { type: 'number' } }, required: ['query'] } },
-  { name: 'am_add', description: 'Record into the GLOBAL store. REFUSED unless the user explicitly approved this entry: first draft it to <project>/fact/pending-<slug>.md, let the user review, then retry with approved=user. Include the failed paths, not only the final fix.', inputSchema: { type: 'object', properties: { type: { type: 'string' }, title: { type: 'string' }, symptom: { type: 'string' }, trigger: { type: 'string' }, root: { type: 'string' }, fix: { type: 'string' }, verify: { type: 'string' }, failed: { type: 'string' }, tags: { type: 'string' }, approved: { type: 'string' } }, required: ['title'] } },
+  { name: 'am_search', description: 'Search active entries in the global memory store. Call before debugging any error; a hit means the fix is already known. After actually following one hit, call am_used with its id.', inputSchema: { type: 'object', properties: { query: { type: 'string' }, limit: { type: 'number' } }, required: ['query'] } },
+  { name: 'am_used', description: 'Mark an entry as actually adopted after a search hit; used counts outweigh shown counts and drive the hot-zone decay ranking.', inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
+  { name: 'am_add', description: 'Record into the GLOBAL store. REFUSED unless the user explicitly approved this entry: first draft it to <project>/fact/pending-<slug>.md, let the user review, then retry with approved=user. Include the failed paths, not only the final fix. If the new entry replaces old entries, pass supersedes=id1,id2; old entries stay on disk marked superseded.', inputSchema: { type: 'object', properties: { type: { type: 'string' }, title: { type: 'string' }, symptom: { type: 'string' }, trigger: { type: 'string' }, root: { type: 'string' }, fix: { type: 'string' }, verify: { type: 'string' }, failed: { type: 'string' }, tags: { type: 'string' }, supersedes: { type: 'string' }, approved: { type: 'string' } }, required: ['title'] } },
   { name: 'am_handoff', description: 'Write end-of-session handoff so the next session (any agent, any machine) resumes instead of re-deriving.', inputSchema: { type: 'object', properties: { note: { type: 'string' }, failed: { type: 'string' }, next: { type: 'string' } } } },
 ];
 function mcpCall(name, args) {
@@ -544,12 +800,17 @@ function mcpCall(name, args) {
     return readText(FILE_MEMORY, '').trim();
   }
   if (name === 'am_search') {
-    const terms = String(args.query || '').toLowerCase().split(/\s+/).filter(Boolean);
-    const hits = listEntries().map(e => ({ e, s: scoreEntry(e, terms, String(args.query || '').toLowerCase()) }))
-      .filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, Number(args.limit || 5));
-    if (!hits.length) return 'NO HIT for: ' + args.query;
+    const q = String(args.query || '');
+    const limit = Number(args.limit) > 0 ? Math.floor(Number(args.limit)) : 5;
+    const hits = searchEntries(q, limit, false);
+    logSearch(q, hits);
+    if (!hits.length) return 'NO HIT for: ' + q;
     hits.forEach(h => bump(h.e.id));
-    return hits.map(h => renderEntry(h.e)).join('\n\n---\n\n');
+    return hits.map(h => renderEntry(h.e)).join('\n\n---\n\n') +
+      '\n\n# if you follow one, call am_used with its id';
+  }
+  if (name === 'am_used') {
+    return recordUsed(String(args.id || ''));
   }
   if (name === 'am_add') {
     if (String(args.approved || '') !== 'user') {
@@ -557,7 +818,7 @@ function mcpCall(name, args) {
     }
     const fakePos = [String(args.type || 'lesson'), String(args.title || '')];
     const flags = {};
-    for (const k of ['symptom', 'trigger', 'root', 'fix', 'verify', 'failed', 'tags']) if (args[k]) flags[k] = args[k];
+    for (const k of ['symptom', 'trigger', 'root', 'fix', 'verify', 'failed', 'tags', 'supersedes']) if (args[k]) flags[k] = args[k];
     cmdAdd(fakePos, flags);
     return 'recorded: ' + args.title;
   }
@@ -582,7 +843,7 @@ function cmdMcp() {
       let msg; try { msg = JSON.parse(line); } catch { continue; }
       try {
         if (msg.method === 'initialize') {
-          send({ jsonrpc: '2.0', id: msg.id, result: { protocolVersion: '2024-11-05', capabilities: { tools: {} }, serverInfo: { name: 'agent-memory', version: '2.0.0' } } });
+          send({ jsonrpc: '2.0', id: msg.id, result: { protocolVersion: '2024-11-05', capabilities: { tools: {} }, serverInfo: { name: 'agent-memory', version: '3.0.0' } } });
         } else if (msg.method === 'tools/list') {
           send({ jsonrpc: '2.0', id: msg.id, result: { tools: MCP_TOOLS } });
         } else if (msg.method === 'tools/call') {
@@ -605,14 +866,17 @@ const POINTER_END = '<!-- AGENT-MEMORY:END -->';
 function pointerBlock() {
   return [
     POINTER_BEGIN,
-    '## Global agent memory (cross-project / cross-agent / cross-machine)',
-    '- Root: ' + ROOT + '  - BRIEF.md is the rulebook (read it first); MEMORY.md is the hot-zone index; entries/ holds full detail.',
-    '- START of every session: read  ' + FILE_BRIEF + '   (generated by am index; fall back to  am brief  if it is missing). Do not skip - a rule you never loaded is a rule you will break.',
-    '- BEFORE debugging any error: run  am search "<error snippet>"  (or MCP am_search). A hit means the answer already exists.',
-    '- AFTER a real pitfall: DO NOT run `am add` directly. Draft it into the current project as <project>/fact/pending-<slug>.md (rules + template: skills/add/SKILL.md section 4.5), report that path to the user, then stop. The user reviews and loads it into the global store themselves.',
-    '- END of session: am handoff -note "..." -failed "..." -next "..."',
-    '- AUDIT the store (orphan usage / duplicate titles / stale index): am doctor [--fix]',
-    '- Cross-machine: am export  ->  copy export/agent-memory.bundle.md  ->  am import <file> on the other machine (id-deduped, append-only).',
+    '## Agent memory + project fact - cold-start contract (LLM-readable; order is mandatory)',
+    '- STORES: global ' + ROOT + ' (BRIEF.md=rules, MEMORY.md=hot zone, entries/=detail, state/=usage+search-log) | project <project>/fact/ (4 fields per fact/_TEMPLATE.md; rules in fact/_spec.json).',
+    '- SESSION START (order):',
+    '  1) read ' + FILE_BRIEF + ' (if missing run `am brief`). Do not skip.',
+    '  2) run `fact` from the current project (walks up to fact/). If there is no project fact/: run `fact init` once at the project root, then `fact`. Read STATUS (doing/next/blocked), PENDING, FACTS.',
+    '  3) before debugging: run `am search "<raw error snippet>"` and `fact grep "<keyword>"`. If a hit solves it, run `am used <id>` (global); `fact show <slug>` for full detail.',
+    '- WRITE:',
+    '  - project-only conclusion: `fact new <slug>` -> fill summary/confidence/detail/evidence per fact/_TEMPLATE.md -> `fact check` ERR=0 -> report the absolute path to the user and STOP (user reviews; pending-*.md stays until promoted).',
+    '  - cross-project and user-approved: `am add ... -failed "..."`; replaced conclusion: add with `-supersedes <old-id>`; same-topic duplicates: `am merge "<title>" --ids id1,id2 ...`. DO NOT `am add` directly without explicit user approval.',
+    '- SESSION END (order): overwrite project fact/STATUS.md (`fact status new` creates the shell; write doing/next/blocked) -> `am handoff -note "..." -failed "..." -next "..."`.',
+    '- MAINTAIN: `am doctor [--fix]`; `am searches [N]`; `fact check`; `fact index`. Cross-machine: `am export` -> `am import <file>` (id-deduped).',
     POINTER_END
   ].join('\n');
 }
@@ -654,7 +918,7 @@ const DIR_TEMPLATE = path.join(ROOT, 'template');
 const FILE_FACT_BLOCK = path.join(DIR_TEMPLATE, 'AGENTS.fact.md');
 const FACT_BEGIN = '<!-- FACT:BEGIN -->';
 const FACT_END = '<!-- FACT:END -->';
-const FACT_FILES = ['_TEMPLATE.md', 'README.md'];
+const FACT_FILES = ['_spec.json', '_TEMPLATE.md', 'README.md'];
 
 function upsertManaged(file, begin, end, body) {
   const cur = readText(file, '');
@@ -918,13 +1182,17 @@ const HELP = [
   'am - Global Agent Memory CLI',
   '',
   '  am brief [--project DIR]              hot zone + project-related entries (run at session start)',
-  '  am search "<query>" [--limit N]        search entries, bumps hit counters',
+  '  am search "<query>" [--limit N]        search active entries (title/tags/body + CJK bigrams + synonyms); logs query, bumps shown count; --all includes superseded',
+  '  am used <id>                          mark a search hit as actually adopted (used outweighs shown in the decay ranking)',
   '  am add <type> "<title>" [flags]        append entry (lesson|decision|fact|howto|deadend)',
-  '        -symptom -trigger -root -fix -verify -failed -tags a,b -scope -evidence -rejected',
+  '        -symptom -trigger -root -fix -verify -failed -tags a,b -scope -evidence -rejected -supersedes id1,id2',
+  '  am merge "<title>" --ids id1,id2 [add flags]  consolidate same-topic entries; old entries marked superseded, new entry links merged_from',
+  '  am supersede <old-id> --by <new-id>     mark an existing entry as superseded by another existing entry',
+  '  am searches [N]                        recent search log (state/search-log.jsonl)',
   '  am handoff -note "..." -failed "..." -next "..."',
   '  am index                               rebuild INDEX.md + MEMORY.md + BRIEF.md',
   '  am stats',
-  '  am doctor [--fix]                      audit: orphan usage keys, duplicate titles, missing meta',
+  '  am doctor [--fix]                      audit: orphan usage keys, duplicate titles, broken supersede links, missing meta',
   '  am export | am import <bundle.md>      cross-machine, id-deduped',
   '  am install [--repo DIR]                write pointer block into AGENTS.md / CLAUDE.md / .trae/rules',
   '  am init [DIR] [--force]                scaffold <DIR>/fact (template + README) and AGENTS.md fact block, idempotent',
@@ -942,7 +1210,11 @@ function main() {
     switch (cmd) {
       case 'brief': return cmdBrief(pos, flags);
       case 'search': return cmdSearch(pos, flags);
+      case 'used': return cmdUsed(pos);
+      case 'searches': return cmdSearches(pos, flags);
       case 'add': return cmdAdd(pos, flags);
+      case 'merge': return cmdMerge(pos, flags);
+      case 'supersede': return cmdSupersede(pos, flags);
       case 'handoff': return cmdHandoff(pos, flags);
       case 'index': rebuildIndex(); rebuildMemory(); console.log('index rebuilt: ' + listEntries().length + ' entries'); return 0;
       case 'stats': return cmdStats();

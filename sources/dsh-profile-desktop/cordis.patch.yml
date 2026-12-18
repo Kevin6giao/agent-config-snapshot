@@ -5,16 +5,6 @@
   name: "@deepseek-ai/dsh-client-ui-settings-general"
   config:
     welcomeNoticeVersion: 2026-09-28.1
-# ── 临时对照实验：禁用 liangshen ────────────────────────────────────────────────
-# 它是本机唯一调用 tools.restrict({deny}) 做"工具分页"的插件；
-# 工具表为空（request/header 无 tools）的嫌疑就在这一层。
-# 验证完把这一段删掉即可恢复。
-
-- id: agent-default-model
-  name: "@deepseek-ai/dsh-agent-default-model"
-  config:
-    provider: dsh-opencode-go
-    model: deepseek-v4.1-flash
 
 - insert:
     - id: dsh-purge
@@ -115,34 +105,10 @@
         displayName: cctq
         apiKeyEnv: RIGHTAPI_API_KEY
         api: openai-completions
-        baseURL: http://localhost:8787/bili/https://www.cctq.ai/v1
+        baseURL: https://www.cctq.ai/v1
         models:
-          - id: gpt-6.1-sol
-            name: gpt-6.1-sol
-            contextWindow: 256000
-            maxTokens: 32000
-            input:
-              - text
-              - image
-            reasoningEfforts:
-              off: null
-              low: low
-              medium: medium
-              high: high
-          - id: codex-auto-review
-            name: codex-auto-review
-          - id: gpt-5.6-sol
-            name: gpt-5.6-sol
-          - id: gpt-6-astra
-            name: gpt-6-astra
-          - id: gpt-6-sol
-            name: gpt-6-sol
-          - id: gpt-image-2
-            name: gpt-image-2
-          - id: gpt-image-2.5-flare
-            name: gpt-image-2.5-flare
-          - id: gpt-image-2.5-sunburst
-            name: gpt-image-2.5-sunburst
+          - id: gpt-6.2-sol
+            name: gpt-6.2-sol
       workbuddy:
         displayName: 本地workbuddy
         apiKeyEnv: WORKBUDDY_API_KEY
@@ -177,6 +143,41 @@
             name: deepseek-flash
           - id: deepseek-v4.1-flash
             name: deepseek-v4.1-flash
+      baidu:
+        displayName: 百度
+        apiKeyEnv: BAIDU_API_KEY
+        api: openai-completions
+        baseURL: https://qianfan.baidubce.com/v2/tokenplan/personal
+        models:
+          - id: deepseek-v4.1-flash-1017
+            name: deepseek-v4.1-flash-1017
+            input:
+              - text
+              - image
+            reasoningEfforts:
+              off: null
+              high: high
+              xhigh: xhigh
+              max: max
+          - id: deepseek-v4.1-flash-1214
+            name: deepseek-v4.1-flash-1214
+            input:
+              - text
+              - image
+            contextWindow: 262144
+            maxTokens: 32768
+      inference:
+        displayName: inference
+        apiKeyEnv: INFERENCE_API_KEY
+        api: openai-completions
+        baseURL: https://inference.dahl.global/v1
+        models:
+          - id: deepseek-ai/DeepSeek-V4-Flash-0731
+            name: deepseek-ai/DeepSeek-V4-Flash-0731
+          - id: MiniMaxAI/MiniMax-M2.7
+            name: MiniMaxAI/MiniMax-M2.7
+          - id: zai-org/GLM-5.3-Flash
+            name: zai-org/GLM-5.3-Flash
 
 # ── KiCad MCP Server（mixelpixx/KiCAD-MCP-Server 2.8.3，D:\tools\KiCAD-MCP-Server）──
 # 工具名形如 mcp__kicad__<tool>；KICAD_MCP_TOOLBOXES=core 先只开 37 个核心工具，
@@ -201,6 +202,38 @@
   name: dsh-opencode-go
   config:
     freeEnabled: false
+    modelVisibility:
+      muse-ember-1.1-free: false
+      subq-savant-1.4-free: false
+      deepseek-v4.1-flash: false
+      deepseek-v4-pro: false
+      glm-5.3: false
+      grok-4.7: false
+      muse-spark-1.2-contributor: false
+      muse-spark-1.3-contributor: false
+      glm-5.3-flash: false
+      gpt-5.6-luna: false
+      gpt-6-luna: false
+      claude-haiku-5-5: false
+      kimi-k3: false
+      mimo-v2.6-flash: false
+      mimo-v2.6-pro: false
+      minimax-m3: false
+      minimax-m3.1-flash: false
+      qwen3.8-max: false
+      qwen3.8-flash: false
+      qwen3.7-plus: false
+      kimi-k3.1-pro: false
+      iceman-contributor-free: false
+      gemini-4-argon: false
+      hy4: false
+      qwen4-max: false
+      longcat-2.5: false
+      step-5: false
+      hy4-flash: false
+      beam-contributor: false
+      glm-5.4: false
+      minimax-m4: false
 - id: ui-chat
   name: "@deepseek-ai/dsh-client-ui-chat"
   config:
@@ -254,3 +287,8 @@
   disabled: true
 - id: mcp-codegraph
   disabled: true
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: baidu
+    model: deepseek-v4.1-flash-1214

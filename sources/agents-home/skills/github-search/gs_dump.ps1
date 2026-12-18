@@ -52,7 +52,7 @@ function Gs-Dump {
         [string]$Detail,
         [string]$Evidence,
         [string]$Index,
-        [ValidateSet('observed', 'inferred', 'derived')][string]$Confidence = 'inferred',
+        [ValidateSet('observed', 'inferred')][string]$Confidence = 'inferred',
         [string[]]$Queries = @(),
         [string]$Dir
     )
@@ -60,6 +60,27 @@ function Gs-Dump {
     $utf8 = New-Object System.Text.UTF8Encoding($false)
     function Write-Utf8([string]$Path, [string]$Text) {
         [System.IO.File]::WriteAllText($Path, $Text, $utf8)
+    }
+    # fact/_spec.json 形状：值里禁止半角「冒号+空格」与开头反引号，否则 YAML plain scalar 断行
+    function Repair-Field([string]$v) {
+        if ($null -eq $v) { return $v }
+        $x = $v -replace ': ', '：'
+        while ($x.StartsWith('`')) { $x = $x.Substring(1) }
+        return $x
+    }
+    $Summary = Repair-Field $Summary
+    $Detail = Repair-Field $Detail
+    $Evidence = Repair-Field $Evidence
+    function Format-GsQueryRow([string]$q) {
+        # 查询串本身可能含 '|'（正则或 in:name|in:desc），从右往左取 type 与结果数
+        $p = $q -split '\|'
+        if ($p.Count -ge 3) {
+            $cnt = $p[$p.Count - 1]; $typ = $p[$p.Count - 2]
+            $qs = ($p[0..($p.Count - 3)] -join '|')
+        } else {
+            $qs = $q; $typ = ''; $cnt = ''
+        }
+        return "| ``$qs`` | $typ | $cnt |"
     }
 
     if (-not $Dir) { $Dir = Join-Path (Get-Location) '.github/searches' }
@@ -74,7 +95,7 @@ function Gs-Dump {
         }
         $file = Join-Path $Dir ("$Slug.md")
         if (Test-Path $file) {
-            Write-Host "[=] 结论文件已存在，跳过: $file"
+            Write-Output "[=] 结论文件已存在，跳过: $file"
         } else {
             $body = @"
 ---
@@ -87,7 +108,7 @@ evidence: $Evidence
 见 [`../INDEX.md`](../INDEX.md)。
 "@
             Write-Utf8 $file ($body + "`n")
-            Write-Host "[+] 结论文件: $file"
+            Write-Output "[+] 结论文件: $file"
         }
 
         # ---------- 3) INDEX ----------
@@ -97,7 +118,7 @@ evidence: $Evidence
         }
         $lines = [System.IO.File]::ReadAllText($idx, $utf8) -split "`r?`n"
         if ($lines -match [regex]::Escape("($Slug.md)")) {
-            Write-Host "[=] INDEX 已有该行，跳过"
+            Write-Output "[=] INDEX 已有该行，跳过"
         } else {
             $row = "| [``$Slug.md``]($Slug.md) | $Index |"
             # 插在「已失效 / 别再搜」之前；没有该节就追加到末尾
@@ -116,7 +137,7 @@ evidence: $Evidence
                 $lines = @($body -split "`n") + $row
             }
             Write-Utf8 $idx (($lines -join "`n").TrimEnd() + "`n")
-            Write-Host "[+] INDEX 增行: $Slug"
+            Write-Output "[+] INDEX 增行: $Slug"
         }
     }
 
@@ -140,20 +161,14 @@ evidence: $Evidence
             $tail = $end
             while ($tail -gt $start + 1 -and $lines[$tail - 1].Trim() -eq '') { $tail-- }
             $new = @()
-            foreach ($q in $Queries) {
-                $p = $q -split '\|'
-                $new += "| ``$($p[0])`` | $($p[1]) | $($p[2]) |"
-            }
+            foreach ($q in $Queries) { $new += Format-GsQueryRow $q }
             $lines = $lines[0..($tail - 1)] + $new + $lines[$tail..($lines.Count - 1)]
             Write-Utf8 $sess (($lines -join "`n").TrimEnd() + "`n")
-            Write-Host "[+] _sessions 追加 $($Queries.Count) 行（合并进已有 $today 节）"
+            Write-Output "[+] _sessions 追加 $($Queries.Count) 行（合并进已有 $today 节）"
         } else {
             # 新建当天小节：日期节倒序，插在最上面
             $block = @("", $head, "", "| 查询串 | type | 结果数 |", "|---|---|---|")
-            foreach ($q in $Queries) {
-                $p = $q -split '\|'
-                $block += "| ``$($p[0])`` | $($p[1]) | $($p[2]) |"
-            }
+            foreach ($q in $Queries) { $block += Format-GsQueryRow $q }
             $firstSection = $text.IndexOf("`n## ")
             if ($firstSection -ge 0) {
                 $before = $text.Substring(0, $firstSection).TrimEnd()
@@ -163,12 +178,12 @@ evidence: $Evidence
                 $text = $text.TrimEnd() + "`n" + ($block -join "`n") + "`n"
             }
             Write-Utf8 $sess $text
-            Write-Host "[+] _sessions 新建 $today 节（倒序置顶），$($Queries.Count) 行"
+            Write-Output "[+] _sessions 新建 $today 节（倒序置顶），$($Queries.Count) 行"
         }
     }
 }
 
 if ($MyInvocation.InvocationName -ne '.') {
     # 直接执行文件时给一句提示，不自动跑（参数是调用方决定的）
-    Write-Host "gs_dump.ps1: 用法 -> . `"$PSCommandPath`"; Gs-Dump -Slug <slug> -Summary .. -Detail .. -Evidence .. -Index .. [-Confidence observed] -Queries @('q|type|n')"
+    Write-Output "gs_dump.ps1: 用法 -> . `"$PSCommandPath`"; Gs-Dump -Slug <slug> -Summary .. -Detail .. -Evidence .. -Index .. [-Confidence observed] -Queries @('q|type|n')"
 }

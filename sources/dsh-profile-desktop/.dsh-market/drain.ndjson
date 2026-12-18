@@ -1,2 +1,3 @@
 {"at":1796697861115,"id":"33808-1796638047303-drain-1","kind":"update","name":"dshmarket","state":"succeeded","agentsAtStart":8,"agentsAtEnd":8}
 {"at":1796869512594,"id":"24524-1796702198612-drain-1","kind":"update","name":"dshmarket","state":"succeeded","agentsAtStart":26,"agentsAtEnd":26}
+{"at":1796969829810,"id":"29972-1796883634912-drain-1","kind":"install","name":"dsh-qianfan","state":"cancelled","agentsAtStart":25,"agentsAtEnd":25}

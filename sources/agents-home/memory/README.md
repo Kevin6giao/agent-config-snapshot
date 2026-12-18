@@ -1,6 +1,16 @@
-# Global Agent Memory (v2)
+# Global Agent Memory (v3)
 
 跨项目 / 跨 agent / 跨电脑 的单一记忆层，所有 harness 共用一份。
+
+## 冷启动契约（LLM 读；源头是 `bin/am.mjs` → 指针块 / BRIEF.md §0 / MEMORY.md §0）
+
+1. read `BRIEF.md`（全局规矩正文）。
+2. 当前项目跑 `fact`；无 `fact/` → 项目根 `fact init` 一次 → 再 `fact`。
+3. 报错先 `am search "<原文错误片段>"` + `fact grep "<关键词>"`；命中并采用后 `am used <id>`。
+4. 只对本仓库成立的结论：`fact new <slug>` → 填 `fact/_TEMPLATE.md` 四字段 → `fact check` ERR=0 → 报绝对路径，停手等用户审；跨项目且用户批准才 `am add`（取代用 `-supersedes`，同主题多条用 `am merge`）。
+5. 收尾：覆盖写项目 `fact/STATUS.md`（doing/next/blocked）→ `am handoff -note ... -failed ... -next ...`。
+
+Claude Code 的 SessionStart hook（`am hook session-start`）除 MEMORY.md 外，还会在 cwd 有 `fact/` 时注入 `fact` 的最新 brief。DSH/Codex/Pi/Trae 由各自的全局指针块生效。
 
 ## 目录布局
 
@@ -22,7 +32,7 @@
 | 通道 | 谁用 | 怎么触发 |
 |---|---|---|
 | CLI | 人 / 任意 agent 的 bash | \`am brief\` / \`am search\` / \`am add\` |
-| MCP stdio | DSH / Claude / Codex / Trae | server: \`node am.mjs mcp\`，工具 am_brief/am_search/am_add/am_handoff |
+| MCP stdio | DSH / Claude / Codex / Trae | server: \`node am.mjs mcp\`，工具 am_brief/am_search/am_used/am_add/am_handoff |
 | SessionStart hook | Claude Code | \`~/.claude/settings.json\` 自动执行，无需模型自觉 |
 | AGENTS.md 指针块 | Codex / Pi / DSH / Trae | 全局 AGENTS.md，每轮都在上下文里 |
 
@@ -32,10 +42,26 @@
 am brief                                  # 开工第一件事（等价内容已落成 BRIEF.md，直接 read 少一步）
 am index                                  # 重建 INDEX.md + MEMORY.md + BRIEF.md
 am search "Unexpected token"              # 报错第一件事，命中就照做
-am add lesson "标题" -symptom "..." -trigger "..." -root "..." -fix "..." -verify "..." -failed "试过但不行的" -tags a,b
+am used <id>                              # 沿用某条命中后记一次（used 比 shown 权重高）
+am add lesson "标题" -symptom "..." -trigger "..." -root "..." -fix "..." -verify "..." -failed "试过但不行的" -tags a,b -supersedes <旧id>
+am merge "合并后标题" --ids <id1,id2> -conclusion "..." -evidence "..." -failed "..." -tags a,b
+am supersede <旧id> --by <新id>           # 已分别建好新条目时只补取代关系
+am searches 10                            # 最近检索日志（state/search-log.jsonl）
 am handoff -note "..." -failed "..." -next "..."
 am stats
 \`\`\`
+
+## v3 检索/合并机制
+
+| 机制 | 行为 | 配置 |
+|---|---|---|
+| 检索 | title 10 / tags 5 / body 1 + 原文短语 15；中文二元组、英文词根、同义词扩展做次级命中 | `state/config.json` 的 `synonyms` 追加 `{"报错":["error"]}`；内置常见中英映射 |
+| 时间衰减 | 热区频次分 = `(used*200 + hits*50) * 0.5^(距上次使用天数/半衰期)`；`hits` 只算搜索展示，`used` 才是采纳 | `state/config.json` 的 `half_life_days`，默认 30 |
+| 取代 | 新条目 `-supersedes id1,id2`，旧条目正文保留、`status: superseded` + `superseded_by: 新id`，退出搜索/热区默认结果，`am search --all` 可见 | `am doctor` 检查坏链 |
+| 合并 | `am merge "<标题>" --ids id1,id2 ...` 生成观察条目，正文带「合并来源」，frontmatter 带 `merged_from` / `supersedes`；旧条目同上标 superseded | 至少 2 个 id |
+| 搜索日志 | 每次 `am search`/MCP `am_search` 追加一行 query + 返回 id；`am stats` 计行数，`am searches [N]` 打印 | 仅本机 `state/`，不随 export/pack 同步 |
+
+状态字段：`status: active|superseded`。`used` 与 `hits` 存在 `state/usage.json`；仓库迁移后旧数据可用。
 
 ## 换电脑（最快路径）
 
@@ -69,6 +95,12 @@ am import .\agent-memory.bundle.md         # 按 id 去重，只增不改
 
 ## 铁律
 
-1. 条目 append-only。要改结论就新增一条并标 status: superseded，别静默改历史。
+1. 条目正文只增不改（append-only）。改结论就新增一条并带 `-supersedes <旧id>`（或 `am supersede <旧id> --by <新id>`）标记 `status: superseded`，旧正文保留；别静默改历史正文。
 2. 只写"结论"等于没写 —— 必须写 **failed / dead ends**，否则下个会话会再走一遍。
 3. 热区控制在 8KB 以内。超了就是条目太啰嗦，压缩而不是扩容。
+
+## 项目层：`fact/`（与上面的全局库是两层，不要混）
+
+- 入口：`fact`（PATH 上，引擎 `bin/fact.ps1` + `bin/fact.cmd`）。动词：`brief`（默认，截断）`-All` / `list` / `grep <正则>` / `show <name|slug>` / `promote <name|slug>` / `status [new]` / `check` / `index` / `new <slug>` / `init`。
+- 规则源：`<project>/fact/_spec.json`（项目里那份生效；模板在 `template/fact/`）。`fact init` 给新项目铺目录 + 规范 + `AGENTS.md` 的 FACT 块。
+- 分层：只对本仓库成立 → 留项目 `fact/`（`x-`/`q-`/`v-`）；换仓库还成立 → `pending-` 草稿经用户审核后进本库（`am add`）。

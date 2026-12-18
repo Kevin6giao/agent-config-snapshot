@@ -1,16 +1,18 @@
 # 工具与参数参考（只在需要精确参数时读）
 
-正常代码任务用 `SKILL.md` 第 2 节那张表就够了，本文件是字典，不是流程。
+正常代码任务用 `SKILL.md` 的「路由」表就够了，本文件是字典，不是流程。
 
 ## 连不上 / 本机事实
 
 工具列表里没有 `mcp__codebase-memory-mcp__*` ＝ MCP server 没接上（不要误判成"项目没索引"）：
 查 `%USERPROFILE%\.dsh\profiles\desktop\cordis.patch.yml` 里的 `mcp-codebase-memory` 条目
 （serverName `codebase-memory-mcp`、stdio、command `codebase-memory-mcp`、toolCallTimeoutMs 60000），重启 DSH。
+MCP 缺席期间 CLI 照跑（同机实测 `codebase-memory-mcp cli --quiet index_status '{"project":"dsh-purge"}'` 3.7 s）：
+`codebase-memory-mcp cli --quiet <tool> --flag value` 或 `codebase-memory-mcp cli --quiet <tool> '<json>'`，工具名与 MCP 同名。
 
 | 项 | 值 |
 |---|---|
-| 版本 | codebase-memory-mcp **0.12.1**（Go 单文件 exe，约 333 MB） |
+| 版本 | codebase-memory-mcp **0.13.0**（2026-12-17 `--version`；Go 单文件 exe） |
 | 安装 | `%USERPROFILE%\AppData\Local\Programs\codebase-memory-mcp\codebase-memory-mcp.exe` |
 | 进程模型 | 一个 daemon `--cbm-daemon-internal` 常驻承载图谱；每个 DSH 会话一个 stdio 子进程连过去。daemon 挂了图仍持久化，但 `async` 索引会中断 |
 | 工具数 | 17 个，另加 MCP 资源接口 |

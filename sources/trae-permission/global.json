@@ -51,7 +51,10 @@
       "readWrite": [
         "D:\\tools\\node 22\\node_cache\\_logs"
       ],
-      "readOnly": []
+      "readOnly": [],
+      "recycleBin": {
+        "storagePath": "D:\\TRAE\\recycle-bin-cbaab466d998927969f7fcb0"
+      }
     },
     "network": {
       "allow": [],

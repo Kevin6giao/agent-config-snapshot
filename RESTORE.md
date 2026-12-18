@@ -1,6 +1,6 @@
 # 恢复步骤（新机器）
 
-快照 ID：`20261208-162857`　来源主机：`%COMPUTERNAME%`　日期：2026-12-08
+快照 ID：`20261218-162256`　来源主机：`%COMPUTERNAME%`　日期：2026-12-18
 
 ## 0. 前置
 
@@ -51,12 +51,13 @@ pnpm install
 - `dsh-better-sidebar@0.33.0`
 - `dsh-craft-anything@^0.6.1`
 - `dsh-fact-bootstrap@link:D:/hermes/dsh-fact-bootstrap`
+- `dsh-mcp-manager-plus@0.5.2`
 - `dsh-opencode-go@0.5.0`
 - `dsh-output-styles@0.8.5`
 - `dsh-purge@link:D:/hermes/dsh-purge`
 - `dsh-rewind-plugin@0.24.1`
 - `dsh-unlag@1.17.11`
-- `dshmarket@1.86.1`
+- `dshmarket@1.87.1`
 
 **注意本地 link 依赖**，先把对应目录放回同名路径再 `pnpm install`：
 

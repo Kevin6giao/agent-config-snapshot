@@ -33,6 +33,11 @@
 - 评级系统遵循最小必要原则，优先精简表结构、删除冗余字段，仅保留核心必要信息
 - company_rating_event 表仅保留 12 列核心字段，冗余展示字段（reason/related_event_id/task_type/recorded_at/check_times/task_generation）全部删除，相关数据从 payload 中还原
 - company_rating_event 表的保单查询索引优化为 (policy_number, effective_at)，提升按保单批量查询的性能
+- go-arch-lint 的 deepScan 在 `.go-arch-lint.yml` 里显式设 `false`（默认开启时全量类型检查整图约 3-4 分钟）；日常跑导入级检查约 13 秒，需要方法调用/依赖注入级校验时用 `.\scripts\测试边界.ps1 backend -Deep`（脚本临时去掉该行）
+- E2E 浏览器层在 `e2e/fixtures/env-guard.js` 里统一把 `page.goto` 默认 waitUntil 降为 `domcontentloaded`（dev server 下 load 约 2.0s、domcontentloaded 约 1.0s），用例均在 goto 后显式等待目标元素，调用方可显式覆盖
+- E2E 并行策略：api 层固定 `--workers=1`（共享固定测试企业造数），browser 层 `--workers=2`（各 spec 独立造数）；E2E-AUTO- 清理统一收口到 `e2e/fixtures/global-setup.js` 执行一次，各 flow spec 不再自行 cleanup（否则多 worker 互删数据）
+- global-setup 负责一次性生成 `e2e/.tmp/state-<role>.json`（`prepareStorageState` 复用 30 分钟内缓存、临时文件 rename 原子写）并并发预热 10 条懒加载路由；`--project=api` 时跳过预热
+- 后端「未通过」审核筛选 `initial_fail` 必须包含无初审日志（a.status 为 NULL/空）的任务，与列表展示口径（尚未初审即显示未通过）一致
 - 当用户说「测试一下项目」时，必须同时执行两个边界测试脚本：`d:/goadmin/security_insurance/scripts/测试边界.ps1` 和 `d:/goadmin/security_insurance/scripts/自动化浏览器测试.ps1`，执行前需确认后端 9527、前端 9528 服务已正常启动
 - 隐患排查审核状态筛选统一为三态：未通过 / 初审通过 / 复审通过，删除独立的「未审核」筛选选项；复审通过筛选必须同时满足初审通过、复审通过两个条件，与列表展示口径保持一致
 - 项目内的规则说明文件（AGENTS.md、CLAUDE.md、.trae/rules/xiangmu.md）需精简去重，避免重复内容多次加载占用token

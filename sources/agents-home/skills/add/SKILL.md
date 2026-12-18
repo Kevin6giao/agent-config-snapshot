@@ -42,8 +42,9 @@ user-invocable: true
 am search "<关键错误片段或标题关键词>"
 ```
 
-- **命中且结论仍成立** → 不要新增，什么都不做（`am search` 已自动给它 +1 命中计数）
-- **命中但结论已过时** → 新增一条，并在正文写"取代 <旧 id>"
+- **命中且结论仍成立** → 不要新增，什么都不做（`am search` 已自动给它 +1 展示计数），实际照做后跑 `am used <id>`
+- **命中但结论已过时** → 新增一条并带 `-supersedes <旧 id>`（旧条目自动标 `status: superseded`，保留正文、退出默认搜索与热区）
+- **同一主题已有多条** → 用 `am merge "<合并后标题>" --ids <id1,id2> ...` 合成一条观察条目，旧条目同样标 superseded
 - **没命中** → 往下走
 
 ---
@@ -70,7 +71,8 @@ am add lesson "<一句话标题，说清现象/结论>" \
   -fix "正确做法，可直接照做" \
   -verify "怎么确认修好了：具体命令和预期输出" \
   -failed "试过但不行的方法，一条一行" \
-  -tags a,b,c
+  -tags a,b,c \
+  -supersedes <旧id[,旧id2]>          # 可选：结论取代旧条目时必填
 ```
 
 各类型常用字段：
@@ -118,7 +120,7 @@ am add lesson "PowerShell 5.1 执行 UTF-8 无 BOM 脚本，中文全乱码并�
 
 流程（默认路径）：
 
-1. **落到当前项目的 `fact/`，一条一个文件**：`<project>/fact/pending-<英文短横线主题>.md`（例：`pending-memory-pending-review-rule.md`）。项目根没有 `fact/` 就先建（既有约定：`D:\hermes\work\fact`、`D:\hermes\cheat\fact`、`D:\hermes\horizon\fact` 都是这个结构）。
+1. **落到当前项目的 `fact/`，一条一个文件**：`<project>/fact/pending-<英文短横线主题>.md`（例：`pending-memory-pending-review-rule.md`）。项目根没有 `fact/` 时先跑 `fact init`（幂等；创建 `fact/`、`_spec.json`、`_TEMPLATE.md`、README 和项目 `AGENTS.md` 的 FACT 块）。
 2. **字段与本地 fact 完全一致 —— 四字段扁平版**：不加 `status`，不写 `## 正文段落`，判断信息只放在文件名里。
 
    ```markdown
@@ -136,14 +138,7 @@ am add lesson "PowerShell 5.1 执行 UTF-8 无 BOM 脚本，中文全乱码并�
 
 唯一例外：用户在本次对话里已明确说「直接写进全局库 / 用 add 记上 / 不用审」。此外一律走草稿。
 
-草稿 → `am add` 的字段映射（审核时照这张表填，不用重新组织内容）：
-
-| 草稿字段 | `am add` 参数 |
-| --- | --- |
-| `summary` | 位置参数里的标题 `"<title>"` |
-| `detail` 的 触发条件 / 根因 / 正确做法 | `-trigger` / `-root` / `-fix` |
-| `detail` 的 试过但不行 | `-failed` |
-| `evidence` | `-verify` |
+草稿 → `am add` 的字段映射不手抄：`fact promote <name|slug>` 直接打印查重命令 + 拼好的 `am add …` 一行（引擎 `~/.agents/memory/bin/fact.ps1`，规则源 `<project>/fact/_spec.json`；`-tags` 留占位，人工填 1–3 个）。
 
 为什么这样：全局热区是**被注入到每一次会话开头**的东西，写错一条会污染所有后续会话；而 agent 判断「这个坑值得跨会话复用」经常是错的（一次就成功的常规操作、项目和单机才成立的细节、没验证过的猜测）。把判断权交回用户，代价只是一次审阅。
 
@@ -156,13 +151,13 @@ am stats                                   # entries 应该 +1
 am search "<刚写的标题关键词>" --limit 1   # 必须能搜到自己
 ```
 
-搜不到自己 = 写得不可检索，回去改 `-symptom`。
+搜不到自己 = 写得不可检索，回去改 `-symptom`。查重时用过的 `am search` 会自动记进 `state/search-log.jsonl`；命中并实际沿用的条目跑 `am used <id>`，它比只被搜到一次（`hits`）在热区排序里权重更高。`am searches 10` 可看最近检索。
 
 ---
 
 ## 6. 顺手做（同一批操作）
 
-- **会话要结束了** → `am handoff -note "..." -failed "..." -next "..."`
+- **会话要结束了** → 覆盖写项目 `fact/STATUS.md`（doing/next/blocked；`fact status new` 建壳）→ `am handoff -note "..." -failed "..." -next "..."`
 - **用户要换电脑** → `am pack`，然后把 zip 传过去，新机器解压 + 双击 `bootstrap.cmd`
 - **跨机合并** → `am export` → 另一台 `am import <bundle>`
 

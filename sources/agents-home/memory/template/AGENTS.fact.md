@@ -1,11 +1,10 @@
 <!-- FACT:BEGIN -->
-## 项目记忆 `fact/`（本仓库的事实库）
-
-- **作用域**：只对**本仓库**成立的结论写 `fact/`；换一个项目还成立的经验写全局库（`~/.agents/memory`，见 `AGENT-MEMORY` 块）。犹豫就写本地。
-- **格式**：四字段 `summary` / `confidence`（`observed`|`inferred`）/ `detail` / `evidence`，没有正文段落。模板：`fact/_TEMPLATE.md`。
-- **命名**：一条一个文件，`<x|q|v>-<英文短横线主题>.md`。前缀是判断，不写进文件：`x-` 封路 / `q-` 存疑 / `v-` 可行；`pending-` 是待审状态，不是判断。
-- **`detail`** 一律按「触发条件 → 根因 → 正确做法 → 试过但不行」串成一段。失败路径不写，下一次会原路重走。
-- **`evidence`** 要能让别人复核：`$ 命令 → 关键输出`，多条用 `；` 分隔。
-- **开工前**先读 `fact/README.md` 和现有条目；**收尾时**若踩了坑、被纠正、定了跨会话的规矩，写一条 `pending-<slug>.md`，把绝对路径报给用户后停手，不要直接 `am add`。
-- 结论变了**不要删旧结论**，把推翻过程写进 `detail` 的"试过但不行"，让痕迹留在原地。
+## Project memory `fact/` (LLM workflow contract)
+- ENTRY: run `fact` first in every session (global CLI; walks up to a dir containing `fact/`). No `fact/` in this project → run `fact init` once at the project root, then `fact`.
+- READ: `fact` prints STATUS (doing/next/blocked), PENDING drafts, FACTS (summary + detail markers). Drill down: `fact grep <regex>`, `fact show <slug>`, `fact list`; `fact` truncates, `-All` is full; `fact -Project DIR ...` targets another project.
+- WRITE: project-only conclusion → `fact new <slug>` → fill the 4 fields exactly as in `fact/_TEMPLATE.md` (summary / confidence / detail / evidence; rule source `fact/_spec.json`) → `fact check` (clear ERR) → report the absolute path to the user and STOP. User reviews; an agent never runs `am add` without explicit approval.
+- SCOPE: cross-project conclusion → `pending-<slug>.md`; after user review `fact promote <name>` prints the dedupe `am search` + complete `am add` command; project-only → rename to `x-` / `q-` / `v-` prefix per `fact/_spec.json`.
+- DEDUPE / CHANGE: `am search "<raw error snippet>"` before writing global; after actually adopting a global hit run `am used <id>`. Replaced conclusion → `am add ... -supersedes <old-id>`; same-topic entries → `am merge "<title>" --ids id1,id2 ...`.
+- SESSION END: overwrite `fact/STATUS.md` (doing/next/blocked; `fact status new` creates the shell) then `am handoff -note "..." -failed "..." -next "..."`. Long-term conclusions live in `pending-*.md`, STATUS is session-only.
+- FORMAT rules are not repeated here: `fact/_spec.json` + `fact/_TEMPLATE.md` are the only sources.
 <!-- FACT:END -->
