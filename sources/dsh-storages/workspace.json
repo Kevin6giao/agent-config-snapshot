@@ -396,6 +396,7 @@
         "path": "D:\\hermes\\浏览器搜索",
         "title": "浏览器搜索",
         "sessionIds": [
+          "session-110afa97-18f3-4261-82e3-03630079fcc4",
           "session-daceb755-17ce-4f95-8f4f-c387140cdc74",
           "session-80dabf9f-c3ed-44c0-a8e1-0f7df8d80b84",
           "session-b480b98b-5b82-407b-b45b-8e46051e6f96",
@@ -416,7 +417,7 @@
           "session-b6a9e0bb-c89e-4522-a6ed-b2a3323beb65"
         ],
         "createdAt": "2026-12-08T01:27:08.765Z",
-        "updatedAt": "2026-12-18T08:10:58.331Z"
+        "updatedAt": "2026-12-18T09:33:23.571Z"
       },
       "f156d601-d378-41cc-a399-af67dfea903c": {
         "path": "D:\\hermes\\项目\\AI智能应用",

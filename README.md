@@ -2,7 +2,7 @@
 
 DSH（DeepSeek Harness）桌面端 + trae-cn + 全局 `~/.agents` 的配置快照，用于换机还原。
 
-快照 ID `20261218-162256`。**2846 个文件 / 6.36 MB**（不含 DSH 插件本体）。
+快照 ID `20261218-175947`。**2783 个文件 / 6.13 MB**（不含 DSH 插件本体）。
 
 ## 目录
 
@@ -16,7 +16,7 @@ sources\
 ├─ dsh-agent-presets\      redteam preset：agent.cordis.yml、anchor-gate.mjs、preset.yml
 ├─ dsh-redteam\            skills\ 23 个 skill + config.json + preset-declare.json + setup.sh
 ├─ dsh-payload-variants\   pl-*.md 六个提示词变体 + variants.json + snapshots\
-├─ agents-home\            AGENTS.md、memory\（BRIEF / INDEX / MEMORY / entries / export）、skills\ 17 个、styles\concise.md
+├─ agents-home\            AGENTS.md、memory\（BRIEF / INDEX / MEMORY / entries / export）、skills\ 18 个、styles\concise.md
 ├─ trae-cn\                installed-plugins.json、plugin-config.json、skill-config.json、memory-config.json、argv.json、hooks.json
 ├─ trae-skills\            13 个用户 skill
 ├─ trae-mcps\              11 个 MCP server 的登记目录（s_*）
@@ -42,16 +42,16 @@ RESTORE.md                 还原步骤（按源逐条列出映射）
 | 替换 `you@example.com` | git 提交邮箱 |
 | 未发布 | `MANIFEST.md` / `MANIFEST.json` / `FILES.tsv` / `RESTORE-MAP.json`（含脱敏前的 SHA256、主机名与逐文件路径，脱敏后已失真） |
 
-共改写 75 个文件；另有 1 个文件（`cordis.patch.yml`）做了 token / 内网地址替换。所有凭据、令牌都不在本仓库内；还原后需要自己填回。
+共改写 20 个文件（含 `cordis.patch.yml` 的 token / 内网地址替换）。所有凭据、令牌都不在本仓库内；还原后需要自己填回。
 
 ## 不含的内容
 
-- **DSH 插件本体**：**已收录**，见下方「插件包」一节（`plugins\agent-plugins-20261218-162256.zip`）
+- **DSH 插件本体**：**已收录**，见下方「插件包」一节（`plugins\agent-plugins-20261218-175947.zip`）
 - trae 的 `builtin\`、`builtin_skills\`、`extensions\`、`plugins\`、`tools\`：随安装包，或按 `installed-plugins.json` 重装
 - 会话、缓存、日志、快照、attachments、plugins-data：运行态，不具移植价值
 - ~/.agents/memory/state/ 与 memory/bin/_patch-*.cjs：由上游 sources/agents-home/.gitignore 主动排除（machine-local runtime state）
 
-本仓库 2824 个文件，磁盘上另有 26 个被 .gitignore 挡掉（`.superseded\` 历史备份、memory/state、__pycache__ 等）。
+本仓库 2761 个文件，磁盘上另有 26 个被 .gitignore 挡掉（`.superseded\` 历史备份、memory/state、__pycache__ 等）。
 
 ## 增量同步
 
@@ -61,11 +61,12 @@ RESTORE.md                 还原步骤（按源逐条列出映射）
 |---|---|
 | 2026-12-10 | `agents-home\skills\github-search\`（常驻体积 -21%，references 补 E45–E52 实测，新增 `gs_dump.ps1 -Confidence`）、`agents-home\skills\prd\SKILL.md`（plan/review/ship 合成一条六段流水线）、`agents-home\.gitignore`（排除 `skills/.superseded/`） |
 | 2026-12-18 | 全量快照刷新 `20261218-162256`：`agents-home\skills\` 19 → 17 个（删除 `github-mcp`，`prd` 增 `scripts/check_prd.py`），memory 热区写入冷启动契约，`skills\github-search\` 增 `gs_net.ps1` |
+| 2026-12-18 17:59 | 全量快照刷新 `20261218-175947`：`agents-home\memory` entries 23 → 0（本机备份 `memory-backup-20261218-175419*.zip`），skills 17 → 18 增 `commander`，`dsh-storages\workspace.json` 更新 |
 
 ## 插件包
 
 ```
-plugins\agent-plugins-20261218-162256.zip   19.46 MB / 8582 条目
+plugins\agent-plugins-20261218-175947.zip   19.46 MB / 8582 条目
 ```
 
 DSH 桌面端 profile 的 `node_modules` 实体（24 个包 + 依赖，69.0 MB 原始）。解压覆盖到
