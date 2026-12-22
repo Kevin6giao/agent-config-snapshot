@@ -292,3 +292,17 @@
   config:
     provider: baidu
     model: deepseek-v4.1-flash-1214
+
+# ── agent memory (am) MCP ────────────────────────────────────────────────
+# tools: mcp__am__am_start / am_brief / am_review / am_search / am_used / am_add / am_handoff
+- insert:
+    - id: mcp-am
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: am
+        transport: stdio
+        command: 'D:\tools\node 22\node.exe'
+        args:
+          - %USERPROFILE%\.agents\memory\bin\am.mjs
+          - mcp
+        toolCallTimeoutMs: 60000

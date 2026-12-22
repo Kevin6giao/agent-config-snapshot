@@ -1,4 +1,4 @@
-#Requires -Version 5.1
+﻿#Requires -Version 5.1
 <#
 .SYNOPSIS
     把一次 github-search 的结论和查询串一次性落盘到 <cwd>/.github/searches/。
@@ -160,15 +160,24 @@ evidence: $Evidence
             # 退掉小节尾部的空行
             $tail = $end
             while ($tail -gt $start + 1 -and $lines[$tail - 1].Trim() -eq '') { $tail-- }
+            $seen = @{}
+            for ($i = $start + 1; $i -lt $tail; $i++) { $seen[$lines[$i]] = $true }
             $new = @()
-            foreach ($q in $Queries) { $new += Format-GsQueryRow $q }
+            foreach ($q in $Queries) {
+                $row = Format-GsQueryRow $q
+                if (-not $seen.ContainsKey($row)) { $seen[$row] = $true; $new += $row }
+            }
             $lines = $lines[0..($tail - 1)] + $new + $lines[$tail..($lines.Count - 1)]
             Write-Utf8 $sess (($lines -join "`n").TrimEnd() + "`n")
             Write-Output "[+] _sessions 追加 $($Queries.Count) 行（合并进已有 $today 节）"
         } else {
             # 新建当天小节：日期节倒序，插在最上面
             $block = @("", $head, "", "| 查询串 | type | 结果数 |", "|---|---|---|")
-            foreach ($q in $Queries) { $block += Format-GsQueryRow $q }
+            $seenNew = @{}
+            foreach ($q in $Queries) {
+                $row = Format-GsQueryRow $q
+                if (-not $seenNew.ContainsKey($row)) { $seenNew[$row] = $true; $block += $row }
+            }
             $firstSection = $text.IndexOf("`n## ")
             if ($firstSection -ge 0) {
                 $before = $text.Substring(0, $firstSection).TrimEnd()

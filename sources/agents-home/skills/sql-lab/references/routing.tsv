@@ -1,0 +1,116 @@
+indexing/1-deep-pagination.md	深度分页 LIMIT 大偏移	分页,延迟关联,覆盖索引,深分页	5.7 & 8.0	⭐⭐
+indexing/2-leftmost-prefix.md	联合索引最左前缀失效	联合索引,最左前缀,索引失效	5.7 & 8.0	⭐
+indexing/3-implicit-type-conversion.md	隐式类型转换致索引失效	类型转换,索引失效,VARCHAR,手机号查询	5.7 & 8.0	⭐⭐
+indexing/4-function-on-index.md	函数操作致索引失效	函数索引,DATE,索引失效	5.7 & 8.0	⭐⭐
+indexing/5-like-leading-wildcard.md	LIKE 前导通配符致索引失效	LIKE,通配符,索引失效	5.7 & 8.0	⭐
+indexing/6-or-condition.md	OR 条件与索引合并	OR,index_merge,UNION改写	5.7 & 8.0	⭐⭐
+indexing/7-range-after-index.md	范围查询后列索引失效	范围查询,联合索引,索引列顺序	5.7 & 8.0	⭐⭐
+indexing/8-covering-index.md	覆盖索引避免回表	覆盖索引,回表,Usingindex,SELECT*	5.7 & 8.0	⭐⭐
+indexing/9-index-condition-pushdown.md	索引下推 ICP（Index Condition Pushdown）	ICP,索引下推,Usingindexcondition,回表	5.6 & 5.7 & 8.0	⭐⭐⭐
+indexing/10-redundant-index-cleanup.md	冗余索引清理	冗余索引,索引清理,写入开销	5.7 & 8.0	⭐⭐
+indexing/11-prefix-index.md	前缀索引优化长字符串	前缀索引,VARCHAR,索引空间,选择性	5.7 & 8.0	⭐⭐
+indexing/12-index-selectivity.md	索引选择性评估	选择性,低基数列,联合索引,cardinality	5.7 & 8.0	⭐⭐
+indexing/13-invisible-index.md	不可见索引 Invisible Index	不可见索引,invisible,安全删索引,8.0新特性	8.0	⭐⭐
+indexing/14-auto-increment-gap.md	自增主键跳跃与性能	AUTO_INCREMENT,跳号,自增锁,innodb_autoinc_lock_mode	5.7 & 8.0	⭐⭐
+indexing/15-index-merge-pitfall.md	索引合并 Index Merge 陷阱	index_merge,OR,UNION改写	5.7 & 8.0	⭐⭐
+indexing/16-skip-scan.md	索引跳跃扫描 Skip Scan	SkipScan,联合索引,低基数列,索引跳跃	8.0	⭐⭐
+indexing/17-cursor-pagination.md	游标分页替代深分页	分页,游标分页,KeysetPagination,深分页	5.7 & 8.0	⭐⭐
+indexing/18-fulltext-search.md	全文索引 FULLTEXT 替代 LIKE	FULLTEXT,ngram,全文检索,LIKE,中文搜索	5.7 & 8.0	⭐⭐
+indexing/19-adaptive-hash-index.md	自适应哈希索引 AHI 优化高频等值查询	AHI,innodb_adaptive_hash_index,自适应哈希,热数据,BufferPool	5.7 & 8.0	⭐⭐⭐
+indexing/20-change-buffer.md	Change Buffer 加速二级索引写入	ChangeBuffer,InsertBuffer,innodb_change_buffering,写入优化,二级索引	5.7 & 8.0	⭐⭐⭐
+query-rewrite/21-subquery-to-join.md	子查询改写为 JOIN	子查询,JOIN改写,IN	5.7 & 8.0	⭐⭐
+query-rewrite/22-count-optimization.md	COUNT(*) 慢查询优化	COUNT,汇总表,物化视图	5.7 & 8.0	⭐⭐
+query-rewrite/23-group-by-filesort.md	GROUP BY filesort 优化	GROUPBY,Usingtemporary,索引有序,聚合	5.7 & 8.0	⭐⭐
+query-rewrite/24-large-in-list.md	大 IN 列表优化	IN列表,临时表,JOIN	5.7 & 8.0	⭐⭐
+query-rewrite/25-exists-vs-in.md	EXISTS vs IN 选择	EXISTS,IN,子查询	5.7 & 8.0	⭐⭐
+query-rewrite/26-distinct-optimization.md	DISTINCT 优化	DISTINCT,临时表,覆盖索引,去重	5.7 & 8.0	⭐⭐
+query-rewrite/27-not-in-vs-left-join.md	NOT IN vs LEFT JOIN IS NULL	NOTIN,LEFTJOIN,反连接,子查询改写	5.7 & 8.0	⭐⭐
+query-rewrite/28-union-vs-union-all.md	UNION vs UNION ALL	UNION,UNIONALL,去重,临时表	5.7 & 8.0	⭐
+query-rewrite/29-orderby-limit-no-index.md	ORDER BY LIMIT 无索引优化	ORDERBY,LIMIT,filesort,排序优化	5.7 & 8.0	⭐⭐
+query-rewrite/30-having-to-where.md	HAVING 改 WHERE 提前过滤	HAVING,WHERE,GROUPBY,提前过滤	5.7 & 8.0	⭐
+query-rewrite/31-limit1-exists.md	LIMIT 1 优化 EXISTS 子查询	EXISTS,COUNT,LIMIT1,子查询优化	5.7 & 8.0	⭐⭐
+query-rewrite/32-timestamp-vs-datetime.md	时区与 TIMESTAMP vs DATETIME	TIMESTAMP,DATETIME,时区,time_zone,数据类型	5.7 & 8.0	⭐⭐
+query-rewrite/33-time-format-antipattern.md	时间格式使用错误与最佳实践	时间格式,VARCHAR存时间,DATE_FORMAT,范围查询,BETWEEN	5.7 & 8.0	⭐⭐
+query-rewrite/34-sql-antipatterns.md	SQL 反模式与正确写法量化对比	反模式,SELECT*,OR条件,COUNT,覆盖索引	5.7 & 8.0	⭐⭐
+query-rewrite/35-explain-format-json.md	EXPLAIN FORMAT=JSON 深入解读成本与执行路径	EXPLAINFORMAT=JSON,成本估算,query_block,optimizer_trace,执行计划	5.7 & 8.0	⭐⭐⭐
+join/36-small-drive-large.md	JOIN 小表驱动大表	JOIN,驱动表,NestedLoop,STRAIGHT_JOIN	5.7 & 8.0	⭐⭐
+join/37-driven-no-index.md	被驱动表无索引的灾难	JOIN,被驱动表,无索引,BNL	5.7 & 8.0	⭐⭐
+join/38-hash-join-vs-bnl.md	Hash Join vs BNL	HashJoin,BNL,8.0新特性	8.0+	⭐⭐⭐
+join/39-join-order.md	多表 JOIN 顺序控制	多表JOIN,STRAIGHT_JOIN,JOIN顺序	5.7 & 8.0	⭐⭐⭐
+join/40-self-join-optimization.md	自连接查询优化	自连接,索引设计,JOIN优化	5.7 & 8.0	⭐⭐
+join/41-join-group-by-optimization.md	JOIN + GROUP BY 聚合优化	JOIN,GROUPBY,聚合,临时表,先聚合后JOIN	5.7 & 8.0	⭐⭐⭐
+join/42-derived-table-materialization.md	派生表物化优化	派生表,子查询物化,8.0优化,条件下推	5.7 & 8.0	⭐⭐
+join/43-straight-join.md	STRAIGHT_JOIN 强制驱动顺序	STRAIGHT_JOIN,JOIN顺序,驱动表,中间结果集	5.7 & 8.0	⭐⭐⭐
+join/44-left-join-to-inner.md	LEFT JOIN 改 INNER JOIN 释放优化器	LEFTJOIN,INNERJOIN,驱动表,优化器,JOIN顺序	5.7 & 8.0	⭐⭐
+ddl/45-online-ddl.md	大表加索引 Online DDL	OnlineDDL,加索引,ALGORITHM,LOCK,INSTANT	5.7 & 8.0	⭐⭐⭐
+ddl/46-large-table-add-drop-column.md	大表增删列：INSTANT 与 Online DDL 操作全解	ADDCOLUMN,DROPCOLUMN,INSTANT,OnlineDDL,ALGORITHM,锁表	5.7 & 8.0	⭐⭐⭐
+ddl/47-text-blob-pitfall.md	TEXT/BLOB 字段性能陷阱	TEXT,BLOB,回表,SELECT*,溢出页	5.7 & 8.0	⭐⭐
+ddl/48-batch-delete.md	大表 DELETE 分批	大表DELETE,分批,大事务,主从延迟,binlog	5.7 & 8.0	⭐⭐
+ddl/49-partition-range.md	分区表 RANGE 分区优化	分区表,RANGE分区,分区裁剪,大表优化	5.7 & 8.0	⭐⭐⭐
+ddl/50-batch-insert-optimization.md	大表批量 INSERT 优化	批量插入,INSERT优化,事务提交,LOADDATA	5.7 & 8.0	⭐⭐
+ddl/51-optimize-table-fragmentation.md	OPTIMIZE TABLE 碎片整理	碎片整理,OPTIMIZETABLE,空间回收,DELETE后	5.7 & 8.0	⭐⭐
+ddl/52-instant-add-column.md	大表加列默认值 INSTANT 秒级完成	INSTANT,ADDCOLUMN,OnlineDDL,元数据变更,锁表	5.7 & 8.0	⭐⭐
+ddl/53-modify-column-type.md	修改字段类型的锁行为差异	MODIFYCOLUMN,OnlineDDL,ALGORITHM,LOCK,锁表	5.7 & 8.0	⭐⭐⭐
+ddl/54-vertical-split-text.md	大字段垂直拆表	TEXT,BLOB,垂直拆分,BufferPool,冷热分离	5.7 & 8.0	⭐⭐
+ddl/55-field-type-best-practice.md	字段类型与长度选择最佳实践	字段类型,VARCHAR,CHAR,TINYINT,DECIMAL,表设计	5.7 & 8.0	⭐⭐
+ddl/56-data-modeling-guide.md	数据建模方法论：从业务到表结构的设计经验总纲	数据建模,范式,表设计,命名规范,外键,反模式,ER模型,建表规范	5.7 & 8.0	⭐⭐⭐
+ddl/57-design-decisions-theory.md	设计决策背后的理论依据：状态机、幂等、乐观锁到底解决什么问题	状态机,幂等性,乐观锁,版本号,去重键,软删除,设计原理	5.7 & 8.0	⭐⭐⭐
+ddl/58-select-into-outfile.md	大数据导出：SELECT INTO OUTFILE vs mysqldump	SELECTINTOOUTFILE,mysqldump,大数据导出,secure_file_priv,LOADDATAINFILE	5.7 & 8.0	⭐⭐
+architecture/59-dynamic-filter.md	多条件动态筛选索引设计	动态筛选,联合索引,多条件查询,ICP	5.7 & 8.0	⭐⭐⭐
+architecture/60-summary-table.md	报表统计汇总表	汇总表,物化视图,报表统计,预聚合	5.7 & 8.0	⭐⭐
+architecture/61-hot-cold-separation.md	冷热数据分离	冷热分离,分表,归档,BufferPool	5.7 & 8.0	⭐⭐⭐
+architecture/62-flash-sale-stock.md	秒杀场景库存扣减	秒杀,库存扣减,乐观锁,防超卖,行锁	5.7 & 8.0	⭐⭐⭐
+architecture/63-read-write-splitting.md	读写分离架构	读写分离,主从复制,复制延迟,架构优化	5.7 & 8.0	⭐⭐⭐
+architecture/64-json-column-pattern.md	JSON 字段使用模式	JSON,虚拟列,函数索引,8.0新特性	8.0	⭐⭐
+architecture/65-soft-delete-pattern.md	软删除设计模式	软删除,deleted_at,联合索引,查询过滤	5.7 & 8.0	⭐⭐
+architecture/66-sharding-route.md	分库分表路由策略	分库分表,路由,Sharding,UNIONALL,水平拆分	5.7 & 8.0	⭐⭐⭐
+architecture/67-cache-penetration.md	缓存穿透与布隆过滤器	缓存穿透,布隆过滤器,BloomFilter,缓存,架构优化	5.7 & 8.0	⭐⭐⭐
+architecture/68-auto-inc-exhaustion.md	自增主键耗尽与分布式 ID	AUTO_INCREMENT,INT溢出,雪花ID,分布式ID,主键设计	5.7 & 8.0	⭐⭐⭐
+architecture/69-auto-increment-pitfalls.md	自增序列的坑：AUTO_INCREMENT 全景避坑手册	AUTO_INCREMENT,跳号,自增锁,重启丢失,分布式ID,主键设计,Sequence	5.7 & 8.0	⭐⭐⭐
+architecture/70-connection-pool-exhaustion.md	连接池与 max_connections 耗尽诊断	max_connections,连接池,Toomanyconnections,Threads_connected,PROCESSLIST	5.7 & 8.0	⭐⭐
+architecture/71-connection-pool-tuning.md	数据库连接池调优：HikariCP / Druid 视角	连接池,HikariCP,Druid,max_connections,wait_timeout,应用层优化	5.7 & 8.0	⭐⭐⭐
+architecture/72-innodb-buffer-pool.md	InnoDB Buffer Pool 调优	innodb_buffer_pool_size,InnoDB,BufferPool,内存调优,LRU	5.7 & 8.0	⭐⭐⭐
+architecture/73-buffer-pool-warmup.md	MySQL 重启后 Buffer Pool 冷启动 (Warmup)	BufferPool,重启预热,innodb_buffer_pool_dump,innodb_buffer_pool_load,性能调优	5.7 & 8.0	⭐⭐⭐
+transaction/74-deadlock-analysis.md	死锁排查与分析	死锁,gaplock,next-keylock,事务顺序	5.7 & 8.0	⭐⭐⭐
+transaction/75-gap-lock-insert-block.md	间隙锁导致插入阻塞	间隙锁,RR隔离,插入阻塞,锁范围	5.7 & 8.0	⭐⭐⭐
+transaction/76-select-for-update-scope.md	SELECT FOR UPDATE 锁范围	FORUPDATE,锁升级,行锁,表锁	5.7 & 8.0	⭐⭐
+transaction/77-optimistic-vs-pessimistic-lock.md	乐观锁与悲观锁对比	乐观锁,悲观锁,版本号,并发扣减	5.7 & 8.0	⭐⭐
+transaction/78-phantom-read.md	幻读问题与解决	幻读,间隙锁,RR隔离,MVCC	5.7 & 8.0	⭐⭐⭐
+transaction/79-deadlock-retry-timeout.md	死锁重试与超时处理	锁等待,超时,重试,innodb_lock_wait_timeout	5.7 & 8.0	⭐⭐
+transaction/80-unique-index-concurrent-insert.md	唯一索引并发插入冲突	唯一索引,并发插入,ONDUPLICATEKEY,竞态条件	5.7 & 8.0	⭐⭐
+transaction/81-long-transaction-harm.md	长事务危害	长事务,锁持有,undolog,外部调用	5.7 & 8.0	⭐⭐
+transaction/82-rc-vs-rr-isolation.md	RC vs RR 隔离级别锁行为差异	隔离级别,next-keylock,gaplock,并发插入	5.7 & 8.0	⭐⭐⭐
+transaction/83-undo-tablespace.md	undo 表空间膨胀与 Purge 调优	undo,purge,innodb_undo_tablespaces,innodb_undo_log_truncate,MVCC	5.7 & 8.0	⭐⭐⭐
+transaction/84-slow-query-diagnosis.md	通用慢查询排查与锁等待定位	performance_schema,sys.session,锁等待,慢查询,sys.schema	5.7 & 8.0	⭐⭐⭐
+optimizer/85-descending-index.md	降序索引消除 filesort	降序索引,filesort,8.0新特性,ORDERBY	5.7 & 8.0	⭐⭐
+optimizer/86-functional-index.md	函数索引优化 DATE 函数查询	函数索引,索引失效,DATE函数,8.0新特性	8.0	⭐⭐
+optimizer/87-histogram-statistics.md	直方图统计优化选错索引	直方图,统计信息,优化器选错索引,8.0新特性	8.0	⭐⭐⭐
+optimizer/88-cte-recursive.md	CTE 递归查询优化树形结构	CTE,递归查询,树形结构,8.0新特性	8.0	⭐⭐
+optimizer/89-window-function.md	窗口函数替代相关子查询	窗口函数,ROW_NUMBER,相关子查询,8.0新特性	8.0	⭐⭐
+optimizer/90-optimizer-hint.md	优化器 Hint 实战	USEINDEX,FORCEINDEX,IGNOREINDEX,优化器选错索引	5.7 & 8.0	⭐⭐
+optimizer/91-derived-condition-pushdown.md	派生条件下推	派生表,条件下推,8.0优化,物化	8.0+	⭐⭐⭐
+optimizer/92-batch-update.md	大批量 UPDATE 分批优化	分批更新,大批量UPDATE,锁持有,主从延迟	5.7 & 8.0	⭐⭐
+optimizer/93-slow-query-diagnosis.md	慢查询排查方法论	慢查询,slowlog,pt-query-digest,performance_schema,方法论	5.7 & 8.0	⭐⭐⭐
+optimizer/94-parallel-execution.md	MySQL 8.0 并行查询 (Parallel Execution)	parallelexecution,并行查询,8.0新特性,innodb_parallel_read_threads,EXPLAINFORMAT=JSON	8.0.27+	⭐⭐⭐
+tidb/95-tidb-explain-tree.md	TiDB EXPLAIN 算子树解读	EXPLAIN,算子树,operator,执行计划,TiDB	TiDB	⭐⭐
+tidb/96-coprocessor-pushdown.md	协处理器下推优化	coprocessor,下推,tikv,数据传输	TiDB	⭐⭐⭐
+tidb/97-auto-random.md	AUTO_RANDOM 避免写热点	AUTO_RANDOM,写热点,Region,分布式ID	TiDB	⭐⭐
+tidb/98-tidb-statistics.md	TiDB 统计信息管理和 ANALYZE	统计信息,ANALYZE,健康度,直方图	TiDB	⭐⭐⭐
+tidb/99-tidb-transaction.md	TiDB 事务模型——乐观事务 vs 悲观事务	事务,乐观锁,悲观锁,WriteConflict,重试	TiDB	⭐⭐⭐
+tidb/100-index-lookup.md	IndexLookUp 回表与覆盖索引	IndexLookUp,回表,覆盖索引,IndexReader,ClusterIndex,Build/Probe	TiDB	⭐⭐
+tidb/101-tiflash-mpp.md	TiFlash 列存与 MPP 分析加速	TiFlash,MPP,列存,HTAP	TiDB	⭐⭐⭐
+tidb/102-tidb-gc.md	TiDB GC 机制与长事务影响	GC,MVCC,长事务,safepoint,LockView	TiDB	⭐⭐⭐
+tidb/103-follower-read.md	Follower Read 读写分离	FollowerRead,读写分离,副本,StaleRead	TiDB	⭐⭐
+tidb/104-tidb-memory-oom.md	TiDB 内存控制与 OOM 防护	OOM,内存,溢出磁盘,HashAgg	TiDB	⭐⭐⭐
+tidb/105-tidb-join-algorithms.md	TiDB Join 算法选择——Index Join、Hash Join、Merge Join、Index Hash Join、Index Merge Join	Join,HashJoin,IndexJoin,MergeJoin,BroadcastJoin,IndexLookUpJoin,IndexHashJoin,IndexMergeJoin	TiDB	⭐⭐⭐
+tidb/106-tidb-online-ddl.md	TiDB 在线 DDL 机制	DDL,OnlineSchemaChange,SchemaChange,ingest	TiDB	⭐⭐
+tidb/107-tidb-plan-cache.md	TiDB Plan Cache 执行计划缓存	PlanCache,PreparedStatement,prepare,缓存	TiDB	⭐⭐
+tidb/108-tidb-stale-read.md	TiDB Stale Read 历史读优化	StaleRead,ASOFTIMESTAMP,历史读,MVCC,快照读	TiDB	⭐⭐
+tidb/109-region-hotspot.md	Region 热点调度与 Split 策略	Region,热点调度,Split,PD调度,HotRegion,Scatter	TiDB ≥ 4.0	⭐⭐⭐
+tidb/110-sql-binding.md	SQL Binding 执行计划锁定 (SPM)	SPM,SQLBinding,执行计划,Baseline,PlanManagement,Hint	TiDB	⭐⭐⭐
+tidb/111-tidb-partition.md	TiDB 分区表优化	分区表,Partition,Pruning,RANGE,HASH,LIST,分区裁剪,DynamicPruning	TiDB	⭐⭐
+tidb/112-tidb-dashboard.md	TiDB Dashboard 诊断实战	Dashboard,TopSQL,KeyVisualizer,慢查询,诊断,StatementAnalysis	TiDB	⭐⭐
+tidb/113-tidb-lock-deep.md	TiDB 锁机制深度解析	锁,FORUPDATE,NOWAIT,SKIPLOCKED,LOCKVIEW,悲观锁	TiDB	⭐⭐⭐
+tidb/114-tidb-sequence.md	分布式 Sequence 自增方案	Sequence,分布式ID,AUTO_INCREMENT,AUTO_RANDOM,自增,TSO	TiDB ≥ 4.0（Sequence CACHE 需 ≥ 4.0）	⭐⭐
+tidb/115-tidb-cte.md	TiDB CTE 与临时表优化	CTE,WITHRECURSIVE,临时表,Materialize,递归查询	TiDB	⭐⭐
+tidb/116-tidb-cost-hint.md	TiDB Cost Model 与优化器 Hint 进阶	Hint,优化器,CostModel,agg_push_down,limit_push_down,hint	TiDB	⭐⭐⭐

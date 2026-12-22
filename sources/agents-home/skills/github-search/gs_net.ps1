@@ -187,7 +187,7 @@ function ConvertTo-GsItems {
   $items = @()
   foreach ($q in $Query) {
     $t = $Type; $body = $q
-    if ($q -match '^(.*)\|([a-z]+)$' -and $matches[2] -in @('repositories', 'issues', 'pullrequests', 'users', 'commits', 'discussions', 'topics', 'code')) {
+    if ($q -match '^(.*)\|([a-z]+)$' -and $matches[2] -in @('repositories', 'issues', 'pullrequests', 'users', 'commits', 'discussions', 'topics', 'code', 'packages', 'wikis', 'registrypackages', 'marketplace')) {
       $body = $matches[1]; $t = $matches[2]
     }
     $items += @{ q = $body; type = $t; page = $Page }
@@ -200,7 +200,7 @@ function Gs-Search {
      返回对象数组：q type page status resultCount pageCount loggedIn rows[]（rows 字段随 type 变化）。 #>
   param(
     [Parameter(Mandatory)][string[]]$Query,
-    [ValidateSet('repositories', 'issues', 'pullrequests', 'users', 'commits', 'discussions', 'topics', 'code')][string]$Type = 'repositories',
+    [ValidateSet('repositories', 'issues', 'pullrequests', 'users', 'commits', 'discussions', 'topics', 'code', 'packages', 'wikis', 'registrypackages', 'marketplace')][string]$Type = 'repositories',
     [int]$Page = 1,
     [int]$Concurrency = 2,
     [int]$Retries = 2,
@@ -223,7 +223,7 @@ function Gs-Read {
      全部塞进同一次 eval（搜索用 -Concurrency，读页面用 -ReadConcurrency，两段并发不同闸门）。 #>
   param(
     [Parameter(Mandatory)][string[]]$Query,
-    [ValidateSet('repositories', 'issues', 'pullrequests', 'users', 'commits', 'discussions', 'topics', 'code')][string]$Type = 'repositories',
+    [ValidateSet('repositories', 'issues', 'pullrequests', 'users', 'commits', 'discussions', 'topics', 'code', 'packages', 'wikis', 'registrypackages', 'marketplace')][string]$Type = 'repositories',
     [int]$Page = 1,
     [int]$Top = 5,
     [int]$ReadTop = 1,

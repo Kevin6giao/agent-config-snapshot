@@ -37,7 +37,7 @@
 ## 索引维护
 
 - **2026-12-08 起 14 个项目根全部有 `.cbmignore`**（此前只有 zhiwu、pvz2cthd-reverse 两份，且内容是从别的项目互抄的，缺全部运行时目录）。新增项目先照 `entries/x-index-abort.md` 的必备清单铺一份再建图。
-- **MCP 注册落点是 `~/.dsh/profiles/desktop/cordis.patch.yml` 的 `mcp-codebase-memory` 条目**，不是 `~/.claude.json`（后者是 Claude Code 的注册点，DSH 不读）。改 `args` 后必须重启 DSH 才生效。当前该条目已加 `--tool-profile=scout`（8 工具 / 2,371 tok；默认 17 工具 / 5,199 tok）；要 `query_graph` / `search_code` / `detect_changes` 时改 `--tool-profile=analysis`。
+- **MCP 注册落点是 `~/.dsh/profiles/desktop/cordis.patch.yml` 的 `mcp-codebase-memory` 条目**，不是 `~/.claude.json`（后者是 Claude Code 的注册点，DSH 不读）。改 `args` 后必须重启 DSH 才生效。当前该条目已加 `--tool-profile=scout`（8 工具 / 2,371 tok；默认 17 工具 / 5,199 tok）；缺的 `query_graph` / `search_code` / `detect_changes` / `index_repository` 等走 `codebase-memory-mcp cli --quiet <tool> …`（`entries/v-cli-fallback.md`），只有同一任务要反复调几十次才考虑改 `--tool-profile=analysis` 并重启 DSH。
 - **不要每会话重建。** 只在 `indexed_at` 明显落后于当前日期、且正要改这块代码时重建，优先 `mode: "fast"`。
 - **建图前先看项目根有没有 `.cbmignore`。** 缺了它，索引会把 2GB+ 的 APK/签名产物/运行时目录一起扫，
   并且会因为 `.playwright-cli/` 这类目录在扫描期间被写而整轮 `aborted_previous_preserved`

@@ -7,22 +7,32 @@ description: 去 GitHub 找别人的思路、现成方案、参考实现、代�
 
 契约：加载 = **开始搜**，不是介绍 GitHub。一口气走完：定层 → 拼查询 → 抓数 → 落盘。回答只给事实：查询串 → 结果数 → 条目（repo / issue #N / PR #N / path:line）；参数表、选择器、耗时、拼法过程只在被追问时从 `references/` 取。
 
-## 0. 冷启动（新会话从这里开始）
+## 0. 冷启动（新会话从这里开始，`<…>` 换成这次的查询）
 
 ```powershell
-. "$env:USERPROFILE\.agents\skills\github-search\gs_net.ps1"   # 自动 dot-source pwc.ps1；不用先开 Chrome、不用先 Pwc-Go
-Gs-Search -Query 'frida in:name|repositories' -Top 5 | ConvertTo-Json -Depth 6 -Compress
-Gs-Search -Query 'pdf in:name stars:>1000 sort:stars','frigate ignore|repositories' -Top 5 | ConvertTo-Json -Depth 6 -Compress
-Gs-Read   -Query 'mockttp in:name','wiremock in:name' -Top 2 -ReadTop 1 | ConvertTo-Json -Depth 6 -Compress
-Gs-Pages  -Url 'https://github.com/frida/frida','https://github.com/redis/redis' -Concurrency 4 -Extract readme | ConvertTo-Json -Depth 6 -Compress
+. "$env:USERPROFILE\.agents\skills\github-search\gs_net.ps1"   # 自动 dot-source pwc.ps1；不先开 Chrome、不先 Pwc-Go
+Gs-Search -Query '<q1>|<type1>','<q2>|<type2>' -Top 5 | ConvertTo-Json -Depth 6 -Compress
+Gs-Read   -Query '<q>|<type>' -Top 5 -ReadTop 1 | ConvertTo-Json -Depth 6 -Compress       # 搜 + 读前几名 README
+Gs-Pages  -Url 'https://github.com/<owner>/<repo>' -Extract readme | ConvertTo-Json -Depth 6 -Compress   # 直接读页面
 Pwc-Done
 ```
 
-- `Gs-Search` / `Gs-Read` / `Gs-Pages` 一次 eval 批跑，返回对象数组（`qs` 是 `rows[]` 等嵌套字段，接 `| ConvertTo-Json -Depth 6 -Compress` 才看得到完整结构）；`-Query` 每项 `<q>` 或 `<q>|<type>`，分页 `-Page N`。
+函数签名（省掉读脚本；默认值在方括号里）：
+
+```text
+Gs-Search -Query <string[]> [-Type repositories] [-Page 1] [-Top 10] [-Concurrency 2] [-Retries 2] [-BackoffMs 900]
+  -> 数组；每项 {q,type,page,status,resultCount,pageCount,loggedIn,rows[],error}；无行先看 status / error / needsLogin
+Gs-Read   -Query <string[]> [-Type repositories] [-Page 1] [-Top 5] [-ReadTop 1] [-Concurrency 2] [-ReadConcurrency 4] [-ReadMax 4000]
+  -> 单对象 {ok,op:'read',count,readCount,results[],docs[]}；docs 每项 {repo,url,status,bytes,title,text,hint}
+Gs-Pages  -Url <string[]> [-Extract readme|text|html|links|title] [-Concurrency 4] [-Retries 1] [-BackoffMs 700] [-Max 20000]
+  -> 数组；每项 {url,status,bytes,title,text|html|links,hint}
+```
+
+- 三个函数都在 `gs_net.ps1` 里；dot-source 它就会自动加载 `pwc.ps1`。`-Query` 每项 `<q>` 或 `<q>|<type>`，分页 `-Page N`。
+- 返回形状：`Gs-Search`/`Gs-Pages` 是数组、`Gs-Read` 是单个对象；嵌套 `rows[]`/`docs[]` 用 `| ConvertTo-Json -Depth 6 -Compress` 才看得全。
 - 搜索 `-Concurrency 2`（登录态可试 3–4，第 4 个起 429/504）；页面 4–6；并发只发生在一次 eval 的 Promise.all 里，不要为此开多个 `-Session`（每台 Chrome 冷启动 8–10 s）。
 - 每次 `Pwc-Eval` 固定 ≈2.2 s，所以把整轮查询压进一次调用比再省请求更值钱。搜索页 6 个查询一次 eval 实测 12.4 s（≈2.1 s/查询）。
 - 新会话首次 `Gs-Search` 实测 32.3 s（含 Chrome 起，页内 worker 0.56 s）；热后 ≈2 s/查询。超时给 ≥60 s；>10 s 无返回按 `references/x-failures.md` §4 查，不要拿"慢"当免检。
-- Gs-* 的工作进程 JS 都在 `gs_net.ps1` 里，只有要改抓取逻辑才读它。
 
 ## 1. 顺序（每步一次）
 
@@ -41,7 +51,7 @@ Pwc-Done
 |---|---|
 | 搜索 URL | `https://github.com/search?q=<urlencode>&type=<类型>`，直接拼（与表单等价，同条件同结果数），翻页 `&p=N` |
 | gist | `https://gist.github.com/search?q=`；本机 443 不通（E48）：先 `Test-NetConnection gist.github.com -Port 443`，False → 放弃 gist，改走 `type=code` / `type=repositories` |
-| `type` 合法值 | repositories（默认，拼错静默回落）、issues（含 PR）、pullrequests、users、commits、discussions、topics、code（要 `repo:`/`org:`）；另有 packages / wikis / registrypackages / marketplace（marketplace 结果区加载失败 → 用 `github.com/marketplace?query=`） |
+| `type` 合法值 | repositories（默认，拼错静默回落）、issues（含 PR）、pullrequests、users、commits、discussions、topics、code（要 `repo:`/`org:`）、packages、wikis、registrypackages、marketplace（marketplace 结果区加载失败 → 用 `github.com/marketplace?query=`）。`Gs-Search` 的 `-Type` 与 `<q>\|<type>` 后缀认这组里的 12 个；packages / wikis / marketplace 行在 worker 里只有 `raw`（JSON 前 240 字符） |
 | 计数 | `Gs-Search` 的 `resultCount`（页面等价物只有 `h2.sr-only`：`N results` / `N files`）；`body.innerText` 会拿到侧栏 Code 分区 → 假 0 |
 | 结果行 | `Gs-Search` 的 `rows[]` 字段随 type 变：repositories → name/stars/lang/desc/topics/archived；issues·pullrequests → `owner/repo#N`/title/state/comments/author；users → login/title/bio/followers/repos；topics → name/title/stars/desc；commits → `owner/repo@sha8`/title/author/created |
 | README / 正文 | `Gs-Read`（搜+读）或 `Gs-Pages -Extract readme`（DOMParser 解 `article.markdown-body`，不开 tab）；要原文/整文件 → blob 页取 `a[href*="/raw/"]` 页内 fetch（配方 `references/v-exec.md` §6），不加 `?raw=true` |
@@ -115,6 +125,9 @@ Pwc-Done
 ## 7. 输出规范
 
 - 每条结论带证据形态：**查询串 → 结果数 → 具体条目**（repo / `issue #N` / `path:line`）。
+- 回答形，每行一条结论：
+  `<查询串> → <resultCount> 条：<owner/repo> ★<stars> <lang> — <desc>`
+  `<owner/repo>/<path>:<line> → <原文关键行>`
 - 命中是文档写的、没实测过的参数，标注"文档写法，未实测"。
 - 判"没人做过"必须列出试过的 2–3 种说法与各自结果数，不给裸结论。
 

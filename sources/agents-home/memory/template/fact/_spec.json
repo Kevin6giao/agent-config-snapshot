@@ -6,7 +6,7 @@
   "fields": ["summary", "confidence", "detail", "evidence"],
   "confidence": ["observed", "inferred"],
   "prefix": {
-    "pending": "待审草稿：尚未进全局库，随后删除或改前缀；不在快照包里，换机即丢",
+    "pending": "待审草稿：尚未进全局库；observed 且四字段齐全由 am review 自动晋升并归档 fact/.promoted/，inferred 或不完整留本机",
     "x": "封路：已确认不通且手段穷尽，别再试；只允许 observed",
     "q": "存疑：试过但没确认，允许复核一次；inferred 落这里",
     "v": "可行：这样做能成，照做；只允许 observed"
@@ -25,6 +25,6 @@
     "rule": "会话态：整文件覆盖写，不追加、不建历史；brief 顶部展示 doing / next / blocked。长期结论仍走 pending-*.md"
   },
   "usage_file": "usage.json",
-  "usage_rule": "show / grep 命中一次 +1；brief 的 FACTS 把 inferred 排在 observed 之后，再按 hits 降序、再按修改时间降序。删条目时自动剔除",
-  "scope_rule": "换一个仓库还成立 -> 写 pending 后进 ~/.agents/memory（am add）；只对本仓库成立 -> 留 fact/ 并改 x-/q-/v-"
+  "usage_rule": "show / grep 命中一次 +1；brief 的 FACTS 按 hits 降序、再按修改时间降序。删条目时自动剔除",
+  "scope_rule": "进全局满足任一：① 过 Write Gate 五问（任一为是）：会改变下次行为吗（偏好/边界/做法模式）／是不是别人正依赖的承诺（截止时间/交付物/后续事项）／是不是值得记住理由的决策（为什么选 X 不选 Y）／是不是以后还会再出现的稳定事实（不会明天就变）／你是不是明确说过「记住这个」；② 这台电脑的环境配置自动记（工具路径、PowerShell/Node 版本、系统/命令怪癖）；③ 用户明确要求进全局的条目加 -user-request。硬规则：-source 必填、默认仅 observed（-user-request 可 inferred）；写入前自动擦密钥/邮箱/内网 IP 为 <REDACTED:*>、丢弃 <private> 段；登记项目路径与 STATUS 文本拒收（-user-request 放行）；am review 自动晋升 observed+完整 pending"
 }

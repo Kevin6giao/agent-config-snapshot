@@ -1,6 +1,7 @@
 # 工具与参数参考（只在需要精确参数时读）
 
 正常代码任务用 `SKILL.md` 的「路由」表就够了，本文件是字典，不是流程。
+本文件里的工具参数同样适用于 CLI（`codebase-memory-mcp cli --quiet <tool> --flag value`，参数名把下划线换成连字符）；scout 档没注册的工具（index_repository / query_graph / search_code / detect_changes / get_graph_schema / compare_graphs / ingest_traces / manage_adr / delete_project）一律走 CLI。
 
 ## 连不上 / 本机事实
 

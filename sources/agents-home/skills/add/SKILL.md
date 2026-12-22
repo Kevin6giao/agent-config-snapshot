@@ -1,175 +1,82 @@
 ---
 name: add
-description: "把这次会话踩到的坑、定下的决策、查到的环境事实写进全局记忆库（~/.agents/memory），让下一次会话、别的 agent、另一台电脑直接复用，不再重踩。**只收跨项目通用的经验**：只对单个项目成立的结论写进该项目的 `fact/`，不要用本技能。触发场景：解决了一个花了好几轮才定位的问题之后、被用户纠正做法之后、发现环境事实（路径/版本/权限/命令不存在）时、拍板了架构方案时、用户说「记一下」「存起来」「这个坑别再踩」时。"
+description: "把值得全局共享的内容写进全局记忆库（~/.agents/memory，全机所有 agent 可见）。进全局满足任一：① 过 Write Gate 五问（中文）任一条为是；② 这台电脑的环境配置（工具路径、PowerShell/Node 版本、系统/命令怪癖）自动记录；③ 用户明确要求进全局（-user-request）。只对单个项目成立且不过五问的结论写项目 fact/。"
 user-invocable: true
 ---
 
-# add — 把经验写进全局记忆库
+# add — 写全局记忆库
 
-记忆库根目录 `%USERPROFILE%\.agents\memory`，CLI 是 `am`。
-这个 skill 只做一件事：**把值得复用的东西写成条目**。
+记忆库根 `%USERPROFILE%\.agents\memory`，CLI 是 `am`；项目事实在 `<project>/fact/`，CLI 是 `fact.ps1`。
 
----
+## 0. 准入规则（硬规则）
 
-## 0. 什么时候必须记（硬触发）
+进全局库满足**任一**即可：
 
-出现以下任一情况，**在给出最终回答之前**就要动手，不要等用户提醒 —— 但**默认写待审草稿，不直接 `am add`**（流程见 §4.5）：
+1. **过 Write Gate 五问**（任一条为「是」）：
+   - 会改变下次行为吗？（偏好、边界、做法模式）
+   - 是不是别人正依赖的承诺？（截止时间、交付物、后续事项）
+   - 是不是值得记住理由的决策？（为什么选 X 不选 Y）
+   - 是不是以后还会再出现的稳定事实？（不会明天就变）
+   - 你是不是明确说过「记住这个」？
+   五条都否 → 不写全局。
+2. **这台电脑的环境配置自动记录**：工具路径、PowerShell/Node 等版本、系统/命令怪癖——发现即写全局，不用先问用户（`-source "env: ..."`）。
+3. **用户明确要求进全局的条目**：加 `-user-request`，跳过五问与项目路径/STATUS 限制（密钥仍自动脱敏，来源缺失时自动记 `user request`）。
 
-| 触发 | 判据 |
-|---|---|
-| **踩坑后解决** | 中途走过弯路、试过 2 条以上不通的路、或排查超过 3 轮工具调用 |
-| **被用户纠正** | 用户说"不是这样""应该…""你搞错了" |
-| **环境事实** | 发现路径、版本、权限、端口、命令不存在、某目录是 junction/symlink |
-| **架构决策** | 在两个方案之间拍了板，且否决过另一个（否决理由必须写进 `-rejected`） |
-| **静默失败** | 命令"成功"返回但实际没生效——这类最贵，一定要记 |
-| **跨越会话的约束** | 用户立了规矩、定了命名、指定了不许动的目录 |
+通用硬规则：
+- `-source "<where>"` 必填（来源：命令、文件、会话依据）；默认只收 `observed`，`-user-request` 才允许 `inferred`。
+- 写入前自动脱敏：密钥/token/密码/邮箱/内网 IP → `<REDACTED:*>`，`<private>` 段直接丢弃。
+- 登记过的项目路径、STATUS 形状文本（doing/next/blocked）→ 拒收；`-user-request` 放行。
+- 项目 `fact/`：`pending-*.md` 由 `am review` 自动晋升 observed+完整+通过检查的条目并归档 `fact/.promoted/`；只在单个项目成立的结论写 x-/q-/v- 留本地。
 
-## 1. 什么时候不要记
-
-- 一次就成功的常规操作（`npm install` 装完了，不记事）
-- 代码本身能表达的东西（函数干什么写在代码里，不写进记忆库）
-- 一次性的业务数据、临时调试输出
-- 还没验证过的猜测（先做完，再记）
-- **只对某一个项目成立的结论** —— 那是该项目 `fact/` 的活，不是这里的。判据见 §7。
-
-记无用的东西会让热区膨胀，**热区超过 8KB 就是灾难**，因为注入进去的是噪音。
-
----
-
-## 2. 写入前必须先查重
+## 1. 写前查重
 
 ```powershell
 am search "<关键错误片段或标题关键词>"
 ```
 
-- **命中且结论仍成立** → 不要新增，什么都不做（`am search` 已自动给它 +1 展示计数），实际照做后跑 `am used <id>`
-- **命中但结论已过时** → 新增一条并带 `-supersedes <旧 id>`（旧条目自动标 `status: superseded`，保留正文、退出默认搜索与热区）
-- **同一主题已有多条** → 用 `am merge "<合并后标题>" --ids <id1,id2> ...` 合成一条观察条目，旧条目同样标 superseded
-- **没命中** → 往下走
+命中且结论仍成立 → 不新增（照做后 `am used <id>`）；过时 → 新增并带 `-supersedes <旧 id>`；同主题多条 → `am merge "<标题>" --ids id1,id2 ...`。
 
----
-
-## 3. 类型怎么选
-
-| type | 前缀 | 用在 |
-|---|---|---|
-| `lesson` | L | 踩过的坑 + 正确做法（最高频） |
-| `decision` | D | 架构/方案拍板，含被否决的选项 |
-| `fact` | F | 环境事实：路径、版本、配置位置、机器特性 |
-| `howto` | H | 可复用的操作流程（多步、跨工具） |
-| `deadend` | X | **确认此路不通**，专门防止下次再试 |
-
----
-
-## 4. 命令与字段
+## 2. 写全局条目
 
 ```powershell
-am add lesson "<一句话标题，说清现象/结论>" \
-  -symptom "用户或命令行看到的具体表现。要能当搜索用的错误片段。" \
-  -trigger "什么条件下会触发" \
-  -root "真正的原因（不是现象）" \
-  -fix "正确做法，可直接照做" \
-  -verify "怎么确认修好了：具体命令和预期输出" \
-  -failed "试过但不行的方法，一条一行" \
-  -tags a,b,c \
-  -supersedes <旧id[,旧id2]>          # 可选：结论取代旧条目时必填
+am add <lesson|decision|fact|howto|deadend> "<一句话标题，说清现象/结论>" `
+  -symptom "能搜到的真实报错/现象" `
+  -trigger "什么条件下出现" `
+  -root "根因或决策理由" `
+  -fix "正确做法，可直接照做" `
+  -verify "怎么确认：具体命令与预期输出" `
+  -failed "试过不行的方法，一条一行" `
+  -rejected "否决掉的选项及理由" `
+  -tags a,b,c `
+  -source "命令/路径/会话依据"
 ```
 
-各类型常用字段：
+铁律：
+1. `-failed` / `-rejected` 写清为什么别的路不行，否则下个会话会重走。
+2. `-symptom` 抄真实报错原文，不翻译、不抽象。
+3. `-root` 写根因不写现象。
+4. 环境配置类（路径/版本）用 `type=fact`，发现即可自动写。
+5. 用户明确要求进全局、但不过五问或带项目路径/STATUS 的，加 `-user-request`。
 
-- `lesson`：`-symptom -trigger -root -fix -verify -failed -tags`
-- `decision`：`-conclusion -evidence -rejected -tags`
-- `fact`：`-conclusion -evidence -tags`
-- `howto`：`-fix -evidence -failed -tags`
-- `deadend`：`-symptom -root -failed -tags`
-
-### 三条铁律
-
-1. **`-failed` 不填等于没记。** 只写"最后怎么解决的"，下一个会话会原路再走一遍那几条死路 —— 记录价值的一半在失败路径里。
-2. **`-symptom` 必须是能被搜索命中的原文。** 抄真实报错，不要改写、不要翻译、不要抽象成"报错了"。
-3. **`-root` 写根因不写现象。** "命令不存在"是现象，"bin 目录是空的于是指针块全失效"才是根因。
-
-### 反例 vs 正例
-
-**❌ 废条目**
+## 3. 写项目结论
 
 ```powershell
-am add lesson "powershell 报错" -fix "改了一下就好了"
+fact new <slug>
 ```
 
-搜不到、学不到、下次照踩。
+填 `fact/_TEMPLATE.md` 四字段（summary / confidence / detail / evidence；规则看 `fact/_spec.json`），`fact check` ERR=0。待审草稿 `pending-<slug>.md` 由 `am review` 自动晋升；长期留本地用 `x-`/`q-`/`v-`。
 
-**✅ 有效条目**
+## 4. 写完自检
 
 ```powershell
-am add lesson "PowerShell 5.1 执行 UTF-8 无 BOM 脚本，中文全乱码并报语法错" \
-  -symptom "报错行显示 'Missing )' in method call'，且输出里中文变成 鏉＄洰 这样的乱码；同一文件在 pwsh 7 下正常" \
-  -trigger "用 Node 或编辑器生成 .ps1（UTF-8 无 BOM）+ 脚本含中文 + 执行器是 powershell.exe 5.1" \
-  -root "PS 5.1 在文件无 BOM 时按系统 ANSI(GBK) 解码字节，中文被拆成非法序列，连带把引号语法打断" \
-  -fix "写回 UTF-8 with BOM：先 ReadAllText 再 WriteAllText 用 UTF8Encoding(true)" \
-  -verify "[IO.File]::ReadAllBytes(p)[0..2] -join ',' 必须是 239,187,191" \
-  -failed "在脚本开头加 chcp 65001 无效；用 -Encoding UTF8 读文件无效" \
-  -tags powershell,encoding,windows
+am stats
+am search "<刚写的标题关键词>" --limit 1
+am doctor
+fact check
 ```
 
----
+## 5. 收尾
 
-## 4.5 默认先落待审草稿（2026-12-03 用户定规，优先级高于 §4 的直写步骤）
-
-`am add` 是**直接进全局库**：一写就进热区、进下一次会话的注入。用户明确要求：**agent 自发记录一律先落到项目记忆，等用户审完再入库。**
-
-流程（默认路径）：
-
-1. **落到当前项目的 `fact/`，一条一个文件**：`<project>/fact/pending-<英文短横线主题>.md`（例：`pending-memory-pending-review-rule.md`）。项目根没有 `fact/` 时先跑 `fact init`（幂等；创建 `fact/`、`_spec.json`、`_TEMPLATE.md`、README 和项目 `AGENTS.md` 的 FACT 块）。
-2. **字段与本地 fact 完全一致 —— 四字段扁平版**：不加 `status`，不写 `## 正文段落`，判断信息只放在文件名里。
-
-   ```markdown
-   ---
-   summary: 一句话结论（哪里、什么现象、怎么办）
-   confidence: observed
-   detail: 一段话说清。触发条件是……。根因是……。正确做法是……。试过但不行：① ……；② ……
-   evidence: 一行。$ 命令 → 关键输出；$ 命令 → 关键输出
-   ---
-   ```
-
-3. **一律按「踩坑经验」写**（哪怕结论实质是个决策）：`detail` 按 **触发条件 → 根因 → 正确做法 → 试过但不行** 串成一段；只要真撞过死路，「试过但不行」就不能省——省掉它，下个会话会原路再走一遍。`evidence` 给可复核的命令与输出，一条也行。
-4. **在回复里报一行**：`待审草稿：<绝对路径> — <一句话结论>`，然后停手，不要顺手入库。
-5. 用户审核通过后，由**用户自己**（或用户明确下令的 agent）执行 §4 的 `am add` 写进全局库，再把这个 `pending-*.md` 删掉。
-
-唯一例外：用户在本次对话里已明确说「直接写进全局库 / 用 add 记上 / 不用审」。此外一律走草稿。
-
-草稿 → `am add` 的字段映射不手抄：`fact promote <name|slug>` 直接打印查重命令 + 拼好的 `am add …` 一行（引擎 `~/.agents/memory/bin/fact.ps1`，规则源 `<project>/fact/_spec.json`；`-tags` 留占位，人工填 1–3 个）。
-
-为什么这样：全局热区是**被注入到每一次会话开头**的东西，写错一条会污染所有后续会话；而 agent 判断「这个坑值得跨会话复用」经常是错的（一次就成功的常规操作、项目和单机才成立的细节、没验证过的猜测）。把判断权交回用户，代价只是一次审阅。
-
----
-
-## 5. 写完自检
-
-```powershell
-am stats                                   # entries 应该 +1
-am search "<刚写的标题关键词>" --limit 1   # 必须能搜到自己
-```
-
-搜不到自己 = 写得不可检索，回去改 `-symptom`。查重时用过的 `am search` 会自动记进 `state/search-log.jsonl`；命中并实际沿用的条目跑 `am used <id>`，它比只被搜到一次（`hits`）在热区排序里权重更高。`am searches 10` 可看最近检索。
-
----
-
-## 6. 顺手做（同一批操作）
-
-- **会话要结束了** → 覆盖写项目 `fact/STATUS.md`（doing/next/blocked；`fact status new` 建壳）→ `am handoff -note "..." -failed "..." -next "..."`
-- **用户要换电脑** → `am pack`，然后把 zip 传过去，新机器解压 + 双击 `bootstrap.cmd`
-- **跨机合并** → `am export` → 另一台 `am import <bundle>`
-
----
-
-## 7. 边界
-
-- **作用域判据：换一个项目还成立吗？**
-  - **成立 → 写这里**：工具链、系统、机器环境的坑（PowerShell / DSH / playwright / git / 编码 / 版本号 / PATH …），这些每个项目都会撞上
-  - **不成立 → 写进该项目的 `fact/`，不要 `am add`**：某个代码库的构建怪癖、某个硬件项目的 API 行为、某个业务系统的字段语义。这类结论只在那个仓库里有意义
-  - **混进来的代价**：全局热区被单一项目的经验占满，而且在别的项目里永远不命中。2026-12-03 清出去的那 8 条嘉立创EDA 条目就是这类（已迁到 `D:\hermes\work\fact\`）
-  - 判不准时问一句：**这条换到另一个仓库还成立吗？** 犹豫 = 不成立 = 放项目里
-- **只追加，不改历史。** 结论变了就新增一条并注明取代关系，不要编辑旧条目。
-- **不要把整段代码塞进条目。** 代码放 git，条目只留"为什么"和"哪里"。
-- **不要一次写十条。** 一次会话通常 1–3 条真正有价值，超了就是标准太低。
+- 会话结束 → 覆盖写项目 `fact/STATUS.md`（doing/next/blocked）→ `am handoff -note "..." -failed "..." -next "..."`。
+- 只追加不改历史：结论变了新增并 `-supersedes`。
+- 一次会话通常 1–3 条真正有价值，超了就是标准太低。

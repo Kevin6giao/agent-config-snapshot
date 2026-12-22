@@ -351,6 +351,9 @@
         "path": "D:\\hermes\\agent配置",
         "title": "agent配置",
         "sessionIds": [
+          "session-5e1e1c33-f962-416d-ad35-0b154a53703f",
+          "session-8c3dad11-65e1-4861-9081-f9a7d84ee05c",
+          "session-04b5230f-b602-4240-9e17-c3bf106fdf9c",
           "session-b8d83cfb-11e1-4b5c-bcb8-a432f5464f7a",
           "session-b0ec49de-8195-40df-beba-c6d23a722c14",
           "session-c1249bf8-157b-43fe-a02f-b0171d88ff87",
@@ -364,7 +367,7 @@
           "session-93e56264-72a6-476a-bbfb-5e2638368191"
         ],
         "createdAt": "2026-12-03T07:32:09.770Z",
-        "updatedAt": "2026-12-18T08:20:42.142Z"
+        "updatedAt": "2026-12-21T07:04:47.532Z"
       },
       "f13d4797-6fdc-4fe0-83a4-d451008c711a": {
         "path": "D:\\hermes\\zhiwu",
@@ -396,6 +399,7 @@
         "path": "D:\\hermes\\浏览器搜索",
         "title": "浏览器搜索",
         "sessionIds": [
+          "session-d81338ad-48c6-437d-8698-167799b8f72d",
           "session-110afa97-18f3-4261-82e3-03630079fcc4",
           "session-daceb755-17ce-4f95-8f4f-c387140cdc74",
           "session-80dabf9f-c3ed-44c0-a8e1-0f7df8d80b84",
@@ -417,7 +421,7 @@
           "session-b6a9e0bb-c89e-4522-a6ed-b2a3323beb65"
         ],
         "createdAt": "2026-12-08T01:27:08.765Z",
-        "updatedAt": "2026-12-18T09:33:23.571Z"
+        "updatedAt": "2026-12-21T01:49:20.298Z"
       },
       "f156d601-d378-41cc-a399-af67dfea903c": {
         "path": "D:\\hermes\\项目\\AI智能应用",
@@ -452,11 +456,12 @@
         "path": "D:\\Script\\belnder",
         "title": "belnder",
         "sessionIds": [
+          "session-827dbd3a-9e7d-473a-b636-089cc078480c",
           "session-b13fc7be-a712-43d3-9a82-bac2c77e0394",
           "session-51c0cfd1-a4e7-43a7-a6b1-d7aea3a2277f"
         ],
         "createdAt": "2026-12-15T02:27:30.596Z",
-        "updatedAt": "2026-12-15T02:49:31.056Z"
+        "updatedAt": "2026-12-21T02:27:28.737Z"
       }
     }
   }

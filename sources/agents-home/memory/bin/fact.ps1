@@ -74,7 +74,8 @@ if (@('help', '-h', '--help', 'usage', '?') -contains $Verb.ToLower()) {
         '  fact list                 全表，一行一条'
         '  fact grep <正则>          只打命中条目，命中处带上下文'
         '  fact show <name|slug>     单条原文（detail / evidence 全文）'
-        '  fact promote <name|slug>  pending → 打印查重命令 + 拼好的 am add 一行'
+        '  fact promote <name|slug>  pending → 打印查重命令 + 拼好的 am add 一行（手动兜底）'
+        '  fact review              调用 am review --project 本仓库：自动晋升 observed+四字段齐全的 pending'
         '  fact status [new]        会话态 STATUS.md：打印 / 建空壳（覆盖写，brief 顶部展示）'
         '  fact check                校验；ERR 时 exit 1'
         '  fact index                重建 INDEX.md'
@@ -104,6 +105,23 @@ else {
 }
 
 $fact = Join-Path $proj 'fact'
+
+# Register this project so `am review` (session start + scheduled task) can auto-promote its pending drafts.
+$PROJECTS_FILE = Join-Path (Join-Path (Split-Path $BIN -Parent) 'state') 'projects.txt'
+function Register-Project([string]$p) {
+    try {
+        $dir = Split-Path $PROJECTS_FILE -Parent
+        if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+        $norm = $p.TrimEnd('\')
+        $cur = @()
+        if (Test-Path $PROJECTS_FILE) { $cur = @([IO.File]::ReadAllLines($PROJECTS_FILE, [Text.Encoding]::UTF8) | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+        if ($cur -notcontains $norm) {
+            [IO.File]::WriteAllText($PROJECTS_FILE, ((@($cur) + $norm) -join "`n") + "`n", (New-Object System.Text.UTF8Encoding($false)))
+        }
+    }
+    catch { }
+}
+Register-Project $proj
 
 # ---------------------------------------------------------------- 读规范
 $specPath = Join-Path $fact '_spec.json'
@@ -340,7 +358,7 @@ function Show-Brief {
     }
     Write-Output ''
 
-    Write-Output 'PENDING  （未审；只有本机有）'
+    Write-Output 'PENDING  （未自动晋升：observed+四字段齐全 → am review 自动进全局并归档 .promoted/；其余留本机）'
     if (-not $pend.Count) { Write-Output '  （无）' }
     $showP = if ($All) { $pend } else { @($pend | Select-Object -First $LIMIT_PENDING) }
     foreach ($o in $showP) {
@@ -363,12 +381,12 @@ function Show-Brief {
 
     Write-Output '读法：只读这一层。detail / evidence 动手前针对相关条目才打开，重点看「试过但不行」。'
     Write-Output '定位：fact grep <关键词>    全文：fact show <name|slug>    全表：fact list'
-    Write-Output '记坑：fact new <slug> → 填四字段 → fact check → 回复里报路径后停手'
+    Write-Output '记坑：fact new <slug> → 填四字段 → fact check → 完（observed 齐字段由 am review 自动入库）'
     Write-Output '入库：am add lesson "<title>" -symptom … -root … -fix … -verify … -tags …'
     $old = @($pend | Where-Object { $_.Age -ge 7 })
     if ($old.Count) {
         $names = @($old | Select-Object -First 2 | ForEach-Object { $_.Name + '(' + $_.Age + 'd)' })
-        Write-Output ('! ' + $old.Count + ' 条待审超 7 天：' + ($names -join ' , ') + ' → fact promote <name>')
+        Write-Output ('! ' + $old.Count + ' 条 pending 超 7 天：' + ($names -join ' , ') + ' → am review（自动晋升）')
     }
     Write-Output ''
 }
@@ -431,7 +449,7 @@ function Show-Promote([string]$Name) {
     Write-Output ('# ' + $o.Name + '  (' + $o.Kind + ', confidence=' + $o.F['confidence'] + ')')
     if ($o.Prefix -ne 'pending') {
         Write-Output ('不是 pending（' + $o.Kind + '）：项目事实不进全局库；只有「换个仓库还成立」的才 promote。')
-        Write-Output ('要进全局库：先把文件名改回 pending-，或手工 am add。')
+        Write-Output ('要进全局库：先把文件名改回 pending-，或直接 am add（不会设人工闸门）。')
         return
     }
     $d = Split-Detail $o.F['detail']
@@ -596,7 +614,7 @@ function New-Fact([string]$Slug) {
     Write-Output ''
     Write-Output ('字段 ' + ($spec.fields -join ' / ') + '；多余字段判错；值里不许出现「冒号+空格」（用全角：），值也不许以反引号开头')
     Write-Output ('confidence ' + ($spec.confidence -join ' | ') + '；' + ($spec.prefix_requires_observed -join '/') + '- 只允许 observed')
-    Write-Output '填完：fact check（ERR 清掉、WARN 尽量清）→ 回复里报上面那个绝对路径 → 停手'
+    Write-Output '填完：fact check（ERR 清掉、WARN 尽量清）→ 完。am review 会自动晋升 observed 且四字段齐全的项，无需人工收尾。'
 }
 
 switch ($Verb.ToLower()) {
@@ -605,10 +623,11 @@ switch ($Verb.ToLower()) {
     'grep' { Show-Grep $Arg }
     'show' { Show-One $Arg }
     'promote' { Show-Promote $Arg }
+    'review' { & node --no-warnings (Join-Path $BIN 'am.mjs') review --project $proj; exit $LASTEXITCODE }
     'status' { if ($Arg -and $Arg.ToLower() -eq 'new') { New-Status } else { Show-Status } }
     'check' { Test-All }
     'index' { Write-Index }
     'new' { New-Fact $Arg }
     'init' { Show-Init }
-    default { Write-Output '用法：fact [brief [-All] | list | grep <正则> | show <name> | promote <name> | check | index | new <slug> | init [DIR]] [-Project DIR]'; exit 1 }
+    default { Write-Output '用法：fact [brief [-All] | list | grep <正则> | show <name> | promote <name> | review | check | index | new <slug> | init [DIR]] [-Project DIR]'; exit 1 }
 }

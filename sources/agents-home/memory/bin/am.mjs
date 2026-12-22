@@ -70,6 +70,8 @@ function parseEntryText(file, raw) {
     status: meta.status || 'active',
     supersededBy: meta.superseded_by || '',
     supersedes: meta.supersedes || '',
+    source: meta.source || '',
+    confidence: meta.confidence || '',
     title, body
   };
 }
@@ -274,28 +276,32 @@ function rebuildMemory(projectDir) {
   L.push('commands: am search "<kw>" | am add lesson "<title>" -symptom ... -fix ... | am handoff -note ...');
   L.push('');
   L.push('## 0. 冷启动序列（新会话必做；global memory + project fact 联动）');
-  L.push('1. 读 BRIEF.md（全局规矩正文）；本文件是热区索引。');
-  L.push('2. 在当前项目跑 `fact`（全局命令，向上找 fact/）；无 fact/ → 在项目根 `fact init` 一次 → 再 `fact`。读 STATUS（doing/next/blocked）、PENDING、FACTS。');
+  L.push('1. 第一条命令：`am start`（自动跑 review 晋升 pending + 重建 + 输出本热区 + 项目 fact 块）；不要再让人工读文件或人工评审。');
+  L.push('2. `am start` 报没有项目 fact/ → 项目根跑一次 `fact init`，再跑 `am start`。');
   L.push('3. 报错先 `am search "<原文错误片段>"` + `fact grep "<关键词>"`；命中并按此解决后记 `am used <id>`（全局）。');
-  L.push('4. 项目结论写入：`fact new <slug>` 建壳 → 四字段（见 fact/_TEMPLATE.md）→ `fact check` ERR=0 → 回复绝对路径后停手等用户审。跨项目通用且用户批准 → `am add`；取代旧结论 `-supersedes <旧id>`，同主题多条 `am merge "<标题>" --ids id1,id2 ...`。');
-  L.push('5. 收尾：覆盖写项目 `fact/STATUS.md`（doing/next/blocked，`fact status new` 建壳）→ `am handoff -note ... -failed ... -next ...`。');
+  L.push('4. 写：进全局库满足任一：① 过 Write Gate 五问（任一为是）：会改变下次行为吗（偏好/边界/做法模式）／是不是别人正依赖的承诺（截止/交付/跟进）／是不是值得记住理由的决策（为什么选 X 不选 Y）／是不是以后还会再出现的稳定事实（不会明天就变）／你是不是明确说过「记住这个」；② 这台电脑的环境配置（工具路径、PowerShell/Node 版本、系统/命令怪癖），发现即自动记（am add fact ... -source "env: ..."）；③ 用户明确要求进全局的条目，加 -user-request。-source 必填、默认 observed；取代 -supersedes，同主题 am merge。密钥/token/密码/邮箱/内网 IP 写入前自动擦成 `<REDACTED:*>`、`<private>` 段丢弃；登记项目路径与 STATUS 文本拒收（-user-request 放行）。项目结论写 `fact/`，pending-<slug>.md 由 am review 自动晋升 observed+完整+通过检查的条目并归档 fact/.promoted/。');
+  L.push('5. 收尾：覆盖写项目 `fact/STATUS.md`（doing/next/blocked）→ `am handoff -note ... -failed ... -next ...`。');
   L.push('');
-  L.push('## 1. 高频坑（踩过多次，动手前先看）');
-  if (frequent.length) for (const e of frequent) L.push(compact(e));
-  else L.push('- (none yet)');
-  L.push('');
-  L.push('## 2. 热区（最近/最常命中）');
-  if (hot.length) for (const e of hot) L.push(compact(e));
-  else L.push('- (none yet)');
-  L.push('');
-  L.push('## 3. 已定决策（不要再推翻）');
-  if (decisions.length) for (const e of decisions) L.push(compact(e));
-  else L.push('- (none yet)');
-  L.push('');
-  L.push('## 4. 环境事实');
-  if (facts.length) for (const e of facts) L.push('- [F] ' + e.title + ' | ' + clip(firstLine(section(e.body, '结论')), 110));
-  else L.push('- (none yet)');
-  L.push('');
+  if (frequent.length) {
+    L.push('## 1. 高频坑（踩过多次，动手前先看）');
+    for (const e of frequent) L.push(compact(e));
+    L.push('');
+  }
+  if (hot.length) {
+    L.push('## 2. 热区（最近/最常命中）');
+    for (const e of hot) L.push(compact(e));
+    L.push('');
+  }
+  if (decisions.length) {
+    L.push('## 3. 已定决策（不要再推翻）');
+    for (const e of decisions) L.push(compact(e));
+    L.push('');
+  }
+  if (facts.length) {
+    L.push('## 4. 环境事实');
+    for (const e of facts) L.push('- [F] ' + e.title + ' | ' + clip(firstLine(section(e.body, '结论')), 110));
+    L.push('');
+  }
   const ho = readText(handoffFile, '');
   if (ho.trim()) {
     L.push('## 5. 上一会话交接（' + MACHINE + '）');
@@ -308,7 +314,7 @@ function rebuildMemory(projectDir) {
   L.push('- 沿用了哪条：am used <id>（记为已采纳；热区按 used/hits 时间衰减排序）。');
   L.push('- 结论过时：am add ... -supersedes <旧id>（旧条目保留并标 superseded，退出热区）。');
   L.push('- 同主题多条：am merge "<标题>" --ids id1,id2 ...（合并成一条观察条目，旧条目标 superseded）。');
-  L.push('- 真踩到坑：am add lesson ... 必须写"失败路径"，只写结论等于没写。');
+  L.push('- 踩坑/环境事实：满足五问任一、或电脑环境配置自动记、或用户明确要求（-user-request）才进全局；只在单个项目成立且不过五问的写项目 fact/。');
   L.push('- 收工前：am handoff -note "..." -failed "..." -next "..."。');
   writeText(FILE_MEMORY, L.join('\n'));
   rebuildBrief(list);
@@ -347,47 +353,47 @@ function rebuildBrief(list) {
   B.push('');
   B.push('generated: ' + nowIso() + ' | entries: ' + all.length + ' | machine: ' + MACHINE + ' | root: ' + ROOT);
   B.push('');
-  B.push('本文件是**规矩正文**，不是索引：会话第一条消息前读完它，再动手。');
+  B.push('本文件是**规矩正文**，不是索引：会话第一条消息前跑 `am start`（等价读完本文件 + 项目 fact + 自动 review）。');
   B.push('要细节：`am search "<关键词或 id>"`。完整热区与上一会话交接见 MEMORY.md。');
   B.push('');
   B.push('## 0. 冷启动序列（每次新会话先做；不依赖人工记忆）');
-  B.push('1. 读完本文件（全局规矩正文）。');
-  B.push('2. 项目侧：在当前项目跑 `fact`（向上找 fact/）。无 fact/ → 项目根 `fact init` 一次 → `fact`；读 STATUS / PENDING / FACTS。');
+  B.push('1. 第一命令 `am start`：自动 review（把 observed 且四字段齐全的 pending 晋升进全局库）+ 重建 + 输出热区 + 项目 fact 块。');
+  B.push('2. `am start` 报无项目 fact/ → 项目根 `fact init` 一次 → 再 `am start`；读 STATUS / PENDING / FACTS。');
   B.push('3. 报错先 `am search "<原文错误片段>"` 与 `fact grep "<关键词>"`；命中并将要采用时记 `am used <id>`。');
-  B.push('4. 新结论：只对本仓库成立 → `fact new <slug>`，填四字段（见 fact/_TEMPLATE.md）→ `fact check` ERR 清零 → 回复绝对路径后停手等审；跨项目且用户批准 → `am add`（取代旧条目 `-supersedes`，同主题多条 `am merge`）。');
-  B.push('5. 收尾：项目 `fact/STATUS.md` 覆盖写（doing/next/blocked，`fact status new` 建壳）→ `am handoff -note ... -failed ... -next ...`。');
+  B.push('4. 写：进全局库满足任一：① Write Gate 五问任一为是——会改变下次行为吗（偏好/边界/做法模式）／是不是别人正依赖的承诺（截止/交付/跟进）／是不是值得记住理由的决策（为什么选 X 不选 Y）／是不是以后还会再出现的稳定事实（不会明天就变）／你是不是明确说过「记住这个」；② 电脑环境配置（工具路径、PowerShell/Node 版本、系统/命令怪癖）自动记；③ 用户明确要求进全局的条目加 -user-request。-source 必填、默认 observed；取代 -supersedes、同主题 am merge；密钥/邮箱/内网 IP 写入前擦成 `<REDACTED:*>`、`<private>` 段丢弃；登记项目路径与 STATUS 文本拒收（-user-request 放行）。项目结论写 fact/，pending-<slug>.md 由 am review 自动晋升并归档 fact/.promoted/。');
+  B.push('5. 收尾：项目 `fact/STATUS.md` 覆盖写（doing/next/blocked）→ `am handoff -note ... -failed ... -next ...`。');
   B.push('');
-  B.push('## 1. 硬规矩（用户拍板，违反=返工）');
   if (decisions.length) {
+    B.push('## 1. 硬规矩（用户拍板，违反=返工）');
     for (const e of decisions) {
       B.push('- **[' + e.id + '] ' + e.title + '**');
       const p = briefPoint(e, 200);
       if (p) B.push('  ' + p);
     }
-  } else B.push('- (none yet)');
-  B.push('');
-  B.push('## 2. 动手前必看的坑（踩过一次就别再踩）');
+    B.push('');
+  }
   if (pitfalls.length) {
+    B.push('## 2. 动手前必看的坑（踩过一次就别再踩）');
     for (const e of pitfalls) {
       B.push('- **[' + e.id + '] ' + e.title + '**');
       const p = briefPoint(e, 150);
       if (p) B.push('  ' + p);
     }
-  } else B.push('- (none yet)');
-  B.push('');
-  B.push('## 3. 环境事实');
+    B.push('');
+  }
   if (facts.length) {
+    B.push('## 3. 环境事实');
     for (const e of facts) {
       B.push('- **[' + e.id + '] ' + e.title + '**');
       const p = briefPoint(e, 120);
       if (p) B.push('  ' + p);
     }
-  } else B.push('- (none yet)');
-  B.push('');
+    B.push('');
+  }
   B.push('## 4. 纪律');
   B.push('- 报错第一动作 `am search "<错误片段>"`；命中就照做，别再试错；沿用后 `am used <id>`。');
   B.push('- 结论过时：新增一条并带 `-supersedes <旧id>`（旧条目保留、标 superseded、退出热区）；同主题多条用 `am merge "<标题>" --ids id1,id2 ...`。');
-  B.push('- 真踩到坑：`am add lesson ... -failed "..."`（只写结论等于没写）。');
+  B.push('- 踩坑/环境事实：满足五问任一、电脑环境配置自动记、或用户明确要求（-user-request）才进全局；只在单个项目成立的写项目 fact/。');
   B.push('- 收工：`am handoff -note "..." -failed "..." -next "..."`。');
   writeText(FILE_BRIEF, B.join('\n'));
 }
@@ -422,11 +428,98 @@ function markSuperseded(oldId, newId) {
   text = setMetaField(text, 'superseded_by', newId);
   writeText(file, text);
 }
+const GLOBAL_POLICY_SECRET_RES = [
+  ['private-key', /-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----|-----BEGIN [A-Z ]*PRIVATE KEY-----/],
+  ['github-token', /(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}/],
+  ['gitlab-token', /glpat-[A-Za-z0-9_-]{16,}/],
+  ['aws-key', /AKIA[0-9A-Z]{16}/],
+  ['api-key', /sk-[A-Za-z0-9_-]{20,}/],
+  ['slack-token', /xox[baprs]-[A-Za-z0-9-]{10,}/],
+  ['bearer', /Bearer\s+[A-Za-z0-9._-]{16,}/],
+  ['email', /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/],
+  ['internal-ip', /(?<![\d.])(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(?![\d.])/]
+];
+const CREDENTIAL_KEY_RE = /(?:password|passwd|pwd|secret|api[_-]?key|access[_-]?key|auth[_-]?token|token|credential|密码|口令|私钥|令牌|授权码)/i;
+const SAFE_TOKEN_METRIC_RE = /^(?:max|min|avg|input|output|prompt|completion|total|context|cached|budget|estimated|start|session|injection|brief|recall|lease|per)_(?:[a-z0-9]+_)*tokens?$/;
+function isSafeTokenMetricKey(key) {
+  const k = String(key || '').toLowerCase().replace(/[-\s]+/g, '_');
+  return k === 'tokens' || SAFE_TOKEN_METRIC_RE.test(k) || /_per_token$/.test(k);
+}
+function looksLikePlaceholderValue(v) {
+  return /^[<{$@]/.test(v) || /…|\.\.\./.test(v) || v.length < 6;
+}
+// Global store is readable by every agent on this machine.
+// Allow: machine-wide env facts (tool paths/versions, OS/shell quirks), cross-project pitfalls, global decisions.
+// Before storage (scope-recall style): drop <private> spans, replace tokens/credentials/emails/internal IPs with <REDACTED:*>;
+// block paths of registered projects and STATUS-shaped session text; project-local facts stay in fact/.
+function findSecretKinds(text) {
+  const s = String(text || '');
+  const kinds = [];
+  for (const [name, re] of GLOBAL_POLICY_SECRET_RES) {
+    const re1 = new RegExp(re.source, re.flags.replace(/g/g, ''));
+    if (re1.test(s)) kinds.push(name);
+  }
+  const assignRe = /((?:[A-Za-z_][A-Za-z0-9_-]*|密码|口令|私钥|令牌|授权码))\s*[:=：]\s*([^\s"'`,;，；]{6,})/g;
+  let m;
+  while ((m = assignRe.exec(s))) {
+    if (!CREDENTIAL_KEY_RE.test(m[1])) continue;
+    if (isSafeTokenMetricKey(m[1])) continue;
+    if (looksLikePlaceholderValue(m[2])) continue;
+    kinds.push('credential-assignment'); break;
+  }
+  return [...new Set(kinds)];
+}
+function scrubSecrets(text) {
+  let s = String(text == null ? '' : text);
+  const hits = [];
+  if (/<\/?private\s*>/i.test(s)) {
+    let out = '', pos = 0, depth = 0;
+    const re = /<\/?private\s*>/ig; let mt;
+    while ((mt = re.exec(s))) {
+      if (depth === 0) out += s.slice(pos, mt.index);
+      if (mt[0][1] !== '/') depth++;
+      else if (depth > 0) depth--;
+      pos = re.lastIndex;
+    }
+    if (depth === 0) out += s.slice(pos);
+    s = out; hits.push('private-span');
+  }
+  for (const [name, re] of GLOBAL_POLICY_SECRET_RES) {
+    const g = new RegExp(re.source, re.flags.replace(/g/g, '') + 'g');
+    s = s.replace(g, () => { hits.push(name); return '<REDACTED:' + name + '>'; });
+  }
+  const assignRe = /((?:[A-Za-z_][A-Za-z0-9_-]*|密码|口令|私钥|令牌|授权码))\s*[:=：]\s*([^\s"'`,;，；]{6,})/g;
+  s = s.replace(assignRe, (whole, key, val) => {
+    if (!CREDENTIAL_KEY_RE.test(key) || isSafeTokenMetricKey(key) || looksLikePlaceholderValue(val)) return whole;
+    hits.push('credential-assignment');
+    return whole.slice(0, whole.length - val.length) + '<REDACTED>';
+  });
+  return { text: s, hits: [...new Set(hits)] };
+}
+function globalPolicyCheck(title, text, opts) {
+  opts = opts || {};
+  const all = String(title || '') + '\n' + String(text || '');
+  const reasons = [];
+  if (!opts.allowSecretScrub) {
+    const kinds = findSecretKinds(all);
+    if (kinds.length) reasons.push('contains secret-like content (' + kinds.join(', ') + ') — scrub before storing');
+  }
+  if (!opts.force) {
+    const flat = all.toLowerCase().replace(/\//g, '\\');
+    for (const root of loadProjects()) {
+      const r = String(root).toLowerCase().replace(/\//g, '\\').replace(/\\+$/, '');
+      if (r && flat.includes(r)) { reasons.push('references a registered project path (' + root + ') — keep project-local conclusions in that project fact/'); break; }
+    }
+    if (/(?:^|\n)\s*(?:doing|next|blocked)\s*[:：]/i.test(all)) reasons.push('looks like session STATUS (doing/next/blocked) — STATUS stays in fact/STATUS.md');
+  }
+  return { ok: reasons.length === 0, reasons };
+}
 function createEntry(type, title, flags, extraSection, extraMeta) {
   ensureDirs();
   type = String(type || 'lesson').toLowerCase();
   if (!TYPES.includes(type)) throw new Error('unknown type: ' + type + ' (allowed: ' + TYPES.join(',') + ')');
   if (!title) throw new Error('title is required');
+  const userReq = flags['user-request'] === true || /^(1|true|yes|y)$/i.test(String(flags['user-request'] || ''));
   const known = new Set(listEntries().map(e => e.id));
   const supIds = splitIds(flags.supersedes);
   for (const sid of supIds) if (!known.has(sid)) throw new Error('cannot supersede, no such entry: ' + sid);
@@ -444,6 +537,13 @@ function createEntry(type, title, flags, extraSection, extraMeta) {
   sec('失败路径（试过但不行的）', flags.failed || flags.wrong);
   sec('被否决的选项', flags.rejected);
   if (extraSection) { B.push(''); B.push(String(extraSection).trim()); }
+  const hard = globalPolicyCheck(title, B.join('\n'), { allowSecretScrub: true, force: userReq });
+  if (!hard.ok) throw new Error('global-policy BLOCKED: ' + hard.reasons.join('; ') + (userReq ? '' : ' (user explicitly requiring global storage: add -user-request)'));
+  const sourceVal = (flags.source && flags.source !== true) ? String(flags.source).replace(/\r?\n/g, ' ').trim() : (userReq ? 'user request' : '');
+  if (!sourceVal) throw new Error('provenance required: pass -source "<where>" (file, command or session evidence); a conclusion without provenance stays out of the global store');
+  const confidence = String(flags.confidence || 'observed').trim().toLowerCase();
+  if (!['observed', 'inferred'].includes(confidence)) throw new Error('confidence must be observed|inferred');
+  if (confidence !== 'observed' && !userReq) throw new Error('global store accepts observed conclusions only (confidence=' + confidence + '); keep unverified ones in project fact/ until observed (or user explicitly requiring global storage with -user-request)');
   const tags = String(flags.tags || '').split(',').map(s => s.trim()).filter(Boolean);
   const fm = [
     '---',
@@ -454,21 +554,40 @@ function createEntry(type, title, flags, extraSection, extraMeta) {
     'created: ' + nowIso(),
     'machine: ' + MACHINE,
     'title: ' + title,
-    'status: active'
+    'status: active',
+    'confidence: ' + confidence
   ];
   if (supIds.length) fm.push('supersedes: ' + supIds.join(','));
+  fm.push('source: ' + sourceVal);
+  if (userReq) fm.push('requested: user');
   if (extraMeta) for (const [k, v] of Object.entries(extraMeta)) if (v !== '' && v !== undefined) fm.push(k + ': ' + v);
   fm.push('---', '');
+  let textOut = BOM + fm.join('\n') + B.join('\n') + '\n';
+  const sc = scrubSecrets(textOut);
+  if (sc.hits.length) console.log('SCRUBBED before storing (' + sc.hits.join(', ') + ') — replaced with <REDACTED:*>');
+  const residual = findSecretKinds(sc.text);
+  if (residual.length) throw new Error('global-policy BLOCKED: residual secret-like content after scrub (' + residual.join(', ') + ')');
   const file = path.join(DIR_ENTRIES, id + '.md');
-  fs.writeFileSync(file, BOM + fm.join('\n') + B.join('\n') + '\n', 'utf8');
+  fs.writeFileSync(file, sc.text, 'utf8');
   for (const sid of supIds) markSuperseded(sid, id);
   return { id, file };
 }
 function cmdAdd(pos, flags) {
   const type = (pos[0] || 'lesson').toLowerCase();
   const title = pos.slice(1).join(' ').trim();
-  if (!title) throw new Error('usage: am add <type> "<title>" -symptom ... -root ... -fix ... -verify ... -tags a,b [-supersedes id1,id2]');
+  if (!title) throw new Error('usage: am add <type> "<title>" -source "<where>" [-user-request] [-symptom ... -root ... -fix ... -verify ... -tags a,b] [-supersedes id1,id2]');
   if (flags.supersedes === true) throw new Error('-supersedes needs ids: -supersedes id1,id2');
+  // conflict / duplicate probe: same-topic active entries that would coexist with the new one
+  {
+    const q = parseQuery(title);
+    const peers = listEntries().filter(e => e.status === 'active')
+      .map(e => ({ e, s: scoreEntry(e, q) })).filter(x => x.s >= 10)
+      .sort((a, b) => b.s - a.s).slice(0, 3);
+    if (peers.length) {
+      console.log('WARN possible duplicate/conflict (add -supersedes <id> or am merge):');
+      for (const p of peers) console.log('  ' + p.e.id + ' [' + p.e.type + '] ' + p.e.title + '  score=' + p.s);
+    }
+  }
   const made = createEntry(type, title, flags);
   rebuildIndex(); rebuildMemory();
   const supIds = splitIds(flags.supersedes);
@@ -485,7 +604,7 @@ function cmdMerge(pos, flags) {
   for (const id of ids) if (!map.has(id)) throw new Error('no such entry: ' + id);
   const type = typeof flags.type === 'string' ? flags.type : map.get(ids[0]).type;
   const source = '## 合并来源\n' + ids.map(id => '- ' + id + ' ' + map.get(id).title).join('\n');
-  const mergedFlags = Object.assign({}, flags, { supersedes: ids.join(',') });
+  const mergedFlags = Object.assign({}, flags, { supersedes: ids.join(','), source: (flags.source && flags.source !== true) ? flags.source : 'merge:' + ids.join(',') });
   const made = createEntry(type, title, mergedFlags, source, { merged_from: ids.join(',') });
   rebuildIndex(); rebuildMemory();
   console.log('merged ' + ids.join(', ') + ' -> ' + made.id + ' -> ' + made.file);
@@ -585,24 +704,42 @@ function ensureUtf8Bom(file) {
   if (b.length >= 3 && b[0] === 0xEF && b[1] === 0xBB && b[2] === 0xBF) return;
   fs.writeFileSync(file, BOM + b.toString('utf8'), 'utf8');
 }
+function findFactRoot(start) {
+  let d = path.resolve(start || process.cwd());
+  while (d) {
+    if (fs.existsSync(path.join(d, 'fact'))) return d;
+    const up = path.dirname(d);
+    if (up === d) break;
+    d = up;
+  }
+  return '';
+}
 function projectFactBlock(cwd) {
-  const factDir = path.join(cwd, 'fact');
-  if (!fs.existsSync(factDir)) return '';
+  const root = findFactRoot(cwd);
+  if (!root) return '';
+  const factDir = path.join(root, 'fact');
   const cli = path.join(ROOT, 'bin', 'fact.ps1');
   if (!fs.existsSync(cli)) return '## 8. project fact\n- fact/ exists at ' + factDir + '; CLI missing: ' + cli;
   try { ensureUtf8Bom(cli); } catch {}
   const q = (s) => String(s).replace(/'/g, "''");
-  const psCmd = '[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false); & \'' + q(cli) + '\' -Project \'' + q(cwd) + '\'';
+  const psCmd = '[Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false); & \'' + q(cli) + '\' -Project \'' + q(root) + '\'';
   try {
     const out = execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', psCmd], { encoding: 'utf8', timeout: 20000, windowsHide: true });
-    if (out && out.trim()) return '## 8. project fact (cwd: ' + cwd + ')\n' + out.trim();
+    if (out && out.trim()) return '## 8. project fact (cwd: ' + root + ')\n' + out.trim();
   } catch (e) {
-    return '## 8. project fact (cwd: ' + cwd + ')\n- fact CLI failed: ' + String((e && (e.stderr || e.message)) || e).split(/\r?\n/)[0];
+    return '## 8. project fact (cwd: ' + root + ')\n- fact CLI failed: ' + String((e && (e.stderr || e.message)) || e).split(/\r?\n/)[0];
   }
   return '';
 }
 function cmdHook(pos, flags) {
   const ev = pos[0] || 'session-start';
+  if (ev === 'session-start' && !flags['no-review']) {
+    try {
+      const root = findFactRoot(process.cwd());
+      if (root) addProject(root);
+      reviewAll(root || process.cwd(), true);
+    } catch {}
+  }
   rebuildMemory();
   let ctx = readText(FILE_MEMORY, '').trim();
   const handoffFile = path.join(DIR_STATE, MACHINE, 'handoff.md');
@@ -717,6 +854,7 @@ function cmdDoctor(pos, flags) {
   const fix = !!flags.fix;
   const list = listEntries();
   const ids = new Set(list.map(e => e.id));
+  const byId = new Map(list.map(e => [e.id, e]));
   const usage = loadUsage();
   const now = Date.now();
   const rows = [];
@@ -744,6 +882,25 @@ function cmdDoctor(pos, flags) {
     for (const sid of splitIds(e.supersedes)) {
       if (!ids.has(sid)) rows.push({ level: 'ERROR', kind: 'broken-supersedes', detail: e.id + ' <- ' + sid, fixable: false });
       else if (sid === e.id) rows.push({ level: 'ERROR', kind: 'self-supersede', detail: e.id, fixable: false });
+      else {
+        const old = byId.get(sid);
+        if (old && (old.status !== 'superseded' || old.supersededBy !== e.id)) {
+          rows.push({ level: 'WARN', kind: 'supersede-one-way', detail: e.id + ' supersedes ' + sid + ' but ' + sid + ' points to ' + (old.supersededBy || '(none)'), fixable: true });
+        }
+      }
+    }
+    if (e.status === 'superseded' && !e.supersededBy) {
+      rows.push({ level: 'ERROR', kind: 'superseded-without-target', detail: e.id, fixable: false });
+    }
+    if (e.supersededBy && ids.has(e.supersededBy)) {
+      const nw = byId.get(e.supersededBy);
+      if (nw && !splitIds(nw.supersedes).includes(e.id)) {
+        rows.push({ level: 'WARN', kind: 'supersede-one-way', detail: e.id + ' superseded_by ' + e.supersededBy + ' but new entry does not list it', fixable: true });
+      }
+    }
+    if (e.status === 'active') {
+      const pv = globalPolicyCheck(e.title, e.body);
+      for (const r of pv.reasons) rows.push({ level: 'WARN', kind: 'global-policy', detail: e.id + ' — ' + r, fixable: false });
     }
   }
 
@@ -751,6 +908,9 @@ function cmdDoctor(pos, flags) {
     const miss = [];
     if (!e.created) miss.push('created');
     if (!e.tags.length) miss.push('tags');
+    if (e.status === 'active' && !e.source) rows.push({ level: 'WARN', kind: 'no-source', detail: e.id + ' -> provenance missing (pass -source when re-adding)', fixable: false });
+    if (e.status === 'active' && !e.confidence) rows.push({ level: 'WARN', kind: 'no-confidence', detail: e.id, fixable: false });
+    if (e.status === 'active' && e.confidence && e.confidence !== 'observed') rows.push({ level: 'WARN', kind: 'non-observed', detail: e.id + ' confidence=' + e.confidence, fixable: false });
     const t = Date.parse(e.created || '');
     if (e.created && Number.isNaN(t)) miss.push('created-unparsable');
     else if (e.created && t > now + 3600e3) rows.push({ level: 'WARN', kind: 'future-created', detail: e.id + ' ' + e.created, fixable: false });
@@ -781,20 +941,225 @@ function cmdDoctor(pos, flags) {
     saveUsage(usage);
     console.log('  fixed    : dropped ' + orphans.length + ' orphan usage key(s)');
   }
+  if (fix) {
+    let linked = 0;
+    for (const e of list) {
+      for (const sid of splitIds(e.supersedes)) {
+        const old = byId.get(sid);
+        if (!old || sid === e.id) continue;
+        if (old.status !== 'superseded' || old.supersededBy !== e.id) { markSuperseded(sid, e.id); linked++; }
+      }
+      if (e.supersededBy && ids.has(e.supersededBy)) {
+        const nf = path.join(DIR_ENTRIES, e.supersededBy + '.md');
+        let nt = readText(nf, '');
+        const ne = parseEntryText(nf, nt);
+        const sup = splitIds(ne.supersedes);
+        if (!sup.includes(e.id)) { nt = setMetaField(nt, 'supersedes', [...sup, e.id].join(',')); writeText(nf, nt); linked++; }
+      }
+    }
+    if (linked) console.log('  fixed    : reconciled ' + linked + ' supersede link(s)');
+  }
   rebuildIndex(); rebuildMemory();
   return hard.length ? 1 : 0;
 }
 
+// ---------- project registry + auto review + eval ----------
+const FILE_PROJECTS = path.join(DIR_STATE, 'projects.txt');
+const FILE_REVIEWLOG = path.join(DIR_STATE, 'review-log.jsonl');
+const FILE_EVALCASES = path.join(ROOT, 'eval', 'cases.json');
+const FILE_EVALLOG = path.join(DIR_STATE, 'eval-log.jsonl');
+
+function loadProjects() {
+  const raw = readText(FILE_PROJECTS, '');
+  return [...new Set(raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean).map(s => s.replace(/[\\/]+$/, '')))];
+}
+function saveProjects(list) {
+  ensureDirs();
+  writeText(FILE_PROJECTS, [...new Set(list)].join('\n') + '\n');
+}
+function addProject(dir) {
+  if (!dir) return;
+  try { dir = path.resolve(dir).replace(/[\\/]+$/, ''); } catch {}
+  const list = loadProjects();
+  if (!list.includes(dir)) { list.push(dir); saveProjects(list); }
+}
+
+function parseFactFields(raw) {
+  const text = String(raw || '').replace(/^\uFEFF/, '');
+  const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  const f = {};
+  if (m) for (const line of m[1].split(/\r?\n/)) {
+    const i = line.indexOf(':');
+    if (i > 0) f[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+  }
+  return f;
+}
+
+const FACT_MARKERS = ['触发条件', '根因', '正确做法', '试过但不行'];
+const FACT_SKIP_TAGS = new Set(['breaks', 'the', 'and', 'after', 'before', 'when', 'with', 'not']);
+
+function factTagsFromSlug(slug) {
+  const tags = slug.split('-').filter(x => x && x.length > 1 && !FACT_SKIP_TAGS.has(x)).slice(0, 3);
+  return tags.length ? tags.join(',') : slug;
+}
+
+function normTitle(s) { return String(s || '').toLowerCase().replace(/[\s，。；：、,.;:!?！？"'`（）()]/g, ''); }
+
+function reviewProject(root) {
+  const out = { project: root, promoted: [], skipped: [], errors: [] };
+  const factDir = path.join(root, 'fact');
+  if (!fs.existsSync(factDir)) { out.errors.push('no fact/ dir'); return out; }
+  const pending = fs.readdirSync(factDir).filter(f => /^pending-.*\.md$/.test(f));
+  const activeTitles = new Set(listEntries().filter(e => e.status === 'active').map(e => normTitle(e.title)));
+  let changed = false;
+  for (const file of pending) {
+    const full = path.join(factDir, file);
+    const f = parseFactFields(readText(full, ''));
+    const slug = file.replace(/^pending-/, '').replace(/\.md$/, '');
+    const missing = [];
+    for (const k of ['summary', 'confidence', 'detail', 'evidence']) if (!f[k]) missing.push(k);
+    const bad = [];
+    if (missing.length) bad.push('missing ' + missing.join(','));
+    if (Object.values(f).some(v => String(v).includes('〔待填〕'))) bad.push('placeholder');
+    if (!['observed', 'inferred'].includes(f.confidence)) bad.push('confidence=' + f.confidence);
+    if (f.confidence !== 'observed') bad.push('needs observed (confidence=' + f.confidence + ')');
+    for (const mk of FACT_MARKERS) if (!String(f.detail || '').includes(mk)) bad.push('detail missing ' + mk);
+    const pv = globalPolicyCheck(f.summary, [f.detail, f.evidence].join('\n'), { allowSecretScrub: true });
+    if (!pv.ok) for (const r of pv.reasons) bad.push('global-policy: ' + r);
+    if (normTitle(f.summary) && activeTitles.has(normTitle(f.summary))) bad.push('duplicate of active global entry');
+    if (bad.length) { out.skipped.push({ file, reasons: bad }); continue; }
+    const d = String(f.detail);
+    const pos = FACT_MARKERS.map(mk => d.indexOf(mk));
+    const pick = (i) => {
+      const start = pos[i] + FACT_MARKERS[i].length;
+      const end = i + 1 < FACT_MARKERS.length ? pos[i + 1] : d.length;
+      return d.slice(start, end).trim().replace(/^[：:]\s*/, '').replace(/^(是|为)\s*/, '');
+    };
+    try {
+      const made = createEntry('lesson', f.summary, {
+        symptom: pick(0), root: pick(1), fix: pick(2), failed: pick(3),
+        verify: f.evidence, evidence: f.evidence,
+        tags: factTagsFromSlug(slug),
+        source: 'fact/' + file,
+        confidence: 'observed'
+      });
+      activeTitles.add(normTitle(f.summary));
+      const arch = path.join(factDir, '.promoted');
+      fs.mkdirSync(arch, { recursive: true });
+      fs.renameSync(full, path.join(arch, file));
+      out.promoted.push({ id: made.id, file });
+      changed = true;
+    } catch (e) {
+      out.errors.push(file + ': ' + String(e && e.message || e));
+    }
+  }
+  if (changed) {
+    try {
+      execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', path.join(ROOT, 'bin', 'fact.ps1'), '-Project', root, 'index'], { stdio: 'ignore', timeout: 20000, windowsHide: true });
+    } catch {}
+  }
+  return out;
+}
+
+function reviewAll(extraProject, quiet) {
+  if (extraProject) {
+    const r0 = findFactRoot(extraProject);
+    if (r0) addProject(r0);
+  }
+  const cwdRoot = findFactRoot(process.cwd());
+  if (cwdRoot) addProject(cwdRoot);
+  const projects = loadProjects().filter(p => fs.existsSync(path.join(p, 'fact')));
+  const results = [];
+  for (const p of projects) results.push(reviewProject(p));
+  const promoted = results.flatMap(r => r.promoted.map(x => ({ ...x, project: r.project })));
+  const skipped = results.flatMap(r => r.skipped.map(x => ({ ...x, project: r.project })));
+  if (promoted.length) { rebuildIndex(); rebuildMemory(); }
+  const row = { ts: nowIso(), projects: projects.length, promoted: promoted.length, held: skipped.length, promoted_ids: promoted.map(x => x.id) };
+  try { fs.appendFileSync(FILE_REVIEWLOG, JSON.stringify(row) + '\n', 'utf8'); } catch {}
+  if (!quiet) {
+    console.log('review: projects=' + projects.length + ' promoted=' + promoted.length + ' held=' + skipped.length);
+    for (const p of promoted) console.log('  PROMOTED ' + p.id + ' <- ' + p.project + ' fact/' + p.file);
+    for (const s of skipped) console.log('  HELD ' + s.project + ' fact/' + s.file + '  (' + s.reasons.join('; ') + ')');
+  }
+  return results;
+}
+
+function cmdReview(pos, flags) {
+  const extra = flags.project && flags.project !== true ? String(flags.project) : (pos[0] || '');
+  reviewAll(extra || '', !!flags.quiet);
+  return 0;
+}
+
+function cmdStart(pos, flags) {
+  const projectDir = flags.project && flags.project !== true ? String(flags.project) : (pos[0] || process.cwd());
+  const root = findFactRoot(projectDir);
+  if (root) addProject(root);
+  reviewAll(root || projectDir, true);
+  rebuildMemory();
+  let ctx = readText(FILE_MEMORY, '').trim();
+  const pf = projectFactBlock(projectDir);
+  if (pf) ctx += '\n\n' + pf;
+  console.log(ctx);
+  return 0;
+}
+
+function cmdEval() {
+  ensureDirs();
+  const active = listEntries().filter(e => e.status === 'active');
+  let cases = null;
+  try { cases = JSON.parse(readText(FILE_EVALCASES, '')); } catch {}
+  if (!Array.isArray(cases) || !cases.length) {
+    cases = active.slice(0, 30).map(e => ({ query: e.title, must_hit: e.id }));
+    cases.push({ query: 'zzzx_no_such_topic_qqq', must_miss: true });
+    writeText(FILE_EVALCASES, JSON.stringify(cases, null, 1) + '\n');
+  }
+  let pass = 0, fail = 0;
+  const failures = [];
+  for (const c of cases) {
+    const hits = searchEntries(String(c.query || ''), 5, false);
+    let ok = true;
+    if (c.must_hit) ok = hits.some(h => h.e.id === c.must_hit || h.e.title === c.must_hit || h.e.title.toLowerCase().includes(String(c.must_hit).toLowerCase()));
+    if (c.must_miss) ok = hits.length === 0;
+    if (ok) pass++; else { fail++; failures.push(c.query + (c.must_hit ? ' (missed ' + c.must_hit + ')' : ' (should not hit)')); }
+  }
+  const briefChars = readText(FILE_BRIEF, '').length;
+  const row = { ts: nowIso(), cases: cases.length, pass, fail, brief_chars: briefChars };
+  try { fs.appendFileSync(FILE_EVALLOG, JSON.stringify(row) + '\n', 'utf8'); } catch {}
+  console.log('eval: cases=' + cases.length + ' pass=' + pass + ' fail=' + fail + ' brief_chars=' + briefChars);
+  for (const f of failures) console.log('  FAIL ' + f);
+  return fail ? 1 : 0;
+}
+
 // ---------- MCP stdio server ----------
 const MCP_TOOLS = [
-  { name: 'am_brief', description: 'Load global agent memory hot zone: high-frequency pitfalls, decisions, env facts, last handoff. CALL THIS FIRST at session start.', inputSchema: { type: 'object', properties: { project: { type: 'string' } } } },
+  { name: 'am_start', description: 'Session start for DSH. Runs auto review/promote of pending drafts, rebuilds indexes, returns global hot zone + project fact block. CALL THIS FIRST in every new session.', inputSchema: { type: 'object', properties: { project: { type: 'string' } } } },
+  { name: 'am_brief', description: 'Load global agent memory hot zone: high-frequency pitfalls, decisions, env facts, last handoff.', inputSchema: { type: 'object', properties: { project: { type: 'string' } } } },
+  { name: 'am_review', description: 'Scan registered projects fact/pending-*.md and auto-promote observed+complete drafts into global memory (archive to fact/.promoted/).', inputSchema: { type: 'object', properties: { project: { type: 'string' } } } },
   { name: 'am_search', description: 'Search active entries in the global memory store. Call before debugging any error; a hit means the fix is already known. After actually following one hit, call am_used with its id.', inputSchema: { type: 'object', properties: { query: { type: 'string' }, limit: { type: 'number' } }, required: ['query'] } },
   { name: 'am_used', description: 'Mark an entry as actually adopted after a search hit; used counts outweigh shown counts and drive the hot-zone decay ranking.', inputSchema: { type: 'object', properties: { id: { type: 'string' } }, required: ['id'] } },
-  { name: 'am_add', description: 'Record into the GLOBAL store. REFUSED unless the user explicitly approved this entry: first draft it to <project>/fact/pending-<slug>.md, let the user review, then retry with approved=user. Include the failed paths, not only the final fix. If the new entry replaces old entries, pass supersedes=id1,id2; old entries stay on disk marked superseded.', inputSchema: { type: 'object', properties: { type: { type: 'string' }, title: { type: 'string' }, symptom: { type: 'string' }, trigger: { type: 'string' }, root: { type: 'string' }, fix: { type: 'string' }, verify: { type: 'string' }, failed: { type: 'string' }, tags: { type: 'string' }, supersedes: { type: 'string' }, approved: { type: 'string' } }, required: ['title'] } },
+  { name: 'am_add', description: 'Record an entry into the global store (machine-wide, every agent reads it). Admitted if any one of: (1) passes the Write Gate five questions: changes next behavior (preference/boundary/pattern) / commitment someone relies on (deadline/deliverable/follow-up) / decision worth remembering reasoning (X over Y) / stable fact that recurs (not different tomorrow) / user explicitly said "remember this"; (2) this computer env config (tool paths, PowerShell/Node versions, OS/command quirks) — auto-record; (3) user explicitly demanded global storage: pass user_request=true. source is REQUIRED (-source); confidence defaults observed, only observed unless user_request; secrets/PII scrubbed to <REDACTED:*>, <private> spans dropped; registered project paths and STATUS text rejected unless user_request. Include failed paths; replaces old entries via supersedes / am merge.', inputSchema: { type: 'object', properties: { type: { type: 'string' }, title: { type: 'string' }, symptom: { type: 'string' }, trigger: { type: 'string' }, root: { type: 'string' }, fix: { type: 'string' }, verify: { type: 'string' }, failed: { type: 'string' }, tags: { type: 'string' }, supersedes: { type: 'string' }, source: { type: 'string' }, confidence: { type: 'string', enum: ['observed', 'inferred'] }, user_request: { type: 'boolean' }, scope: { type: 'string' } }, required: ['title', 'source'] } },
   { name: 'am_handoff', description: 'Write end-of-session handoff so the next session (any agent, any machine) resumes instead of re-deriving.', inputSchema: { type: 'object', properties: { note: { type: 'string' }, failed: { type: 'string' }, next: { type: 'string' } } } },
 ];
 function mcpCall(name, args) {
   args = args || {};
+  if (name === 'am_start') {
+    const dir = String(args.project || process.cwd());
+    const root = findFactRoot(dir);
+    if (root) addProject(root);
+    reviewAll(root || dir, true);
+    rebuildMemory();
+    let ctx = readText(FILE_MEMORY, '').trim();
+    const pf = projectFactBlock(dir);
+    if (pf) ctx += '\n\n' + pf;
+    return ctx;
+  }
+  if (name === 'am_review') {
+    const dir = String(args.project || '');
+    const root = dir ? findFactRoot(dir) : '';
+    if (root) addProject(root);
+    reviewAll(root || dir, false);
+    return 'review done';
+  }
   if (name === 'am_brief') {
     rebuildMemory();
     return readText(FILE_MEMORY, '').trim();
@@ -813,12 +1178,10 @@ function mcpCall(name, args) {
     return recordUsed(String(args.id || ''));
   }
   if (name === 'am_add') {
-    if (String(args.approved || '') !== 'user') {
-      return 'REFUSED: global store write requires an approved entry. Draft it to <project>/fact/pending-<slug>.md per skills/add/SKILL.md section 4.5, show the path to the user, wait for review; then retry with approved=user or let the user run am add directly.';
-    }
     const fakePos = [String(args.type || 'lesson'), String(args.title || '')];
     const flags = {};
-    for (const k of ['symptom', 'trigger', 'root', 'fix', 'verify', 'failed', 'tags', 'supersedes']) if (args[k]) flags[k] = args[k];
+    for (const k of ['symptom', 'trigger', 'root', 'fix', 'verify', 'failed', 'tags', 'supersedes', 'source', 'scope', 'evidence', 'rejected', 'confidence']) if (args[k]) flags[k] = args[k];
+    if (args.user_request) flags['user-request'] = true;
     cmdAdd(fakePos, flags);
     return 'recorded: ' + args.title;
   }
@@ -847,8 +1210,14 @@ function cmdMcp() {
         } else if (msg.method === 'tools/list') {
           send({ jsonrpc: '2.0', id: msg.id, result: { tools: MCP_TOOLS } });
         } else if (msg.method === 'tools/call') {
-          const text = mcpCall(msg.params.name, msg.params.arguments);
-          send({ jsonrpc: '2.0', id: msg.id, result: { content: [{ type: 'text', text: String(text) }] } });
+          const logs = [];
+          const origLog = console.log;
+          console.log = (...a) => logs.push(a.map(String).join(' '));
+          let text = '';
+          try { text = String(mcpCall(msg.params.name, msg.params.arguments)); }
+          finally { console.log = origLog; }
+          if (logs.length) text += (text ? '\n' : '') + logs.join('\n');
+          send({ jsonrpc: '2.0', id: msg.id, result: { content: [{ type: 'text', text }] } });
         } else if (msg.method && msg.id !== undefined) {
           send({ jsonrpc: '2.0', id: msg.id, error: { code: -32601, message: 'method not found: ' + msg.method } });
         }
@@ -868,15 +1237,16 @@ function pointerBlock() {
     POINTER_BEGIN,
     '## Agent memory + project fact - cold-start contract (LLM-readable; order is mandatory)',
     '- STORES: global ' + ROOT + ' (BRIEF.md=rules, MEMORY.md=hot zone, entries/=detail, state/=usage+search-log) | project <project>/fact/ (4 fields per fact/_TEMPLATE.md; rules in fact/_spec.json).',
-    '- SESSION START (order):',
-    '  1) read ' + FILE_BRIEF + ' (if missing run `am brief`). Do not skip.',
-    '  2) run `fact` from the current project (walks up to fact/). If there is no project fact/: run `fact init` once at the project root, then `fact`. Read STATUS (doing/next/blocked), PENDING, FACTS.',
-    '  3) before debugging: run `am search "<raw error snippet>"` and `fact grep "<keyword>"`. If a hit solves it, run `am used <id>` (global); `fact show <slug>` for full detail.',
-    '- WRITE:',
-    '  - project-only conclusion: `fact new <slug>` -> fill summary/confidence/detail/evidence per fact/_TEMPLATE.md -> `fact check` ERR=0 -> report the absolute path to the user and STOP (user reviews; pending-*.md stays until promoted).',
-    '  - cross-project and user-approved: `am add ... -failed "..."`; replaced conclusion: add with `-supersedes <old-id>`; same-topic duplicates: `am merge "<title>" --ids id1,id2 ...`. DO NOT `am add` directly without explicit user approval.',
-    '- SESSION END (order): overwrite project fact/STATUS.md (`fact status new` creates the shell; write doing/next/blocked) -> `am handoff -note "..." -failed "..." -next "..."`.',
-    '- MAINTAIN: `am doctor [--fix]`; `am searches [N]`; `fact check`; `fact index`. Cross-machine: `am export` -> `am import <file>` (id-deduped).',
+    '- GLOBAL POLICY（全局库全机所有 agent 可读；入全局满足任一即可）: (1) 过 Write Gate 五问（任一为是）: 会改变下次行为吗？（偏好、边界、做法模式） / 是不是别人正依赖的承诺？（截止时间、交付物、后续事项） / 是不是值得记住理由的决策？（为什么选 X 不选 Y） / 是不是以后还会再出现的稳定事实？（不会明天就变） / 你是不是明确说过「记住这个」？——都不满足不写。(2) 这台电脑的环境配置自动记录: 工具路径、PowerShell/Node 等版本、系统/命令怪癖（agent 发现即写，无需问用户）。(3) 用户明确要求进全局的条目: 加 `-user-request`（跳过五问/路径/STATUS 限制，仍脱敏）。硬规则: `-source "<where>"` 必填、默认只收 observed（-user-request 可 inferred）；密钥/token/密码/邮箱/内网 IP 自动擦成 `<REDACTED:*>`、`<private>` 段丢弃；登记项目路径与 STATUS 形状文本拒收；`am review` 自动晋升 observed+完整 pending 草稿并归档 fact/.promoted/。',
+    '- SESSION START (mandatory order; no human gate):',
+    '  1) run `am start` — auto review/promote pending, rebuild, print global hot zone + project fact block. If it reports no project fact/: run `fact init` once at the project root, then `am start`.',
+    '  2) before debugging: run `am search "<raw error snippet>"` and `fact grep "<keyword>"`. Hit adopted -> `am used <id>`; detail -> `fact show <slug>`.',
+    '- WRITE (agent completes end-to-end; do not ask the user to review or promote; global store is machine-wide so only universal, non-secret content may enter):',
+    '  - project-only conclusion: `fact new <slug>` -> fill summary/confidence/detail/evidence per fact/_TEMPLATE.md -> `fact check` ERR=0. Leave it as pending-<slug>.md; `am review` auto-promotes observed+complete ones to global memory and archives them under fact/.promoted/.',
+    '  - global entry (Write Gate 五问任一为是 / 这台电脑环境配置自动记 / 用户明确要求加 `-user-request`): `am add <type> "<title>" -symptom "..." -root "..." -fix "..." -verify "..." -failed "..." -source "<where>" -tags a,b` (`-source` required; observed default); replaced entry with `-supersedes <old-id>`; duplicates: `am merge "<title>" --ids id1,id2 ...`.',
+    '- SESSION END (order): overwrite project fact/STATUS.md (`fact status new` shell; doing/next/blocked) -> `am handoff -note "..." -failed "..." -next "..."`.',
+    '- MAINTAIN (automatic): session start runs review; Windows task AgentMemory-Review runs `am review`; `am doctor --fix`; `am eval`; `am searches [N]`; `fact check`; `fact index`. Cross-machine: `am export` -> `am import <file>` (id-deduped).',
+    '- MCP (DSH): `mcp__am__am_start` / `am_brief` / `am_search` / `am_used` / `am_add` / `am_review` / `am_handoff`.',
     POINTER_END
   ].join('\n');
 }
@@ -1181,23 +1551,27 @@ function cmdBootstrap(pos, flags) {
 const HELP = [
   'am - Global Agent Memory CLI',
   '',
-  '  am brief [--project DIR]              hot zone + project-related entries (run at session start)',
+  '  am brief [--project DIR]              hot zone + project-related entries',
+  '  am start [--project DIR]              session start: auto review/promote + rebuild + hot zone + project fact block',
+  '  am review [--project DIR] [--quiet]   auto-promote observed+complete pending-*.md from registered projects (archive to fact/.promoted/)',
+  '  am eval                               run retrieval fixture eval; writes eval/cases.json on first run + state/eval-log.jsonl',
   '  am search "<query>" [--limit N]        search active entries (title/tags/body + CJK bigrams + synonyms); logs query, bumps shown count; --all includes superseded',
   '  am used <id>                          mark a search hit as actually adopted (used outweighs shown in the decay ranking)',
-  '  am add <type> "<title>" [flags]        append entry (lesson|decision|fact|howto|deadend)',
-  '        -symptom -trigger -root -fix -verify -failed -tags a,b -scope -evidence -rejected -supersedes id1,id2',
+  '  am add <type> "<title>" [flags]        append entry (lesson|decision|fact|howto|deadend); -source required; observed by default',
+  '        -symptom -trigger -root -fix -verify -failed -tags a,b -scope -confidence observed|inferred -evidence -rejected -supersedes id1,id2 -source "where" -user-request',
+  '        (global store = machine-wide: passes Write Gate five questions / this PC env config auto / user explicitly requires with -user-request; secrets/emails/internal IPs auto-scrubbed to <REDACTED:*>, <private> spans dropped; registered project paths/STATUS text rejected unless -user-request)',
   '  am merge "<title>" --ids id1,id2 [add flags]  consolidate same-topic entries; old entries marked superseded, new entry links merged_from',
   '  am supersede <old-id> --by <new-id>     mark an existing entry as superseded by another existing entry',
   '  am searches [N]                        recent search log (state/search-log.jsonl)',
   '  am handoff -note "..." -failed "..." -next "..."',
   '  am index                               rebuild INDEX.md + MEMORY.md + BRIEF.md',
   '  am stats',
-  '  am doctor [--fix]                      audit: orphan usage keys, duplicate titles, broken supersede links, missing meta',
+  '  am doctor [--fix]                      audit: orphan usage keys, duplicate titles, broken supersede links, missing meta, global-policy violations',
   '  am export | am import <bundle.md>      cross-machine, id-deduped',
   '  am install [--repo DIR]                write pointer block into AGENTS.md / CLAUDE.md / .trae/rules',
   '  am init [DIR] [--force]                scaffold <DIR>/fact (template + README) and AGENTS.md fact block, idempotent',
   '  am hook session-start [--plain]        emit SessionStart hook payload (JSON) or plain text',
-  '  am mcp                                 stdio MCP server (am_brief/am_search/am_add/am_handoff)',
+  '  am mcp                                 stdio MCP server (am_start/am_brief/am_search/am_used/am_add/am_review/am_handoff)',
   '  am path',
   ''
 ].join('\n');
@@ -1209,6 +1583,9 @@ function main() {
   try {
     switch (cmd) {
       case 'brief': return cmdBrief(pos, flags);
+      case 'start': return cmdStart(pos, flags);
+      case 'review': return cmdReview(pos, flags);
+      case 'eval': return cmdEval();
       case 'search': return cmdSearch(pos, flags);
       case 'used': return cmdUsed(pos);
       case 'searches': return cmdSearches(pos, flags);
