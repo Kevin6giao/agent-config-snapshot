@@ -1,58 +1,49 @@
 {
   "plugins": {
-    "trae-remote-official:html-report-presentation": {
-      "app_origin_enabled": true
-    },
-    "trae-remote-official:office-plugin": {
-      "app_origin_enabled": true
-    },
     "trae-remote-official:record-and-replay": {
       "user_enabled": true,
+      "app_origin_enabled": true
+    },
+    "trae-remote-official:computer-use": {
+      "user_enabled": true,
+      "app_origin_enabled": true
+    },
+    "trae-remote-official:chrome": {
       "app_origin_enabled": true
     },
     "trae-remote-official:lark": {
       "user_enabled": false,
       "app_origin_enabled": true,
       "abilities": {
-        "skill:lark-drive": true,
-        "skill:lark-note": true,
-        "skill:lark-markdown": true,
-        "skill:lark-shared": true,
-        "skill:lark-workflow-meeting-summary": true,
-        "skill:lark-contact": true,
-        "skill:lark-workflow-standup-report": true,
-        "skill:lark-apps": true,
-        "skill:lark-base": true,
-        "skill:lark-wiki": true,
-        "skill:lark-whiteboard": true,
-        "skill:lark-minutes": true,
-        "skill:lark-skill-maker": true,
-        "skill:lark-vc-agent": true,
         "skill:lark-attendance": true,
-        "skill:lark-approval": true,
-        "skill:lark-meeting": true,
-        "skill:lark-sheets": true,
+        "skill:lark-contact": true,
         "skill:lark-okr": true,
         "skill:lark-vc": true,
-        "skill:lark-im": true,
-        "skill:lark-task": true,
-        "skill:lark-event": true,
+        "skill:lark-approval": true,
+        "skill:lark-base": true,
         "skill:lark-doc": true,
-        "skill:lark-openapi-explorer": true,
+        "skill:lark-minutes": true,
+        "skill:lark-mail": true,
+        "skill:lark-shared": true,
+        "skill:lark-event": true,
+        "skill:lark-skill-maker": true,
+        "skill:lark-im": true,
+        "skill:lark-apps": true,
+        "skill:lark-workflow-standup-report": true,
+        "skill:lark-meeting": true,
+        "skill:lark-task": true,
+        "skill:lark-markdown": true,
+        "skill:lark-workflow-meeting-summary": true,
+        "skill:lark-sheets": true,
+        "skill:lark-whiteboard": true,
+        "skill:lark-drive": true,
+        "skill:lark-note": true,
+        "skill:lark-vc-agent": true,
+        "skill:lark-wiki": true,
         "skill:lark-slides": true,
-        "skill:lark-calendar": true,
-        "skill:lark-mail": true
+        "skill:lark-openapi-explorer": true,
+        "skill:lark-calendar": true
       }
-    },
-    "trae-remote-official:chrome": {
-      "app_origin_enabled": true
-    },
-    "trae-remote-official:deep-research-assistant": {
-      "app_origin_enabled": true
-    },
-    "trae-remote-official:computer-use": {
-      "user_enabled": true,
-      "app_origin_enabled": true
     }
   }
 }

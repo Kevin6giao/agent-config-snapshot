@@ -1,6 +1,6 @@
 ---
 name: playwright-cli
-description: "agent 的网页操作入口：pwc.ps1（PATH 薄壳，底层 @playwright/cli 0.1.25）。grab 一条命令取正文/HTML/链接/接口 JSON 并自动收尾；start→eval/click/fill→done 做多步交互；-Json 给机器可读 + exit code；doctor 自检；产物自动保留最近 20 个；同名会话互斥。触发：打开网页、跑 JS、抓内容、点填表、前端验收、截图、多 agent 并行、web 冷启动。"
+description: "agent 的网页操作入口：pwc.ps1（PATH 薄壳，底层 @playwright/cli 0.1.25）。grab 一条命令取正文/HTML/链接/接口 JSON 并自动收尾；start→eval/click/fill→done 做多步交互；-Json 给机器可读 + exit code；doctor 自检；产物自动保留最近 20 个；同名会话互斥；可复用结论落盘到当前项目 .github/searches（与 github-search 共用）。触发：打开网页、跑 JS、抓内容、点填表、前端验收、截图、多 agent 并行、web 冷启动。"
 user-invocable: true
 ---
 
@@ -95,6 +95,35 @@ pwc.ps1 grab https://x -Text -Keep                 # 不收尾，接着 click/fi
 . "%USERPROFILE%\.agents\skills\playwright-cli\pwc.ps1"
 Pwc-Start 'https://x' | Out-Null; Pwc-Eval '()=>document.title'; Pwc-Done
 ```
+
+## 结论落盘（收尾必做；与 github-search 共用 `.github/searches`）
+
+一次 pwc 会话得出**可复用的外部事实**就落盘：站点行为、DOM/选择器、接口路径与响应形状、登录/反爬特征、等待条件、某条路径试过不行。只印证已有结论、没有增量的不写；本项目自己的做法归 `fact/`。
+
+| 项 | 值 |
+|---|---|
+| 目录 | `<cwd>/.github/searches/`（当前项目，不是技能目录；不存在就 `New-Item -ItemType Directory -Force`） |
+| 一条结论一个文件 | `<x\|q\|v>-<英文slug>.md`，四字段：`summary` / `confidence`（`v-`→observed，`q-`/`x-`→inferred）/ `detail`（触发条件 → URL/来源 → 现象/根因 → 正确做法或可用选择器 → 试过但不行）/ `evidence`（URL → 原文/接口/结果；可复跑命令） |
+| 索引 | `INDEX.md` 共享（与 github-search 同一份）：一行一条 `文件 \| 一句话结论`；写前先读，同主题就在原文件修订并更新该行，不重复建 |
+| 会话记录 | `_sessions.md` 只在有查询串和结果数时按 github-search 格式追加（日期节倒序）；普通页面操作不写进去，原始产物留 `.playwright-cli/` |
+| 目录说明 | `README.md` 首次落盘时创建：写清与 `fact/` 分工、前缀语义，并注明 github-search 与 playwright-cli 共用 |
+| 编码 | UTF-8 无 BOM |
+
+一条命令落盘（复用 github-search 的 `Gs-Dump`，同目录、同四字段）：
+
+```powershell
+. "$env:USERPROFILE\.agents\skills\github-search\gs_dump.ps1"
+Gs-Dump -Slug v-<英文slug> `
+        -Summary "一句话结论（哪个站点/页面、什么现象、怎么办）" `
+        -Detail "触发条件是……。来源是……。现象/根因是……。正确做法是……。试过但不行：① …；② …" `
+        -Evidence "https://… → 原文关键句/接口/选择器；pwc.ps1 grab … → 结果" `
+        -Index "一句话摘要（INDEX 表用）" `
+        -Confidence observed
+```
+
+- 参数里不要带撇号：pwsh 会在参数边界截断。
+- 同目录下已有的同主题结论直接修订原文件并同步 `INDEX.md`，不重复加行；搜索查询有结果数时才用 `Gs-Dump -Slug - -Queries @('查询串|type|结果数')` 追加 `_sessions.md`。
+- 落盘完在回答里给文件 markdown 链接，不贴全文。
 
 ## 参考
 

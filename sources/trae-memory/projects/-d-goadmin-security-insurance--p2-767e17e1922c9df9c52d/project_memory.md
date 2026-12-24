@@ -33,7 +33,7 @@
 - 评级系统遵循最小必要原则，优先精简表结构、删除冗余字段，仅保留核心必要信息
 - company_rating_event 表仅保留 12 列核心字段，冗余展示字段（reason/related_event_id/task_type/recorded_at/check_times/task_generation）全部删除，相关数据从 payload 中还原
 - company_rating_event 表的保单查询索引优化为 (policy_number, effective_at)，提升按保单批量查询的性能
-- go-arch-lint 的 deepScan 在 `.go-arch-lint.yml` 里显式设 `false`（默认开启时全量类型检查整图约 3-4 分钟）；日常跑导入级检查约 13 秒，需要方法调用/依赖注入级校验时用 `.\scripts\测试边界.ps1 backend -Deep`（脚本临时去掉该行）
+- go-arch-lint 的 deepScan 在 `.go-arch-lint.yml` 里显式设 `false`（默认开启时全量类型检查整图约 3-4 分钟）；日常跑导入级检查约 13 秒，需要方法调用/依赖注入级校验时用 `./scripts/测试边界.ps1 backend -Deep`（脚本临时去掉该行）
 - E2E 浏览器层在 `e2e/fixtures/env-guard.js` 里统一把 `page.goto` 默认 waitUntil 降为 `domcontentloaded`（dev server 下 load 约 2.0s、domcontentloaded 约 1.0s），用例均在 goto 后显式等待目标元素，调用方可显式覆盖
 - E2E 并行策略：api 层固定 `--workers=1`（共享固定测试企业造数），browser 层 `--workers=2`（各 spec 独立造数）；E2E-AUTO- 清理统一收口到 `e2e/fixtures/global-setup.js` 执行一次，各 flow spec 不再自行 cleanup（否则多 worker 互删数据）
 - global-setup 负责一次性生成 `e2e/.tmp/state-<role>.json`（`prepareStorageState` 复用 30 分钟内缓存、临时文件 rename 原子写）并并发预热 10 条懒加载路由；`--project=api` 时跳过预热
@@ -45,6 +45,13 @@
 - 所有列表筛选条件必须严格匹配结果行字段，禁止使用 `taskType IN (2,3) OR 条件` 逻辑放行普通任务/自查任务，保单相关筛选仅对保单任务生效
 - 「将超期天数」筛选口径统一为「未来 N 天内到期且未处理完成的任务」，与首页「将超期待服务」统计口径保持一致
 - 筛选条件测试采用表驱动模式，每个筛选项必须覆盖两条断言：传入不存在的值必须返回0条结果，传入合法值必须所有结果行对应字段符合条件
+- 平台仅提供企业自查的线上渠道，不涉及企业内部的奖励机制、排查清单约定等企业自主管理的内容
+- 全量测试运行前必须执行前置检查：检查9527端口后端进程是否为最新版本（对比进程启动时间与源码/配置最后修改时间），避免旧进程导致接口返回500
+- 全量测试运行前必须执行迁移前置检查：校验sys_migration表记录与实际迁移文件的一致性，覆盖待执行迁移、已应用迁移文件被修改、迁移版本号复用三类问题，发现不一致时在测试前直接退出并提示修复
+- E2E 接口层采用两阶段并发执行：api-chain（1 worker）与 api-rest（3 workers）并行启动，filter-contract 拆分为独立 api-contract 项目在并行阶段结束后独占执行，避免并发写入干扰断言
+- E2E 接口契约用例全部为只读 GET 断言，无并发写入冲突，启用 fullyParallel 并使用 4 worker 执行以提升速度
+- E2E 测试造数使用多企业任务池绕过单企业每秒仅能创建1条普通任务的全局串行瓶颈，仅对重造数的 spec（batch-recheck、risk-branch-actions）启用，保留固定企业用于依赖特定权限的断言
+- E2E 清理逻辑优先直接执行清理，仅失败时回退预览过滤，减少重复预览调用的耗时
 
 ## Lessons Learned
 - Using NormalRisk=0 && ImportantRisk=0 to judge rectified enterprises is misleading, as it includes enterprises with no hidden dangers from the start
@@ -60,3 +67,6 @@
 - 筛选条件如果使用「普通任务/自查任务 OR 保单条件」的逻辑，会导致筛选结果混入不相关数据，必须改为仅对对应任务类型生效
 - 隐患整改页「整改截止」筛选如果传入带时分秒的时间格式会触发后端参数验证失败报错，需改为字符串直接由SQL比较
 - 筛选接口如果对非法值静默不做过滤会返回全量数据，正确处理逻辑应为非空且非法时返回0条结果，空值表示不过滤
+- 迁移版本号与sys_migration表已记录版本重复会导致迁移不执行，对应表缺少字段引发接口500错误
+- `guardLegacyEntry` 的 `NOT IN` 查询在 `firstItemId` 为 NULL 时会误判历史隐患项为非法项，导致非管理员录入返回500，需改为正向匹配并添加COALESCE处理空值
+- Playwright 增加 worker 数量到 8 仅能小幅提速，且会因单企业任务创建瓶颈导致并发超时失败，稳定性差，浏览器层保持 6 worker 为最优配置

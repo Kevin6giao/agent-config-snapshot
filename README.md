@@ -2,7 +2,7 @@
 
 DSH（DeepSeek Harness）桌面端 + trae-cn + 全局 `~/.agents` 的配置快照，用于换机还原。
 
-快照 ID `20261222-161527`。**2927 个文件 / 7.28 MB**（不含 DSH 插件本体）。
+快照 ID `20261224-095050`。**2928 个文件 / 7.29 MB**（不含 DSH 插件本体）。
 
 ## 目录
 
@@ -46,12 +46,12 @@ RESTORE.md                 还原步骤（按源逐条列出映射）
 
 ## 不含的内容
 
-- **DSH 插件本体**：**已收录**，见下方「插件包」一节（`plugins\agent-plugins-20261222-161527.zip`）
+- **DSH 插件本体**：**已收录**，见下方「插件包」一节（`plugins\agent-plugins-20261224-095050.zip`）
 - trae 的 `builtin\`、`builtin_skills\`、`extensions\`、`plugins\`、`tools\`：随安装包，或按 `installed-plugins.json` 重装
 - 会话、缓存、日志、快照、attachments、plugins-data：运行态，不具移植价值
 - ~/.agents/memory/state/ 与 memory/bin/_patch-*.cjs：由上游 sources/agents-home/.gitignore 主动排除（machine-local runtime state）
 
-本仓库 2885 个文件，磁盘上另有 44 个被 .gitignore 挡掉（`.superseded\` 历史备份、memory/state、memory-backup、__pycache__ 等）。
+本仓库 2886 个文件，磁盘上另有 44 个被 .gitignore 挡掉（`.superseded\` 历史备份、memory/state、memory-backup、__pycache__ 等）。
 
 ## 增量同步
 
@@ -63,11 +63,12 @@ RESTORE.md                 还原步骤（按源逐条列出映射）
 | 2026-12-18 | 全量快照刷新 `20261218-162256`：`agents-home\skills\` 19 → 17 个（删除 `github-mcp`，`prd` 增 `scripts/check_prd.py`），memory 热区写入冷启动契约，`skills\github-search\` 增 `gs_net.ps1` |
 | 2026-12-18 17:59 | 全量快照刷新 `20261218-175947`：`agents-home\memory` entries 23 → 0（本机备份 `memory-backup-20261218-175419*.zip`），skills 17 → 18 增 `commander`，`dsh-storages\workspace.json` 更新 |
 | 2026-12-22 | 全量快照刷新 `20261222-161527`：全局库准入改为三路（Write Gate 五问任一 / 环境配置自动记 / 用户 `-user-request`）、全局库 entries 清零；`am.mjs` / `fact.ps1` / 模板 / `skills\add` 更新；skills 18 → 19 增 `sql-lab` |
+| 2026-12-24 | 全量快照刷新 `20261224-095050`：`playwright-cli` 与 `github-search` 共用 `.github\searches` 结论台账（`playwright-cli\SKILL.md` 增落盘规则，`github-search\SKILL.md` / `gs_dump.ps1` 支持页面结论）；`skills\prd`、`dsh-storages\workspace.json`、`trae-cn` 与 `trae-memory` 配置更新 |
 
 ## 插件包
 
 ```
-plugins\agent-plugins-20261222-161527.zip   19.46 MB / 8582 条目
+plugins\agent-plugins-20261224-095050.zip   19.46 MB / 8582 条目
 ```
 
 DSH 桌面端 profile 的 `node_modules` 实体（24 个包 + 依赖，69.0 MB 原始）。解压覆盖到

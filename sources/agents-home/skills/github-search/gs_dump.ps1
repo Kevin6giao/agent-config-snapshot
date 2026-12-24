@@ -1,7 +1,7 @@
-﻿#Requires -Version 5.1
+#Requires -Version 5.1
 <#
 .SYNOPSIS
-    把一次 github-search 的结论和查询串一次性落盘到 <cwd>/.github/searches/。
+    把一次 github-search / playwright-cli 的外部结论和查询串一次性落盘到 <cwd>/.github/searches/。
 
 .DESCRIPTION
     写三处（省掉手拼四字段 + 表格行的成本）：
@@ -28,6 +28,7 @@
 .PARAMETER Queries
     字符串数组，每项形如 '查询串|type|结果数'，例如
         'nanohttpd in:name|repositories|121'
+    playwright-cli 的页面结论可省略本参数，只写结论文件与 INDEX。
 
 .PARAMETER Dir
     台账目录，默认 <cwd>/.github/searches。
@@ -43,6 +44,14 @@
 .EXAMPLE
     # 只补查询串，不建文件
     Gs-Dump -Slug - -Queries @('android fake server|repositories|38')
+
+.EXAMPLE
+    # playwright-cli 的页面结论（不传 Queries，不写 _sessions）
+    Gs-Dump -Slug v-example-pw-wait `
+            -Summary "example.com 是静态页" `
+            -Detail "触发条件是……。来源是……。做法是……" `
+            -Evidence "https://example.com → 标题 Example Domain" `
+            -Index "example.com 静态页" -Confidence observed
 #>
 function Gs-Dump {
     [CmdletBinding()]

@@ -135,11 +135,11 @@ Gs-Pages  -Url <string[]> [-Extract readme|text|html|links|title] [-Concurrency 
 
 | 项 | 值 |
 |---|---|
-| 目录 | `<cwd>/.github/searches/`（当前项目，不是技能目录；不存在就 `New-Item -ItemType Directory -Force`） |
+| 目录 | `<cwd>/.github/searches/`（当前项目，不是技能目录；不存在就 `New-Item -ItemType Directory -Force`）；与 playwright-cli 的页面结论共用同一目录 |
 | 一条结论一个文件 | `<cwd>/.github/searches/<x|q|v>-<英文slug>.md`，四字段（同 `fact/` 约定）：`summary` / `confidence`（`v-`→observed，`q-`/`x-`→inferred）/ `detail`（触发条件 → 来源 → 正确做法 → 试过但不行）/ `evidence`（`$ URL → 结果数；$ blob …`） |
 | 原始查询串 | `<cwd>/.github/searches/_sessions.md`，按日期分节，只存「查询串 → 结果数」；日期节倒序（最新在最上面）；手写同日追加用 `edit`，不要 `write` 全量重写；走 `Gs-Dump` 由脚本合并 |
 | 索引 | `<cwd>/.github/searches/INDEX.md`，一行一条：`文件 \| 一句话结论`，末尾「已失效 / 别再搜」表（按类归并：长句陷阱 / 猜仓库名 / `in:readme` 跑偏 / 领域不匹配） |
-| 目录说明 | `<cwd>/.github/searches/README.md`，首次落盘时手工创建：写清与 `fact/` 的分工与前缀语义 |
+| 目录说明 | `<cwd>/.github/searches/README.md`，首次落盘时手工创建：写清与 `fact/` 的分工、前缀语义，并注明 github-search 与 playwright-cli 共用本目录 |
 | 编码 | UTF-8 无 BOM |
 
 一条命令落盘三处（推荐）：
@@ -156,8 +156,9 @@ Gs-Dump -Slug - -Queries @('查询串|type|结果数')   # 只追加 _sessions�
 ```
 
 - 脚本幂等：结论文件已存在就跳过、INDEX 已有该行不重复加、同日 `_sessions` 节由脚本合并。脚本只写结论文件、`_sessions`、INDEX 三处；`README.md` 与 INDEX 的「已失效 / 别再搜」表要手工补。
+- 同目录也收 playwright-cli 的页面/站点结论（同一套四字段与 INDEX）；写前按 slug/主题查重，不覆盖其他来源的条目。
 - `-Summary` / `-Detail` / `-Evidence` 里**禁止撇号**（`app's`、`user's`）：pwsh 会在参数边界截断、`$Dir` 被污染成后半句。改写成无撇号措辞。
 - 前缀不写进文件：`v-` 本机跑通 / `q-` 外部材料读到、本机未复现 / `x-` 换词穷尽仍 0 结果。`confidence` 默认 `inferred`，本机实跑记 `-Confidence observed`。
-- 只记**外部事实**：谁做过、在哪、原文长什么样。本项目的做法归 `fact/`；搜索支撑了某条 `fact/` 时写一句 `→ fact/x-*.md`，不复述内容。一次搜索产出多个互不依赖的结论就拆多个文件；只印证已有结论、没有增量的不写。
+- 只记**外部事实**：谁做过、在哪、原文长什么样，以及 playwright-cli 验证到的站点/选择器/接口行为。本项目的做法归 `fact/`；搜索支撑了某条 `fact/` 时写一句 `→ fact/x-*.md`，不复述内容。一次搜索产出多个互不依赖的结论就拆多个文件；只印证已有结论、没有增量的不写。
 - 全 0 也落盘：`x-` 文件，`detail` 列试过的所有说法与结果数，INDEX 的「已失效」表加一行。
 - 落盘完在回答里给文件路径（markdown 链接），不贴全文。
