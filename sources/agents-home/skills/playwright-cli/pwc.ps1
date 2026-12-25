@@ -826,7 +826,7 @@ function Pwc-Snap {
 
 function Pwc-Links {
   param([string]$Prefix = '/')
-  Pwc-Eval ('()=>[...document.links].filter(a=>a.pathname.startsWith(`' + $Prefix + '`)).map(a=>a.pathname+`\t`+a.textContent.trim()).filter((v,i,s)=>s.indexOf(v)===i).join(`\n`)')
+  Pwc-Eval ('()=>[...document.links].filter(a=>a.pathname.startsWith(`' + $Prefix + '`)).map(a=>a.href+`\t`+a.textContent.trim()).filter((v,i,s)=>s.indexOf(v)===i).join(`\n`)')
 }
 
 function Pwc-Text {
@@ -988,7 +988,7 @@ function Pwc-Grab {
 $dotSourced = $MyInvocation.InvocationName -eq '.'
 if (-not $dotSourced -and $Verb) {
   # keep 有两种用法：grab -Keep（开关）/ prune -Keep 5（数值），靠「后面跟不跟值」区分
-  $optNames = @('expr', 'shot', 'max', 'grep', 'url', 'xhr', 'waitfor', 'waitforjs', 'waitms', 'keep', 'xhrtake')
+  $optNames = @('expr', 'shot', 'max', 'grep', 'url', 'xhr', 'waitfor', 'waitforjs', 'waitms', 'keep', 'xhrtake', 'engine', 'top', 'page')
   $flags = @{}; $pos = @(); $i = 0
   $argv = @($VerbArgs | Where-Object { $null -ne $_ })
   while ($i -lt $argv.Count) {
@@ -1048,9 +1048,32 @@ if (-not $dotSourced -and $Verb) {
       'groups'  { Pwc-Groups }
       'gc'      { if ($flags['all']) { Pwc-Gc -Sweep all } else { Pwc-Gc } }
       'reap'    { Pwc-Reap }
+      'search'  {
+        $pwsPath = Join-Path $PSScriptRoot 'pws.ps1'
+        if (Test-Path -LiteralPath $pwsPath) { . $pwsPath }
+        if (-not $rest.Count) { throw 'search needs a query, e.g. pwc.ps1 search "query" -Engine bing' }
+        $en = if ($flags['engine'] -is [string]) { $flags['engine'] } else { 'bing' }
+        $tp = if ($flags['top'] -is [string]) { [int]$flags['top'] } else { 10 }
+        $pg = if ($flags['page'] -is [string]) { [int]$flags['page'] } else { 1 }
+        $rs = @(Pws-Search -Query @($rest) -Engine $en -Top $tp -Page $pg -Rank:([bool]$flags['rank']))
+        if ($script:PwcJson) { ConvertTo-Json -InputObject @($rs) -Depth 12 -Compress } else { Format-PwsResults -Results $rs }
+      }
+      'read'    {
+        $pwsPath = Join-Path $PSScriptRoot 'pws.ps1'
+        if (Test-Path -LiteralPath $pwsPath) { . $pwsPath }
+        $urls = @($rest)
+        if (-not $urls.Count -and $flags['url'] -is [string]) { $urls = @($flags['url']) }
+        if (-not $urls.Count) { throw 'read needs at least one url' }
+        $mx = if ($flags['max'] -is [string]) { [int]$flags['max'] } else { 60000 }
+        $docs = @(Pws-Read -Url $urls -Max $mx)
+        if ($script:PwcJson) { ConvertTo-Json -InputObject @($docs) -Depth 12 -Compress }
+        else { $docs | ForEach-Object { "## $($_.requestedUrl) -> $($_.finalUrl)`n$($_.title) · $($_.published) · $($_.chars) chars`n$($_.text)" } }
+      }
       default   {
-        'verbs: grab start ensure status who doctor done go newtab eval find snap text links shot click press fill tabs groups gc reap prune' + "`n" +
-        'grab flags: -Text -Html -Links -Expr <js> -Xhr <pattern> -WaitFor <selector> -WaitForJs <expr> -WaitMs <ms> -Max <n> -Shot [path] -Keep'
+        'verbs: grab start ensure status who doctor done go newtab eval find snap text links shot click press fill tabs groups gc reap prune search read' + "`n" +
+        'grab flags: -Text -Html -Links -Expr <js> -Xhr <pattern> -WaitFor <selector> -WaitForJs <expr> -WaitMs <ms> -Max <n> -Shot [path] -Keep' + "`n" +
+        'search flags: -Engine bing|baidu -Top <n> -Page <n> -Rank' + "`n" +
+        'read flags: -Max <n>'
       }
     }
     $text = if ($result -is [array]) { ($result | ForEach-Object { [string]$_ }) -join "`n" } else { [string]$result }
@@ -1060,7 +1083,12 @@ if (-not $dotSourced -and $Verb) {
       $payload = [ordered]@{ ok = $true; verb = $v; elapsedMs = [int]$sw.Elapsed.TotalMilliseconds }
       $trimmed = $text.Trim()
       if ($trimmed.Length -gt 1 -and ($trimmed[0] -eq '{' -or $trimmed[0] -eq '[')) {
-        try { $payload.value = ($trimmed | ConvertFrom-Json) } catch { $payload.value = $text }
+        try {
+          $parsed = ($trimmed | ConvertFrom-Json)
+          # ConvertFrom-Json 会把单元素数组枚举成标量；数组形态要保下来
+          if ($trimmed[0] -eq '[' -and $parsed -isnot [array]) { $parsed = @($parsed) }
+          $payload.value = $parsed
+        } catch { $payload.value = $text }
       } else { $payload.value = $text }
       $payload | ConvertTo-Json -Compress -Depth 12
     } else { $text }

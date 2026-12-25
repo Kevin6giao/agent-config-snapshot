@@ -39,8 +39,8 @@ importers:
         specifier: 1.17.11
         version: 1.17.11
       dshmarket:
-        specifier: 1.87.1
-        version: 1.87.1(@deepseek-ai/schemastery@3.19.0)
+        specifier: 1.88.11
+        version: 1.88.11(@deepseek-ai/schemastery@3.19.0)
 
 packages:
 
@@ -355,11 +355,12 @@ packages:
     resolution: {integrity: sha512-0g4ijMplqyq2pZ2bbfuzkRWh9SIzQv7M0mTQMrm6qUb//6dpiqgDDPkHn9pvx2J1wyTqzLnYMYkdMw7Xl0hbbA==}
     engines: {dsh: '>=0.2.0-rc.1'}
 
-  dshmarket@1.87.1:
-    resolution: {integrity: sha512-kYZN/oF/NTGQRxH6wgSyWGpg7qYYY+EbWsGEI4PQqYozWEQssty7xt3Y8OwnkMY7YdQ3n7PZ3BJ2cMxbvjTThA==}
+  dshmarket@1.88.11:
+    resolution: {integrity: sha512-+XKFDwDvEc+pidRxedVB+DMb8+KXeHZ13Te1w9Jzrh+930KBpdZbAB1XvMQKuQ+VVkeF6w9e5npIfc696rgKjw==}
+    engines: {dsh: '>=0.1.0-rc.7'}
     peerDependencies:
       '@deepseek-ai/cordis': ^4.0.1
-      '@deepseek-ai/dsh-settings': ^0.1.0-rc.7 || ^0.1.1-rc.2 || ^0.1.2-alpha.2 || ^0.2.0-rc.1 || ^0.2.1-alpha.3 || ^0.2.1-rc.1 || ^0.2.2-rc.1 || ^0.2.3-alpha.1
+      '@deepseek-ai/dsh-settings': ^0.1.0-rc.7 || ^0.1.1-rc.2 || ^0.1.2-alpha.2 || ^0.2.0-rc.1 || ^0.2.1-alpha.3 || ^0.2.1-rc.1 || ^0.2.2-rc.1 || ^0.2.3-alpha.1 || ^0.3.0-alpha.1 || ^0.4.0-alpha.1
       '@deepseek-ai/schemastery': ^3.18.1
     peerDependenciesMeta:
       '@deepseek-ai/dsh-settings':
@@ -412,8 +413,8 @@ packages:
     resolution: {integrity: sha512-dkrQXeHSaoamnItlYbmzG0wFYrM0ZwDxCIg0A7aKjTyyhh9svRzCNFEzV+Vm05/yehjCzjDZ31KXfGEjYSztDQ==}
     engines: {node: '>=20.18.1'}
 
-  undici@7.30.2:
-    resolution: {integrity: sha512-mLyPQnHwUxaM/rideoK/+KL8DaAJLRl4aBCfmX444aCSLnIaomqPLtNRe2jdCYcsk5wZzXrDIQC8ZeYNRAYyIA==}
+  undici@7.30.5:
+    resolution: {integrity: sha512-i3Q7zyqV+qOwVSWUtILr0mXTQt0oUevFobbyCKiQ2MZKgYufbel4+RtdTcfvFt89g0kIaLkTzuYsNZNrUNnwHA==}
     engines: {node: '>=20.18.1'}
 
   ws@8.22.0:
@@ -554,10 +555,10 @@ snapshots:
 
   dsh-unlag@1.17.11: {}
 
-  dshmarket@1.87.1(@deepseek-ai/schemastery@3.19.0):
+  dshmarket@1.88.11(@deepseek-ai/schemastery@3.19.0):
     dependencies:
       js-yaml: 4.3.2
-      undici: 7.30.2
+      undici: 7.30.5
     optionalDependencies:
       '@deepseek-ai/schemastery': 3.19.0
 
@@ -587,7 +588,7 @@ snapshots:
 
   undici@7.30.0: {}
 
-  undici@7.30.2: {}
+  undici@7.30.5: {}
 
   ws@8.22.0: {}
 

@@ -283,8 +283,6 @@
   disabled: true
 - id: mcp-playwright
   disabled: true
-- id: mcp-github
-  disabled: true
 - id: mcp-codegraph
   disabled: true
 - id: agent-default-model

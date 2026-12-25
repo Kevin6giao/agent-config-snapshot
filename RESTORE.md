@@ -1,6 +1,6 @@
 # 恢复步骤（新机器）
 
-快照 ID：`20261224-095050`　来源主机：`%COMPUTERNAME%`　日期：2026-12-24
+快照 ID：`20261225-164337`　来源主机：`%COMPUTERNAME%`　日期：2026-12-25
 
 ## 0. 前置
 
@@ -57,7 +57,7 @@ pnpm install
 - `dsh-purge@link:D:/hermes/dsh-purge`
 - `dsh-rewind-plugin@0.24.1`
 - `dsh-unlag@1.17.11`
-- `dshmarket@1.87.1`
+- `dshmarket@1.88.11`
 
 **注意本地 link 依赖**，先把对应目录放回同名路径再 `pnpm install`：
 
@@ -79,6 +79,7 @@ MCP 定义在 `~/.dsh/profiles/desktop/cordis.patch.yml`（已随包）。检查
 - `playwright`
 - `kicad`
 - `github`
+- `am`
 
 ## 4. 全局记忆
 

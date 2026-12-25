@@ -16,6 +16,7 @@
 - 所有列表筛选条件必须覆盖到 filter-contract.spec.js 测试用例，新增筛选项需同步补充对应测试
 - 分页参数 pageSize 必须设置上限，统一限制为 500，避免超大值导致数据库查询卡死
 - 所有接口的非法参数（非数字分页值、空 body、类型错乱等）必须返回 400 语义化错误，禁止返回 500 并暴露内部错误栈信息
+- 后端 Sentinel 限流阈值支持通过配置项 `SentinelMaxQPS` 自定义，默认值为 200，E2E 测试环境可适当调高以支持更高并发
 
 ## Engineering Conventions
 - Hidden danger type labels use VALUE_TYPE_LABEL mapping: minor/general → general hidden danger, major/critical → major hidden danger
@@ -52,6 +53,16 @@
 - E2E 接口契约用例全部为只读 GET 断言，无并发写入冲突，启用 fullyParallel 并使用 4 worker 执行以提升速度
 - E2E 测试造数使用多企业任务池绕过单企业每秒仅能创建1条普通任务的全局串行瓶颈，仅对重造数的 spec（batch-recheck、risk-branch-actions）启用，保留固定企业用于依赖特定权限的断言
 - E2E 清理逻辑优先直接执行清理，仅失败时回退预览过滤，减少重复预览调用的耗时
+- 配置 commander 技能时，需将 sql-lab、golang-performance、vue-best-practices、ui-ux-pro-max、codebase-memory 设为命中即必加载的硬性技能矩阵，通过回传 detail.skills 字段强制落地
+- ui-ux-pro-max 已成为默认设计技能，取代原先默认的 web-design-guidelines
+- vue-best-practices 应用时需沿用项目现有 Vue2 Options API 规范，不强行改为 Composition API
+- sql-lab 应用时需先获取表结构或执行 EXPLAIN，禁止对写语句执行 EXPLAIN ANALYZE
+- E2E 接口层拆分为 api-chain、api-company-chain 两个独立并行的串行项目，分别承载业务流程相关用例和企业相关用例，避免单 worker 串行瓶颈
+- E2E 测试中 `networkidle` 等待应替换为显式的 loading 遮罩消失或特定接口响应等待，避免边界条件下卡顿或不触发
+- 高并发 E2E 测试中任务查找需增加 `specialId`、`inspectSysUserid` 等过滤条件，避免共用企业池时误取其他用例创建的任务导致断言失败
+- 高并发 E2E 测试中交互操作需增加状态重试逻辑，避免并发争抢下点击未生效导致断言失败
+- 知识库资料选择弹窗必须按 categories 分类分页查询，禁止一次性加载全量数据导致页面卡死；默认不区分视频/文档来源类型，仅通过分类过滤资料
+- 学习资料选择弹窗支持多选，跨分类、跨搜索、跨页保留已选，提交时批量创建分组关联的学习资料
 
 ## Lessons Learned
 - Using NormalRisk=0 && ImportantRisk=0 to judge rectified enterprises is misleading, as it includes enterprises with no hidden dangers from the start
