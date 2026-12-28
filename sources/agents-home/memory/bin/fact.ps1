@@ -73,7 +73,8 @@ if (@('help', '-h', '--help', 'usage', '?') -contains $Verb.ToLower()) {
         '  fact                      brief：结论一句话 + 待审队列（截断到可读规模；-All 全量）'
         '  fact list                 全表，一行一条'
         '  fact grep <正则>          只打命中条目，命中处带上下文'
-        '  fact show <name|slug>     单条原文（detail / evidence 全文）'
+        '  fact show <name|slug>     单条原文（detail / evidence 全文；evidence 为外置文件时展开前 40 行）'
+        '  fact evidence <file>      把原始输出复制进 fact/evidence/ 并打印可写进 evidence 字段的串（含 sha256）'
         '  fact promote <name|slug>  pending → 打印查重命令 + 拼好的 am add 一行（手动兜底）'
         '  fact review              调用 am review --project 本仓库：自动晋升 observed+四字段齐全的 pending'
         '  fact status [new]        会话态 STATUS.md：打印 / 建空壳（覆盖写，brief 顶部展示）'
@@ -334,61 +335,78 @@ function Show-Init {
     Write-Index
 }
 
-function Show-Brief {
+function Build-Brief([int]$LimP, [int]$LimF) {
     $items = @(Get-Facts)
     $pend = @($items | Where-Object { $_.Prefix -eq 'pending' } | Sort-Object @{ Expression = { $_.Age }; Descending = $true })
     $done = @($items | Where-Object { $_.Prefix -ne 'pending' } | Sort-Object @{ Expression = { if ($_.F['confidence'] -eq 'inferred') { 1 } else { 0 } } }, @{ Expression = { $_.Hits }; Descending = $true }, @{ Expression = { $_.MTime }; Descending = $true })
     $bad = @($items | Where-Object { $_.Problems.Count -gt 0 })
+    $out = New-Object System.Collections.Generic.List[string]
 
-    Write-Output ''
-    Write-Output ('fact  ' + $proj)
-    Write-Output ('      ' + $items.Count + ' 条 · 待审 ' + $pend.Count + ' · 事实 ' + $done.Count + ' · ' + (Get-Date -Format 'yyyy-MM-dd HH:mm') + ' · spec=v' + $spec.version)
-    if ($bad.Count) { Write-Output ('      结构不合规 ' + $bad.Count + ' 条（新旧格式混用）→ fact check') }
-    Write-Output ''
+    [void]$out.Add('')
+    [void]$out.Add('fact  ' + $proj)
+    [void]$out.Add('      ' + $items.Count + ' 条 · 待审 ' + $pend.Count + ' · 事实 ' + $done.Count + ' · ' + (Get-Date -Format 'yyyy-MM-dd HH:mm') + ' · spec=v' + $spec.version)
+    if ($bad.Count) { [void]$out.Add('      结构不合规 ' + $bad.Count + ' 条（新旧格式混用）→ fact check') }
+    [void]$out.Add('')
 
-    Write-Output 'STATUS  （会话态：覆盖写，不追加）'
+    [void]$out.Add('STATUS  （会话态：覆盖写，不追加）')
     $st = Get-Status
-    if (-not $st) { Write-Output '  （无）→ fact status new' }
+    if (-not $st) { [void]$out.Add('  （无）→ fact status new') }
     else {
         foreach ($k in @('doing', 'next', 'blocked')) {
-            if ($st.F[$k]) { Write-Output ('  ' + $k.PadRight(8) + (Trunc $st.F[$k] 160)) }
+            if ($st.F[$k]) { [void]$out.Add('  ' + $k.PadRight(8) + (Trunc $st.F[$k] 160)) }
         }
-        if ($st.Age -ge $STALE_DAYS) { Write-Output ('  ! updated ' + $st.Age + ' 天前（仍在做就覆盖写）') }
-        foreach ($p in $st.Problems) { Write-Output ('  ! ' + $p) }
+        if ($st.Age -ge $STALE_DAYS) { [void]$out.Add('  ! updated ' + $st.Age + ' 天前（仍在做就覆盖写）') }
+        foreach ($p in $st.Problems) { [void]$out.Add('  ! ' + $p) }
     }
-    Write-Output ''
+    [void]$out.Add('')
 
-    Write-Output 'PENDING  （未自动晋升：observed+四字段齐全 → am review 自动进全局并归档 .promoted/；其余留本机）'
-    if (-not $pend.Count) { Write-Output '  （无）' }
-    $showP = if ($All) { $pend } else { @($pend | Select-Object -First $LIMIT_PENDING) }
+    [void]$out.Add('PENDING  （未自动晋升：observed+四字段齐全 → am review 自动进全局并归档 .promoted/；其余留本机）')
+    if (-not $pend.Count) { [void]$out.Add('  （无）') }
+    $showP = @($pend | Select-Object -First $LimP)
     foreach ($o in $showP) {
         $hits = if ($o.Hits -gt 0) { ('×' + $o.Hits) } else { '   ' }
-        Write-Output ("  {0} {1,3}d  {2,-9} {3,-5} {4}" -f $(if ($o.Age -ge 7) { '!' } else { ' ' }), $o.Age, $o.F['confidence'], $hits, $o.Name)
-        if ($o.F['summary']) { Write-Output ('      ' + (Trunc $o.F['summary'] 150)) }
+        [void]$out.Add(("  {0} {1,3}d  {2,-9} {3,-5} {4}" -f $(if ($o.Age -ge 7) { '!' } else { ' ' }), $o.Age, $o.F['confidence'], $hits, $o.Name))
+        if ($o.F['summary']) { [void]$out.Add('      ' + (Trunc $o.F['summary'] 150)) }
     }
-    if ($pend.Count -gt $showP.Count) { Write-Output ('  … 还有 ' + ($pend.Count - $showP.Count) + ' 条 → fact list') }
-    Write-Output ''
+    if ($pend.Count -gt $showP.Count) { [void]$out.Add('  … 还有 ' + ($pend.Count - $showP.Count) + ' 条 → fact list') }
+    [void]$out.Add('')
 
-    Write-Output 'FACTS  （x- 别再试 / q- 允许复核一次 / v- 照做；observed 在前、inferred 后置；同类里命中多的在前，其次新的在前）'
-    if (-not $done.Count) { Write-Output '  （空）' }
-    $showD = if ($All) { $done } else { @($done | Select-Object -First $LIMIT_FACTS) }
+    [void]$out.Add('FACTS  （x- 别再试 / q- 允许复核一次 / v- 照做；observed 在前、inferred 后置；同类里命中多的在前，其次新的在前）')
+    if (-not $done.Count) { [void]$out.Add('  （空）') }
+    $showD = @($done | Select-Object -First $LimF)
     foreach ($o in $showD) {
         $hits = if ($o.Hits -gt 0) { ('×' + $o.Hits) } else { '   ' }
-        Write-Output ("  {0,-8} {1,3}d  {2,-9} {3,-5} {4}  {5}" -f $o.Kind, $o.Age, $o.F['confidence'], $hits, $o.Name, (Trunc $o.F['summary'] 100))
+        [void]$out.Add(("  {0,-8} {1,3}d  {2,-9} {3,-5} {4}  {5}" -f $o.Kind, $o.Age, $o.F['confidence'], $hits, $o.Name, (Trunc $o.F['summary'] 100)))
     }
-    if ($done.Count -gt $showD.Count) { Write-Output ('  … 还有 ' + ($done.Count - $showD.Count) + ' 条 → fact list / fact grep <关键词>') }
-    Write-Output ''
+    if ($done.Count -gt $showD.Count) { [void]$out.Add('  … 还有 ' + ($done.Count - $showD.Count) + ' 条 → fact list / fact grep <关键词>') }
+    [void]$out.Add('')
 
-    Write-Output '读法：只读这一层。detail / evidence 动手前针对相关条目才打开，重点看「试过但不行」。'
-    Write-Output '定位：fact grep <关键词>    全文：fact show <name|slug>    全表：fact list'
-    Write-Output '记坑：fact new <slug> → 填四字段 → fact check → 完（observed 齐字段由 am review 自动入库）'
-    Write-Output '入库：am add lesson "<title>" -symptom … -root … -fix … -verify … -tags …'
+    [void]$out.Add('读法：只读这一层。detail / evidence 动手前针对相关条目才打开，重点看「试过但不行」。')
+    [void]$out.Add('定位：fact grep <关键词>    全文：fact show <name|slug>    全表：fact list')
+    [void]$out.Add('记坑：fact new <slug> → 填四字段 → fact check → 完（observed 齐字段由 am review 自动入库）')
+    [void]$out.Add('入库：am add lesson "<title>" -symptom … -root … -fix … -verify … -tags …')
     $old = @($pend | Where-Object { $_.Age -ge 7 })
     if ($old.Count) {
         $names = @($old | Select-Object -First 2 | ForEach-Object { $_.Name + '(' + $_.Age + 'd)' })
-        Write-Output ('! ' + $old.Count + ' 条 pending 超 7 天：' + ($names -join ' , ') + ' → am review（自动晋升）')
+        [void]$out.Add('! ' + $old.Count + ' 条 pending 超 7 天：' + ($names -join ' , ') + ' → am review（自动晋升）')
     }
-    Write-Output ''
+    [void]$out.Add('')
+    return ($out.ToArray() -join "`n")
+}
+
+function Show-Brief {
+    $budget = 4000
+    if ($spec.brief_budget_chars) { $budget = [int]$spec.brief_budget_chars }
+    if ($All) { Write-Output (Build-Brief 100000 100000); return }
+    $lp = $LIMIT_PENDING; $lf = $LIMIT_FACTS
+    $text = Build-Brief $lp $lf
+    $guard = 0
+    while ($text.Length -gt $budget -and ($lp -gt 0 -or $lf -gt 0) -and $guard -lt 60) {
+        if ($lf -gt 0) { $lf-- } else { $lp-- }
+        $text = Build-Brief $lp $lf
+        $guard++
+    }
+    Write-Output $text
 }
 
 function Show-List {
@@ -442,6 +460,39 @@ function Split-Detail([string]$d) {
 }
 
 function Q([string]$s) { return "'" + ($s -replace "'", "''") + "'" }
+
+# evidence 外置：evidence 值可以是 `fact/evidence/<slug>.txt sha256=<16hex> lines=<N>`。
+# Resolve-Evidence 只在值命中 spec.evidence_ref.pattern 时返回文件绝对路径，否则 $null。
+function Resolve-Evidence([string]$Value) {
+    if (-not $Value) { return $null }
+    if (-not $spec.evidence_ref -or -not $spec.evidence_ref.pattern) { return $null }
+    $v = ([string]$Value).Trim()
+    if ($v -notmatch $spec.evidence_ref.pattern) { return $null }
+    $rel = ($v -split '\s+')[0]
+    if ($rel.StartsWith('fact/')) { return (Join-Path $proj $rel) }
+    return (Join-Path $fact $rel)
+}
+
+function New-Evidence([string]$Src) {
+    if (-not $Src) { Fail '用法：fact evidence <原始输出文件>' }
+    if (-not (Test-Path -LiteralPath $Src)) { Fail ('找不到：' + $Src) }
+    $dirName = 'evidence'
+    if ($spec.evidence_ref -and $spec.evidence_ref.dir) { $dirName = [string]$spec.evidence_ref.dir }
+    $dir = Join-Path $fact $dirName
+    if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    $base = [IO.Path]::GetFileName($Src)
+    $name = ($base -replace '[^A-Za-z0-9._-]', '-').ToLower()
+    if ($name -notmatch '^[a-z0-9][a-z0-9._-]*$') { Fail ('文件名不合规，改个英文名再试：' + $base) }
+    $dst = Join-Path $dir $name
+    Copy-Item -LiteralPath $Src -Destination $dst -Force
+    $raw = [IO.File]::ReadAllBytes($dst)
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $hash = (($sha.ComputeHash($raw) | ForEach-Object { $_.ToString('x2') }) -join '').Substring(0, 16)
+    $n = @([IO.File]::ReadAllLines($dst, [Text.Encoding]::UTF8)).Count
+    Write-Output ('evidence → ' + $dst + '  (' + $n + ' lines)')
+    Write-Output '把下面整串写进条目的 evidence 字段（fact show 会自动展开前几行）：'
+    Write-Output ('evidence: fact/evidence/' + $name + ' sha256=' + $hash + ' lines=' + $n)
+}
 
 function Show-Promote([string]$Name) {
     $p = Resolve-Fact $Name
@@ -525,6 +576,21 @@ function Show-One([string]$Name) {
     Add-Hit (Split-Path $p -Leaf)
     Write-Output ('# ' + $p)
     Get-Content -LiteralPath $p -Encoding UTF8 | ForEach-Object { Write-Output $_ }
+    $o = Read-Fact $p
+    $evPath = Resolve-Evidence $o.F['evidence']
+    if ($evPath) {
+        if (Test-Path -LiteralPath $evPath) {
+            $evLines = @([IO.File]::ReadAllLines($evPath, [Text.Encoding]::UTF8))
+            $take = 40
+            if ($spec.evidence_ref -and $spec.evidence_ref.show_lines) { $take = [int]$spec.evidence_ref.show_lines }
+            $n = [Math]::Min($take, $evLines.Count)
+            Write-Output ''
+            Write-Output ('--- evidence file: ' + $evPath + '  (' + $evLines.Count + ' lines, showing first ' + $n + ') ---')
+            $evLines | Select-Object -First $take | ForEach-Object { Write-Output $_ }
+            if ($evLines.Count -gt $take) { Write-Output ('... ' + ($evLines.Count - $take) + ' more lines in the file') }
+        }
+        else { Write-Output ('! evidence file missing: ' + $evPath) }
+    }
 }
 
 function Test-All {
@@ -547,6 +613,17 @@ function Test-All {
         $d = $o.F['detail']
         if ($d) {
             foreach ($m in $spec.detail_markers) { if ($d -notmatch [regex]::Escape($m)) { $bad += "WARN detail 少了「$m」"; $warns++ } }
+        }
+        $evPath = Resolve-Evidence $o.F['evidence']
+        if ($evPath) {
+            if (-not (Test-Path -LiteralPath $evPath)) { $bad += ('ERR  evidence 文件不存在：' + (Split-Path $evPath -Leaf)); $errs++ }
+            elseif ($spec.evidence_ref.sha256 -and ($o.F['evidence'] -match 'sha256=([0-9a-fA-F]{8,64})')) {
+                $want = $matches[1].ToLower()
+                $raw = [IO.File]::ReadAllBytes($evPath)
+                $sha = [Security.Cryptography.SHA256]::Create()
+                $have = (($sha.ComputeHash($raw) | ForEach-Object { $_.ToString('x2') }) -join '')
+                if (-not $have.StartsWith($want)) { $bad += 'WARN evidence sha256 不匹配（原文已改）→ 重新 fact evidence 或更新这一条'; $warns++ }
+            }
         }
         if ($bad.Count) {
             Write-Output (($o.Name) + '  (' + $o.Kind + ', ' + $o.Age + 'd)')
@@ -622,6 +699,7 @@ switch ($Verb.ToLower()) {
     'list' { Show-List }
     'grep' { Show-Grep $Arg }
     'show' { Show-One $Arg }
+    'evidence' { New-Evidence $Arg }
     'promote' { Show-Promote $Arg }
     'review' { & node --no-warnings (Join-Path $BIN 'am.mjs') review --project $proj; exit $LASTEXITCODE }
     'status' { if ($Arg -and $Arg.ToLower() -eq 'new') { New-Status } else { Show-Status } }
@@ -629,5 +707,5 @@ switch ($Verb.ToLower()) {
     'index' { Write-Index }
     'new' { New-Fact $Arg }
     'init' { Show-Init }
-    default { Write-Output '用法：fact [brief [-All] | list | grep <正则> | show <name> | promote <name> | review | check | index | new <slug> | init [DIR]] [-Project DIR]'; exit 1 }
+    default { Write-Output '用法：fact [brief [-All] | list | grep <正则> | show <name> | evidence <file> | promote <name> | review | check | index | new <slug> | init [DIR]] [-Project DIR]'; exit 1 }
 }

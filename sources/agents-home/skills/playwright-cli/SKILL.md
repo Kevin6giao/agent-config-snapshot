@@ -1,6 +1,6 @@
 ---
 name: playwright-cli
-description: "agent 的网页操作入口：pwc.ps1（PATH 薄壳，底层 @playwright/cli 0.1.25）。grab 一条命令取正文/HTML/链接/接口 JSON 并自动收尾；search 出结构化搜索结果（Bing/Baidu，去广告、去重、来源分级）；read 抽主内容；start→eval/click/fill→done 做多步交互；-Json 给机器可读 + exit code；doctor 自检；产物自动保留最近 20 个；同名会话互斥；可复用结论落盘到当前项目 .github/searches（与 github-search 共用）。触发：打开网页、搜索、跑 JS、抓内容、点填表、前端验收、截图、多 agent 并行、web 冷启动。"
+description: "自动触发，无需用户点名；任务需要网页搜索/打开/抓取/交互验证时加载。agent 的网页操作入口：pwc.ps1（PATH 薄壳，底层 @playwright/cli 0.1.25）。grab 一条命令取正文/HTML/链接/接口 JSON 并自动收尾；search 出结构化搜索结果（Bing/Baidu，去广告、去重、来源分级）；read 抽主内容；start→eval/click/fill→done 做多步交互；-Json 给机器可读 + exit code；doctor 自检；产物自动保留最近 20 个；同名会话互斥；可复用结论落盘到当前项目 .github/searches（与 github-search 共用）。触发：打开网页、搜索、跑 JS、抓内容、点填表、前端验收、截图、多 agent 并行、web 冷启动。GitHub 仓库/issue/PR/code/函数/报错交 github-search（Gs-*）；两者同一 Chrome 会话、同一台账。"
 user-invocable: true
 ---
 
@@ -8,6 +8,10 @@ user-invocable: true
 
 入口 `pwc.ps1`（PATH: `~/.local/bin/pwc.ps1`，真身 `%USERPROFILE%\.agents\skills\playwright-cli\pwc.ps1`）。
 自检一条：`pwc.ps1 doctor` → 末行 `status: OK`。
+
+## 联合工作流（自动触发，无需用户点名）
+
+GitHub 仓库/issue/PR/code/函数/报错 → `github-search`（`Gs-*` 自动 dot-source 本技能 `pwc.ps1`，共用同一 Chrome 会话）；其它网页/搜索/抓取/接口 JSON/DOM/前端验收走本文件。总流程：台账 → 选通道 → 读原文验证 → `Gs-Dump` 四字段落盘 → `Pwc-Done`；完整约定见 [../github-search/references/workflow.md](../github-search/references/workflow.md)。
 
 ## 动词
 

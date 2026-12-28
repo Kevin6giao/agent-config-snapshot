@@ -17,6 +17,13 @@
   "value_forbidden_hint": "值里出现半角「冒号+空格」会让 YAML plain scalar 断成新键，改全角「：」；值也不得以反引号开头",
   "detail_markers": ["触发条件", "根因", "正确做法", "试过但不行"],
   "required_nonempty": ["summary", "evidence"],
+  "brief_budget_chars": 4000,
+  "evidence_ref": {
+    "dir": "evidence",
+    "pattern": "^(?:fact/)?evidence/[a-z0-9][a-z0-9._-]*\\.txt(\\s.*)?$",
+    "show_lines": 40,
+    "sha256": true
+  },
   "status": {
     "file": "STATUS.md",
     "fields": ["updated", "doing", "next", "blocked"],

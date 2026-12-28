@@ -74,7 +74,7 @@ p 单点：-p 6379,mysql,12345
 | sc | `-m sc` | 已知目标段、要更细的端口覆盖 |
 
 ```bash
-gogo -i 192.168.1.0/24 -m s  --ping -p top2,win,db --af
+gogo -i <INTERNAL_HOST>/24 -m s  --ping -p top2,win,db --af
 gogo -i 10.0.0.0/8    -m ss --ping -p top2,win,db --af
 ```
 
@@ -84,7 +84,7 @@ gogo -i 10.0.0.0/8    -m ss --ping -p top2,win,db --af
 gogo -P workflow     # 列出全部 workflow
 gogo -w 10           # 等价于扫 10.0.0.0/8 的 supersmart 全流程（all 端口）
 gogo -w 172          # 172.16.0.0/12
-gogo -w 192          # 192.168.0.0/16
+gogo -w 192          # <INTERNAL_HOST>/16
 gogo -w interc       # 内网常见 C 段（10/172/192 三段）
 gogo -w 10 -i 11.0.0.0/8 -p top2   # 命令行可覆盖 workflow 参数
 ```
@@ -95,7 +95,7 @@ gogo -w 10 -i 11.0.0.0/8 -p top2   # 命令行可覆盖 workflow 参数
 
 **输入**
 ```
--i/--ip   192.168.1.1/24,172.16.1.1/24   目标，逗号分隔多个
+-i/--ip   <INTERNAL_HOST>/24,172.16.1.1/24   目标，逗号分隔多个
 --exclude 10.0.0.1/24        --exclude-file <file>
 -l <file> 目标列表文件        -L  从 stdin 读目标
 -j <file> 复用上次结果(.dat)或 ip:port 列表，继续深挖     -J  从 stdin 读

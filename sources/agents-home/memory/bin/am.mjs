@@ -14,6 +14,7 @@ const ROOT = process.env.AM_ROOT ? path.resolve(process.env.AM_ROOT) : path.join
 const DIR_ENTRIES = path.join(ROOT, 'entries');
 const DIR_STATE = path.join(ROOT, 'state');
 const DIR_EXPORT = path.join(ROOT, 'export');
+const DIR_SCRATCH = path.join(DIR_STATE, 'scratch');
 const FILE_INDEX = path.join(ROOT, 'INDEX.md');
 const FILE_MEMORY = path.join(ROOT, 'MEMORY.md');
 const FILE_BRIEF = path.join(ROOT, 'BRIEF.md');
@@ -152,21 +153,46 @@ function parseQuery(q) {
   for (const s of primary) soft.delete(s);
   return { phrase, primary: [...primary].filter(Boolean), soft: [...soft] };
 }
-function scoreEntry(e, query) {
+// Retrieval v3.1: IDF-weighted field matches + body length norm, then a blend of the
+// normalized keyword score and the normalized usage signal (see searchEntries).
+// Config knob: state/config.json usage_weight (0..1, default 0.25; 0 = relevance only).
+function queryContext(entries) {
+  const docs = (entries || listEntries()).map(e => ({
+    e,
+    title: e.title.toLowerCase(),
+    tags: e.tags.join(' ').toLowerCase(),
+    body: e.body.toLowerCase()
+  }));
+  return { N: docs.length, docs, idf: new Map() };
+}
+function idfOf(ctx, term) {
+  if (ctx.idf.has(term)) return ctx.idf.get(term);
+  let df = 0;
+  for (const d of ctx.docs) if (d.title.includes(term) || d.tags.includes(term) || d.body.includes(term)) df++;
+  const v = Math.max(0.1, Math.log((ctx.N + 1) / (df + 0.5)));
+  ctx.idf.set(term, v);
+  return v;
+}
+function bodyNorm(body) { return 1 / (1 + 0.2 * Math.log2(1 + body.length / 200)); }
+function scoreEntry(e, query, ctx) {
   const q = typeof query === 'string' ? parseQuery(query) : query;
+  ctx = ctx || queryContext(listEntries());
   const title = e.title.toLowerCase();
   const tags = e.tags.join(' ').toLowerCase();
   const body = e.body.toLowerCase();
+  const bn = bodyNorm(body);
   let s = 0;
   for (const t of q.primary) {
-    if (title.includes(t)) s += 10;
-    if (tags.includes(t)) s += 5;
-    if (body.includes(t)) s += 1;
+    const w = idfOf(ctx, t);
+    if (title.includes(t)) s += 10 * w;
+    if (tags.includes(t)) s += 5 * w;
+    if (body.includes(t)) s += bn * w;
   }
   for (const t of q.soft) {
-    if (title.includes(t)) s += 2;
-    if (tags.includes(t)) s += 1;
-    if (body.includes(t)) s += 0.5;
+    const w = idfOf(ctx, t);
+    if (title.includes(t)) s += 2 * w;
+    if (tags.includes(t)) s += w;
+    if (body.includes(t)) s += 0.5 * bn * w;
   }
   if (q.phrase && q.phrase.length >= 2 && body.includes(q.phrase)) s += 15;
   return s;
@@ -180,18 +206,44 @@ function usageScore(e, usage) {
   const w = Math.pow(0.5, ageDays / halfLifeDays());
   return (used * 200 + hits * 50) * w + (Date.parse(e.created || 0) || 0) / 1e10;
 }
+function fusionConfig() {
+  const c = loadConfig();
+  const w = Number(c.usage_weight != null ? c.usage_weight : c.rrf_usage_weight);
+  return { UW: Number.isFinite(w) && w >= 0 && w <= 1 ? w : 0.25 };
+}
+function usageSignal(e, usage) {
+  const u = usage[e.id] || {};
+  const used = Number(u.used) || 0;
+  const hits = Number(u.hits) || 0;
+  if (!used && !hits) return 0;
+  const t = Date.parse(u.usedLast || u.last || e.created || '');
+  const ageDays = Number.isNaN(t) ? 1e9 : Math.max(0, (Date.now() - t) / 86400000);
+  return (used * 200 + hits * 50) * Math.pow(0.5, ageDays / halfLifeDays());
+}
+// Fusion: relevance normalized by the top hit is blended with the usage signal
+// normalized by the top usage. Relevance ties are ordered by usage, a heavily adopted
+// entry close to the top relevance can overtake it, a weak body-only hit cannot.
+// (RRF with K=10 was tried first: in a 10-50 entry store the rank-gap term swamps the
+// usage term, so usage could neither break ties nor lift anything.)
 function searchEntries(raw, limit, includeAll) {
   const q = parseQuery(raw);
   const usage = loadUsage();
-  return listEntries()
-    .filter(e => includeAll || e.status === 'active')
-    .map(e => ({ e, s: scoreEntry(e, q) }))
-    .filter(x => x.s > 0)
-    .sort((a, b) => (b.s - a.s) ||
-      (((usage[b.e.id] && Number(usage[b.e.id].used)) || 0) - ((usage[a.e.id] && Number(usage[a.e.id].used)) || 0)) ||
-      (usageScore(b.e, usage) - usageScore(a.e, usage)) ||
-      String(b.e.created).localeCompare(String(a.e.created)))
-    .slice(0, limit);
+  const pool = listEntries().filter(e => includeAll || e.status === 'active');
+  const ctx = queryContext(pool);
+  const cfg = fusionConfig();
+  const scored = pool.map(e => ({ e, s: scoreEntry(e, q, ctx), u: 0 })).filter(x => x.s > 0);
+  if (!scored.length) return [];
+  scored.sort((a, b) => (b.s - a.s) || String(b.e.created).localeCompare(String(a.e.created)));
+  for (const x of scored) x.u = usageSignal(x.e, usage);
+  const maxS = scored[0].s;
+  const maxU = Math.max(0, ...scored.map(x => x.u));
+  const fused = scored.map(x => ({
+    e: x.e,
+    s: x.s,
+    final: (1 - cfg.UW) * (x.s / maxS) + (maxU > 0 ? cfg.UW * (x.u / maxU) : 0)
+  }));
+  fused.sort((a, b) => (b.final - a.final) || (b.s - a.s) || String(b.e.created).localeCompare(String(a.e.created)));
+  return fused.slice(0, limit).map(x => ({ e: x.e, s: x.s }));
 }
 function section(body, name) {
   const re = new RegExp('^##\\s+' + name + '\\s*$', 'm');
@@ -250,6 +302,49 @@ function rebuildIndex() {
   lines.push('- 条目在 entries/，一条一文件，append-only；跨机同步: am export / am import <file>。');
   writeText(FILE_INDEX, lines.join('\n'));
   return list;
+}
+function budgetOf(key, dflt) {
+  const n = Number(loadConfig()[key]);
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : dflt;
+}
+function sectionSpans(lines) {
+  const spans = [];
+  let cur = null;
+  for (let i = 0; i < lines.length; i++) {
+    const m = /^## (\d+)\./.exec(lines[i]);
+    if (m) { if (cur) { cur.end = i; spans.push(cur); } cur = { num: m[1], start: i + 1, end: lines.length }; }
+  }
+  if (cur) spans.push(cur);
+  return spans;
+}
+// Drop trailing bullet blocks (bullet line + indented continuation lines) from
+// non-protected sections until the joined text fits the budget. Protected section
+// numbers (rules, decisions, handoff, discipline) are never touched.
+function fitBudget(lines, budget, opts) {
+  opts = opts || {};
+  const protect = new Set((opts.protect || []).map(String));
+  const arr = lines.slice();
+  let trimmed = 0;
+  const len = () => arr.join('\n').length;
+  if (len() <= budget) return { lines: arr, trimmed: 0 };
+  while (len() > budget) {
+    let removed = false;
+    const spans = sectionSpans(arr);
+    for (let s = spans.length - 1; s >= 0 && !removed; s--) {
+      const sp = spans[s];
+      if (protect.has(sp.num)) continue;
+      for (let i = sp.end - 1; i >= sp.start; i--) {
+        if (!/^- /.test(arr[i])) continue;
+        let j = i + 1;
+        while (j < sp.end && /^  /.test(arr[j])) j++;
+        arr.splice(i, j - i);
+        trimmed++; removed = true; break;
+      }
+    }
+    if (!removed) break;
+  }
+  if (trimmed) arr.push('', '_budget: trimmed ' + trimmed + ' block(s) to fit ' + budget + ' chars_');
+  return { lines: arr, trimmed };
 }
 function rebuildMemory(projectDir) {
   const list = listEntries();
@@ -311,12 +406,13 @@ function rebuildMemory(projectDir) {
   }
   L.push('## 6. 使用纪律');
   L.push('- 报错第一动作：am search "<错误片段>"，命中就照做，别再试错。');
+  L.push('- 大输出（>60 行或 >4KB）不贴上下文：写入文件 → am stash <file> --note "<这是什么>" → 上下文只留它打印的 [scratch] 一行；读回 am stash show <name> [--lines N]；收尾 am stash --gc 7。');
   L.push('- 沿用了哪条：am used <id>（记为已采纳；热区按 used/hits 时间衰减排序）。');
   L.push('- 结论过时：am add ... -supersedes <旧id>（旧条目保留并标 superseded，退出热区）。');
   L.push('- 同主题多条：am merge "<标题>" --ids id1,id2 ...（合并成一条观察条目，旧条目标 superseded）。');
   L.push('- 踩坑/环境事实：满足五问任一、或电脑环境配置自动记、或用户明确要求（-user-request）才进全局；只在单个项目成立且不过五问的写项目 fact/。');
   L.push('- 收工前：am handoff -note "..." -failed "..." -next "..."。');
-  writeText(FILE_MEMORY, L.join('\n'));
+  writeText(FILE_MEMORY, fitBudget(L, budgetOf('memory_budget_chars', 8000), { protect: ['0', '3', '5', '6'] }).lines.join('\n'));
   rebuildBrief(list);
   return list;
 }
@@ -395,7 +491,8 @@ function rebuildBrief(list) {
   B.push('- 结论过时：新增一条并带 `-supersedes <旧id>`（旧条目保留、标 superseded、退出热区）；同主题多条用 `am merge "<标题>" --ids id1,id2 ...`。');
   B.push('- 踩坑/环境事实：满足五问任一、电脑环境配置自动记、或用户明确要求（-user-request）才进全局；只在单个项目成立的写项目 fact/。');
   B.push('- 收工：`am handoff -note "..." -failed "..." -next "..."`。');
-  writeText(FILE_BRIEF, B.join('\n'));
+  B.push('- 大输出（>60 行或 >4KB）不贴上下文：`am stash <file> --note "<是什么>"` → 只留它打印的 `[scratch]` 一行；读回 `am stash show <name> [--lines N]`；`am stash --gc 7` 清理。');
+  writeText(FILE_BRIEF, fitBudget(B, budgetOf('brief_budget_chars', 6000), { protect: ['0', '1', '4'] }).lines.join('\n'));
 }
 function parseFlags(argv) {
   const pos = []; const flags = {};
@@ -580,9 +677,12 @@ function cmdAdd(pos, flags) {
   // conflict / duplicate probe: same-topic active entries that would coexist with the new one
   {
     const q = parseQuery(title);
-    const peers = listEntries().filter(e => e.status === 'active')
-      .map(e => ({ e, s: scoreEntry(e, q) })).filter(x => x.s >= 10)
-      .sort((a, b) => b.s - a.s).slice(0, 3);
+    const active = listEntries().filter(e => e.status === 'active');
+    const ctx = queryContext(active);
+    const sc = active.map(e => ({ e, s: scoreEntry(e, q, ctx) }))
+      .filter(x => x.s > 0).sort((a, b) => b.s - a.s);
+    const mx = sc.length ? sc[0].s : 0;
+    const peers = sc.filter((x, i) => i === 0 || x.s >= 0.5 * mx).slice(0, 3);
     if (peers.length) {
       console.log('WARN possible duplicate/conflict (add -supersedes <id> or am merge):');
       for (const p of peers) console.log('  ' + p.e.id + ' [' + p.e.type + '] ' + p.e.title + '  score=' + p.s);
@@ -675,6 +775,202 @@ function cmdSearches(pos, flags) {
   }
   return 0;
 }
+function parseSearchLog() {
+  const lines = readText(FILE_SEARCHLOG, '').split(/\r?\n/).filter(Boolean);
+  const rows = [];
+  for (const l of lines) { try { rows.push(JSON.parse(l)); } catch {} }
+  return rows;
+}
+function computeGaps(days, minCount, limit) {
+  const since = Date.now() - days * 86400000;
+  const map = new Map();
+  for (const r of parseSearchLog()) {
+    const ts = String(r.ts || '');
+    const t = Date.parse(ts);
+    if (!Number.isNaN(t) && t < since) continue;
+    if (r.ids && r.ids.length) continue;
+    const raw = String(r.query || '').trim();
+    if (!raw) continue;
+    const key = raw.toLowerCase().replace(/\s+/g, ' ');
+    const cur = map.get(key) || { query: raw, count: 0, first: ts, last: ts };
+    cur.count++;
+    if (ts) { if (ts < cur.first) cur.first = ts; if (ts > cur.last) cur.last = ts; }
+    map.set(key, cur);
+  }
+  return [...map.values()]
+    .filter(x => x.count >= minCount)
+    .sort((a, b) => (b.count - a.count) || String(b.last).localeCompare(String(a.last)))
+    .slice(0, limit);
+}
+function gapsSection(days, minCount, topN) {
+  const gaps = computeGaps(days, minCount, topN);
+  if (!gaps.length) return '';
+  const L = ['## 9. memory gaps (zero-hit searches, candidates only - write as fact/pending-<slug>.md if worth it)'];
+  for (const g of gaps) L.push('- ' + g.count + 'x  ' + String(g.last).slice(0, 10) + '  ' + JSON.stringify(g.query));
+  return L.join('\n');
+}
+function cmdGaps(pos, flags) {
+  const days = Number(pos[0] || flags.days);
+  const d = Number.isFinite(days) && days > 0 ? days : 30;
+  const m = Number(flags.min);
+  const minCount = Number.isFinite(m) && m > 0 ? Math.floor(m) : 2;
+  const gaps = computeGaps(d, minCount, 20);
+  if (!gaps.length) { console.log('gaps: none in last ' + d + 'd (min ' + minCount + ' zero-hit query)'); return 0; }
+  console.log('gaps (last ' + d + 'd, min ' + minCount + ' zero-hit query; candidates only - write via fact/pending-<slug>.md):');
+  for (const g of gaps) console.log('  ' + g.count + 'x  last ' + String(g.last).slice(0, 10) + '  ' + JSON.stringify(g.query));
+  return 0;
+}
+// ---- scratch: offload big tool output out of the context window (symbolic short-term) ----
+function scratchList() {
+  if (!fs.existsSync(DIR_SCRATCH)) return [];
+  const rows = [];
+  for (const f of fs.readdirSync(DIR_SCRATCH)) {
+    if (!/\.txt$/.test(f)) continue;
+    const p = path.join(DIR_SCRATCH, f);
+    let st;
+    try { st = fs.statSync(p); } catch { continue; }
+    if (!st.isFile()) continue;
+    const txt = readText(p, '');
+    const m = /^#\s*stash note:\s*(.*)$/m.exec(txt);
+    const body = txt.replace(/^#\s*stash note:.*(?:\r?\n)?/, '').split(/\r?\n/);
+    if (body.length && body[body.length - 1] === '') body.pop();
+    const first = body.map(l => l.trim()).find(l => l) || '';
+    rows.push({ name: f, path: p, t: st.mtimeMs, size: st.size, lines: body.length, note: m ? m[1].trim() : '', first: first.slice(0, 110) });
+  }
+  return rows.sort((a, b) => b.t - a.t);
+}
+function scratchRel(r) { return path.relative(ROOT, r.path).replace(/\\/g, '/'); }
+function scratchLine(r) {
+  return '[scratch] ' + scratchRel(r) + ' | ' + r.lines + ' lines | ' + r.size + ' B | ' + (r.note || '-') + ' | ' + (r.first || '-');
+}
+function scratchSection(n) {
+  const rows = scratchList().slice(0, n || 3);
+  if (!rows.length) return '';
+  const L = ['## 10. scratch - offloaded tool output on this machine (read: am stash show <name> [--lines N]; clean: am stash --gc)'];
+  for (const r of rows) L.push('- ' + scratchLine(r) + '  [' + r.name + ']');
+  return L.join('\n');
+}
+function scratchNameFor(src) {
+  const base = (src === '-' ? 'stdin' : path.basename(src)).toLowerCase()
+    .replace(/[^a-z0-9._-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '').slice(0, 40) || 'out';
+  const ts = stamp();
+  let n = ts + '-' + base + '.txt';
+  let i = 2;
+  while (fs.existsSync(path.join(DIR_SCRATCH, n))) { n = ts + '-' + base + '-' + i + '.txt'; i++; }
+  return n;
+}
+function stashShow(name, flags) {
+  const key = String(name || '');
+  if (!key) { console.error('usage: am stash show <name> [--lines N] [--tail]'); return 1; }
+  const rows = scratchList();
+  const hit = rows.find(r => r.name === key) || rows.find(r => r.name === key + '.txt') || rows.find(r => r.name.startsWith(key));
+  if (!hit) { console.error('stash: no such scratch: ' + key + ' (am stash lists them)'); return 1; }
+  const txt = readText(hit.path, '').replace(/^#\s*stash note:.*(?:\r?\n)?/, '');
+  const lines = txt.split(/\r?\n/);
+  if (lines.length && lines[lines.length - 1] === '') lines.pop();
+  const nRaw = Number(flags.lines);
+  const n = Number.isFinite(nRaw) && nRaw > 0 ? Math.floor(nRaw) : 120;
+  const out = flags.tail ? lines.slice(Math.max(0, lines.length - n)) : lines.slice(0, n);
+  console.log(out.join('\n'));
+  if (!flags.tail && lines.length > n) console.log('... ' + (lines.length - n) + ' more lines (am stash show ' + hit.name + ' --lines N | --tail)');
+  return 0;
+}
+function cmdStash(pos, flags) {
+  const first = String(pos[0] || '');
+  const sub = first.toLowerCase();
+  if (flags.gc || sub === 'gc') {
+    const raw = sub === 'gc' ? pos[1] : (flags.gc !== true ? flags.gc : undefined);
+    const num = Number(raw);
+    const days = (raw !== undefined && Number.isFinite(num) && num >= 0) ? num : 7;
+    let n = 0;
+    for (const r of scratchList()) { if (Date.now() - r.t >= days * 86400000) { try { fs.unlinkSync(r.path); n++; } catch {} } }
+    console.log('scratch gc: removed ' + n + ' (>=' + days + 'd old); left ' + scratchList().length);
+    return 0;
+  }
+  if (sub === 'show' || sub === 'cat') return stashShow(pos[1], flags);
+  if (!first || sub === 'list' || sub === 'ls') {
+    const rows = scratchList();
+    if (!rows.length) { console.log('scratch: none'); return 0; }
+    for (const r of rows.slice(0, 20)) console.log(scratchLine(r) + '  [' + r.name + ']');
+    if (rows.length > 20) console.log('... ' + (rows.length - 20) + ' more; am stash --gc [days] to clean');
+    return 0;
+  }
+  let text = '';
+  if (first === '-' || first === '--stdin') {
+    try { text = fs.readFileSync(0, 'utf8'); } catch { text = ''; }
+  } else {
+    const src = path.resolve(first);
+    if (!fs.existsSync(src)) { console.error('stash: not found: ' + first); return 1; }
+    if (fs.statSync(src).isDirectory()) { console.error('stash: directory not supported: ' + first); return 1; }
+    text = readText(src, '');
+  }
+  const note = flags.note && flags.note !== true ? String(flags.note).replace(/\s+/g, ' ').slice(0, 140) : '';
+  fs.mkdirSync(DIR_SCRATCH, { recursive: true });
+  const name = scratchNameFor(first);
+  const body = text.replace(/\r\n/g, '\n');
+  writeText(path.join(DIR_SCRATCH, name), '# stash note: ' + note + '\n' + body);
+  const row = scratchList().find(r => r.name === name);
+  console.log(scratchLine(row || { name, path: path.join(DIR_SCRATCH, name), lines: body.split('\n').length, size: body.length, note, first: body.split('\n')[0].slice(0, 110) }) + '  [' + name + ']');
+  return 0;
+}
+
+// ---- session-start payload: NEXT line + hot zone + project fact + scratch + gaps, total budget ----
+function factStatusNext(root) {
+  if (!root) return '';
+  const txt = readText(path.join(root, 'fact', 'STATUS.md'), '').replace(/\r/g, '');
+  const m = /^next:[ ]*(.+)$/m.exec(txt);
+  let v = m ? m[1].trim() : '';
+  if (!v || v.includes('待填') || v === '无' || /^none$/i.test(v)) v = '';
+  return v;
+}
+function handoffNext() {
+  const txt = readText(path.join(DIR_STATE, MACHINE, 'handoff.md'), '').replace(/\r/g, '');
+  const m = /^## next action\s*\n([\s\S]*?)(?=\n## |$)/im.exec(txt);
+  if (!m) return '';
+  const first = m[1].split('\n').map(s => s.trim()).find(s => s) || '';
+  if (!first || /^\(none\)$/i.test(first) || /^none$/i.test(first)) return '';
+  return first;
+}
+function nextActionLine(projectDir) {
+  const root = findFactRoot(projectDir);
+  const v = (root ? factStatusNext(root) : '') || handoffNext();
+  return v ? 'NEXT: ' + clip(v, 240) : '';
+}
+function joinedParts(parts) { return parts.map(p => p.t).join('\n\n'); }
+function trimPart(parts, key, budget, note) {
+  const s = joinedParts(parts);
+  if (s.length <= budget) return s;
+  const i = parts.findIndex(p => p.k === key);
+  if (i < 0) return s;
+  const others = s.length - parts[i].t.length;
+  const room = budget - others - note.length;
+  if (room < 80) { parts.splice(i, 1); return joinedParts(parts); }
+  parts[i].t = parts[i].t.slice(0, room) + note;
+  return joinedParts(parts);
+}
+// Drop order when over start_budget_chars: gaps -> scratch -> fact tail -> memory tail. NEXT is never trimmed.
+function buildStart(projectDir) {
+  const parts = [];
+  const nx = nextActionLine(projectDir);
+  if (nx) parts.push({ k: 'next', t: nx });
+  parts.push({ k: 'memory', t: readText(FILE_MEMORY, '').trim() });
+  const pf = projectFactBlock(projectDir);
+  if (pf) parts.push({ k: 'fact', t: pf });
+  const sc = scratchSection(3);
+  if (sc) parts.push({ k: 'scratch', t: sc });
+  const gp = gapsSection(30, 2, 3);
+  if (gp) parts.push({ k: 'gaps', t: gp });
+  const budget = budgetOf('start_budget_chars', 12000);
+  let s = joinedParts(parts);
+  for (const k of ['gaps', 'scratch']) {
+    if (s.length <= budget) break;
+    const i = parts.findIndex(p => p.k === k);
+    if (i >= 0) { parts.splice(i, 1); s = joinedParts(parts); }
+  }
+  if (s.length > budget) s = trimPart(parts, 'fact', budget, '\n_fact block truncated to fit start_budget_chars_');
+  if (s.length > budget) s = trimPart(parts, 'memory', budget, '\n_memory truncated to fit start_budget_chars_');
+  return s;
+}
 function renderEntry(e) {
   const out = ['--- id: ' + e.id + ' | ' + e.type + ' | ' + e.created + (e.status !== 'active' ? ' | ' + e.status : '') + ' ---'];
   out.push(e.body.trim());
@@ -688,8 +984,9 @@ function cmdBrief(pos, flags) {
   const terms = path.basename(projectDir).toLowerCase().split(/[^a-z0-9]+/).filter(x => x.length > 2);
   if (terms.length) {
     const query = parseQuery(terms.join(' '));
-    const hits = listEntries().filter(e => e.status === 'active')
-      .map(e => ({ e, s: scoreEntry(e, query) })).filter(x => x.s > 0)
+    const act = listEntries().filter(e => e.status === 'active');
+    const ctx = queryContext(act);
+    const hits = act.map(e => ({ e, s: scoreEntry(e, query, ctx) })).filter(x => x.s > 0)
       .sort((a, b) => b.s - a.s).slice(0, 5).map(x => x.e);
     if (hits.length) {
       console.log('');
@@ -742,20 +1039,18 @@ function cmdHook(pos, flags) {
   }
   rebuildMemory();
   let ctx = readText(FILE_MEMORY, '').trim();
-  const handoffFile = path.join(DIR_STATE, MACHINE, 'handoff.md');
-  if (ev === 'session-start' && fs.existsSync(handoffFile)) {
-    const ho = readText(handoffFile, '').trim();
-    // MEMORY.md already embeds the handoff under "## 5." with one heading level added, so a
-    // raw includes() never matches and the whole handoff got injected twice per session.
-    const flat = (s) => s.replace(/^#+\s*/gm, '').replace(/\s+/g, ' ').trim();
-    // Compare from the body only: rewriteMemory drops the "# handoff - MACHINE" line, so the
-    // probe key must skip it too, otherwise every session gets the handoff injected twice.
-    const hoKey = flat(ho.replace(/^#\s+handoff[^\n]*/i, '')).slice(0, 300);
-    if (ho && hoKey && !flat(ctx).includes(hoKey)) ctx += '\n\n' + ho;
-  }
   if (ev === 'session-start') {
-    const pf = projectFactBlock(process.cwd());
-    if (pf) ctx += '\n\n' + pf;
+    ctx = buildStart(process.cwd());
+  } else {
+    const handoffFile = path.join(DIR_STATE, MACHINE, 'handoff.md');
+    if (fs.existsSync(handoffFile)) {
+      const ho = readText(handoffFile, '').trim();
+      // MEMORY.md already embeds the handoff under "## 5." with one heading level added, so a
+      // raw includes() never matches and the whole handoff got injected twice per session.
+      const flat = (s) => s.replace(/^#+\s*/gm, '').replace(/\s+/g, ' ').trim();
+      const hoKey = flat(ho.replace(/^#\s+handoff[^\n]*/i, '')).slice(0, 300);
+      if (ho && hoKey && !flat(ctx).includes(hoKey)) ctx += '\n\n' + ho;
+    }
   }
   if (flags.plain) { console.log(ctx); return 0; }
   console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: ctx } }));
@@ -782,6 +1077,8 @@ function cmdHandoff(pos, flags) {
   L.push(g('next') || '(none)');
   writeText(path.join(dir, 'handoff.md'), L.join('\n'));
   console.log('handoff written: ' + path.join(dir, 'handoff.md'));
+  const fresh = scratchList().filter(r => Date.now() - r.t < 7 * 86400000).length;
+  if (fresh) console.log('scratch: ' + fresh + ' recent file(s) in state/scratch (per machine, not exported); clean: am stash --gc');
   rebuildMemory();
   return 0;
 }
@@ -1096,10 +1393,7 @@ function cmdStart(pos, flags) {
   if (root) addProject(root);
   reviewAll(root || projectDir, true);
   rebuildMemory();
-  let ctx = readText(FILE_MEMORY, '').trim();
-  const pf = projectFactBlock(projectDir);
-  if (pf) ctx += '\n\n' + pf;
-  console.log(ctx);
+  console.log(buildStart(projectDir));
   return 0;
 }
 
@@ -1108,8 +1402,11 @@ function cmdEval() {
   const active = listEntries().filter(e => e.status === 'active');
   let cases = null;
   try { cases = JSON.parse(readText(FILE_EVALCASES, '')); } catch {}
-  if (!Array.isArray(cases) || !cases.length) {
-    cases = active.slice(0, 30).map(e => ({ query: e.title, must_hit: e.id }));
+  if (!Array.isArray(cases)) cases = [];
+  // Always append derived cases (each active entry queried by its own title), so eval
+  // covers the store as it grows instead of relying on a stale fixture file.
+  if (active.length) cases = cases.concat(active.slice(0, 100).map(e => ({ query: e.title, must_hit: e.id })));
+  if (!cases.length) {
     cases.push({ query: 'zzzx_no_such_topic_qqq', must_miss: true });
     writeText(FILE_EVALCASES, JSON.stringify(cases, null, 1) + '\n');
   }
@@ -1132,7 +1429,7 @@ function cmdEval() {
 
 // ---------- MCP stdio server ----------
 const MCP_TOOLS = [
-  { name: 'am_start', description: 'Session start for DSH. Runs auto review/promote of pending drafts, rebuilds indexes, returns global hot zone + project fact block. CALL THIS FIRST in every new session.', inputSchema: { type: 'object', properties: { project: { type: 'string' } } } },
+  { name: 'am_start', description: 'Session start for DSH. Runs auto review/promote of pending drafts, rebuilds indexes, returns NEXT line + global hot zone + project fact block + recent scratch pointers + memory gaps. CALL THIS FIRST in every new session.', inputSchema: { type: 'object', properties: { project: { type: 'string' } } } },
   { name: 'am_brief', description: 'Load global agent memory hot zone: high-frequency pitfalls, decisions, env facts, last handoff.', inputSchema: { type: 'object', properties: { project: { type: 'string' } } } },
   { name: 'am_review', description: 'Scan registered projects fact/pending-*.md and auto-promote observed+complete drafts into global memory (archive to fact/.promoted/).', inputSchema: { type: 'object', properties: { project: { type: 'string' } } } },
   { name: 'am_search', description: 'Search active entries in the global memory store. Call before debugging any error; a hit means the fix is already known. After actually following one hit, call am_used with its id.', inputSchema: { type: 'object', properties: { query: { type: 'string' }, limit: { type: 'number' } }, required: ['query'] } },
@@ -1148,10 +1445,7 @@ function mcpCall(name, args) {
     if (root) addProject(root);
     reviewAll(root || dir, true);
     rebuildMemory();
-    let ctx = readText(FILE_MEMORY, '').trim();
-    const pf = projectFactBlock(dir);
-    if (pf) ctx += '\n\n' + pf;
-    return ctx;
+    return buildStart(dir);
   }
   if (name === 'am_review') {
     const dir = String(args.project || '');
@@ -1236,16 +1530,17 @@ function pointerBlock() {
   return [
     POINTER_BEGIN,
     '## Agent memory + project fact - cold-start contract (LLM-readable; order is mandatory)',
-    '- STORES: global ' + ROOT + ' (BRIEF.md=rules, MEMORY.md=hot zone, entries/=detail, state/=usage+search-log) | project <project>/fact/ (4 fields per fact/_TEMPLATE.md; rules in fact/_spec.json).',
+    '- STORES: global ' + ROOT + ' (BRIEF.md=rules, MEMORY.md=hot zone, entries/=detail, state/=usage+search-log+scratch) | project <project>/fact/ (4 fields per fact/_TEMPLATE.md; rules in fact/_spec.json).',
     '- GLOBAL POLICY（全局库全机所有 agent 可读；入全局满足任一即可）: (1) 过 Write Gate 五问（任一为是）: 会改变下次行为吗？（偏好、边界、做法模式） / 是不是别人正依赖的承诺？（截止时间、交付物、后续事项） / 是不是值得记住理由的决策？（为什么选 X 不选 Y） / 是不是以后还会再出现的稳定事实？（不会明天就变） / 你是不是明确说过「记住这个」？——都不满足不写。(2) 这台电脑的环境配置自动记录: 工具路径、PowerShell/Node 等版本、系统/命令怪癖（agent 发现即写，无需问用户）。(3) 用户明确要求进全局的条目: 加 `-user-request`（跳过五问/路径/STATUS 限制，仍脱敏）。硬规则: `-source "<where>"` 必填、默认只收 observed（-user-request 可 inferred）；密钥/token/密码/邮箱/内网 IP 自动擦成 `<REDACTED:*>`、`<private>` 段丢弃；登记项目路径与 STATUS 形状文本拒收；`am review` 自动晋升 observed+完整 pending 草稿并归档 fact/.promoted/。',
     '- SESSION START (mandatory order; no human gate):',
-    '  1) run `am start` — auto review/promote pending, rebuild, print global hot zone + project fact block. If it reports no project fact/: run `fact init` once at the project root, then `am start`.',
+    '  1) run `am start` — auto review/promote pending, rebuild, print NEXT line + global hot zone + project fact block + last scratch pointers + memory gaps. If it reports no project fact/: run `fact init` once at the project root, then `am start`.',
     '  2) before debugging: run `am search "<raw error snippet>"` and `fact grep "<keyword>"`. Hit adopted -> `am used <id>`; detail -> `fact show <slug>`.',
+    '- SHORT-TERM (context offload): tool output >60 lines or >4KB never goes into context — write it to a file, run `am stash <file> --note "<what this is>"` (or pipe stdin to `am stash -`), keep only the printed `[scratch] ...` line in context; read back with `am stash show <name> [--lines N]` (`--tail` for the end); `am stash` lists them; `am stash --gc 7` cleans. Scratch lives in state/scratch (per machine, never exported), so point at it instead of re-reading the output.',
     '- WRITE (agent completes end-to-end; do not ask the user to review or promote; global store is machine-wide so only universal, non-secret content may enter):',
     '  - project-only conclusion: `fact new <slug>` -> fill summary/confidence/detail/evidence per fact/_TEMPLATE.md -> `fact check` ERR=0. Leave it as pending-<slug>.md; `am review` auto-promotes observed+complete ones to global memory and archives them under fact/.promoted/.',
     '  - global entry (Write Gate 五问任一为是 / 这台电脑环境配置自动记 / 用户明确要求加 `-user-request`): `am add <type> "<title>" -symptom "..." -root "..." -fix "..." -verify "..." -failed "..." -source "<where>" -tags a,b` (`-source` required; observed default); replaced entry with `-supersedes <old-id>`; duplicates: `am merge "<title>" --ids id1,id2 ...`.',
-    '- SESSION END (order): overwrite project fact/STATUS.md (`fact status new` shell; doing/next/blocked) -> `am handoff -note "..." -failed "..." -next "..."`.',
-    '- MAINTAIN (automatic): session start runs review; Windows task AgentMemory-Review runs `am review`; `am doctor --fix`; `am eval`; `am searches [N]`; `fact check`; `fact index`. Cross-machine: `am export` -> `am import <file>` (id-deduped).',
+    '- SESSION END (order): overwrite project fact/STATUS.md (`fact status new` shell; doing/next/blocked) -> `am handoff -note "..." -failed "..." -next "..."`. Stale scratch files: `am stash --gc 7`.',
+    '- MAINTAIN (automatic): session start runs review; Windows task AgentMemory-Review runs `am review`; `am doctor --fix`; `am eval`; `am searches [N]`; `am gaps [days] [--min N]` (repeated zero-hit queries = candidates for fact/pending-<slug>.md, never auto-written); `fact check`; `fact index`. Cross-machine: `am export` -> `am import <file>` (id-deduped).',
     '- MCP (DSH): `mcp__am__am_start` / `am_brief` / `am_search` / `am_used` / `am_add` / `am_review` / `am_handoff`.',
     POINTER_END
   ].join('\n');
@@ -1552,10 +1847,10 @@ const HELP = [
   'am - Global Agent Memory CLI',
   '',
   '  am brief [--project DIR]              hot zone + project-related entries',
-  '  am start [--project DIR]              session start: auto review/promote + rebuild + hot zone + project fact block',
+  '  am start [--project DIR]              session start: auto review/promote + rebuild + NEXT line + hot zone + project fact block + scratch pointers + gaps (total capped by start_budget_chars)',
   '  am review [--project DIR] [--quiet]   auto-promote observed+complete pending-*.md from registered projects (archive to fact/.promoted/)',
   '  am eval                               run retrieval fixture eval; writes eval/cases.json on first run + state/eval-log.jsonl',
-  '  am search "<query>" [--limit N]        search active entries (title/tags/body + CJK bigrams + synonyms); logs query, bumps shown count; --all includes superseded',
+  '  am search "<query>" [--limit N]        search active entries (title/tags/body + CJK bigrams + synonyms; IDF-weighted, body length normalized, relevance blended with usage); logs query, bumps shown count; --all includes superseded',
   '  am used <id>                          mark a search hit as actually adopted (used outweighs shown in the decay ranking)',
   '  am add <type> "<title>" [flags]        append entry (lesson|decision|fact|howto|deadend); -source required; observed by default',
   '        -symptom -trigger -root -fix -verify -failed -tags a,b -scope -confidence observed|inferred -evidence -rejected -supersedes id1,id2 -source "where" -user-request',
@@ -1563,8 +1858,12 @@ const HELP = [
   '  am merge "<title>" --ids id1,id2 [add flags]  consolidate same-topic entries; old entries marked superseded, new entry links merged_from',
   '  am supersede <old-id> --by <new-id>     mark an existing entry as superseded by another existing entry',
   '  am searches [N]                        recent search log (state/search-log.jsonl)',
+  '  am gaps [days] [--min N]               zero-hit queries from the search log (candidates for fact/pending-<slug>.md; never auto-written)',
+  '  am stash <file|-> [--note "..."]       context offload: copy big tool output into state/scratch, print one [scratch] pointer line (use - to read stdin)',
+  '  am stash [list | show <name> [--lines N] [--tail] | --gc [days]]  list / read back / delete scratch files',
   '  am handoff -note "..." -failed "..." -next "..."',
-  '  am index                               rebuild INDEX.md + MEMORY.md + BRIEF.md',
+  '  am index                               rebuild INDEX.md + MEMORY.md + BRIEF.md (trimmed to memory_budget_chars / brief_budget_chars)',
+  '  config: state/config.json (optional)   half_life_days=30  usage_weight=0.25  memory_budget_chars=8000  brief_budget_chars=6000  start_budget_chars=12000',
   '  am stats',
   '  am doctor [--fix]                      audit: orphan usage keys, duplicate titles, broken supersede links, missing meta, global-policy violations',
   '  am export | am import <bundle.md>      cross-machine, id-deduped',
@@ -1589,6 +1888,8 @@ function main() {
       case 'search': return cmdSearch(pos, flags);
       case 'used': return cmdUsed(pos);
       case 'searches': return cmdSearches(pos, flags);
+      case 'gaps': return cmdGaps(pos, flags);
+      case 'stash': return cmdStash(pos, flags);
       case 'add': return cmdAdd(pos, flags);
       case 'merge': return cmdMerge(pos, flags);
       case 'supersede': return cmdSupersede(pos, flags);

@@ -3,7 +3,7 @@
   "phase": "registered-broken",
   "skillsDir": "%USERPROFILE%\\.dsh\\redteam\\skills",
   "presetDir": "%USERPROFILE%\\.dsh\\.agent-presets\\redteam",
-  "at": "2026-12-21T02:21:14.776Z",
+  "at": "2026-12-28T08:41:53.015Z",
   "tries": 1,
   "id": "redteam",
   "name": "红队模式",

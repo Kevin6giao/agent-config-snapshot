@@ -1,11 +1,15 @@
 ---
 name: github-search
-description: 去 GitHub 找别人的思路、现成方案、参考实现、代码写法时的作业流程。加载即执行：定层 → 拼 URL → 抓数 → 出结论。触发场景：上 GitHub 看看、找开源方案、这个功能别人怎么做的、找参考实现、找某个函数/类在哪定义、搜某个报错有没有人踩过、看某个 PR 怎么改的、找某人的仓库、搜 gist/包/topic。参数全集覆盖官方 21 页，references 按「可信度前缀 + 加载时机」分层。收尾把结论落盘到当前项目 `.github/searches/`。
+description: "自动触发，无需用户点名：只要需要外部事实（上 GitHub 看看、找开源方案、参考实现、代码写法、这个功能别人怎么做的、找某个函数/类在哪定义、搜某个报错有没有人踩过、看某个 PR 怎么改的、找某人的仓库、搜 gist/包/topic）就加载本技能。加载即执行：定层 → 拼 URL → 抓数 → 落盘。参数全集覆盖官方 21 页，references 按「可信度前缀 + 加载时机」分层；结论落盘当前项目 .github/searches/。非 GitHub 网页/DOM/接口验证交 playwright-cli（同一 Chrome 会话、同一台账）。"
 ---
 
 # GitHub 找方案
 
 契约：加载 = **开始搜**，不是介绍 GitHub。一口气走完：定层 → 拼查询 → 抓数 → 落盘。回答只给事实：查询串 → 结果数 → 条目（repo / issue #N / PR #N / path:line）；参数表、选择器、耗时、拼法过程只在被追问时从 `references/` 取。
+
+## 联合工作流（自动触发，无需用户点名）
+
+GitHub 资料走本文件；非 GitHub 网页/搜索/接口/DOM 验证交 `playwright-cli`（`. "$env:USERPROFILE\.agents\skills\github-search\gs_net.ps1"` 会自动 dot-source `pwc.ps1`，共用同一 Chrome 会话）。总流程：台账 → 选通道 → 读原文验证 → `Gs-Dump` 四字段落盘 → `Pwc-Done`；完整约定见 [references/workflow.md](references/workflow.md)。
 
 ## 0. 冷启动（新会话从这里开始，`<…>` 换成这次的查询）
 

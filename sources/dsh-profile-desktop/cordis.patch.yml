@@ -12,6 +12,7 @@
       inject: [ systemPrompt, tools ]
       config:
         enabled: true
+        autoApplyOnStart: true
         stripMnemon: true
         capabilityProtocol: true
         hooksDenyBypass: true
@@ -178,6 +179,26 @@
             name: MiniMaxAI/MiniMax-M2.7
           - id: zai-org/GLM-5.3-Flash
             name: zai-org/GLM-5.3-Flash
+      kudo:
+        displayName: kudo
+        apiKeyEnv: KUDO_API_KEY
+        api: openai-completions
+        baseURL: https://api.openkodo.ai/v1
+        models:
+          - id: deepseek-v4.1-flash-1214
+            name: DeepSeek V4.1 Flash 1214
+            contextWindow: 1000000
+            maxTokens: 393216
+            input:
+              - text
+              - image
+          - id: deepseek-v4.1-flash-1214-fast
+            name: DeepSeek V4.1 Flash 1214 Fast
+            contextWindow: 1000000
+            maxTokens: 393216
+            input:
+              - text
+              - image
 
 # ── KiCad MCP Server（mixelpixx/KiCAD-MCP-Server 2.8.3，D:\tools\KiCAD-MCP-Server）──
 # 工具名形如 mcp__kicad__<tool>；KICAD_MCP_TOOLBOXES=core 先只开 37 个核心工具，
