@@ -1,3 +1,10 @@
+---
+summary: 软删除设计模式
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"架构级优化\" versions=\"5.7 & 8.0\" :tags=\"['软删除', 'deletedat', '联合索引', …"
+evidence: skills/sql-lab/references/cases/architecture/65-soft-delete-pattern.md
+---
+
 # 软删除设计模式
 
 <CaseMeta difficulty="⭐⭐" category="架构级优化" versions="5.7 & 8.0" :tags="['软删除', 'deleted_at', '联合索引', '查询过滤']" />

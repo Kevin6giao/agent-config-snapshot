@@ -1,3 +1,10 @@
+---
+summary: 深度分页 LIMIT 大偏移
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"索引\" versions=\"5.7 & 8.0\" :tags=\"['分页', '延迟关联', '覆盖索引', '深分页']\" /"
+evidence: skills/sql-lab/references/cases/indexing/1-deep-pagination.md
+---
+
 # 深度分页 LIMIT 大偏移
 
 <CaseMeta difficulty="⭐⭐" category="索引" versions="5.7 & 8.0" :tags="['分页', '延迟关联', '覆盖索引', '深分页']" />

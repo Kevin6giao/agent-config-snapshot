@@ -1,3 +1,10 @@
+---
+summary: 数据库连接池调优：HikariCP / Druid 视角
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"架构级优化\" versions=\"5.7 & 8.0\" :tags=\"['连接池', 'HikariCP', 'Druid',…"
+evidence: skills/sql-lab/references/cases/architecture/71-connection-pool-tuning.md
+---
+
 # 数据库连接池调优：HikariCP / Druid 视角
 
 <CaseMeta difficulty="⭐⭐⭐" category="架构级优化" versions="5.7 & 8.0" :tags="['连接池', 'HikariCP', 'Druid', 'max_connections', 'wait_timeout', '应用层优化']" />

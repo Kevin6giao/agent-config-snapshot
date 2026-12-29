@@ -1,3 +1,10 @@
+---
+summary: TiDB Plan Cache 执行计划缓存
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['Plan Cache', 'Prepared Stat…"
+evidence: skills/sql-lab/references/cases/tidb/107-tidb-plan-cache.md
+---
+
 # TiDB Plan Cache 执行计划缓存
 
 <CaseMeta difficulty="⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['Plan Cache', 'Prepared Statement', 'prepare', '缓存']" />

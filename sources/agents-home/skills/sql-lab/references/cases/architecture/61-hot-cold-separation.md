@@ -1,3 +1,10 @@
+---
+summary: 冷热数据分离
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"架构\" versions=\"5.7 & 8.0\" :tags=\"['冷热分离', '分表', '归档', 'Buffer Po…"
+evidence: skills/sql-lab/references/cases/architecture/61-hot-cold-separation.md
+---
+
 # 冷热数据分离
 
 <CaseMeta difficulty="⭐⭐⭐" category="架构" versions="5.7 & 8.0" :tags="['冷热分离', '分表', '归档', 'Buffer Pool']" />

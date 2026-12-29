@@ -1,3 +1,10 @@
+---
+summary: 连接池与 max_connections 耗尽诊断
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"架构\" versions=\"5.7 & 8.0\" :tags=\"['maxconnections', '连接池', 'Too m…"
+evidence: skills/sql-lab/references/cases/architecture/70-connection-pool-exhaustion.md
+---
+
 # 连接池与 max_connections 耗尽诊断
 
 <CaseMeta difficulty="⭐⭐" category="架构" versions="5.7 & 8.0" :tags="['max_connections', '连接池', 'Too many connections', 'Threads_connected', 'PROCESSLIST']" />

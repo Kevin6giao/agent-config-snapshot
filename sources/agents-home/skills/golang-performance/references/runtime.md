@@ -1,3 +1,10 @@
+---
+summary: Runtime Tuning
+confidence: observed
+detail: Runtime settings control garbage collection frequency, memory limits, CPU scheduling, and compiler o…
+evidence: skills/golang-performance/references/runtime.md
+---
+
 # Runtime Tuning
 
 Runtime settings control garbage collection frequency, memory limits, CPU scheduling, and compiler optimizations. Tune them after profiling — the defaults are well-chosen for most workloads.

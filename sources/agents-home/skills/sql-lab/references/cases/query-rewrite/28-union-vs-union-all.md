@@ -1,3 +1,10 @@
+---
+summary: UNION vs UNION ALL
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐\" category=\"查询改写\" versions=\"5.7 & 8.0\" :tags=\"['UNION', 'UNION ALL', '去重', '临…"
+evidence: skills/sql-lab/references/cases/query-rewrite/28-union-vs-union-all.md
+---
+
 # UNION vs UNION ALL
 
 <CaseMeta difficulty="⭐" category="查询改写" versions="5.7 & 8.0" :tags="['UNION', 'UNION ALL', '去重', '临时表']" />

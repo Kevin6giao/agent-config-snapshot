@@ -1,3 +1,10 @@
+---
+summary: ORDER BY LIMIT 无索引优化
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"查询改写\" versions=\"5.7 & 8.0\" :tags=\"['ORDER BY', 'LIMIT', 'filesor…"
+evidence: skills/sql-lab/references/cases/query-rewrite/29-orderby-limit-no-index.md
+---
+
 # ORDER BY LIMIT 无索引优化
 
 <CaseMeta difficulty="⭐⭐" category="查询改写" versions="5.7 & 8.0" :tags="['ORDER BY', 'LIMIT', 'filesort', '排序优化']" />

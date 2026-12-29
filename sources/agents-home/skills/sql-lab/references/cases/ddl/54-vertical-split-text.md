@@ -1,3 +1,10 @@
+---
+summary: 大字段垂直拆表
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"DDL\" versions=\"5.7 & 8.0\" :tags=\"['TEXT', 'BLOB', '垂直拆分', 'Buffe…"
+evidence: skills/sql-lab/references/cases/ddl/54-vertical-split-text.md
+---
+
 # 大字段垂直拆表
 
 <CaseMeta difficulty="⭐⭐" category="DDL" versions="5.7 & 8.0" :tags="['TEXT', 'BLOB', '垂直拆分', 'Buffer Pool', '冷热分离']" />

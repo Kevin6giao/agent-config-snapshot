@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: Each component instance has memory and render overhead - abstractions multiply this in lists
 type: efficiency
 tags: [vue3, performance, components, abstraction, lists, optimization]
+summary: Avoid Excessive Component Abstraction in Large Lists
+confidence: observed
+detail: "Impact: MEDIUM - Component instances are more expensive than plain DOM nodes. While abstractions imp…"
+evidence: skills/vue-best-practices/references/perf-avoid-component-abstraction-in-lists.md
 ---
 
 # Avoid Excessive Component Abstraction in Large Lists

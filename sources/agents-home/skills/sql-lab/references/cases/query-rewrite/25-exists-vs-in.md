@@ -1,3 +1,10 @@
+---
+summary: EXISTS vs IN 选择
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"查询改写\" versions=\"5.7 & 8.0\" :tags=\"['EXISTS', 'IN', '子查询']\" /"
+evidence: skills/sql-lab/references/cases/query-rewrite/25-exists-vs-in.md
+---
+
 # EXISTS vs IN 选择
 
 <CaseMeta difficulty="⭐⭐" category="查询改写" versions="5.7 & 8.0" :tags="['EXISTS', 'IN', '子查询']" />

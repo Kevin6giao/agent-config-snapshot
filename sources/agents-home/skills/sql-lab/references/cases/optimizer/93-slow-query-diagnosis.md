@@ -1,3 +1,10 @@
+---
+summary: 慢查询排查方法论
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"优化器\" versions=\"5.7 & 8.0\" :tags=\"['慢查询', 'slow log', 'pt-query-…"
+evidence: skills/sql-lab/references/cases/optimizer/93-slow-query-diagnosis.md
+---
+
 # 慢查询排查方法论
 
 <CaseMeta difficulty="⭐⭐⭐" category="优化器" versions="5.7 & 8.0" :tags="['慢查询', 'slow log', 'pt-query-digest', 'performance_schema', '方法论']" />

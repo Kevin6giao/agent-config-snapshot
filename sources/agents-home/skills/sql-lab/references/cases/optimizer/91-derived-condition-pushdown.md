@@ -1,3 +1,10 @@
+---
+summary: 派生条件下推
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"优化器\" versions=\"8.0+\" :tags=\"['派生表', '条件下推', '8.0优化', '物化']\" /"
+evidence: skills/sql-lab/references/cases/optimizer/91-derived-condition-pushdown.md
+---
+
 # 派生条件下推
 
 <CaseMeta difficulty="⭐⭐⭐" category="优化器" versions="8.0+" :tags="['派生表', '条件下推', '8.0优化', '物化']" />

@@ -1,3 +1,10 @@
+---
+summary: undo 表空间膨胀与 Purge 调优
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"事务与锁\" versions=\"5.7 & 8.0\" :tags=\"['undo', 'purge', 'innodbundo…"
+evidence: skills/sql-lab/references/cases/transaction/83-undo-tablespace.md
+---
+
 # undo 表空间膨胀与 Purge 调优
 
 <CaseMeta difficulty="⭐⭐⭐" category="事务与锁" versions="5.7 & 8.0" :tags="['undo', 'purge', 'innodb_undo_tablespaces', 'innodb_undo_log_truncate', 'MVCC']" />

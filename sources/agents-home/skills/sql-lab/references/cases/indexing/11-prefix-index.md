@@ -1,3 +1,10 @@
+---
+summary: 前缀索引优化长字符串
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"索引设计与失效\" versions=\"5.7 & 8.0\" :tags=\"['前缀索引', 'VARCHAR', '索引空间',…"
+evidence: skills/sql-lab/references/cases/indexing/11-prefix-index.md
+---
+
 # 前缀索引优化长字符串
 
 <CaseMeta difficulty="⭐⭐" category="索引设计与失效" versions="5.7 & 8.0" :tags="['前缀索引', 'VARCHAR', '索引空间', '选择性']" />

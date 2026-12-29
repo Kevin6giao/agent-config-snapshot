@@ -1,3 +1,10 @@
+---
+summary: Request Mocking
+confidence: observed
+detail: Intercept, mock, modify, and block network requests.
+evidence: skills/playwright-cli/references/request-mocking.md
+---
+
 # Request Mocking
 
 Intercept, mock, modify, and block network requests.

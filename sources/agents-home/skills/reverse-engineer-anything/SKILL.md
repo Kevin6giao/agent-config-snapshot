@@ -4,6 +4,10 @@ description: Reverse engineer native, managed, Electron/JavaScript, packaged, fi
 metadata:
   version: "37"
   tool_count: 170
+summary: 逆向原生、托管、Electron/JS、固件、浏览器目标：特性分析、版本比较、反编译、重建
+confidence: observed
+detail: 加载即按目标类型选 references/ 并走证据驱动流程；普通源码仓库架构分析不用 REA
+evidence: references/*.md 6 篇；REA 工具
 ---
 
 # REA

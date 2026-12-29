@@ -1,3 +1,10 @@
+---
+summary: 大表增删列：INSTANT 与 Online DDL 操作全解
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"DDL 与大表\" versions=\"5.7 & 8.0\" :tags=\"['ADD COLUMN', 'DROP COLUM…"
+evidence: skills/sql-lab/references/cases/ddl/46-large-table-add-drop-column.md
+---
+
 # 大表增删列：INSTANT 与 Online DDL 操作全解
 
 <CaseMeta difficulty="⭐⭐⭐" category="DDL 与大表" versions="5.7 & 8.0" :tags="['ADD COLUMN', 'DROP COLUMN', 'INSTANT', 'Online DDL', 'ALGORITHM', '锁表']" />

@@ -1,3 +1,10 @@
+---
+summary: 读写分离架构
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"架构级优化\" versions=\"5.7 & 8.0\" :tags=\"['读写分离', '主从复制', '复制延迟', '架构…"
+evidence: skills/sql-lab/references/cases/architecture/63-read-write-splitting.md
+---
+
 # 读写分离架构
 
 <CaseMeta difficulty="⭐⭐⭐" category="架构级优化" versions="5.7 & 8.0" :tags="['读写分离', '主从复制', '复制延迟', '架构优化']" />

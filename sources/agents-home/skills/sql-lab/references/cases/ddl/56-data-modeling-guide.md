@@ -1,3 +1,10 @@
+---
+summary: 数据建模方法论：从业务到表结构的设计经验总纲
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"DDL 与大表\" versions=\"5.7 & 8.0\" :tags=\"['数据建模', '范式', '表设计', '命名规…"
+evidence: skills/sql-lab/references/cases/ddl/56-data-modeling-guide.md
+---
+
 # 数据建模方法论：从业务到表结构的设计经验总纲
 
 <CaseMeta difficulty="⭐⭐⭐" category="DDL 与大表" versions="5.7 & 8.0" :tags="['数据建模', '范式', '表设计', '命名规范', '外键', '反模式', 'ER 模型', '建表规范']" />

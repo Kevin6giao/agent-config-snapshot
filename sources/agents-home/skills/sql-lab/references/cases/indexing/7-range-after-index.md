@@ -1,3 +1,10 @@
+---
+summary: 范围查询后列索引失效
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"索引\" versions=\"5.7 & 8.0\" :tags=\"['范围查询', '联合索引', '索引列顺序']\" /"
+evidence: skills/sql-lab/references/cases/indexing/7-range-after-index.md
+---
+
 # 范围查询后列索引失效
 
 <CaseMeta difficulty="⭐⭐" category="索引" versions="5.7 & 8.0" :tags="['范围查询', '联合索引', '索引列顺序']" />

@@ -1,3 +1,10 @@
+---
+summary: 安全测试 skill：单入口结构
+confidence: observed
+detail: skill 根（~/.agents/skills，rank 500，全局所有会话可见）里安全测试只留两个入口，其余 101 个专题不注册：
+evidence: README-hackskills.md
+---
+
 # 安全测试 skill：单入口结构
 
 skill 根（`~/.agents/skills`，rank 500，全局所有会话可见）里安全测试只留**两个入口**，其余 101 个专题不注册：

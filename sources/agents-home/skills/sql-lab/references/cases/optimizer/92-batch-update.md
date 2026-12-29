@@ -1,3 +1,10 @@
+---
+summary: 大批量 UPDATE 分批优化
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"优化器\" versions=\"5.7 & 8.0\" :tags=\"['分批更新', '大批量UPDATE', '锁持有', '主…"
+evidence: skills/sql-lab/references/cases/optimizer/92-batch-update.md
+---
+
 # 大批量 UPDATE 分批优化
 
 <CaseMeta difficulty="⭐⭐" category="优化器" versions="5.7 & 8.0" :tags="['分批更新', '大批量UPDATE', '锁持有', '主从延迟']" />

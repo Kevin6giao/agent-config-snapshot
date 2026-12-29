@@ -1,3 +1,10 @@
+---
+summary: Video Recording
+confidence: observed
+detail: Capture browser automation sessions as video for debugging, documentation, or verification. Produces…
+evidence: skills/playwright-cli/references/video-recording.md
+---
+
 # Video Recording
 
 Capture browser automation sessions as video for debugging, documentation, or verification. Produces WebM (VP8/VP9 codec).

@@ -5,6 +5,10 @@ metadata:
   author: vercel
   version: "1.0.0"
   argument-hint: <file-or-pattern>
+summary: 审 UI 代码的 Web Interface Guidelines 合规：可访问性、UX、最佳实践
+confidence: observed
+detail: 加载即按指南逐项审目标文件并报告问题
+evidence: 本 skill 正文（vercel 1.0.0）
 ---
 
 # Web Interface Guidelines

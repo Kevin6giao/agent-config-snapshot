@@ -1,3 +1,10 @@
+---
+summary: 联合索引最左前缀失效
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐\" category=\"索引\" versions=\"5.7 & 8.0\" :tags=\"['联合索引', '最左前缀', '索引失效']\" /"
+evidence: skills/sql-lab/references/cases/indexing/2-leftmost-prefix.md
+---
+
 # 联合索引最左前缀失效
 
 <CaseMeta difficulty="⭐" category="索引" versions="5.7 & 8.0" :tags="['联合索引', '最左前缀', '索引失效']" />

@@ -1,3 +1,10 @@
+---
+summary: TiDB Stale Read 历史读优化
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['Stale Read', 'AS OF TIMESTA…"
+evidence: skills/sql-lab/references/cases/tidb/108-tidb-stale-read.md
+---
+
 # TiDB Stale Read 历史读优化
 
 <CaseMeta difficulty="⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['Stale Read', 'AS OF TIMESTAMP', '历史读', 'MVCC', '快照读']" />

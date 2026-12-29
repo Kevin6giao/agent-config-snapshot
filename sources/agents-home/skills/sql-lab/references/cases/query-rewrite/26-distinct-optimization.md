@@ -1,3 +1,10 @@
+---
+summary: DISTINCT 优化
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"查询改写\" versions=\"5.7 & 8.0\" :tags=\"['DISTINCT', '临时表', '覆盖索引', '去…"
+evidence: skills/sql-lab/references/cases/query-rewrite/26-distinct-optimization.md
+---
+
 # DISTINCT 优化
 
 <CaseMeta difficulty="⭐⭐" category="查询改写" versions="5.7 & 8.0" :tags="['DISTINCT', '临时表', '覆盖索引', '去重']" />

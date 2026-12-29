@@ -1,3 +1,10 @@
+---
+summary: TiDB 在线 DDL 机制
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['DDL', 'Online Schema Change…"
+evidence: skills/sql-lab/references/cases/tidb/106-tidb-online-ddl.md
+---
+
 # TiDB 在线 DDL 机制
 
 <CaseMeta difficulty="⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['DDL', 'Online Schema Change', 'Schema Change', 'ingest']" />

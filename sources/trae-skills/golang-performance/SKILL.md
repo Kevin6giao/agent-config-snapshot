@@ -1,6 +1,10 @@
 ---
 name: golang-performance
 description: "Go 性能优化：profiling 已确认瓶颈后，按「信号 → 模式」选优化手法。覆盖分配、CPU 热路径、内存布局、GC 调优、池化、缓存、I/O。做性能 code review、或需要基准建议时也用。不用于测量方法论（→ golang-benchmark）与调试流程（→ golang-troubleshooting）。"
+summary: Go 性能优化：profiling 已确认瓶颈后按信号选优化手法（分配、CPU、内存布局、GC、池化、缓存、IO）
+confidence: observed
+detail: 加载即按瓶颈信号查 entries/ 与 references/；没有 profiling 不优化，改一处再测量
+evidence: entries/*.md 5 条；references/*.md 6 篇
 ---
 
 # golang-performance

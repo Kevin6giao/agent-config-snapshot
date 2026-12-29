@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: Suspense coordinates async dependencies with fallback UI; misconfiguration leads to missing loading states or confusing UX
 type: best-practice
 tags: [vue3, suspense, async-components, async-setup, loading, fallback, router, transition, keepalive]
+summary: Suspense Component Best Practices
+confidence: observed
+detail: "Impact: MEDIUM - <Suspense coordinates async dependencies (async components or async setup) and rend…"
+evidence: skills/vue-best-practices/references/component-suspense.md
 ---
 
 # Suspense Component Best Practices

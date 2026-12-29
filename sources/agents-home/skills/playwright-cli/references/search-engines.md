@@ -1,3 +1,10 @@
+---
+summary: 搜索引擎实测（playwright-cli / pws.ps1）
+confidence: observed
+detail: 2026-12-25 在 extension 模式（真实 Chrome，v0.7.0）实测。所有数字是本机当次观测，换环境可能变。
+evidence: skills/playwright-cli/references/search-engines.md
+---
+
 # 搜索引擎实测（playwright-cli / pws.ps1）
 
 2026-12-25 在 extension 模式（真实 Chrome，v0.7.0）实测。所有数字是本机当次观测，换环境可能变。

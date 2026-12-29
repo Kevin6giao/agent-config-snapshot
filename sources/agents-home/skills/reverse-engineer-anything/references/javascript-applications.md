@@ -1,3 +1,10 @@
+---
+summary: JavaScript and Electron application artifacts
+confidence: observed
+detail: Use analyzejavascriptapplication directly on the operator-supplied ASAR or
+evidence: skills/reverse-engineer-anything/references/javascript-applications.md
+---
+
 # JavaScript and Electron application artifacts
 
 Use `analyze_javascript_application` directly on the operator-supplied ASAR or

@@ -1,3 +1,10 @@
+---
+summary: 游标分页替代深分页
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"索引\" versions=\"5.7 & 8.0\" :tags=\"['分页', '游标分页', 'Keyset Paginatio…"
+evidence: skills/sql-lab/references/cases/indexing/17-cursor-pagination.md
+---
+
 # 游标分页替代深分页
 
 <CaseMeta difficulty="⭐⭐" category="索引" versions="5.7 & 8.0" :tags="['分页', '游标分页', 'Keyset Pagination', '深分页']" />

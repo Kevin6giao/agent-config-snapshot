@@ -17,7 +17,7 @@
 - 分页参数 pageSize 必须设置上限，统一限制为 500，避免超大值导致数据库查询卡死
 - 所有接口的非法参数（非数字分页值、空 body、类型错乱等）必须返回 400 语义化错误，禁止返回 500 并暴露内部错误栈信息
 - 后端 Sentinel 限流阈值支持通过配置项 `SentinelMaxQPS` 自定义，默认值为 200，E2E 测试环境可适当调高以支持更高并发
-- 本地测试遇到迁移版本号冲突/已应用版本复用时，不改迁移文件名；直接用 MySQL 删除 `sys_migration` 中冲突/重复的版本记录后重新执行迁移
+- 迁移文件编号禁止跳号：新迁移必须严格取 `version/` 目录最大版本 +1；若 `sys_migration` 存在无对应源文件的残留版本记录（或已应用版本冲突/复用），不跳号、不改迁移文件名，直接删除 `sys_migration` 中冲突/残留记录后重新执行迁移
 
 ## Engineering Conventions
 - Hidden danger type labels use VALUE_TYPE_LABEL mapping: minor/general → general hidden danger, major/critical → major hidden danger

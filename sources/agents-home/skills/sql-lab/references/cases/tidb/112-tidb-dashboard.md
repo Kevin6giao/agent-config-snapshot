@@ -1,3 +1,10 @@
+---
+summary: TiDB Dashboard 诊断实战
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"TiDB 诊断工具\" versions=\"TiDB\" :tags=\"['Dashboard', 'TopSQL', 'Key V…"
+evidence: skills/sql-lab/references/cases/tidb/112-tidb-dashboard.md
+---
+
 # TiDB Dashboard 诊断实战
 
 <CaseMeta difficulty="⭐⭐" category="TiDB 诊断工具" versions="TiDB" :tags="['Dashboard', 'TopSQL', 'Key Visualizer', '慢查询', '诊断', 'Statement Analysis']" />

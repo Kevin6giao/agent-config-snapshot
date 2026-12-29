@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@linxin666/dsh-liangshen':
-        specifier: 0.4.20
-        version: 0.4.20
+        specifier: 0.4.21
+        version: 0.4.21
       dsh-better-sidebar:
         specifier: 0.33.0
         version: 0.33.0(@deepseek-ai/schemastery@3.19.0)
@@ -21,11 +21,11 @@ importers:
         specifier: link:D:/hermes/dsh-fact-bootstrap
         version: link:D:/hermes/dsh-fact-bootstrap
       dsh-mcp-manager-plus:
-        specifier: 0.5.2
-        version: 0.5.2
+        specifier: 0.5.4
+        version: 0.5.4
       dsh-opencode-go:
-        specifier: 0.5.0
-        version: 0.5.0(@deepseek-ai/schemastery@3.19.0)(ws@8.22.0)(zod@4.6.6)
+        specifier: 0.6.3
+        version: 0.6.3(@deepseek-ai/schemastery@3.19.0)(ws@8.22.0)(zod@4.6.6)
       dsh-output-styles:
         specifier: 0.8.5
         version: 0.8.5(@deepseek-ai/cosmokit@1.9.0)(@deepseek-ai/schemastery@3.19.0)
@@ -33,11 +33,11 @@ importers:
         specifier: link:D:/hermes/dsh-purge
         version: link:D:/hermes/dsh-purge
       dsh-rewind-plugin:
-        specifier: 0.24.1
-        version: 0.24.1(@deepseek-ai/schemastery@3.19.0)
+        specifier: 0.26.0
+        version: 0.26.0(@deepseek-ai/schemastery@3.19.0)
       dsh-unlag:
-        specifier: 1.17.11
-        version: 1.17.11
+        specifier: 1.17.20
+        version: 1.17.20
       dshmarket:
         specifier: 1.88.11
         version: 1.88.11(@deepseek-ai/schemastery@3.19.0)
@@ -63,8 +63,8 @@ packages:
   '@deepseek-ai/schemastery@3.19.0':
     resolution: {integrity: sha512-bDXoYQa7ghAhmdYD5VPlzKxEzJV/aKkz5l4V5h1u06z8GAPN1ROewSjvR9WiXhpa52E9fng8lpH5QdCRIQgnyQ==}
 
-  '@linxin666/dsh-liangshen@0.4.20':
-    resolution: {integrity: sha512-abWmM8EfWtr6IR2X9i67bkRgKrR6zkLAF5Ugbaz8ggFeAKn/Bd4yMTz5M4uszEbzgQLVfToMEdqDw0eBvEWfhw==}
+  '@linxin666/dsh-liangshen@0.4.21':
+    resolution: {integrity: sha512-CVLznqxqyXtdxNgEVYNycPaX2FGiqOu+QBDQCt1W5zEl2K46AR+zPlYoC9jK/mqb4g4UyWBAtp2XBzhRu14jvg==}
     engines: {node: '>=24.9.0'}
     peerDependencies:
       '@deepseek-ai/dsh': '>=0.2.2-rc.3'
@@ -180,19 +180,21 @@ packages:
       '@deepseek-ai/dsh-mcp-client':
         optional: true
 
-  dsh-mcp-manager-plus@0.5.2:
-    resolution: {integrity: sha512-YY6YmJVcZT6PqLtvK/I3eNHR0X4Gv3UwSxW89mwezpB+ZwTCE5N9T9tFvnHI9DTBgyqbNFJ4Yxj96w+4JJshgA==}
+  dsh-mcp-manager-plus@0.5.4:
+    resolution: {integrity: sha512-VAWa6g5s93B5RDgus/liVEy7ymvf5KfqvfLF1soBRgvtdPYhckopGWS7PfNiBx35E7zM3H/rahCcMlebZHY59Q==}
+    engines: {dsh: '>=0.2.0-0'}
     peerDependencies:
-      '@deepseek-ai/dsh': '>=0.1.6-alpha.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0'
+      '@deepseek-ai/dsh': '>=0.2.0-0'
     peerDependenciesMeta:
       '@deepseek-ai/dsh':
         optional: true
 
-  dsh-opencode-go@0.5.0:
-    resolution: {integrity: sha512-Tq5DloByB5uNwB5MzownnlHOqF2V89c7KzLm2pYbdoK7xeGQsXZAHOyhE0E3njSNjO/038CnrJGBXCXFdFm0bg==}
+  dsh-opencode-go@0.6.3:
+    resolution: {integrity: sha512-I5WUrXzRK7hUYM4bwTBTLEsyAFo7Y+pditBjyczICySKl7ZceOnk02L4SYo6XlHLAZBflWXgD+ZBo5t5hAgV2Q==}
     engines: {dsh: '>=0.2.1-rc.5', node: ^22.19.0 || >=24.0.0}
     peerDependencies:
       '@deepseek-ai/cordis': ^4.0.5
+      '@deepseek-ai/dsh-agent': '>=0.2.1-rc.5'
       '@deepseek-ai/dsh-api-gateway': '>=0.2.1-rc.5'
       '@deepseek-ai/dsh-api-remotes': '>=0.2.1-rc.5'
       '@deepseek-ai/dsh-api-settings-controller': '>=0.2.1-rc.5'
@@ -209,12 +211,15 @@ packages:
       '@deepseek-ai/dsh-fs': '>=0.2.1-rc.5'
       '@deepseek-ai/dsh-launch-environment': '>=0.2.1-rc.5'
       '@deepseek-ai/dsh-llm': '>=0.2.1-rc.5'
+      '@deepseek-ai/dsh-session-projection': '>=0.2.1-rc.5'
       '@deepseek-ai/dsh-settings': '>=0.2.1-rc.5'
       '@deepseek-ai/dsh-timeout': '>=0.2.1-rc.5'
       '@deepseek-ai/dsh-typert-protocol': '>=0.2.1-rc.5'
       '@deepseek-ai/dsh-typert-registry': '>=0.2.1-rc.5'
       '@deepseek-ai/schemastery': '>=3.18.5 <4'
     peerDependenciesMeta:
+      '@deepseek-ai/dsh-agent':
+        optional: true
       '@deepseek-ai/dsh-api-gateway':
         optional: true
       '@deepseek-ai/dsh-api-remotes':
@@ -234,6 +239,8 @@ packages:
       '@deepseek-ai/dsh-client-ui-settings':
         optional: true
       '@deepseek-ai/dsh-client-ui-slots':
+        optional: true
+      '@deepseek-ai/dsh-session-projection':
         optional: true
       '@deepseek-ai/dsh-typert-registry':
         optional: true
@@ -291,8 +298,8 @@ packages:
       '@deepseek-ai/dsh-user-approval':
         optional: true
 
-  dsh-rewind-plugin@0.24.1:
-    resolution: {integrity: sha512-hUfMhRurkDmr4l57uITp3lVIZS9n9cQAxCJjp0mphOE7rvzpre1Hj4FgY0U+tePetwx70GZCLpYPGNSsSv/kLA==}
+  dsh-rewind-plugin@0.26.0:
+    resolution: {integrity: sha512-RMbwnA2xNgIRsZoEhR2N02VT6PRxIyxwGBs7yxLOMSK5IKk9WZhWTmPfcFZkVZwy+IlnIAe+/kargHur7RJmjQ==}
     engines: {dsh: '>=0.2.2-rc.1 <0.3.0-0'}
     peerDependencies:
       '@deepseek-ai/cordis': ^4.1.0
@@ -303,7 +310,6 @@ packages:
       '@deepseek-ai/dsh-client-ui-primitives': '>=0.2.2-rc.1 <0.3.0-0'
       '@deepseek-ai/dsh-client-ui-settings': '>=0.2.2-rc.1 <0.3.0-0'
       '@deepseek-ai/dsh-client-ui-slots': '>=0.2.2-rc.1 <0.3.0-0'
-      '@deepseek-ai/dsh-commands': '>=0.2.2-rc.1 <0.3.0-0'
       '@deepseek-ai/dsh-fs': '>=0.2.2-rc.1 <0.3.0-0'
       '@deepseek-ai/dsh-home-paths': '>=0.2.2-rc.1 <0.3.0-0'
       '@deepseek-ai/dsh-llm': '>=0.2.2-rc.1 <0.3.0-0'
@@ -330,8 +336,6 @@ packages:
         optional: true
       '@deepseek-ai/dsh-client-ui-slots':
         optional: true
-      '@deepseek-ai/dsh-commands':
-        optional: true
       '@deepseek-ai/dsh-fs':
         optional: true
       '@deepseek-ai/dsh-home-paths':
@@ -351,8 +355,8 @@ packages:
       '@deepseek-ai/schemastery':
         optional: true
 
-  dsh-unlag@1.17.11:
-    resolution: {integrity: sha512-0g4ijMplqyq2pZ2bbfuzkRWh9SIzQv7M0mTQMrm6qUb//6dpiqgDDPkHn9pvx2J1wyTqzLnYMYkdMw7Xl0hbbA==}
+  dsh-unlag@1.17.20:
+    resolution: {integrity: sha512-0Ke8ounQ/tTDlktKCtwZKljW4+g+9sD531D+9wF7YoTK4f17XO6E9iHN4tIKWrmIMicrroiDJ+5BJP5CQTD9KQ==}
     engines: {dsh: '>=0.2.0-rc.1'}
 
   dshmarket@1.88.11:
@@ -455,7 +459,7 @@ snapshots:
       '@deepseek-ai/cosmokit': 1.9.0
       '@standard-schema/spec': 1.1.0
 
-  '@linxin666/dsh-liangshen@0.4.20':
+  '@linxin666/dsh-liangshen@0.4.21':
     dependencies:
       '@deepseek-ai/schemastery': 3.19.0
 
@@ -512,11 +516,11 @@ snapshots:
 
   dsh-craft-anything@0.6.1: {}
 
-  dsh-mcp-manager-plus@0.5.2:
+  dsh-mcp-manager-plus@0.5.4:
     dependencies:
       js-yaml: 4.3.2
 
-  dsh-opencode-go@0.5.0(@deepseek-ai/schemastery@3.19.0)(ws@8.22.0)(zod@4.6.6):
+  dsh-opencode-go@0.6.3(@deepseek-ai/schemastery@3.19.0)(ws@8.22.0)(zod@4.6.6):
     dependencies:
       '@anthropic-ai/sdk': 0.129.0(zod@4.6.6)
       '@deepseek-ai/schemastery': 3.19.0
@@ -549,11 +553,11 @@ snapshots:
       yaml: 2.9.1
       zod: 4.6.6
 
-  dsh-rewind-plugin@0.24.1(@deepseek-ai/schemastery@3.19.0):
+  dsh-rewind-plugin@0.26.0(@deepseek-ai/schemastery@3.19.0):
     optionalDependencies:
       '@deepseek-ai/schemastery': 3.19.0
 
-  dsh-unlag@1.17.11: {}
+  dsh-unlag@1.17.20: {}
 
   dshmarket@1.88.11(@deepseek-ai/schemastery@3.19.0):
     dependencies:

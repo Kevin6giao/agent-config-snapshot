@@ -2,6 +2,10 @@
 name: add
 description: "把值得全局共享的内容写进全局记忆库（~/.agents/memory，全机所有 agent 可见）。进全局满足任一：① 过 Write Gate 五问（中文）任一条为是；② 这台电脑的环境配置（工具路径、PowerShell/Node 版本、系统/命令怪癖）自动记录；③ 用户明确要求进全局（-user-request）。只对单个项目成立且不过五问的结论写项目 fact/。"
 user-invocable: true
+summary: 把跨项目通用结论写进全局记忆库；项目专属结论写项目 fact/
+confidence: observed
+detail: 加载即判定 Write Gate 五问或环境配置事实，am add 必须带 -source；项目结论写 fact/pending-*.md 由 am review 晋升
+evidence: memory/bin/am.mjs；memory/BRIEF.md
 ---
 
 # add — 写全局记忆库

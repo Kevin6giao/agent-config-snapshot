@@ -1,3 +1,10 @@
+---
+summary: 自增主键跳跃与性能
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"索引设计与失效\" versions=\"5.7 & 8.0\" :tags=\"['AUTOINCREMENT', '跳号', '自增…"
+evidence: skills/sql-lab/references/cases/indexing/14-auto-increment-gap.md
+---
+
 # 自增主键跳跃与性能
 
 <CaseMeta difficulty="⭐⭐" category="索引设计与失效" versions="5.7 & 8.0" :tags="['AUTO_INCREMENT', '跳号', '自增锁', 'innodb_autoinc_lock_mode']" />

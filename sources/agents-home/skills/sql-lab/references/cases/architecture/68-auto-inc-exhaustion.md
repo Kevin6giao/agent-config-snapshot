@@ -1,3 +1,10 @@
+---
+summary: 自增主键耗尽与分布式 ID
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"架构\" versions=\"5.7 & 8.0\" :tags=\"['AUTOINCREMENT', 'INT 溢出', '雪花…"
+evidence: skills/sql-lab/references/cases/architecture/68-auto-inc-exhaustion.md
+---
+
 # 自增主键耗尽与分布式 ID
 
 <CaseMeta difficulty="⭐⭐⭐" category="架构" versions="5.7 & 8.0" :tags="['AUTO_INCREMENT', 'INT 溢出', '雪花ID', '分布式ID', '主键设计']" />

@@ -1,3 +1,10 @@
+---
+summary: Change Buffer 加速二级索引写入
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"索引设计与失效\" versions=\"5.7 & 8.0\" :tags=\"['Change Buffer', 'Insert …"
+evidence: skills/sql-lab/references/cases/indexing/20-change-buffer.md
+---
+
 # Change Buffer 加速二级索引写入
 
 <CaseMeta difficulty="⭐⭐⭐" category="索引设计与失效" versions="5.7 & 8.0" :tags="['Change Buffer', 'Insert Buffer', 'innodb_change_buffering', '写入优化', '二级索引']" />

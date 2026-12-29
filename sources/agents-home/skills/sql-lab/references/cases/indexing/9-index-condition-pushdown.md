@@ -1,3 +1,10 @@
+---
+summary: 索引下推 ICP（Index Condition Pushdown）
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"索引\" versions=\"5.6 & 5.7 & 8.0\" :tags=\"['ICP', '索引下推', 'Using in…"
+evidence: skills/sql-lab/references/cases/indexing/9-index-condition-pushdown.md
+---
+
 # 索引下推 ICP（Index Condition Pushdown）
 
 <CaseMeta difficulty="⭐⭐⭐" category="索引" versions="5.6 & 5.7 & 8.0" :tags="['ICP', '索引下推', 'Using index condition', '回表']" />

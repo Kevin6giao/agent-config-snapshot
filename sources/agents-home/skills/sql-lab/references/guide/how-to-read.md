@@ -1,3 +1,10 @@
+---
+summary: 如何阅读案例
+confidence: observed
+detail: 每个案例都遵循统一的五段式叙事流：
+evidence: skills/sql-lab/references/guide/how-to-read.md
+---
+
 # 如何阅读案例
 
 ## 标准结构

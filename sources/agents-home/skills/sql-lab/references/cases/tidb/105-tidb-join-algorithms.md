@@ -1,3 +1,10 @@
+---
+summary: TiDB Join 算法选择——Index Join、Hash Join、Merge Join、Index Hash Join、Index Merge Join
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['Join', 'Hash Join', 'Index…"
+evidence: skills/sql-lab/references/cases/tidb/105-tidb-join-algorithms.md
+---
+
 # TiDB Join 算法选择——Index Join、Hash Join、Merge Join、Index Hash Join、Index Merge Join
 
 <CaseMeta difficulty="⭐⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['Join', 'Hash Join', 'Index Join', 'Merge Join', 'Broadcast Join', 'IndexLookUpJoin', 'Index Hash Join', 'Index Merge Join']" />

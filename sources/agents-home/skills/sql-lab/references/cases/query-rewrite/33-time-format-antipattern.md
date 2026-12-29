@@ -1,3 +1,10 @@
+---
+summary: 时间格式使用错误与最佳实践
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"查询改写\" versions=\"5.7 & 8.0\" :tags=\"['时间格式', 'VARCHAR存时间', 'DATEFO…"
+evidence: skills/sql-lab/references/cases/query-rewrite/33-time-format-antipattern.md
+---
+
 # 时间格式使用错误与最佳实践
 
 <CaseMeta difficulty="⭐⭐" category="查询改写" versions="5.7 & 8.0" :tags="['时间格式', 'VARCHAR存时间', 'DATE_FORMAT', '范围查询', 'BETWEEN']" />

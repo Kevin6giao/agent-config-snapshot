@@ -1,3 +1,10 @@
+---
+summary: 快速开始
+confidence: observed
+detail: 本指南让你从零开始，复制粘贴每一步命令，在 5 分钟内跑通第一个案例。
+evidence: skills/sql-lab/references/guide/quick-start.md
+---
+
 # 快速开始
 
 本指南让你从零开始，**复制粘贴每一步命令**，在 5 分钟内跑通第一个案例。

@@ -4,6 +4,10 @@ impact: LOW
 impactDescription: Combining Vue's reactive style bindings with CSS transitions creates smooth, interactive animations
 type: best-practice
 tags: [vue3, animation, css, transition, style-binding, state, interactive]
+summary: State-driven Animations with CSS Transitions and Style Bindings
+confidence: observed
+detail: "Impact: LOW - For responsive, interactive animations that react to user input or state changes, comb…"
+evidence: skills/vue-best-practices/references/animation-state-driven-technique.md
 ---
 
 # State-driven Animations with CSS Transitions and Style Bindings

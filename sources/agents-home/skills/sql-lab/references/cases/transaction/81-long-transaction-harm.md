@@ -1,3 +1,10 @@
+---
+summary: 长事务危害
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"事务\" versions=\"5.7 & 8.0\" :tags=\"['长事务', '锁持有', 'undo log', '外部调用…"
+evidence: skills/sql-lab/references/cases/transaction/81-long-transaction-harm.md
+---
+
 # 长事务危害
 
 <CaseMeta difficulty="⭐⭐" category="事务" versions="5.7 & 8.0" :tags="['长事务', '锁持有', 'undo log', '外部调用']" />

@@ -1,3 +1,10 @@
+---
+summary: SQL 反模式与正确写法量化对比
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"查询改写\" versions=\"5.7 & 8.0\" :tags=\"['反模式', 'SELECT ', 'OR条件', 'CO…"
+evidence: skills/sql-lab/references/cases/query-rewrite/34-sql-antipatterns.md
+---
+
 # SQL 反模式与正确写法量化对比
 
 <CaseMeta difficulty="⭐⭐" category="查询改写" versions="5.7 & 8.0" :tags="['反模式', 'SELECT *', 'OR条件', 'COUNT', '覆盖索引']" />

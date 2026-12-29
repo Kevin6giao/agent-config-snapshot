@@ -1,3 +1,10 @@
+---
+summary: LEFT JOIN 改 INNER JOIN 释放优化器
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"JOIN\" versions=\"5.7 & 8.0\" :tags=\"['LEFT JOIN', 'INNER JOIN', '驱…"
+evidence: skills/sql-lab/references/cases/join/44-left-join-to-inner.md
+---
+
 # LEFT JOIN 改 INNER JOIN 释放优化器
 
 <CaseMeta difficulty="⭐⭐" category="JOIN" versions="5.7 & 8.0" :tags="['LEFT JOIN', 'INNER JOIN', '驱动表', '优化器', 'JOIN 顺序']" />

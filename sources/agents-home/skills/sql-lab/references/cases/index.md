@@ -1,3 +1,10 @@
+---
+summary: 案例总览
+confidence: observed
+detail: 共 116 个精选案例，覆盖 MySQL + TiDB 优化的八大核心场景。每个案例都带真实数据，可一键复现。
+evidence: skills/sql-lab/references/cases/index.md
+---
+
 # 案例总览
 
 共 **116 个精选案例**，覆盖 MySQL + TiDB 优化的八大核心场景。每个案例都带真实数据，可一键复现。

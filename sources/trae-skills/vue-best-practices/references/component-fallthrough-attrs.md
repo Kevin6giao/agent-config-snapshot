@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: Incorrect $attrs access and reactivity assumptions can cause undefined values and watchers that never run
 type: best-practice
 tags: [vue3, attrs, fallthrough-attributes, composition-api, reactivity]
+summary: Component Fallthrough Attributes Best Practices
+confidence: observed
+detail: "Impact: MEDIUM - Fallthrough attributes are straightforward once you follow Vue's conventions: hyphe…"
+evidence: skills/vue-best-practices/references/component-fallthrough-attrs.md
 ---
 
 # Component Fallthrough Attributes Best Practices

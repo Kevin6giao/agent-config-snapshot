@@ -1,3 +1,10 @@
+---
+summary: STRAIGHT_JOIN 强制驱动顺序
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"JOIN\" versions=\"5.7 & 8.0\" :tags=\"['STRAIGHTJOIN', 'JOIN顺序', '驱…"
+evidence: skills/sql-lab/references/cases/join/43-straight-join.md
+---
+
 # STRAIGHT_JOIN 强制驱动顺序
 
 <CaseMeta difficulty="⭐⭐⭐" category="JOIN" versions="5.7 & 8.0" :tags="['STRAIGHT_JOIN', 'JOIN顺序', '驱动表', '中间结果集']" />

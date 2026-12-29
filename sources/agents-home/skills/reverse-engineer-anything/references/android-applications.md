@@ -1,3 +1,10 @@
+---
+summary: Android application artifacts
+confidence: observed
+detail: "Use the connected server's advertised Android tools. Repository main and npm"
+evidence: skills/reverse-engineer-anything/references/android-applications.md
+---
+
 # Android application artifacts
 
 Use the connected server's advertised Android tools. Repository main and npm

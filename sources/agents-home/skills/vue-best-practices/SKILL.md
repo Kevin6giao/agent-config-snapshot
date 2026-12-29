@@ -5,6 +5,10 @@ license: MIT
 metadata:
   author: github.com/vuejs-ai
   version: "18.0.0"
+summary: Vue 3 最佳实践：Composition API + script setup + TypeScript；Vue/Vite/Router/Pinia 任务必用
+confidence: observed
+detail: 加载即按主题读 references/*.md（响应式、SFC、组件、性能等 20 篇）
+evidence: references/*.md 20 篇；vuejs-ai 规则 v18
 ---
 
 # Vue Best Practices Workflow

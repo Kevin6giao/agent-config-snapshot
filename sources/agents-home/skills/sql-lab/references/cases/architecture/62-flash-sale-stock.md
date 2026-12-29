@@ -1,3 +1,10 @@
+---
+summary: 秒杀场景库存扣减
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"架构\" versions=\"5.7 & 8.0\" :tags=\"['秒杀', '库存扣减', '乐观锁', '防超卖', '行…"
+evidence: skills/sql-lab/references/cases/architecture/62-flash-sale-stock.md
+---
+
 # 秒杀场景库存扣减
 
 <CaseMeta difficulty="⭐⭐⭐" category="架构" versions="5.7 & 8.0" :tags="['秒杀', '库存扣减', '乐观锁', '防超卖', '行锁']" />

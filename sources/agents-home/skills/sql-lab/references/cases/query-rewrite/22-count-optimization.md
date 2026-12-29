@@ -1,3 +1,10 @@
+---
+summary: COUNT(*) 慢查询优化
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"查询改写\" versions=\"5.7 & 8.0\" :tags=\"['COUNT', '汇总表', '物化视图']\" /"
+evidence: skills/sql-lab/references/cases/query-rewrite/22-count-optimization.md
+---
+
 # COUNT(*) 慢查询优化
 
 <CaseMeta difficulty="⭐⭐" category="查询改写" versions="5.7 & 8.0" :tags="['COUNT', '汇总表', '物化视图']" />

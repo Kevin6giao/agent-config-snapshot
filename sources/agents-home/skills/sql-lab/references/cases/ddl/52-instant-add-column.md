@@ -1,3 +1,10 @@
+---
+summary: 大表加列默认值 INSTANT 秒级完成
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"DDL\" versions=\"5.7 & 8.0\" :tags=\"['INSTANT', 'ADD COLUMN', 'Onli…"
+evidence: skills/sql-lab/references/cases/ddl/52-instant-add-column.md
+---
+
 # 大表加列默认值 INSTANT 秒级完成
 
 <CaseMeta difficulty="⭐⭐" category="DDL" versions="5.7 & 8.0" :tags="['INSTANT', 'ADD COLUMN', 'Online DDL', '元数据变更', '锁表']" />

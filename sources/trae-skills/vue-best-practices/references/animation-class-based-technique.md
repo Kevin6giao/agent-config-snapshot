@@ -4,6 +4,10 @@ impact: LOW
 impactDescription: Class-based animations are simpler and more performant for elements that remain in the DOM
 type: best-practice
 tags: [vue3, animation, css, class-binding, state]
+summary: Use Class-based Animations for Non-Enter/Leave Effects
+confidence: observed
+detail: "Impact: LOW - For animations on elements that are not entering or leaving the DOM, use CSS class-bas…"
+evidence: skills/vue-best-practices/references/animation-class-based-technique.md
 ---
 
 # Use Class-based Animations for Non-Enter/Leave Effects

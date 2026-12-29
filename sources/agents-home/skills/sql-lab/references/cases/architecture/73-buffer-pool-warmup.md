@@ -1,3 +1,10 @@
+---
+summary: MySQL 重启后 Buffer Pool 冷启动 (Warmup)
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"架构级优化\" versions=\"5.7 & 8.0\" :tags=\"['Buffer Pool', '重启预热', 'inn…"
+evidence: skills/sql-lab/references/cases/architecture/73-buffer-pool-warmup.md
+---
+
 # MySQL 重启后 Buffer Pool 冷启动 (Warmup)
 
 <CaseMeta difficulty="⭐⭐⭐" category="架构级优化" versions="5.7 & 8.0" :tags="['Buffer Pool', '重启预热', 'innodb_buffer_pool_dump', 'innodb_buffer_pool_load', '性能调优']" />

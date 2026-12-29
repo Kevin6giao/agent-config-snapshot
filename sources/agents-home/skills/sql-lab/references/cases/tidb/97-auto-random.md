@@ -1,3 +1,10 @@
+---
+summary: AUTO_RANDOM 避免写热点
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['AUTORANDOM', '写热点', 'Region…"
+evidence: skills/sql-lab/references/cases/tidb/97-auto-random.md
+---
+
 # AUTO_RANDOM 避免写热点
 
 <CaseMeta difficulty="⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['AUTO_RANDOM', '写热点', 'Region', '分布式ID']" />

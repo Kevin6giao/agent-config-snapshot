@@ -1,3 +1,10 @@
+---
+summary: 乐观锁与悲观锁对比
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"事务与锁\" versions=\"5.7 & 8.0\" :tags=\"['乐观锁', '悲观锁', '版本号', '并发扣减']\"…"
+evidence: skills/sql-lab/references/cases/transaction/77-optimistic-vs-pessimistic-lock.md
+---
+
 # 乐观锁与悲观锁对比
 
 <CaseMeta difficulty="⭐⭐" category="事务与锁" versions="5.7 & 8.0" :tags="['乐观锁', '悲观锁', '版本号', '并发扣减']" />

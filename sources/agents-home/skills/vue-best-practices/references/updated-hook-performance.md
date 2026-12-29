@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: Heavy computations in updated hook cause performance bottlenecks and potential infinite loops
 type: capability
 tags: [vue3, vue2, lifecycle, updated, performance, optimization, reactivity]
+summary: Avoid Expensive Operations in Updated Hook
+confidence: observed
+detail: "Impact: MEDIUM - The updated hook runs after every reactive state change that causes a re-render. Pl…"
+evidence: skills/vue-best-practices/references/updated-hook-performance.md
 ---
 
 # Avoid Expensive Operations in Updated Hook

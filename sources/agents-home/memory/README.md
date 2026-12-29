@@ -1,3 +1,10 @@
+---
+summary: Global Agent Memory (v3.1)
+confidence: observed
+detail: 跨项目 / 跨 agent / 跨电脑 的单一记忆层，所有 harness 共用一份。
+evidence: memory/README.md
+---
+
 # Global Agent Memory (v3.1)
 
 跨项目 / 跨 agent / 跨电脑 的单一记忆层，所有 harness 共用一份。

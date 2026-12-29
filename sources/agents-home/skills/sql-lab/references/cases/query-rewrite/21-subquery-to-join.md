@@ -1,3 +1,10 @@
+---
+summary: 子查询改写为 JOIN
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"查询改写\" versions=\"5.7 & 8.0\" :tags=\"['子查询', 'JOIN改写', 'IN']\" /"
+evidence: skills/sql-lab/references/cases/query-rewrite/21-subquery-to-join.md
+---
+
 # 子查询改写为 JOIN
 
 <CaseMeta difficulty="⭐⭐" category="查询改写" versions="5.7 & 8.0" :tags="['子查询', 'JOIN改写', 'IN']" />

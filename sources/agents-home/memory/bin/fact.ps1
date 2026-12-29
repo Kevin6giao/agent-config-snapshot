@@ -22,6 +22,10 @@ param(
     [Parameter(Position = 0)][string]$Verb = 'brief',
     [Parameter(Position = 1)][string]$Arg = '',
     [string]$Project = '',
+    [int]$Limit = 0,
+    [switch]$Json,
+    [int]$Days = 0,
+    [int]$K = 0,
     [switch]$All
 )
 
@@ -200,7 +204,15 @@ function Load-Usage {
     $h = @{}
     try {
         $j = [IO.File]::ReadAllText($USAGE_PATH, [Text.Encoding]::UTF8) | ConvertFrom-Json
-        foreach ($p in $j.PSObject.Properties) { $h[$p.Name] = $p.Value }
+        foreach ($p in $j.PSObject.Properties) {
+            $o = $p.Value
+            if ($o -is [pscustomobject]) {
+                foreach ($q in $o.PSObject.Properties) {
+                    if ($q.Value -is [datetime]) { $q.Value = $q.Value.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ') }
+                }
+            }
+            $h[$p.Name] = $o
+        }
     }
     catch { return @{} }
     return $h
@@ -220,9 +232,14 @@ function Save-Usage($u) {
 
 function Add-Hit([string]$Name) {
     $u = Load-Usage
-    $hits = 0
-    if ($u.ContainsKey($Name) -and $u[$Name].hits) { $hits = [int]$u[$Name].hits }
-    $u[$Name] = [pscustomobject]@{ hits = ($hits + 1); last = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ') }
+    $hits = 0; $used = 0; $usedLast = ''
+    if ($u.ContainsKey($Name)) {
+        $cur = $u[$Name]
+        if ($cur.hits) { $hits = [int]$cur.hits }
+        $pu = $cur.PSObject.Properties['used']; if ($pu -and $pu.Value) { $used = [int]$pu.Value }
+        $pl = $cur.PSObject.Properties['usedLast']; if ($pl -and $pl.Value) { $usedLast = [string]$pl.Value }
+    }
+    $u[$Name] = [pscustomobject]@{ hits = ($hits + 1); last = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); used = $used; usedLast = $usedLast }
     Save-Usage $u
 }
 
@@ -381,8 +398,20 @@ function Build-Brief([int]$LimP, [int]$LimF) {
     if ($done.Count -gt $showD.Count) { [void]$out.Add('  … 还有 ' + ($done.Count - $showD.Count) + ' 条 → fact list / fact grep <关键词>') }
     [void]$out.Add('')
 
+    $u = Load-Usage
+    $staleDays = 14
+    if ($spec.hygiene -and $spec.hygiene.stale_days) { $staleDays = [int]$spec.hygiene.stale_days }
+    $staleCount = 0
+    foreach ($o in $done) {
+        $rec = $u[$o.Name]
+        $used = 0
+        if ($rec) { $pu = $rec.PSObject.Properties['used']; if ($pu -and $pu.Value) { $used = [int]$pu.Value } }
+        if ($used -le 0 -and $o.Hits -le 0 -and $o.Age -ge $staleDays) { $staleCount++ }
+    }
+    if ($staleCount -gt 0) { [void]$out.Add('! ' + $staleCount + ' 条事实 ≥' + $staleDays + 'd 无命中 → fact stale（复验）') }
     [void]$out.Add('读法：只读这一层。detail / evidence 动手前针对相关条目才打开，重点看「试过但不行」。')
-    [void]$out.Add('定位：fact grep <关键词>    全文：fact show <name|slug>    全表：fact list')
+    [void]$out.Add('检索：fact search <词>（IDF+同义词+usage）  精确：fact grep <正则>  全文：fact show <slug>')
+    [void]$out.Add('维护：fact stale | fact consolidate（只出提案） | fact eval（hit@k） | 用了记 fact used <slug>')
     [void]$out.Add('记坑：fact new <slug> → 填四字段 → fact check → 完（observed 齐字段由 am review 自动入库）')
     [void]$out.Add('入库：am add lesson "<title>" -symptom … -root … -fix … -verify … -tags …')
     $old = @($pend | Where-Object { $_.Age -ge 7 })
@@ -548,7 +577,7 @@ function Show-Grep([string]$Pattern) {
     if ($literal) { Write-Output ('（不是合法正则，按字面匹配：' + $raw + '）') }
     if (-not $hits.Count) {
         Write-Output ('no hit: ' + $raw)
-        Write-Output '本项目 fact/ 里没命中。换更短或更通用的词再试。'
+        Write-Output '本项目 fact/ 里没命中。换更短或更通用的词再试：fact search <词>（IDF 排名，含同义词）。'
         Write-Output '别急着写在一条新的 —— 先查全局库：am search "<同一个词>"（可能是别的项目已经踩过的同一个坑）。'
         return
     }
@@ -612,7 +641,14 @@ function Test-All {
         }
         $d = $o.F['detail']
         if ($d) {
-            foreach ($m in $spec.detail_markers) { if ($d -notmatch [regex]::Escape($m)) { $bad += "WARN detail 少了「$m」"; $warns++ } }
+            foreach ($m in $spec.detail_markers) { if ($d -notmatch [regex]::Escape($m)) { $bad += "ERR  detail 少了「$m」"; $errs++ } }
+        }
+        if ($spec.budget) {
+            foreach ($k in @('summary', 'detail', 'evidence')) {
+                $lim = [int]$spec.budget.$k
+                $val = [string]$o.F[$k]
+                if ($lim -gt 0 -and $val.Length -gt $lim) { $bad += "ERR  $k 超预算 $($val.Length) > $lim 字 → 拆条或压短"; $errs++ }
+            }
         }
         $evPath = Resolve-Evidence $o.F['evidence']
         if ($evPath) {
@@ -665,6 +701,13 @@ function Test-All {
         }
     }
 
+    $amBin = Join-Path $BIN 'am.mjs'
+    if (Test-Path $amBin) {
+        $dups = @()
+        try { $dups = @(& node --no-warnings $amBin fact-dupes --project $proj 2>$null) } catch { $dups = @() }
+        foreach ($ln in $dups) { if ($ln -and ([string]$ln).Trim()) { Write-Output ([string]$ln); $warns++ } }
+    }
+
     Write-Output ''
     Write-Output ('check: ' + $items.Count + ' 条  err=' + $errs + '  warn=' + $warns + '  spec=v' + $spec.version)
     if ($errs -gt 0) { Write-Output '结构错误会让别人 parse 失败，先改再继续（fact show <name> 看原文）。'; exit 1 }
@@ -684,20 +727,46 @@ function New-Fact([string]$Slug) {
     Write-Output ''
     Write-Output '---'
     Write-Output 'summary: 〔待填〕哪里、什么现象、怎么办（一句话）'
-    Write-Output 'confidence: observed'
+    Write-Output 'confidence: inferred'
     Write-Output 'detail: 触发条件是〔待填〕。根因是〔待填〕。正确做法是〔待填〕。试过但不行：① 〔待填〕'
     Write-Output 'evidence: $ 命令 → 关键输出；$ 命令 → 关键输出'
     Write-Output '---'
     Write-Output ''
     Write-Output ('字段 ' + ($spec.fields -join ' / ') + '；多余字段判错；值里不许出现「冒号+空格」（用全角：），值也不许以反引号开头')
+    if ($spec.budget) { Write-Output ('预算（check 强制）：summary ≤ ' + $spec.budget.summary + ' 字；detail ≤ ' + $spec.budget.detail + ' 字；evidence ≤ ' + $spec.budget.evidence + ' 字；一条一主题，超了拆条') }
     Write-Output ('confidence ' + ($spec.confidence -join ' | ') + '；' + ($spec.prefix_requires_observed -join '/') + '- 只允许 observed')
     Write-Output '填完：fact check（ERR 清掉、WARN 尽量清）→ 完。am review 会自动晋升 observed 且四字段齐全的项，无需人工收尾。'
+    Write-Output '查重：先 fact search <关键词>；check 报相似条目 WARN；am review 晋升前还会拦相似、证据形态与注入。'
 }
 
 switch ($Verb.ToLower()) {
     'brief' { Show-Brief }
     'list' { Show-List }
     'grep' { Show-Grep $Arg }
+    'search' {
+        $na = @('--no-warnings', (Join-Path $BIN 'am.mjs'), 'fact-search', $Arg, '--project', $proj)
+        if ($Limit -gt 0) { $na += @('--limit', [string]$Limit) }
+        if ($Json) { $na += '--json' }
+        & node @na; exit $LASTEXITCODE
+    }
+    'used' { & node --no-warnings (Join-Path $BIN 'am.mjs') fact-used $Arg --project $proj; exit $LASTEXITCODE }
+    'stale' {
+        $na = @('--no-warnings', (Join-Path $BIN 'am.mjs'), 'fact-stale', '--project', $proj)
+        if ($Days -gt 0) { $na += @('--days', [string]$Days) }
+        if ($Json) { $na += '--json' }
+        & node @na; exit $LASTEXITCODE
+    }
+    'consolidate' {
+        $na = @('--no-warnings', (Join-Path $BIN 'am.mjs'), 'fact-consolidate', '--project', $proj)
+        if ($Json) { $na += '--json' }
+        & node @na; exit $LASTEXITCODE
+    }
+    'eval' {
+        $na = @('--no-warnings', (Join-Path $BIN 'am.mjs'), 'fact-eval', '--project', $proj)
+        if ($K -gt 0) { $na += @('--k', [string]$K) }
+        if ($Json) { $na += '--json' }
+        & node @na; exit $LASTEXITCODE
+    }
     'show' { Show-One $Arg }
     'evidence' { New-Evidence $Arg }
     'promote' { Show-Promote $Arg }
@@ -707,5 +776,5 @@ switch ($Verb.ToLower()) {
     'index' { Write-Index }
     'new' { New-Fact $Arg }
     'init' { Show-Init }
-    default { Write-Output '用法：fact [brief [-All] | list | grep <正则> | show <name> | evidence <file> | promote <name> | review | check | index | new <slug> | init [DIR]] [-Project DIR]'; exit 1 }
+    default { Write-Output '用法：fact [brief [-All] | list | grep <正则> | search <词> [-Limit N] [-Json] | used <slug> | show <name> | stale [-Days N] [-Json] | consolidate [-Json] | eval [-K N] [-Json] | evidence <file> | promote <name> | review | check | index | new <slug> | init [DIR]] [-Project DIR]'; exit 1 }
 }

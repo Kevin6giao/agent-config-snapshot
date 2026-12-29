@@ -1,3 +1,10 @@
+---
+summary: 自增序列的坑：AUTO_INCREMENT 全景避坑手册
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"架构\" versions=\"5.7 & 8.0\" :tags=\"['AUTOINCREMENT', '跳号', '自增锁', …"
+evidence: skills/sql-lab/references/cases/architecture/69-auto-increment-pitfalls.md
+---
+
 # 自增序列的坑：AUTO_INCREMENT 全景避坑手册
 
 <CaseMeta difficulty="⭐⭐⭐" category="架构" versions="5.7 & 8.0" :tags="['AUTO_INCREMENT', '跳号', '自增锁', '重启丢失', '分布式ID', '主键设计', 'Sequence']" />

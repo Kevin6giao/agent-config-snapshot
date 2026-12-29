@@ -1,3 +1,10 @@
+---
+summary: RC vs RR 隔离级别锁行为差异
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"事务\" versions=\"5.7 & 8.0\" :tags=\"['隔离级别', 'next-key lock', 'gap …"
+evidence: skills/sql-lab/references/cases/transaction/82-rc-vs-rr-isolation.md
+---
+
 # RC vs RR 隔离级别锁行为差异
 
 <CaseMeta difficulty="⭐⭐⭐" category="事务" versions="5.7 & 8.0" :tags="['隔离级别', 'next-key lock', 'gap lock', '并发插入']" />

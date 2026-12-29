@@ -1,10 +1,8 @@
 <!-- FACT:BEGIN -->
-## Project memory `fact/` (LLM workflow contract)
-- ENTRY: session start = `am start` (auto review/promote pending + rebuild + global hot zone + this project's fact block). No `fact/` in this project -> run `fact init` once at project root -> `am start` again.
-- READ: `fact` prints STATUS (doing/next/blocked), PENDING drafts, FACTS (summary + detail). Drill down: `fact grep <regex>`, `fact show <slug>`, `fact list`; `fact` truncates, `-All` full; `fact -Project DIR ...` targets another project.
-- WRITE (agent completes end-to-end, no human gate): project conclusion -> `fact new <slug>` -> fill the 4 fields exactly per `fact/_TEMPLATE.md` (summary / confidence / detail / evidence; rules in `fact/_spec.json`) -> `fact check` ERR=0 -> leave `pending-<slug>.md`. `am review` auto-promotes observed+complete drafts to global memory and archives them under `fact/.promoted/`; inferred or incomplete stay local. Global entries follow the three routes below via `am add <type> ... -source "<where>"` (user requirement adds `-user-request`).
-- SCOPE / GLOBAL POLICY（全局库全机可读，入全局满足任一即可）: ① 过 Write Gate 五问（任一为是）: 会改变下次行为吗？（偏好、边界、做法模式） / 是不是别人正依赖的承诺？（截止时间、交付物、后续事项） / 是不是值得记住理由的决策？（为什么选 X 不选 Y） / 是不是以后还会再出现的稳定事实？（不会明天就变） / 你是不是明确说过「记住这个」？——都否不写。② 这台电脑的环境配置自动记录: 工具路径、PowerShell/Node 等版本、系统/命令怪癖（发现即写，无需问用户）。③ 用户明确要求进全局的条目: 加 `-user-request`（跳过五问/路径/STATUS 限制，仍脱敏）。硬规则: `-source "<where>"` 必填、默认只收 observed（-user-request 可 inferred）；密钥/token/密码/邮箱/内网 IP 自动擦成 `<REDACTED:*>`、`<private>` 段丢弃；登记项目路径与 STATUS 形状文本拒收；`am review` 自动晋升 observed+完整 pending 草稿并归档 fact/.promoted/。
-- DEDUPE / CHANGE: `am search "<raw error snippet>"` before writing global; adopted hit -> `am used <id>`. Replaced conclusion -> `am add ... -supersedes <old-id>`; same-topic -> `am merge "<title>" --ids id1,id2 ...`. Automatic maintenance: session-start review, Windows task AgentMemory-Review, `am doctor --fix`, `am eval`.
-- SESSION END: overwrite `fact/STATUS.md` (doing/next/blocked; `fact status new` creates the shell) then `am handoff -note "..." -failed "..." -next "..."`. STATUS is session-only.
-- FORMAT rules live only in `fact/_spec.json` + `fact/_TEMPLATE.md`.
+## 项目记忆 `fact/`
+- 只写本仓库结论；格式与预算的唯一规则源 `fact/_spec.json`，形状 `fact/_TEMPLATE.md`，规则全文 `fact/README.md`。
+- 开工 `fact`（brief）或 `am start`；写：`fact new <slug>` → 四字段 → `fact check` ERR=0 → 留 `pending-<slug>.md`（`am review` 自动晋升 observed+完整的条目）。
+- 查：`fact search <词>`（排名）/ `fact grep <正则>` / `fact show <slug>`；用了记 `fact used <slug>`；收尾覆盖 `fact/STATUS.md`（doing/next/blocked）→ `am handoff`。
+- 卫生（自动，无需人催）：`fact stale` 复验清单、`fact consolidate` 合并提案（只读）、`fact eval` hit@k；`fact check` 报相似 WARN；`am review` 晋升前拦相似/证据形态/注入。
+- 一条一主题；过程、待审状态、下一步不进条目；超预算拆条。
 <!-- FACT:END -->

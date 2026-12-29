@@ -1,3 +1,10 @@
+---
+summary: 自适应哈希索引 AHI 优化高频等值查询
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"索引设计与失效\" versions=\"5.7 & 8.0\" :tags=\"['AHI', 'innodbadaptivehas…"
+evidence: skills/sql-lab/references/cases/indexing/19-adaptive-hash-index.md
+---
+
 # 自适应哈希索引 AHI 优化高频等值查询
 
 <CaseMeta difficulty="⭐⭐⭐" category="索引设计与失效" versions="5.7 & 8.0" :tags="['AHI', 'innodb_adaptive_hash_index', '自适应哈希', '热数据', 'Buffer Pool']" />

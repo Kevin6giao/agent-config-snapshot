@@ -1,3 +1,10 @@
+---
+summary: TiFlash 列存与 MPP 分析加速
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['TiFlash', 'MPP', '列存', 'HT…"
+evidence: skills/sql-lab/references/cases/tidb/101-tiflash-mpp.md
+---
+
 # TiFlash 列存与 MPP 分析加速
 
 <CaseMeta difficulty="⭐⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['TiFlash', 'MPP', '列存', 'HTAP']" />

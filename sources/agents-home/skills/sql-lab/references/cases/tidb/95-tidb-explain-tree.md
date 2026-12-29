@@ -1,3 +1,10 @@
+---
+summary: TiDB EXPLAIN 算子树解读
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['EXPLAIN', '算子树', 'operator'…"
+evidence: skills/sql-lab/references/cases/tidb/95-tidb-explain-tree.md
+---
+
 # TiDB EXPLAIN 算子树解读
 
 <CaseMeta difficulty="⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['EXPLAIN', '算子树', 'operator', '执行计划', 'TiDB']" />

@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: Render functions require explicit patterns for lists, events, v-model, and performance to stay correct and maintainable
 type: best-practice
 tags: [vue3, render-function, h, v-model, directives, performance, jsx]
+summary: Render Function Patterns and Performance
+confidence: observed
+detail: "Impact: MEDIUM - Render functions are powerful but opt out of template compiler optimizations. Use t…"
+evidence: skills/vue-best-practices/references/render-functions.md
 ---
 
 # Render Function Patterns and Performance

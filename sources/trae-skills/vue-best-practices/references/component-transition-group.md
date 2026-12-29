@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: TransitionGroup animates list items; missing keys or misuse leads to broken list transitions
 type: best-practice
 tags: [vue3, transition-group, animation, lists, keys]
+summary: TransitionGroup Component Best Practices
+confidence: observed
+detail: "Impact: MEDIUM - <TransitionGroup animates lists of items entering, leaving, and moving. Use it for …"
+evidence: skills/vue-best-practices/references/component-transition-group.md
 ---
 
 # TransitionGroup Component Best Practices

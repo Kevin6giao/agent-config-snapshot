@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: v-once skips all future updates for static content; v-memo conditionally memoizes subtrees
 type: efficiency
 tags: [vue3, performance, v-once, v-memo, optimization, directives]
+summary: Use v-once and v-memo to Skip Unnecessary Updates
+confidence: observed
+detail: "Impact: MEDIUM - Vue re-evaluates templates on every reactive change. For content that never changes…"
+evidence: skills/vue-best-practices/references/perf-v-once-v-memo-directives.md
 ---
 
 # Use v-once and v-memo to Skip Unnecessary Updates

@@ -1,3 +1,10 @@
+---
+summary: 死锁排查与分析
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"事务与锁\" versions=\"5.7 & 8.0\" :tags=\"['死锁', 'gap lock', 'next-key …"
+evidence: skills/sql-lab/references/cases/transaction/74-deadlock-analysis.md
+---
+
 # 死锁排查与分析
 
 <CaseMeta difficulty="⭐⭐⭐" category="事务与锁" versions="5.7 & 8.0" :tags="['死锁', 'gap lock', 'next-key lock', '事务顺序']" />

@@ -1,3 +1,10 @@
+---
+summary: 函数索引优化 DATE 函数查询
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"优化器与8.0新特性\" versions=\"8.0\" :tags=\"['函数索引', '索引失效', 'DATE函数', '8.…"
+evidence: skills/sql-lab/references/cases/optimizer/86-functional-index.md
+---
+
 # 函数索引优化 DATE 函数查询
 
 <CaseMeta difficulty="⭐⭐" category="优化器与8.0新特性" versions="8.0" :tags="['函数索引', '索引失效', 'DATE函数', '8.0新特性']" />

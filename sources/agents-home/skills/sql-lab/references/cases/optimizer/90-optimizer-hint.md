@@ -1,3 +1,10 @@
+---
+summary: 优化器 Hint 实战
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"优化器\" versions=\"5.7 & 8.0\" :tags=\"['USE INDEX', 'FORCE INDEX', 'I…"
+evidence: skills/sql-lab/references/cases/optimizer/90-optimizer-hint.md
+---
+
 # 优化器 Hint 实战
 
 <CaseMeta difficulty="⭐⭐" category="优化器" versions="5.7 & 8.0" :tags="['USE INDEX', 'FORCE INDEX', 'IGNORE INDEX', '优化器选错索引']" />

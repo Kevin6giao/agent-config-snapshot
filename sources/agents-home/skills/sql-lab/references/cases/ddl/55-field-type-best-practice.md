@@ -1,3 +1,10 @@
+---
+summary: 字段类型与长度选择最佳实践
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"DDL\" versions=\"5.7 & 8.0\" :tags=\"['字段类型', 'VARCHAR', 'CHAR', 'TI…"
+evidence: skills/sql-lab/references/cases/ddl/55-field-type-best-practice.md
+---
+
 # 字段类型与长度选择最佳实践
 
 <CaseMeta difficulty="⭐⭐" category="DDL" versions="5.7 & 8.0" :tags="['字段类型', 'VARCHAR', 'CHAR', 'TINYINT', 'DECIMAL', '表设计']" />

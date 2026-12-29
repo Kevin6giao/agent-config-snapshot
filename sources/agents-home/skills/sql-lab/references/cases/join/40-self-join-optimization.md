@@ -1,3 +1,10 @@
+---
+summary: 自连接查询优化
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"JOIN优化\" versions=\"5.7 & 8.0\" :tags=\"['自连接', '索引设计', 'JOIN优化']\" /"
+evidence: skills/sql-lab/references/cases/join/40-self-join-optimization.md
+---
+
 # 自连接查询优化
 
 <CaseMeta difficulty="⭐⭐" category="JOIN优化" versions="5.7 & 8.0" :tags="['自连接', '索引设计', 'JOIN优化']" />

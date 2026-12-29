@@ -1,3 +1,10 @@
+---
+summary: I/O & Networking Optimization
+confidence: observed
+detail: Network and I/O bottlenecks show up as goroutines blocked on syscalls or waiting for responses. The …
+evidence: skills/golang-performance/references/io-networking.md
+---
+
 # I/O & Networking Optimization
 
 Network and I/O bottlenecks show up as goroutines blocked on syscalls or waiting for responses. The key levers are connection reuse, proper timeouts, and streaming instead of buffering.

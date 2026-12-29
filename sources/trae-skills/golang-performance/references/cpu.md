@@ -1,3 +1,10 @@
+---
+summary: CPU Optimization
+confidence: observed
+detail: CPU-bound bottlenecks show up as functions dominating the CPU profile. The patterns below target the…
+evidence: skills/golang-performance/references/cpu.md
+---
+
 # CPU Optimization
 
 CPU-bound bottlenecks show up as functions dominating the CPU profile. The patterns below target the most common causes: missed inlining opportunities, poor cache utilization, and unnecessary computation.

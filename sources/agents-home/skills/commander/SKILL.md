@@ -2,6 +2,10 @@
 name: commander
 description: "多 agent 开发编排工作流（commander）。当项目里有 scripts/ralph/prd-<slug>.json 多 story 清单、.trae/agents 角色文件，或用户说要「多 agent 开发 / 批量开发 / 按 story 派发 / 推进这个 feature 的流程」时加载。冷启动入口：先读项目根 .trae/skills/commander/SKILL.md（存在则以它为准），状态用 scripts/ralph/state.ps1（list / -Slug / -Use / -Facts / -Story / -Mark）；默认单 agent，派发用七字段契约 + 整批回填，只在 S1 开工 / S2 交付两个同步点打断。"
 user-invocable: true
+summary: 多 agent 开发编排（commander）：有 scripts/ralph/prd-<slug>.json 多 story 清单或 .trae/agents 角色文件时用
+confidence: observed
+detail: 冷启动先读项目根 .trae/skills/commander/SKILL.md；状态用 scripts/ralph/state.ps1；默认单 agent，只在 S1 开工 / S2 交付打断
+evidence: 项目内 scripts/ralph/prd-*.json、state.ps1
 ---
 
 # commander — 多 agent 开发编排（全局入口）

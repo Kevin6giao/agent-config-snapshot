@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: Consistent SFC structure and styling choices improve maintainability, tooling support, and render performance
 type: best-practice
 tags: [vue3, sfc, scoped-css, styles, build-tools, performance, template, v-html, v-for, computed, v-if, v-show]
+summary: Single-File Component Structure, Styling, and Template Patterns
+confidence: observed
+detail: "Impact: MEDIUM - Using SFCs with consistent structure and performant styling keeps components easier…"
+evidence: skills/vue-best-practices/references/sfc.md
 ---
 
 # Single-File Component Structure, Styling, and Template Patterns

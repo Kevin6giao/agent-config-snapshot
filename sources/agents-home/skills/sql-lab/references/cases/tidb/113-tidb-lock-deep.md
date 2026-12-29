@@ -1,3 +1,10 @@
+---
+summary: TiDB 锁机制深度解析
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['锁', 'FOR UPDATE', 'NOWAIT'…"
+evidence: skills/sql-lab/references/cases/tidb/113-tidb-lock-deep.md
+---
+
 # TiDB 锁机制深度解析
 
 <CaseMeta difficulty="⭐⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['锁', 'FOR UPDATE', 'NOWAIT', 'SKIP LOCKED', 'LOCK VIEW', '悲观锁']" />

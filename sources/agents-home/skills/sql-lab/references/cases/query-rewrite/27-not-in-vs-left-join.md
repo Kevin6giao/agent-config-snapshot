@@ -1,3 +1,10 @@
+---
+summary: NOT IN vs LEFT JOIN IS NULL
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"查询改写\" versions=\"5.7 & 8.0\" :tags=\"['NOT IN', 'LEFT JOIN', '反连接',…"
+evidence: skills/sql-lab/references/cases/query-rewrite/27-not-in-vs-left-join.md
+---
+
 # NOT IN vs LEFT JOIN IS NULL
 
 <CaseMeta difficulty="⭐⭐" category="查询改写" versions="5.7 & 8.0" :tags="['NOT IN', 'LEFT JOIN', '反连接', '子查询改写']" />

@@ -1,3 +1,10 @@
+---
+summary: 大表 DELETE 分批
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"DDL\" versions=\"5.7 & 8.0\" :tags=\"['大表DELETE', '分批', '大事务', '主从延迟…"
+evidence: skills/sql-lab/references/cases/ddl/48-batch-delete.md
+---
+
 # 大表 DELETE 分批
 
 <CaseMeta difficulty="⭐⭐" category="DDL" versions="5.7 & 8.0" :tags="['大表DELETE', '分批', '大事务', '主从延迟', 'binlog']" />

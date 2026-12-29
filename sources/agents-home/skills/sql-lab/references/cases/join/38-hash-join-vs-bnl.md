@@ -1,3 +1,10 @@
+---
+summary: Hash Join vs BNL
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"JOIN\" versions=\"8.0+\" :tags=\"['Hash Join', 'BNL', '8.0新特性']\" /"
+evidence: skills/sql-lab/references/cases/join/38-hash-join-vs-bnl.md
+---
+
 # Hash Join vs BNL
 
 <CaseMeta difficulty="⭐⭐⭐" category="JOIN" versions="8.0+" :tags="['Hash Join', 'BNL', '8.0新特性']" />

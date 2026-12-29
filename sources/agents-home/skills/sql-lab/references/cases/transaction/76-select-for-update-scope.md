@@ -1,3 +1,10 @@
+---
+summary: SELECT FOR UPDATE 锁范围
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"事务与锁\" versions=\"5.7 & 8.0\" :tags=\"['FOR UPDATE', '锁升级', '行锁', '表…"
+evidence: skills/sql-lab/references/cases/transaction/76-select-for-update-scope.md
+---
+
 # SELECT FOR UPDATE 锁范围
 
 <CaseMeta difficulty="⭐⭐" category="事务与锁" versions="5.7 & 8.0" :tags="['FOR UPDATE', '锁升级', '行锁', '表锁']" />

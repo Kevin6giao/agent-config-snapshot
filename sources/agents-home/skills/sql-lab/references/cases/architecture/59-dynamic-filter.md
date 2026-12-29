@@ -1,3 +1,10 @@
+---
+summary: 多条件动态筛选索引设计
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"架构\" versions=\"5.7 & 8.0\" :tags=\"['动态筛选', '联合索引', '多条件查询', 'ICP'…"
+evidence: skills/sql-lab/references/cases/architecture/59-dynamic-filter.md
+---
+
 # 多条件动态筛选索引设计
 
 <CaseMeta difficulty="⭐⭐⭐" category="架构" versions="5.7 & 8.0" :tags="['动态筛选', '联合索引', '多条件查询', 'ICP']" />

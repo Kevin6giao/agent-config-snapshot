@@ -1,3 +1,10 @@
+---
+summary: Inspecting Element Attributes
+confidence: observed
+detail: "When the snapshot doesn't show an element's id, class, data- attributes, or other DOM properties, us…"
+evidence: skills/playwright-cli/references/element-attributes.md
+---
+
 # Inspecting Element Attributes
 
 When the snapshot doesn't show an element's `id`, `class`, `data-*` attributes, or other DOM properties, use `eval` to inspect them.

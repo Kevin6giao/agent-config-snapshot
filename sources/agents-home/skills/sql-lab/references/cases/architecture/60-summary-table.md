@@ -1,3 +1,10 @@
+---
+summary: 报表统计汇总表
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"架构\" versions=\"5.7 & 8.0\" :tags=\"['汇总表', '物化视图', '报表统计', '预聚合']\" …"
+evidence: skills/sql-lab/references/cases/architecture/60-summary-table.md
+---
+
 # 报表统计汇总表
 
 <CaseMeta difficulty="⭐⭐" category="架构" versions="5.7 & 8.0" :tags="['汇总表', '物化视图', '报表统计', '预聚合']" />

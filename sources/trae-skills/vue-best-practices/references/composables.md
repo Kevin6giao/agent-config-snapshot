@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: Well-structured composables improve maintainability, reusability, and update performance
 type: best-practice
 tags: [vue3, composables, composition-api, code-organization, api-design, readonly, utilities]
+summary: Composable Organization Patterns
+confidence: observed
+detail: "Impact: MEDIUM - Treat composables as reusable, stateful building blocks and keep their code organiz…"
+evidence: skills/vue-best-practices/references/composables.md
 ---
 
 # Composable Organization Patterns

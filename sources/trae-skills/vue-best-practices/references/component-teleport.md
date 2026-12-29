@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: Teleport renders content outside the component's DOM position, which is essential for overlays but affects styling and layout
 type: best-practice
 tags: [vue3, teleport, modal, overlay, positioning, responsive]
+summary: Teleport Component Best Practices
+confidence: observed
+detail: "Impact: MEDIUM - <Teleport renders part of a component's template in a different place in the DOM wh…"
+evidence: skills/vue-best-practices/references/component-teleport.md
 ---
 
 # Teleport Component Best Practices

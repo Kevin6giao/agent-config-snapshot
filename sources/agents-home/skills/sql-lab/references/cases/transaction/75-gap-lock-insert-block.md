@@ -1,3 +1,10 @@
+---
+summary: 间隙锁导致插入阻塞
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"事务与锁\" versions=\"5.7 & 8.0\" :tags=\"['间隙锁', 'RR隔离', '插入阻塞', '锁范围'…"
+evidence: skills/sql-lab/references/cases/transaction/75-gap-lock-insert-block.md
+---
+
 # 间隙锁导致插入阻塞
 
 <CaseMeta difficulty="⭐⭐⭐" category="事务与锁" versions="5.7 & 8.0" :tags="['间隙锁', 'RR隔离', '插入阻塞', '锁范围']" />

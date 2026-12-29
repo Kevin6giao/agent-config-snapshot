@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: Poor async component strategy can delay interactivity in SSR apps and create loading UI flicker
 type: best-practice
 tags: [vue3, async-components, ssr, hydration, performance, ux]
+summary: Async Component Best Practices
+confidence: observed
+detail: "Impact: MEDIUM - Async components should reduce JavaScript cost without degrading perceived performa…"
+evidence: skills/vue-best-practices/references/component-async.md
 ---
 
 # Async Component Best Practices

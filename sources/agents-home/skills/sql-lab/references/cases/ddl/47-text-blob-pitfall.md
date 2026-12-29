@@ -1,3 +1,10 @@
+---
+summary: TEXT/BLOB 字段性能陷阱
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"DDL\" versions=\"5.7 & 8.0\" :tags=\"['TEXT', 'BLOB', '回表', 'SELECT …"
+evidence: skills/sql-lab/references/cases/ddl/47-text-blob-pitfall.md
+---
+
 # TEXT/BLOB 字段性能陷阱
 
 <CaseMeta difficulty="⭐⭐" category="DDL" versions="5.7 & 8.0" :tags="['TEXT', 'BLOB', '回表', 'SELECT *', '溢出页']" />

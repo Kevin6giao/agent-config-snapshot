@@ -1,3 +1,10 @@
+---
+summary: 分区表 RANGE 分区优化
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"DDL与大表\" versions=\"5.7 & 8.0\" :tags=\"['分区表', 'RANGE分区', '分区裁剪', …"
+evidence: skills/sql-lab/references/cases/ddl/49-partition-range.md
+---
+
 # 分区表 RANGE 分区优化
 
 <CaseMeta difficulty="⭐⭐⭐" category="DDL与大表" versions="5.7 & 8.0" :tags="['分区表', 'RANGE分区', '分区裁剪', '大表优化']" />

@@ -1,3 +1,10 @@
+---
+summary: Running Custom Playwright Code
+confidence: observed
+detail: Use run-code to execute arbitrary Playwright code for advanced scenarios not covered by CLI commands…
+evidence: skills/playwright-cli/references/running-code.md
+---
+
 # Running Custom Playwright Code
 
 Use `run-code` to execute arbitrary Playwright code for advanced scenarios not covered by CLI commands.

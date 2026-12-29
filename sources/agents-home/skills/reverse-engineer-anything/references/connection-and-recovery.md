@@ -1,3 +1,10 @@
+---
+summary: Connection and task recovery
+confidence: observed
+detail: Read this guide only for an observed connection, command, approval or provider
+evidence: skills/reverse-engineer-anything/references/connection-and-recovery.md
+---
+
 # Connection and task recovery
 
 Read this guide only for an observed connection, command, approval or provider

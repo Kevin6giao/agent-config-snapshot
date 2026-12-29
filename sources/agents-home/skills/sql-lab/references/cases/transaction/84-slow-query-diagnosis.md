@@ -1,3 +1,10 @@
+---
+summary: 通用慢查询排查与锁等待定位
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"事务与锁\" versions=\"5.7 & 8.0\" :tags=\"['performanceschema', 'sys.se…"
+evidence: skills/sql-lab/references/cases/transaction/84-slow-query-diagnosis.md
+---
+
 # 通用慢查询排查与锁等待定位
 
 <CaseMeta difficulty="⭐⭐⭐" category="事务与锁" versions="5.7 & 8.0" :tags="['performance_schema', 'sys.session', '锁等待', '慢查询', 'sys.schema']" />

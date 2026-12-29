@@ -1,3 +1,10 @@
+---
+summary: TiDB 内存控制与 OOM 防护
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['OOM', '内存', '溢出磁盘', 'HashA…"
+evidence: skills/sql-lab/references/cases/tidb/104-tidb-memory-oom.md
+---
+
 # TiDB 内存控制与 OOM 防护
 
 <CaseMeta difficulty="⭐⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['OOM', '内存', '溢出磁盘', 'HashAgg']" />

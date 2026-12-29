@@ -1,3 +1,10 @@
+---
+summary: Caching Patterns
+confidence: observed
+detail: "The fastest code is code that doesn't run. Caching pre-computed results, deduplicating concurrent re…"
+evidence: skills/golang-performance/references/caching.md
+---
+
 # Caching Patterns
 
 The fastest code is code that doesn't run. Caching pre-computed results, deduplicating concurrent requests, and avoiding unnecessary work are often the highest-leverage performance improvements.

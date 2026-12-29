@@ -1,3 +1,10 @@
+---
+summary: Native, managed, and packaged artifacts
+confidence: observed
+detail: Use inspectrecordedcrash with an explicit Linux x86-64 ELF core path to
+evidence: skills/reverse-engineer-anything/references/native-and-artifacts.md
+---
+
 # Native, managed, and packaged artifacts
 
 ## Recorded Linux crashes

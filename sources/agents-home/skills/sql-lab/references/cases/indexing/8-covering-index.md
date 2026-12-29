@@ -1,3 +1,10 @@
+---
+summary: 覆盖索引避免回表
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"索引\" versions=\"5.7 & 8.0\" :tags=\"['覆盖索引', '回表', 'Using index', 'S…"
+evidence: skills/sql-lab/references/cases/indexing/8-covering-index.md
+---
+
 # 覆盖索引避免回表
 
 <CaseMeta difficulty="⭐⭐" category="索引" versions="5.7 & 8.0" :tags="['覆盖索引', '回表', 'Using index', 'SELECT *']" />

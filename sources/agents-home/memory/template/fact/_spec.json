@@ -18,6 +18,8 @@
   "detail_markers": ["触发条件", "根因", "正确做法", "试过但不行"],
   "required_nonempty": ["summary", "evidence"],
   "brief_budget_chars": 4000,
+  "budget": { "summary": 80, "detail": 500, "evidence": 300 },
+  "hygiene": { "dedupe_similarity": 0.5, "stale_days": 14, "eval_k": 3 },
   "evidence_ref": {
     "dir": "evidence",
     "pattern": "^(?:fact/)?evidence/[a-z0-9][a-z0-9._-]*\\.txt(\\s.*)?$",

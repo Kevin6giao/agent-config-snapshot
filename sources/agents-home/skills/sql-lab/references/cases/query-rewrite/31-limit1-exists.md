@@ -1,3 +1,10 @@
+---
+summary: LIMIT 1 优化 EXISTS 子查询
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"查询改写\" versions=\"5.7 & 8.0\" :tags=\"['EXISTS', 'COUNT', 'LIMIT 1',…"
+evidence: skills/sql-lab/references/cases/query-rewrite/31-limit1-exists.md
+---
+
 # LIMIT 1 优化 EXISTS 子查询
 
 <CaseMeta difficulty="⭐⭐" category="查询改写" versions="5.7 & 8.0" :tags="['EXISTS', 'COUNT', 'LIMIT 1', '子查询优化']" />

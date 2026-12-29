@@ -1,3 +1,10 @@
+---
+summary: GROUP BY filesort 优化
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"查询改写\" versions=\"5.7 & 8.0\" :tags=\"['GROUP BY', 'Using temporary'…"
+evidence: skills/sql-lab/references/cases/query-rewrite/23-group-by-filesort.md
+---
+
 # GROUP BY filesort 优化
 
 <CaseMeta difficulty="⭐⭐" category="查询改写" versions="5.7 & 8.0" :tags="['GROUP BY', 'Using temporary', '索引有序', '聚合']" />

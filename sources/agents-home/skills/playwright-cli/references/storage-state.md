@@ -1,3 +1,10 @@
+---
+summary: Storage Management
+confidence: observed
+detail: Manage cookies, localStorage, sessionStorage, and browser storage state.
+evidence: skills/playwright-cli/references/storage-state.md
+---
+
 # Storage Management
 
 Manage cookies, localStorage, sessionStorage, and browser storage state.

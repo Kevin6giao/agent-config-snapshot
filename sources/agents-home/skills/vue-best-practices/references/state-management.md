@@ -4,6 +4,10 @@ impact: HIGH
 impactDescription: Choosing the wrong store pattern can cause SSR request leaks, brittle mutation flows, and poor scaling
 type: best-practice
 tags: [vue3, state-management, pinia, composables, ssr, vueuse]
+summary: State Management Strategy
+confidence: observed
+detail: "Impact: HIGH - Use the lightest state solution that fits your app architecture. SPA-only apps can us…"
+evidence: skills/vue-best-practices/references/state-management.md
 ---
 
 # State Management Strategy

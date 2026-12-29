@@ -158,7 +158,10 @@
       "session-dc112478-024d-4483-adf4-38a237f957b6",
       "session-c461899f-4e3c-49a8-bb90-9b5b9d94cce3",
       "session-87002614-292d-4518-939e-d83c3a76bf7d",
-      "session-2f7f55e5-bf9e-47c3-8152-130f79ed0775"
+      "session-2f7f55e5-bf9e-47c3-8152-130f79ed0775",
+      "session-827dbd3a-9e7d-473a-b636-089cc078480c",
+      "session-b13fc7be-a712-43d3-9a82-bac2c77e0394",
+      "session-51c0cfd1-a4e7-43a7-a6b1-d7aea3a2277f"
     ],
     "pinnedSessionIds": []
   },
@@ -406,6 +409,14 @@
         "path": "D:\\hermes\\浏览器搜索",
         "title": "浏览器搜索",
         "sessionIds": [
+          "session-49a790dd-0376-4468-ad1e-9d7555933c73",
+          "session-d8e1d071-23b7-4aef-88d6-b4daef1f36da",
+          "session-11e5a90a-b4c7-41ea-b69b-bb34c68c1fe0",
+          "session-47d7215b-3ba4-4ac9-a93d-11cb267ea8f7",
+          "session-6989e33d-4cba-4c69-a207-fb890f685ceb",
+          "session-df260818-eaab-4099-9393-9d827ff9c84c",
+          "session-926b1b60-bcfd-4e22-a3a4-57ba0fdcfcba",
+          "session-f9b740fb-8209-48f5-beb3-7854cfff01ba",
           "session-a687b839-3120-44db-ac1b-97eb04158fb1",
           "session-ebcfd063-7311-4c7f-a491-3526ebfcb4c4",
           "session-2c0fb239-12ee-41f3-ba3b-fc0aeba9fe02",
@@ -442,7 +453,7 @@
           "session-b6a9e0bb-c89e-4522-a6ed-b2a3323beb65"
         ],
         "createdAt": "2026-12-08T01:27:08.765Z",
-        "updatedAt": "2026-12-28T09:21:49.848Z"
+        "updatedAt": "2026-12-29T09:55:32.752Z"
       },
       "f156d601-d378-41cc-a399-af67dfea903c": {
         "path": "D:\\hermes\\项目\\AI智能应用",

@@ -1,3 +1,10 @@
+---
+summary: 隐式类型转换致索引失效
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"索引\" versions=\"5.7 & 8.0\" :tags=\"['类型转换', '索引失效', 'VARCHAR', '手机号…"
+evidence: skills/sql-lab/references/cases/indexing/3-implicit-type-conversion.md
+---
+
 # 隐式类型转换致索引失效
 
 <CaseMeta difficulty="⭐⭐" category="索引" versions="5.7 & 8.0" :tags="['类型转换', '索引失效', 'VARCHAR', '手机号查询']" />

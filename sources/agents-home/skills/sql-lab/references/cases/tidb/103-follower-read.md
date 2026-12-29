@@ -1,3 +1,10 @@
+---
+summary: Follower Read 读写分离
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['Follower Read', '读写分离', '副本…"
+evidence: skills/sql-lab/references/cases/tidb/103-follower-read.md
+---
+
 # Follower Read 读写分离
 
 <CaseMeta difficulty="⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['Follower Read', '读写分离', '副本', 'Stale Read']" />

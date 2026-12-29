@@ -1,3 +1,10 @@
+---
+summary: 大表加索引 Online DDL
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"DDL\" versions=\"5.7 & 8.0\" :tags=\"['Online DDL', '加索引', 'ALGORIT…"
+evidence: skills/sql-lab/references/cases/ddl/45-online-ddl.md
+---
+
 # 大表加索引 Online DDL
 
 <CaseMeta difficulty="⭐⭐⭐" category="DDL" versions="5.7 & 8.0" :tags="['Online DDL', '加索引', 'ALGORITHM', 'LOCK', 'INSTANT']" />

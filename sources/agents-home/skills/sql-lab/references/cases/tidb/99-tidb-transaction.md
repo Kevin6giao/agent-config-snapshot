@@ -1,3 +1,10 @@
+---
+summary: TiDB 事务模型——乐观事务 vs 悲观事务
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['事务', '乐观锁', '悲观锁', 'Write …"
+evidence: skills/sql-lab/references/cases/tidb/99-tidb-transaction.md
+---
+
 # TiDB 事务模型——乐观事务 vs 悲观事务
 
 <CaseMeta difficulty="⭐⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['事务', '乐观锁', '悲观锁', 'Write Conflict', '重试']" />

@@ -1,3 +1,10 @@
+---
+summary: OR 条件与索引合并
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"索引\" versions=\"5.7 & 8.0\" :tags=\"['OR', 'indexmerge', 'UNION改写']\"…"
+evidence: skills/sql-lab/references/cases/indexing/6-or-condition.md
+---
+
 # OR 条件与索引合并
 
 <CaseMeta difficulty="⭐⭐" category="索引" versions="5.7 & 8.0" :tags="['OR', 'index_merge', 'UNION改写']" />

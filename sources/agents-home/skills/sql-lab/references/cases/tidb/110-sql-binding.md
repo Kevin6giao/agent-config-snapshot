@@ -1,3 +1,10 @@
+---
+summary: SQL Binding 执行计划锁定 (SPM)
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['SPM', 'SQL Binding', '执行计划…"
+evidence: skills/sql-lab/references/cases/tidb/110-sql-binding.md
+---
+
 # SQL Binding 执行计划锁定 (SPM)
 
 <CaseMeta difficulty="⭐⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['SPM', 'SQL Binding', '执行计划', 'Baseline', 'Plan Management', 'Hint']" />

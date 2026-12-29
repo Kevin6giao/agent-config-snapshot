@@ -1,3 +1,10 @@
+---
+summary: 唯一索引并发插入冲突
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"事务与锁\" versions=\"5.7 & 8.0\" :tags=\"['唯一索引', '并发插入', 'ON DUPLICATE…"
+evidence: skills/sql-lab/references/cases/transaction/80-unique-index-concurrent-insert.md
+---
+
 # 唯一索引并发插入冲突
 
 <CaseMeta difficulty="⭐⭐" category="事务与锁" versions="5.7 & 8.0" :tags="['唯一索引', '并发插入', 'ON DUPLICATE KEY', '竞态条件']" />

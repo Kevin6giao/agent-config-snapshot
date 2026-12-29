@@ -1,3 +1,10 @@
+---
+summary: Tracing
+confidence: observed
+detail: Capture detailed execution traces for debugging and analysis. Traces include DOM snapshots, screensh…
+evidence: skills/playwright-cli/references/tracing.md
+---
+
 # Tracing
 
 Capture detailed execution traces for debugging and analysis. Traces include DOM snapshots, screenshots, network activity, and console logs.

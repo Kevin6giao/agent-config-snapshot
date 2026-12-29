@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: Custom directives are powerful but easy to misuse; following patterns prevents leaks, invalid usage, and unclear abstractions
 type: best-practice
 tags: [vue3, directives, custom-directives, composition, typescript]
+summary: Directive Best Practices
+confidence: observed
+detail: "Impact: MEDIUM - Directives are for low-level DOM access. Use them sparingly, keep them side-effect …"
+evidence: skills/vue-best-practices/references/directives.md
 ---
 
 # Directive Best Practices

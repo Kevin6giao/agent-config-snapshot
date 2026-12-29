@@ -2,6 +2,10 @@
 name: playwright-cli
 description: "自动触发，无需用户点名；任务需要网页搜索/打开/抓取/交互验证时加载。agent 的网页操作入口：pwc.ps1（PATH 薄壳，底层 @playwright/cli 0.1.25）。grab 一条命令取正文/HTML/链接/接口 JSON 并自动收尾；search 出结构化搜索结果（Bing/Baidu，去广告、去重、来源分级）；read 抽主内容；start→eval/click/fill→done 做多步交互；-Json 给机器可读 + exit code；doctor 自检；产物自动保留最近 20 个；同名会话互斥；可复用结论落盘到当前项目 .github/searches（与 github-search 共用）。触发：打开网页、搜索、跑 JS、抓内容、点填表、前端验收、截图、多 agent 并行、web 冷启动。GitHub 仓库/issue/PR/code/函数/报错交 github-search（Gs-*）；两者同一 Chrome 会话、同一台账。"
 user-invocable: true
+summary: 网页搜索/打开/抓取/交互验证入口：pwc.ps1 封装 playwright-cli
+confidence: observed
+detail: 加载即用 pwc.ps1（grab/search/read/start/eval/done）；与 github-search 共用 Chrome 会话与台账
+evidence: references/*.md 11 篇；pwc.ps1 doctor
 ---
 
 # pwc（playwright-cli 0.1.25）
@@ -11,7 +15,7 @@ user-invocable: true
 
 ## 联合工作流（自动触发，无需用户点名）
 
-GitHub 仓库/issue/PR/code/函数/报错 → `github-search`（`Gs-*` 自动 dot-source 本技能 `pwc.ps1`，共用同一 Chrome 会话）；其它网页/搜索/抓取/接口 JSON/DOM/前端验收走本文件。总流程：台账 → 选通道 → 读原文验证 → `Gs-Dump` 四字段落盘 → `Pwc-Done`；完整约定见 [../github-search/references/workflow.md](../github-search/references/workflow.md)。
+唯一流程契约：[../github-search/references/workflow.md](../github-search/references/workflow.md)。GitHub 仓库/issue/PR/code/函数/报错 → `github-search`（`Gs-*`）；其它网页/搜索/抓取/接口 JSON/DOM/前端验收 → 本文件 `Pwc-*` / `Pws-*`。入口一行（新会话冷启动）：`. "$env:USERPROFILE\.agents\skills\research.ps1"`，两者共用同一 Chrome 会话。
 
 ## 动词
 
@@ -31,6 +35,7 @@ GitHub 仓库/issue/PR/code/函数/报错 → `github-search`（`Gs-*` 自动 do
 | `groups` / `gc [-Sweep all]` / `reap` | 看 tab 组 / 清灰组 / 清 cdp 僵尸 | — |
 | `done` | 收尾：扫灰组 → `detach --close-tabs` → 断会话 | `-Quiet` `-Fast`（跳过扫灰组）`-PurgeProfile` |
 | `doctor` | 自检：node/pwsh/cli/扩展版本/token/Chrome/僵尸/产物体积/会话 | — |
+| `selftest` | 必中词通道自检：bing + baidu 各一查，rows>0 且非 blocked；完事 Pwc-Done -Fast | — |
 | `prune` | 产物保留最近 N 个 | `-Keep <n>`（默认 20） |
 
 全局开关：`-Json`（`{"ok":true,"verb":…,"elapsedMs":…,"value":…}` / `{"ok":false,"error":…}` + exit 1）、
@@ -65,12 +70,14 @@ pwc.ps1 grab https://x -Text -Keep                 # 不收尾，接着 click/fi
 长会话内批量（省掉重复冷启动）：
 
 ```powershell
-. "$env:USERPROFILE\.agents\skills\playwright-cli\pwc.ps1"
-. "$env:USERPROFILE\.agents\skills\playwright-cli\pws.ps1"
-Pws-Search -Query 'fire smoke detection YOLO26', 'yolo26 fire dataset|baidu' -Top 10 -Rank
+. "$env:USERPROFILE\.agents\skills\research.ps1"   # 一次加载 pwc + pws + github-search 台账函数
+Pws-SelfTest                                       # 必中词通道自检（bing/baidu）
+Pws-Search -Query 'fire smoke detection YOLO26', 'yolo26 fire dataset|baidu' -Top 10 -Rank -Check -Log
 Pws-Read -Url @('https://.../a', 'https://.../b') -Max 60000
 Pwc-Done
 ```
+
+`Pws-Search` 新参数：`-Page 1,2`（多页）、`-Check`（结果带 `ledgerHits` 台账查重）、`-Log`（自动写 `_sessions.md`）。返回项公共字段：`channel:'web'`, `ok`, `q`, `engine`, `page`, `status`, `count`, `blocked`, `rows[]`, `error`, `ledgerHits?`。
 
 `search` / `read` 不自动收尾（和 `go`/`eval` 一样留在当前会话）；脚本模式结束时跑一次 `pwc.ps1 done`。
 
@@ -139,8 +146,8 @@ Pwc-Done
 `Pwc-Fill` `Pwc-Press` `Pwc-Shot` `Pwc-Tabs` `Pwc-Go` `Pwc-NewTab` `Pwc-Status` `Pwc-Who` `Pwc-Groups`
 `Pwc-Gc` `Pwc-Reap` `Pwc-Done` `Pwc-Doctor` `Pwc-Prune` `Pwc-WaitFor` `Pwc-XhrHook` `Pwc-XhrResult`。
 
-搜索层在 `pws.ps1`（经 `pwc.ps1 search|read` 自动加载，或 dot-source 后直用）：
-`Pws-Search` `Pws-Read` `Format-PwsResults`；辅助 `Get-PwsTier` `Get-PwsScore` `Add-PwsRanking` `ConvertFrom-PwsDate`。
+搜索层在 `pws.ps1`（经 `pwc.ps1 search|read|selftest` 自动加载，或 dot-source 后直用）：
+`Pws-Search` `Pws-Read` `Pws-SelfTest` `Format-PwsResults`；辅助 `Get-PwsTier` `Get-PwsScore` `Add-PwsRanking` `ConvertFrom-PwsDate`。
 
 连跑多步省启动开销：
 
@@ -158,24 +165,27 @@ Pwc-Start 'https://x' | Out-Null; Pwc-Eval '()=>document.title'; Pwc-Done
 | 目录 | `<cwd>/.github/searches/`（当前项目，不是技能目录；不存在就 `New-Item -ItemType Directory -Force`） |
 | 一条结论一个文件 | `<x\|q\|v>-<英文slug>.md`，四字段：`summary` / `confidence`（`v-`→observed，`q-`/`x-`→inferred）/ `detail`（触发条件 → URL/来源 → 现象/根因 → 正确做法或可用选择器 → 试过但不行）/ `evidence`（URL → 原文/接口/结果；可复跑命令） |
 | 索引 | `INDEX.md` 共享（与 github-search 同一份）：一行一条 `文件 \| 一句话结论`；写前先读，同主题就在原文件修订并更新该行，不重复建 |
-| 会话记录 | `_sessions.md` 只在有查询串和结果数时按 github-search 格式追加（日期节倒序）；普通页面操作不写进去，原始产物留 `.playwright-cli/` |
-| 目录说明 | `README.md` 首次落盘时创建：写清与 `fact/` 分工、前缀语义，并注明 github-search 与 playwright-cli 共用 |
+| 会话记录 | `_sessions.md` 四列 `查询串 \| type \| 结果数 \| slug`（日期节倒序；`Pws-Search -Log` / `Gs-Search -Log` / `Gs-Dump -Queries` 自动写，不手写）；普通页面操作不写，原始产物留 `.playwright-cli/` |
+| 目录说明 | `README.md` 由 `Gs-Dump` 首次自动建 |
 | 编码 | UTF-8 无 BOM |
 
-一条命令落盘（复用 github-search 的 `Gs-Dump`，同目录、同四字段）：
+一条命令落盘（复用 github-search 的 `Gs-Dump`，同目录、同四字段；dot-source `research.ps1` 或 `gs_dump.ps1`）：
 
 ```powershell
-. "$env:USERPROFILE\.agents\skills\github-search\gs_dump.ps1"
 Gs-Dump -Slug v-<英文slug> `
         -Summary "一句话结论（哪个站点/页面、什么现象、怎么办）" `
         -Detail "触发条件是……。来源是……。现象/根因是……。正确做法是……。试过但不行：① …；② …" `
         -Evidence "https://… → 原文关键句/接口/选择器；pwc.ps1 grab … → 结果" `
         -Index "一句话摘要（INDEX 表用）" `
-        -Confidence observed
+        -Queries @('查询串|bing|结果数') -Close
+Gs-Dump -Slug v-<英文slug> ... -Update        # 同主题修订：覆盖结论 + 更新 INDEX 行
+Gs-Dump -Slug - -DeadEnd @('说法') -DeadEndReason '为什么'   # INDEX 的「已失效」表
+Test-GsLedger -Json                            # 台账一致性检查；Repair-GsIndex 补缺行
 ```
 
 - 参数里不要带撇号：pwsh 会在参数边界截断。
-- 同目录下已有的同主题结论直接修订原文件并同步 `INDEX.md`，不重复加行；搜索查询有结果数时才用 `Gs-Dump -Slug - -Queries @('查询串|type|结果数')` 追加 `_sessions.md`。
+- 已存在同主题默认跳过（防覆盖）；修订用 `-Update`。`_sessions.md` 只记有查询串+结果数的，四列含 slug；普通页面操作不写，原始产物留 `.playwright-cli/`。
+- `-Close` 落盘后顺带 `Pwc-Done -Fast`；不传就在末尾跑一次 `Pwc-Done`。
 - 落盘完在回答里给文件 markdown 链接，不贴全文。
 
 ## 参考

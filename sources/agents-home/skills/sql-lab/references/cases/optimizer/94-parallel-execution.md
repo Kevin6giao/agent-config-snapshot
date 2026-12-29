@@ -1,3 +1,10 @@
+---
+summary: MySQL 8.0 并行查询 (Parallel Execution)
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"优化器与 8.0 新特性\" versions=\"8.0.27+\" :tags=\"['parallel execution', …"
+evidence: skills/sql-lab/references/cases/optimizer/94-parallel-execution.md
+---
+
 # MySQL 8.0 并行查询 (Parallel Execution)
 
 <CaseMeta difficulty="⭐⭐⭐" category="优化器与 8.0 新特性" versions="8.0.27+" :tags="['parallel execution', '并行查询', '8.0新特性', 'innodb_parallel_read_threads', 'EXPLAIN FORMAT=JSON']" />

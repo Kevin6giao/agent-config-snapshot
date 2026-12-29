@@ -1,3 +1,10 @@
+---
+summary: 索引选择性评估
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"索引设计与失效\" versions=\"5.7 & 8.0\" :tags=\"['选择性', '低基数列', '联合索引', 'ca…"
+evidence: skills/sql-lab/references/cases/indexing/12-index-selectivity.md
+---
+
 # 索引选择性评估
 
 <CaseMeta difficulty="⭐⭐" category="索引设计与失效" versions="5.7 & 8.0" :tags="['选择性', '低基数列', '联合索引', 'cardinality']" />

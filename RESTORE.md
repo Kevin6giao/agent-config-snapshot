@@ -1,6 +1,6 @@
 # 恢复步骤（新机器）
 
-快照 ID：`20261228-180213`　来源主机：`%COMPUTERNAME%`　日期：2026-12-28
+快照 ID：`20261229-180348`　来源主机：`%COMPUTERNAME%`　日期：2026-12-29
 
 ## 0. 前置
 
@@ -47,16 +47,16 @@ pnpm install
 
 依赖声明（package.json 已随包，pnpm-lock.yaml 也在）：
 
-- `@linxin666/dsh-liangshen@0.4.20`
+- `@linxin666/dsh-liangshen@0.4.21`
 - `dsh-better-sidebar@0.33.0`
 - `dsh-craft-anything@^0.6.1`
 - `dsh-fact-bootstrap@link:D:/hermes/dsh-fact-bootstrap`
-- `dsh-mcp-manager-plus@0.5.2`
-- `dsh-opencode-go@0.5.0`
+- `dsh-mcp-manager-plus@0.5.4`
+- `dsh-opencode-go@0.6.3`
 - `dsh-output-styles@0.8.5`
 - `dsh-purge@link:D:/hermes/dsh-purge`
-- `dsh-rewind-plugin@0.24.1`
-- `dsh-unlag@1.17.11`
+- `dsh-rewind-plugin@0.26.0`
+- `dsh-unlag@1.17.20`
 - `dshmarket@1.88.11`
 
 **注意本地 link 依赖**，先把对应目录放回同名路径再 `pnpm install`：

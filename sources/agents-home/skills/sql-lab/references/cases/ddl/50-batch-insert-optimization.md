@@ -1,3 +1,10 @@
+---
+summary: 大表批量 INSERT 优化
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"DDL与大表\" versions=\"5.7 & 8.0\" :tags=\"['批量插入', 'INSERT优化', '事务提交',…"
+evidence: skills/sql-lab/references/cases/ddl/50-batch-insert-optimization.md
+---
+
 # 大表批量 INSERT 优化
 
 <CaseMeta difficulty="⭐⭐" category="DDL与大表" versions="5.7 & 8.0" :tags="['批量插入', 'INSERT优化', '事务提交', 'LOAD DATA']" />

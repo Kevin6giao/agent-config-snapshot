@@ -1,3 +1,10 @@
+---
+summary: TiDB CTE 与临时表优化
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['CTE', 'WITH RECURSIVE', '临时…"
+evidence: skills/sql-lab/references/cases/tidb/115-tidb-cte.md
+---
+
 # TiDB CTE 与临时表优化
 
 <CaseMeta difficulty="⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['CTE', 'WITH RECURSIVE', '临时表', 'Materialize', '递归查询']" />

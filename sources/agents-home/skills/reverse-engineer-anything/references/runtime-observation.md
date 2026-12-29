@@ -1,3 +1,10 @@
+---
+summary: Passive browser and Electron observation
+confidence: observed
+detail: "Supply the existing browser or Electron instance's literal-port loopback CDP"
+evidence: skills/reverse-engineer-anything/references/runtime-observation.md
+---
+
 # Passive browser and Electron observation
 
 Supply the existing browser or Electron instance's literal-port loopback CDP

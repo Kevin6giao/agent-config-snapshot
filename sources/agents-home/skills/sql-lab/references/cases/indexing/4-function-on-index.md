@@ -1,3 +1,10 @@
+---
+summary: 函数操作致索引失效
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"索引\" versions=\"5.7 & 8.0\" :tags=\"['函数索引', 'DATE', '索引失效']\" /"
+evidence: skills/sql-lab/references/cases/indexing/4-function-on-index.md
+---
+
 # 函数操作致索引失效
 
 <CaseMeta difficulty="⭐⭐" category="索引" versions="5.7 & 8.0" :tags="['函数索引', 'DATE', '索引失效']" />

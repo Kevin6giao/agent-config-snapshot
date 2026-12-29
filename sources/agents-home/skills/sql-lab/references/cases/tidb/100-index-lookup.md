@@ -1,3 +1,10 @@
+---
+summary: IndexLookUp 回表与覆盖索引
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['IndexLookUp', '回表', '覆盖索引',…"
+evidence: skills/sql-lab/references/cases/tidb/100-index-lookup.md
+---
+
 # IndexLookUp 回表与覆盖索引
 
 <CaseMeta difficulty="⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['IndexLookUp', '回表', '覆盖索引', 'IndexReader', 'Cluster Index', 'Build/Probe']" />

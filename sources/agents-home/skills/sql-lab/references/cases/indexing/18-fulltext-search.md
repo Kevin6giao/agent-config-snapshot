@@ -1,3 +1,10 @@
+---
+summary: 全文索引 FULLTEXT 替代 LIKE
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"索引\" versions=\"5.7 & 8.0\" :tags=\"['FULLTEXT', 'ngram', '全文检索', 'L…"
+evidence: skills/sql-lab/references/cases/indexing/18-fulltext-search.md
+---
+
 # 全文索引 FULLTEXT 替代 LIKE
 
 <CaseMeta difficulty="⭐⭐" category="索引" versions="5.7 & 8.0" :tags="['FULLTEXT', 'ngram', '全文检索', 'LIKE', '中文搜索']" />

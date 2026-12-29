@@ -1,3 +1,10 @@
+---
+summary: 设计决策背后的理论依据：状态机、幂等、乐观锁到底解决什么问题
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"DDL 与大表\" versions=\"5.7 & 8.0\" :tags=\"['状态机', '幂等性', '乐观锁', '版本号…"
+evidence: skills/sql-lab/references/cases/ddl/57-design-decisions-theory.md
+---
+
 # 设计决策背后的理论依据：状态机、幂等、乐观锁到底解决什么问题
 
 <CaseMeta difficulty="⭐⭐⭐" category="DDL 与大表" versions="5.7 & 8.0" :tags="['状态机', '幂等性', '乐观锁', '版本号', '去重键', '软删除', '设计原理']" />

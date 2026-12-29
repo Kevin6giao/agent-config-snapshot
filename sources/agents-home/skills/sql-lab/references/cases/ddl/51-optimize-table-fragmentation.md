@@ -1,3 +1,10 @@
+---
+summary: OPTIMIZE TABLE 碎片整理
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"DDL与大表\" versions=\"5.7 & 8.0\" :tags=\"['碎片整理', 'OPTIMIZE TABLE', '…"
+evidence: skills/sql-lab/references/cases/ddl/51-optimize-table-fragmentation.md
+---
+
 # OPTIMIZE TABLE 碎片整理
 
 <CaseMeta difficulty="⭐⭐" category="DDL与大表" versions="5.7 & 8.0" :tags="['碎片整理', 'OPTIMIZE TABLE', '空间回收', 'DELETE后']" />

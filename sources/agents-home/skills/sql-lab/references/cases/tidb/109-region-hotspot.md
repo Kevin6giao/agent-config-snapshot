@@ -1,3 +1,10 @@
+---
+summary: Region 热点调度与 Split 策略
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB ≥ 4.0\" :tags=\"['Region', '热点调度', 'Sp…"
+evidence: skills/sql-lab/references/cases/tidb/109-region-hotspot.md
+---
+
 # Region 热点调度与 Split 策略
 
 <CaseMeta difficulty="⭐⭐⭐" category="TiDB 分布式优化" versions="TiDB ≥ 4.0" :tags="['Region', '热点调度', 'Split', 'PD调度', 'Hot Region', 'Scatter']" />

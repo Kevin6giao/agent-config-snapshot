@@ -1,3 +1,10 @@
+---
+summary: 死锁重试与超时处理
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"事务与锁\" versions=\"5.7 & 8.0\" :tags=\"['锁等待', '超时', '重试', 'innodbloc…"
+evidence: skills/sql-lab/references/cases/transaction/79-deadlock-retry-timeout.md
+---
+
 # 死锁重试与超时处理
 
 <CaseMeta difficulty="⭐⭐" category="事务与锁" versions="5.7 & 8.0" :tags="['锁等待', '超时', '重试', 'innodb_lock_wait_timeout']" />

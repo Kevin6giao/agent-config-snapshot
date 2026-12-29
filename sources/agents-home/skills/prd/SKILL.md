@@ -2,11 +2,15 @@
 name: prd
 description: "端到端需求流水线：阶段 0 反驳 → 1 一轮澄清 → 2 PRD → 3 实施计划 → 4 七视角审 diff → 5 带真实输出交付。触发词：创建 PRD（create a prd）、为…写 PRD（write prd for）、规划这个功能（plan this feature）、需求梳理（requirements for）、需求输出（spec out）、拆一下任务、审一下 diff、可以发了、出个方案。已内联 plan / review / ship 的硬约束与门禁；PRD 写完后不换技能。"
 user-invocable: true
+summary: 端到端 PRD 流水线：0 反驳 → 1 澄清 → 2 PRD → 3 实施计划 → 4 审查 → 5 交付，带阶段门禁与机械校验
+confidence: observed
+detail: 加载即读磁盘续跑：tasks/prd-*.md 头部 阶段 字段 → 从首个未过门阶段继续；阶段 2-5 出口必跑 scripts/check_prd.py
+evidence: scripts/check_prd.py；tasks/prd-<feature>/verify/*.log
 ---
 
 # prd — LLM 操作流程
 
-读法：本文件写给 LLM。规则块三字段：summary / confidence / detail；`confidence: observed` = 亲眼看到 / 亲手跑到，`confidence: inferred` = 推断、文档推测或只试过一次。每阶段 = 进入条件 + 动作 + 可判出口门。状态以磁盘产物为准，会话记忆不作依据。机械校验脚本：`scripts/check_prd.py`（相对本文件所在目录），阶段 2–5 出口必跑。
+读法：本文件写给 LLM。四字段规则块：summary / confidence / detail / evidence（规则块缺 evidence 时写「无」）；`confidence: observed` = 亲眼看到 / 亲手跑到，`confidence: inferred` = 推断、文档推测或只试过一次。每阶段 = 进入条件 + 动作 + 可判出口门。状态以磁盘产物为准，会话记忆不作依据。机械校验脚本：`scripts/check_prd.py`（相对本文件所在目录），阶段 2–5 出口必跑。
 
 ## 约定
 
@@ -22,9 +26,10 @@ user-invocable: true
 
 summary: 新会话先做 5 件事，再进阶段；状态一律读磁盘，不假定前序会话存在。
 confidence: inferred
+evidence: ROOT/tasks/prd-*.md 头部 阶段/blocked-on；fact 摘要；scripts/check_prd.py
 detail:
 1. 定根：`git rev-parse --show-toplevel`（失败用 cwd）→ `ROOT`。所有产物路径相对 `ROOT`；`tasks/` 缺则建；已有 `tasks/prd-*.md` 的既定目录沿用。
-2. 读项目事实：PATH 里 `fact` 存在 → 运行 `fact`（只读摘要；细节 `fact show <name>`、`fact grep <kw>`）；否则读 `ROOT/AGENTS.md`、`ROOT/CLAUDE.md`；都无则跳过，不阻塞。
+2. 读项目事实：PATH 里 `fact` 存在 → 运行 `fact`（只读摘要）；按需 `fact search <词>`（排名，同义词+usage）、`fact grep <正则>`、`fact show <slug>`，采用了记 `fact used <slug>`；否则读 `ROOT/AGENTS.md`、`ROOT/CLAUDE.md`；都无则跳过，不阻塞。
 3. 续接：glob `ROOT/tasks/prd-*.md`。用户点名已有 PRD，或有 `阶段` 字段且未交付的进行中文件 → 读头部 `阶段`、`blocked-on`，从第一个未过门的阶段继续；头部缺 `阶段` 的旧文件按末尾记录推断。有多个进行中且用户未点名 → 问一句选哪个，不猜。不另建同名文件。
 4. 工具自检：工具名逐字取自本会话工具表，不背工具名。`codebase-memory` 在工具表时用：`search_graph`、`trace_path`、`get_file_outline`、`get_code_snippet`、`get_architecture`、`check_index_coverage`。`detect_changes` 只在本次工具表里确实出现且已有 diff 时用；否则用 `git diff --name-only` + `trace_path(function_name="<符号>", direction="inbound", depth=2)`。
 5. 路由：按用户话定阶段（见「约定」末条）；只问需求、没提实现 → 走 0 → 1 → 2。
@@ -33,6 +38,7 @@ detail:
 
 summary: 方案第一段是反驳；三条必答任一缺失 → 停止，不进入阶段 1；答完按影响面定档。
 confidence: inferred
+evidence: codebase-memory 查询或 grep 的 path:line / symbol；PRD §6/§10
 detail:
 - 必答 1 不做的后果：一句话。写不出 → 结论是砍，只回复结论，不建 PRD。
 - 必答 2 更小的做法：至少一个能达到约 80% 效果的方案，写 `替代：X | 覆盖：xx% | 保留条件：...`。
@@ -47,6 +53,7 @@ detail:
 
 summary: 代码能答的自己查；只问会改合同的；一次一轮；阻塞项必须人答复，可默认项一轮后按推荐落盘；反向验证留痕。
 confidence: inferred
+evidence: PRD §6/§10/§11；.github/searches 台账条目
 detail:
 - 3.0 读检索台账：`ROOT/.github/searches/INDEX.md` 存在时先读；命中与本次需求相关的条目就读对应文件，把结论按来源填进 §6（现有实现与复用件）或 §10（假设与默认），并标明出处 `.github/searches/<file>.md`。没有台账或无命中时跳过，不阻塞。
 - 3.1 先自查（结果写进 PRD `## 6 现有实现与复用件`，每条 `E-nn | 复用/扩展/新增 | path:line 或 symbol | 说明 | 来源`，来源填 `.github/searches/<file>.md`、代码或需求指定）：
@@ -78,6 +85,7 @@ detail:
 
 summary: 产出 `tasks/prd-<feature>.md`；正文冻结，后续只追加；每条 AC 可验证、有挂靠；档位决定模板。
 confidence: inferred
+evidence: PRD §0-§12；scripts/check_prd.py --stage 2 输出
 detail:
 硬约束：
 - AC 行固定格式：`- AC-<US>.<n> | 验证：<命令/操作> → <期望> | 挂靠：E-nn 或 需求指定`。不用 checkbox；状态只写进交付对照表。
@@ -170,6 +178,7 @@ UI 验证（仅 UI）：playwright-cli 打开 <url> → 断言 <元素/文案/�
 
 summary: 只有用户说「开工 / 拆一下 / 开始实现」才执行；每条 US 拆成单文件/单接口可验证步骤，行挂 US/AC，并记录基准 commit。
 confidence: inferred
+evidence: PRD 末尾 实施计划；scripts/check_prd.py --stage 3 输出
 detail:
 - 首段原样带 §0 反驳结论。
 - 任务单位 = 单文件或单接口的一组改动 + 一条可执行验证；不以「2–5 分钟」作判据（对 agent 不可测）。
@@ -212,6 +221,7 @@ detail:
 
 summary: 有 diff 才跑；先逐条 AC 对照，再七视角各过一遍；发现分级、带位置与修法；阻塞清零才可交付。
 confidence: inferred
+evidence: git diff 范围 base..head；PRD 审查记录；scripts/check_prd.py --stage 4 输出
 detail:
 - 第一动作：`git diff` / `git diff --staged` / `git show <sha>`；无 diff → 退出，不跑。
 - 审查记录头写 `范围: <base sha>..<head sha>`；代码再变需在新范围重审。
@@ -251,6 +261,7 @@ AC 对照：
 
 summary: 四件套 + 验证输出落盘；验证失败 = 阻塞；未经验证明示，有豁免才允许跳过。
 confidence: inferred
+evidence: tasks/prd-<feature>/verify/*.log；scripts/check_prd.py --stage 5 输出
 detail:
 门禁：
 - 阶段 4 阻塞未清 → 禁止交付。
@@ -294,6 +305,7 @@ detail:
 
 summary: 无依据、无验证、无挂靠的句子 = 空话，删。
 confidence: inferred
+evidence: scripts/check_prd.py 输出；verify/ 文件与路径
 detail:
 - 每行可执行物至少挂一样：AC → `验证：` + `挂靠：`；任务 → `US/AC` + 文件 + `验证` + 回滚 + 依赖；发现 → 位置 + 为什么 + 修法。
 - 假设一律进 §10，不得混入事实句；未确认项一律带确认手段，否则删。

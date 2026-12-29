@@ -1,3 +1,10 @@
+---
+summary: Browser Session Management
+confidence: observed
+detail: Run multiple isolated browser sessions concurrently with state persistence.
+evidence: skills/playwright-cli/references/session-management.md
+---
+
 # Browser Session Management
 
 Run multiple isolated browser sessions concurrently with state persistence.

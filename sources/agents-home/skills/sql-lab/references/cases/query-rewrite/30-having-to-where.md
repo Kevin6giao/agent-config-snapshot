@@ -1,3 +1,10 @@
+---
+summary: HAVING 改 WHERE 提前过滤
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐\" category=\"查询改写\" versions=\"5.7 & 8.0\" :tags=\"['HAVING', 'WHERE', 'GROUP BY',…"
+evidence: skills/sql-lab/references/cases/query-rewrite/30-having-to-where.md
+---
+
 # HAVING 改 WHERE 提前过滤
 
 <CaseMeta difficulty="⭐" category="查询改写" versions="5.7 & 8.0" :tags="['HAVING', 'WHERE', 'GROUP BY', '提前过滤']" />

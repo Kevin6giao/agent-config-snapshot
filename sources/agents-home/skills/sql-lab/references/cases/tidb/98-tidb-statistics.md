@@ -1,3 +1,10 @@
+---
+summary: TiDB 统计信息管理和 ANALYZE
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['统计信息', 'ANALYZE', '健康度', '…"
+evidence: skills/sql-lab/references/cases/tidb/98-tidb-statistics.md
+---
+
 # TiDB 统计信息管理和 ANALYZE
 
 <CaseMeta difficulty="⭐⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['统计信息', 'ANALYZE', '健康度', '直方图']" />

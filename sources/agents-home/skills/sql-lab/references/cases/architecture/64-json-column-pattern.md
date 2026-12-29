@@ -1,3 +1,10 @@
+---
+summary: JSON 字段使用模式
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"架构级优化\" versions=\"8.0\" :tags=\"['JSON', '虚拟列', '函数索引', '8.0新特性']\" …"
+evidence: skills/sql-lab/references/cases/architecture/64-json-column-pattern.md
+---
+
 # JSON 字段使用模式
 
 <CaseMeta difficulty="⭐⭐" category="架构级优化" versions="8.0" :tags="['JSON', '虚拟列', '函数索引', '8.0新特性']" />

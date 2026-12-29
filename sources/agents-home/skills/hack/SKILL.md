@@ -5,6 +5,10 @@ description: >-
   application testing, API security assessment, recon, vulnerability triage,
   exploit path planning, or choosing the right next category skill before any
   deep topic skill.
+summary: HackSkills P0 主路由：Web/API 安全测试任务先选下一层技能
+confidence: observed
+detail: 按任务类型路由到 web-pentest、reverse-engineer-anything 等深技能
+evidence: 本 skill 正文
 ---
 
 # HACKING SKILLS / HackSkills

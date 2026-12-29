@@ -1,3 +1,10 @@
+---
+summary: 派生表物化优化
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"JOIN优化\" versions=\"5.7 & 8.0\" :tags=\"['派生表', '子查询物化', '8.0优化', '条…"
+evidence: skills/sql-lab/references/cases/join/42-derived-table-materialization.md
+---
+
 # 派生表物化优化
 
 <CaseMeta difficulty="⭐⭐" category="JOIN优化" versions="5.7 & 8.0" :tags="['派生表', '子查询物化', '8.0优化', '条件下推']" />

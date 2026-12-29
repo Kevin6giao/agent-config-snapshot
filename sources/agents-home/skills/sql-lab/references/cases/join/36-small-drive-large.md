@@ -1,3 +1,10 @@
+---
+summary: JOIN 小表驱动大表
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"JOIN\" versions=\"5.7 & 8.0\" :tags=\"['JOIN', '驱动表', 'Nested Loop',…"
+evidence: skills/sql-lab/references/cases/join/36-small-drive-large.md
+---
+
 # JOIN 小表驱动大表
 
 <CaseMeta difficulty="⭐⭐" category="JOIN" versions="5.7 & 8.0" :tags="['JOIN', '驱动表', 'Nested Loop', 'STRAIGHT_JOIN']" />

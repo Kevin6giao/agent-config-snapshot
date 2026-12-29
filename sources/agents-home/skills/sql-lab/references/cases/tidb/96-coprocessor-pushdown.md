@@ -1,3 +1,10 @@
+---
+summary: 协处理器下推优化
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['coprocessor', '下推', 'tikv'…"
+evidence: skills/sql-lab/references/cases/tidb/96-coprocessor-pushdown.md
+---
+
 # 协处理器下推优化
 
 <CaseMeta difficulty="⭐⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['coprocessor', '下推', 'tikv', '数据传输']" />

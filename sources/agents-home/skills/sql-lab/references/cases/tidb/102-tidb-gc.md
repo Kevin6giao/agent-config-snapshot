@@ -1,3 +1,10 @@
+---
+summary: TiDB GC 机制与长事务影响
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['GC', 'MVCC', '长事务', 'safe …"
+evidence: skills/sql-lab/references/cases/tidb/102-tidb-gc.md
+---
+
 # TiDB GC 机制与长事务影响
 
 <CaseMeta difficulty="⭐⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['GC', 'MVCC', '长事务', 'safe point', 'Lock View']" />

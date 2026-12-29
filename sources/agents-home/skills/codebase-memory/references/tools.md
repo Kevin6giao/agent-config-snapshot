@@ -1,3 +1,10 @@
+---
+summary: 工具与参数参考（只在需要精确参数时读）
+confidence: observed
+detail: 正常代码任务用 SKILL.md 的「路由」表就够了，本文件是字典，不是流程。
+evidence: skills/codebase-memory/references/tools.md
+---
+
 # 工具与参数参考（只在需要精确参数时读）
 
 正常代码任务用 `SKILL.md` 的「路由」表就够了，本文件是字典，不是流程。

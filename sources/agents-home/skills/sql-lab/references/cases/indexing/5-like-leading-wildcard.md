@@ -1,3 +1,10 @@
+---
+summary: LIKE 前导通配符致索引失效
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐\" category=\"索引\" versions=\"5.7 & 8.0\" :tags=\"['LIKE', '通配符', '索引失效']\" /"
+evidence: skills/sql-lab/references/cases/indexing/5-like-leading-wildcard.md
+---
+
 # LIKE 前导通配符致索引失效
 
 <CaseMeta difficulty="⭐" category="索引" versions="5.7 & 8.0" :tags="['LIKE', '通配符', '索引失效']" />

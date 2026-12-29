@@ -4,6 +4,10 @@ impact: HIGH
 impactDescription: KeepAlive caches component instances; misuse causes stale data, memory growth, or unexpected lifecycle behavior
 type: best-practice
 tags: [vue3, keepalive, cache, performance, router, dynamic-components]
+summary: KeepAlive Component Best Practices
+confidence: observed
+detail: "Impact: HIGH - <KeepAlive caches component instances instead of destroying them. Use it to preserve …"
+evidence: skills/vue-best-practices/references/component-keep-alive.md
 ---
 
 # KeepAlive Component Best Practices

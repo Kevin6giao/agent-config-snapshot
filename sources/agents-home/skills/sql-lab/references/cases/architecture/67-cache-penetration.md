@@ -1,3 +1,10 @@
+---
+summary: 缓存穿透与布隆过滤器
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"架构\" versions=\"5.7 & 8.0\" :tags=\"['缓存穿透', '布隆过滤器', 'Bloom Filter…"
+evidence: skills/sql-lab/references/cases/architecture/67-cache-penetration.md
+---
+
 # 缓存穿透与布隆过滤器
 
 <CaseMeta difficulty="⭐⭐⭐" category="架构" versions="5.7 & 8.0" :tags="['缓存穿透', '布隆过滤器', 'Bloom Filter', '缓存', '架构优化']" />

@@ -2,6 +2,10 @@
 name: ralph
 description: "Convert PRDs to prd.json format for the Ralph autonomous agent system. Use when you have an existing PRD and need to convert it to Ralph's JSON format. Triggers on: convert this prd, turn this into ralph format, create prd.json from this, ralph json."
 user-invocable: true
+summary: 把已有 PRD 转成 Ralph 的 prd.json（多 story JSON）
+confidence: observed
+detail: 加载即读 PRD → 产出 prd.json：每个 story 带 id、priority、acceptance criteria；触发词 convert this prd / ralph json
+evidence: 本 skill 正文；prd.json schema
 ---
 
 # Ralph PRD Converter

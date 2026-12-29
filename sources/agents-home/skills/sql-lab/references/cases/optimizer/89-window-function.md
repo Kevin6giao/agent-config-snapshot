@@ -1,3 +1,10 @@
+---
+summary: 窗口函数替代相关子查询
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"优化器与8.0新特性\" versions=\"8.0\" :tags=\"['窗口函数', 'ROWNUMBER', '相关子查询',…"
+evidence: skills/sql-lab/references/cases/optimizer/89-window-function.md
+---
+
 # 窗口函数替代相关子查询
 
 <CaseMeta difficulty="⭐⭐" category="优化器与8.0新特性" versions="8.0" :tags="['窗口函数', 'ROW_NUMBER', '相关子查询', '8.0新特性']" />

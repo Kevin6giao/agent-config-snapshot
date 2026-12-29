@@ -1,3 +1,10 @@
+---
+summary: TiDB Cost Model 与优化器 Hint 进阶
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['Hint', '优化器', 'Cost Model'…"
+evidence: skills/sql-lab/references/cases/tidb/116-tidb-cost-hint.md
+---
+
 # TiDB Cost Model 与优化器 Hint 进阶
 
 <CaseMeta difficulty="⭐⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['Hint', '优化器', 'Cost Model', 'agg_push_down', 'limit_push_down', 'hint']" />

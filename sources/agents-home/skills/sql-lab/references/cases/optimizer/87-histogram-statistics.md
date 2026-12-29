@@ -1,3 +1,10 @@
+---
+summary: 直方图统计优化选错索引
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"优化器与8.0新特性\" versions=\"8.0\" :tags=\"['直方图', '统计信息', '优化器选错索引', '8…"
+evidence: skills/sql-lab/references/cases/optimizer/87-histogram-statistics.md
+---
+
 # 直方图统计优化选错索引
 
 <CaseMeta difficulty="⭐⭐⭐" category="优化器与8.0新特性" versions="8.0" :tags="['直方图', '统计信息', '优化器选错索引', '8.0新特性']" />

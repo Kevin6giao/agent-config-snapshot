@@ -1,3 +1,10 @@
+---
+summary: EXPLAIN FORMAT=JSON 深入解读成本与执行路径
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"查询改写\" versions=\"5.7 & 8.0\" :tags=\"['EXPLAIN FORMAT=JSON', '成本估算…"
+evidence: skills/sql-lab/references/cases/query-rewrite/35-explain-format-json.md
+---
+
 # EXPLAIN FORMAT=JSON 深入解读成本与执行路径
 
 <CaseMeta difficulty="⭐⭐⭐" category="查询改写" versions="5.7 & 8.0" :tags="['EXPLAIN FORMAT=JSON', '成本估算', 'query_block', 'optimizer_trace', '执行计划']" />

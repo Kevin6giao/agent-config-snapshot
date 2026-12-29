@@ -4,6 +4,10 @@ impact: HIGH
 impactDescription: Clear data flow between components prevents state bugs, stale UI, and brittle coupling
 type: best-practice
 tags: [vue3, props, emits, v-model, provide-inject, data-flow, typescript]
+summary: Component Data Flow Best Practices
+confidence: observed
+detail: "Impact: HIGH - Vue components stay reliable when data flow is explicit: props go down, events go up,…"
+evidence: skills/vue-best-practices/references/component-data-flow.md
 ---
 
 # Component Data Flow Best Practices

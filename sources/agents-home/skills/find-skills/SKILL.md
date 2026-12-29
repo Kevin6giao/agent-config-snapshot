@@ -1,6 +1,10 @@
 ---
 name: find-skills
 description: Helps users discover and install agent skills when they ask questions like "how do I do X", "find a skill for X", "is there a skill that can...", or express interest in extending capabilities. This skill should be used when the user is looking for functionality that might exist as an installable skill.
+summary: 发现和安装 agent skills（skills.sh 生态）
+confidence: observed
+detail: 用户问有没有现成 skill 或要扩展能力时加载：npx skills find/add/use
+evidence: skills.sh；vercel-labs/skills
 ---
 
 # Find Skills

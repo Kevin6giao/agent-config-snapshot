@@ -309,8 +309,8 @@
 - id: agent-default-model
   name: "@deepseek-ai/dsh-agent-default-model"
   config:
-    provider: baidu
-    model: deepseek-v4.1-flash-1214
+    provider: kudo
+    model: deepseek-v4.1-flash-1214-fast
 
 # ── agent memory (am) MCP ────────────────────────────────────────────────
 # tools: mcp__am__am_start / am_brief / am_review / am_search / am_used / am_add / am_handoff

@@ -1,3 +1,10 @@
+---
+summary: 时区与 TIMESTAMP vs DATETIME
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"查询改写\" versions=\"5.7 & 8.0\" :tags=\"['TIMESTAMP', 'DATETIME', '时区'…"
+evidence: skills/sql-lab/references/cases/query-rewrite/32-timestamp-vs-datetime.md
+---
+
 # 时区与 TIMESTAMP vs DATETIME
 
 <CaseMeta difficulty="⭐⭐" category="查询改写" versions="5.7 & 8.0" :tags="['TIMESTAMP', 'DATETIME', '时区', 'time_zone', '数据类型']" />

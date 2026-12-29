@@ -1,3 +1,10 @@
+---
+summary: 冗余索引清理
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"索引设计与失效\" versions=\"5.7 & 8.0\" :tags=\"['冗余索引', '索引清理', '写入开销']\" /"
+evidence: skills/sql-lab/references/cases/indexing/10-redundant-index-cleanup.md
+---
+
 # 冗余索引清理
 
 <CaseMeta difficulty="⭐⭐" category="索引设计与失效" versions="5.7 & 8.0" :tags="['冗余索引', '索引清理', '写入开销']" />

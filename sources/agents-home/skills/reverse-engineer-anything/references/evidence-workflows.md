@@ -1,3 +1,10 @@
+---
+summary: Evidence, comparison, and verification workflows
+confidence: observed
+detail: Evidence-producing tools return the complete Evidence record directly in MCP
+evidence: skills/reverse-engineer-anything/references/evidence-workflows.md
+---
+
 # Evidence, comparison, and verification workflows
 
 Evidence-producing tools return the complete Evidence record directly in MCP

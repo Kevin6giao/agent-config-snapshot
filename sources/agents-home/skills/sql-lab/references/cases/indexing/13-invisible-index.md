@@ -1,3 +1,10 @@
+---
+summary: 不可见索引 Invisible Index
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"索引设计与失效\" versions=\"8.0\" :tags=\"['不可见索引', 'invisible', '安全删索引', '…"
+evidence: skills/sql-lab/references/cases/indexing/13-invisible-index.md
+---
+
 # 不可见索引 Invisible Index
 
 <CaseMeta difficulty="⭐⭐" category="索引设计与失效" versions="8.0" :tags="['不可见索引', 'invisible', '安全删索引', '8.0新特性']" />

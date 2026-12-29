@@ -1,3 +1,10 @@
+---
+summary: 索引合并 Index Merge 陷阱
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"索引\" versions=\"5.7 & 8.0\" :tags=\"['indexmerge', 'OR', 'UNION改写']\"…"
+evidence: skills/sql-lab/references/cases/indexing/15-index-merge-pitfall.md
+---
+
 # 索引合并 Index Merge 陷阱
 
 <CaseMeta difficulty="⭐⭐" category="索引" versions="5.7 & 8.0" :tags="['index_merge', 'OR', 'UNION改写']" />

@@ -1,3 +1,10 @@
+---
+summary: Memory Optimization
+confidence: observed
+detail: Allocation reduction is the single highest-ROI optimization in most Go programs. Every allocation ev…
+evidence: skills/golang-performance/references/memory.md
+---
+
 # Memory Optimization
 
 Allocation reduction is the single highest-ROI optimization in most Go programs. Every allocation eventually requires garbage collection — reducing allocation count and size directly reduces GC pauses and CPU overhead.

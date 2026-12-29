@@ -2,6 +2,10 @@
 name: sql-lab
 description: "MySQL/TiDB 优化诊断 runbook（冷启动可独立执行）。触发：SQL 慢、优化这条 SQL、看不懂 EXPLAIN、加索引/索引失效、深分页、filesort、临时表、JOIN 慢、大表 DDL/删数据、死锁/锁等待、连接池/BufferPool、MySQL 5.7/8.0 新特性、TiDB。内置 S0→S6 流程 + 116 例本地案例 + routing.tsv 路由索引。"
 user-invocable: true
+summary: MySQL/TiDB 优化诊断 runbook：S0→S6 流程 + 116 例本地案例 + routing.tsv 路由索引
+confidence: observed
+detail: 加载即按症状路由：routing.tsv → references/cases/<目录>/<编号>.md；按 S0→S6 走诊断
+evidence: references/cases/*.md 116 篇；routing.tsv
 ---
 
 # sql-lab

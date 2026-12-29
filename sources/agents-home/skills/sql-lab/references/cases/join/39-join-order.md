@@ -1,3 +1,10 @@
+---
+summary: 多表 JOIN 顺序控制
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"JOIN\" versions=\"5.7 & 8.0\" :tags=\"['多表JOIN', 'STRAIGHTJOIN', 'J…"
+evidence: skills/sql-lab/references/cases/join/39-join-order.md
+---
+
 # 多表 JOIN 顺序控制
 
 <CaseMeta difficulty="⭐⭐⭐" category="JOIN" versions="5.7 & 8.0" :tags="['多表JOIN', 'STRAIGHT_JOIN', 'JOIN顺序']" />

@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: Poor slot API design causes empty DOM wrappers, weak TypeScript safety, brittle defaults, and unnecessary component overhead
 type: best-practice
 tags: [vue3, slots, components, typescript, composables]
+summary: Component Slots Best Practices
+confidence: observed
+detail: "Impact: MEDIUM - Slots are a core component API surface in Vue. Structure them intentionally so temp…"
+evidence: skills/vue-best-practices/references/component-slots.md
 ---
 
 # Component Slots Best Practices

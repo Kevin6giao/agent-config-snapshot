@@ -1,3 +1,10 @@
+---
+summary: InnoDB Buffer Pool 调优
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"架构级优化\" versions=\"5.7 & 8.0\" :tags=\"['innodbbufferpoolsize', 'In…"
+evidence: skills/sql-lab/references/cases/architecture/72-innodb-buffer-pool.md
+---
+
 # InnoDB Buffer Pool 调优
 
 <CaseMeta difficulty="⭐⭐⭐" category="架构级优化" versions="5.7 & 8.0" :tags="['innodb_buffer_pool_size', 'InnoDB', 'Buffer Pool', '内存调优', 'LRU']" />

@@ -1,3 +1,10 @@
+---
+summary: TiDB 分区表优化
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"TiDB 分布式优化\" versions=\"TiDB\" :tags=\"['分区表', 'Partition', 'Pruning…"
+evidence: skills/sql-lab/references/cases/tidb/111-tidb-partition.md
+---
+
 # TiDB 分区表优化
 
 <CaseMeta difficulty="⭐⭐" category="TiDB 分布式优化" versions="TiDB" :tags="['分区表', 'Partition', 'Pruning', 'RANGE', 'HASH', 'LIST', '分区裁剪', 'Dynamic Pruning']" />

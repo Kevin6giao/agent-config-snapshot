@@ -1069,8 +1069,16 @@ if (-not $dotSourced -and $Verb) {
         if ($script:PwcJson) { ConvertTo-Json -InputObject @($docs) -Depth 12 -Compress }
         else { $docs | ForEach-Object { "## $($_.requestedUrl) -> $($_.finalUrl)`n$($_.title) · $($_.published) · $($_.chars) chars`n$($_.text)" } }
       }
+      'selftest' {
+        $pwsPath = Join-Path $PSScriptRoot 'pws.ps1'
+        if (Test-Path -LiteralPath $pwsPath) { . $pwsPath }
+        $rs = @(Pws-SelfTest)
+        try { Pwc-Done -Quiet -Fast | Out-Null } catch { }
+        if ($script:PwcJson) { ConvertTo-Json -InputObject @($rs) -Depth 6 -Compress }
+        else { $rs | ForEach-Object { "$($_.engine) status=$($_.status) rows=$($_.rows) blocked=$($_.blocked) ok=$($_.ok) $($_.error)" } }
+      }
       default   {
-        'verbs: grab start ensure status who doctor done go newtab eval find snap text links shot click press fill tabs groups gc reap prune search read' + "`n" +
+        'verbs: grab start ensure status who doctor done go newtab eval find snap text links shot click press fill tabs groups gc reap prune search read selftest' + "`n" +
         'grab flags: -Text -Html -Links -Expr <js> -Xhr <pattern> -WaitFor <selector> -WaitForJs <expr> -WaitMs <ms> -Max <n> -Shot [path] -Keep' + "`n" +
         'search flags: -Engine bing|baidu -Top <n> -Page <n> -Rank' + "`n" +
         'read flags: -Max <n>'

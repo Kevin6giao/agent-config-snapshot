@@ -1,3 +1,10 @@
+---
+summary: 索引跳跃扫描 Skip Scan
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"索引\" versions=\"8.0\" :tags=\"['Skip Scan', '联合索引', '低基数列', '索引跳跃']\"…"
+evidence: skills/sql-lab/references/cases/indexing/16-skip-scan.md
+---
+
 # 索引跳跃扫描 Skip Scan
 
 <CaseMeta difficulty="⭐⭐" category="索引" versions="8.0" :tags="['Skip Scan', '联合索引', '低基数列', '索引跳跃']" />

@@ -1,3 +1,10 @@
+---
+summary: CTE 递归查询优化树形结构
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"优化器与8.0新特性\" versions=\"8.0\" :tags=\"['CTE', '递归查询', '树形结构', '8.0新特…"
+evidence: skills/sql-lab/references/cases/optimizer/88-cte-recursive.md
+---
+
 # CTE 递归查询优化树形结构
 
 <CaseMeta difficulty="⭐⭐" category="优化器与8.0新特性" versions="8.0" :tags="['CTE', '递归查询', '树形结构', '8.0新特性']" />

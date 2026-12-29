@@ -1,3 +1,10 @@
+---
+summary: 被驱动表无索引的灾难
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"JOIN\" versions=\"5.7 & 8.0\" :tags=\"['JOIN', '被驱动表', '无索引', 'BNL']…"
+evidence: skills/sql-lab/references/cases/join/37-driven-no-index.md
+---
+
 # 被驱动表无索引的灾难
 
 <CaseMeta difficulty="⭐⭐" category="JOIN" versions="5.7 & 8.0" :tags="['JOIN', '被驱动表', '无索引', 'BNL']" />

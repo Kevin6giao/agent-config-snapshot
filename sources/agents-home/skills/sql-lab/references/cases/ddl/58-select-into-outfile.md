@@ -1,3 +1,10 @@
+---
+summary: 大数据导出：SELECT INTO OUTFILE vs mysqldump
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"DDL 与大表\" versions=\"5.7 & 8.0\" :tags=\"['SELECT INTO OUTFILE', 'my…"
+evidence: skills/sql-lab/references/cases/ddl/58-select-into-outfile.md
+---
+
 # 大数据导出：SELECT INTO OUTFILE vs mysqldump
 
 <CaseMeta difficulty="⭐⭐" category="DDL 与大表" versions="5.7 & 8.0" :tags="['SELECT INTO OUTFILE', 'mysqldump', '大数据导出', 'secure_file_priv', 'LOAD DATA INFILE']" />

@@ -1,3 +1,10 @@
+---
+summary: 幻读问题与解决
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"事务与锁\" versions=\"5.7 & 8.0\" :tags=\"['幻读', '间隙锁', 'RR隔离', 'MVCC']…"
+evidence: skills/sql-lab/references/cases/transaction/78-phantom-read.md
+---
+
 # 幻读问题与解决
 
 <CaseMeta difficulty="⭐⭐⭐" category="事务与锁" versions="5.7 & 8.0" :tags="['幻读', '间隙锁', 'RR隔离', 'MVCC']" />

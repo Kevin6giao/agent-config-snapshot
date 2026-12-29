@@ -1,3 +1,10 @@
+---
+summary: JOIN + GROUP BY 聚合优化
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"JOIN优化\" versions=\"5.7 & 8.0\" :tags=\"['JOIN', 'GROUP BY', '聚合', …"
+evidence: skills/sql-lab/references/cases/join/41-join-group-by-optimization.md
+---
+
 # JOIN + GROUP BY 聚合优化
 
 <CaseMeta difficulty="⭐⭐⭐" category="JOIN优化" versions="5.7 & 8.0" :tags="['JOIN', 'GROUP BY', '聚合', '临时表', '先聚合后JOIN']" />

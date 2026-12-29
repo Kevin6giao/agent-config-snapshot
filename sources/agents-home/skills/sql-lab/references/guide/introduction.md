@@ -1,3 +1,10 @@
+---
+summary: 项目介绍
+confidence: observed
+detail: SQL Lab 是一套以 MySQL 为主要场景的 SQL 优化实战案例集。
+evidence: skills/sql-lab/references/guide/introduction.md
+---
+
 # 项目介绍
 
 ## 这是什么

@@ -1,3 +1,10 @@
+---
+summary: Production Observability for Performance
+confidence: observed
+detail: Third-party monitoring tools complement local profiling (pprof, benchmarks) by providing continuous …
+evidence: skills/golang-performance/references/observability.md
+---
+
 # Production Observability for Performance
 
 Third-party monitoring tools complement local profiling (pprof, benchmarks) by providing continuous monitoring, historical trends, and regression detection in production.

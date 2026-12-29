@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: Transition animates a single element or component; incorrect structure or keys prevent animations
 type: best-practice
 tags: [vue3, transition, animation, performance, keys]
+summary: Transition Component Best Practices
+confidence: observed
+detail: "Impact: MEDIUM - <Transition animates entering/leaving of a single element or component. It is ideal…"
+evidence: skills/vue-best-practices/references/component-transition.md
 ---
 
 # Transition Component Best Practices

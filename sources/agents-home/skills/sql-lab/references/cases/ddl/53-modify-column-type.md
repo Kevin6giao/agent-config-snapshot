@@ -1,3 +1,10 @@
+---
+summary: 修改字段类型的锁行为差异
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"DDL\" versions=\"5.7 & 8.0\" :tags=\"['MODIFY COLUMN', 'Online DDL'…"
+evidence: skills/sql-lab/references/cases/ddl/53-modify-column-type.md
+---
+
 # 修改字段类型的锁行为差异
 
 <CaseMeta difficulty="⭐⭐⭐" category="DDL" versions="5.7 & 8.0" :tags="['MODIFY COLUMN', 'Online DDL', 'ALGORITHM', 'LOCK', '锁表']" />

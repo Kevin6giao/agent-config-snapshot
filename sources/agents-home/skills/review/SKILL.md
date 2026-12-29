@@ -1,6 +1,10 @@
 ---
 name: review
 description: "改完先自己审一遍：读 diff，按阻塞/非阻塞分级，阻塞项不修完不许往下走。用户说「审一下」「review 一下」「这样改有没有问题」「提交前检查」「看看有没有坑」时加载。也用于审查别人或另一个 agent 的改动。"
+summary: 改完先自审：读 diff，按阻塞/非阻塞分级，阻塞项不修完不往下走
+confidence: observed
+detail: 加载即拿 diff（git diff / --staged / show）→ 逐条分级审查；阻塞清零才继续
+evidence: entries/*.md 3 条
 ---
 
 # review

@@ -1,3 +1,10 @@
+---
+summary: 已知项目与索引维护
+confidence: observed
+detail: "清单会过期；冲突时以 mcpcodebase-memory-mcplistprojects({ detail: \"stats\" })（或 CLI 同名工具）为准。"
+evidence: skills/codebase-memory/references/projects.md
+---
+
 # 已知项目与索引维护
 
 清单会过期；**冲突时以 `mcp__codebase-memory-mcp__list_projects({ detail: "stats" })`（或 CLI 同名工具）为准**。

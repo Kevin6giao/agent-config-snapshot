@@ -1,3 +1,10 @@
+---
+summary: 分库分表路由策略
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐⭐\" category=\"架构\" versions=\"5.7 & 8.0\" :tags=\"['分库分表', '路由', 'Sharding', 'UNI…"
+evidence: skills/sql-lab/references/cases/architecture/66-sharding-route.md
+---
+
 # 分库分表路由策略
 
 <CaseMeta difficulty="⭐⭐⭐" category="架构" versions="5.7 & 8.0" :tags="['分库分表', '路由', 'Sharding', 'UNION ALL', '水平拆分']" />

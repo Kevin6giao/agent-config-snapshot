@@ -1,3 +1,10 @@
+---
+summary: 大 IN 列表优化
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"查询改写\" versions=\"5.7 & 8.0\" :tags=\"['IN列表', '临时表', 'JOIN']\" /"
+evidence: skills/sql-lab/references/cases/query-rewrite/24-large-in-list.md
+---
+
 # 大 IN 列表优化
 
 <CaseMeta difficulty="⭐⭐" category="查询改写" versions="5.7 & 8.0" :tags="['IN列表', '临时表', 'JOIN']" />

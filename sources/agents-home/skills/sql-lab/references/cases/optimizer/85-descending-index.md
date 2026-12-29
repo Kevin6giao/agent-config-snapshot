@@ -1,3 +1,10 @@
+---
+summary: 降序索引消除 filesort
+confidence: observed
+detail: "<CaseMeta difficulty=\"⭐⭐\" category=\"优化器与8.0新特性\" versions=\"5.7 & 8.0\" :tags=\"['降序索引', 'filesort', '8.…"
+evidence: skills/sql-lab/references/cases/optimizer/85-descending-index.md
+---
+
 # 降序索引消除 filesort
 
 <CaseMeta difficulty="⭐⭐" category="优化器与8.0新特性" versions="5.7 & 8.0" :tags="['降序索引', 'filesort', '8.0新特性', 'ORDER BY']" />

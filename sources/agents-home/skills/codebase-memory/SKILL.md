@@ -1,6 +1,10 @@
 ---
 name: codebase-memory
 description: "用 codebase-memory 图谱读当前项目的代码：定位定义、追调用链与数据流、算改动影响面、看架构/入口/热点、核对索引覆盖度。触发：X 在哪定义、谁调用了 X、改这里会影响什么、架构/入口长什么样、这文件为什么查不到、在不熟的大仓库里定位代码。加载即执行：先在 references/projects.md 按 cwd 匹配 project（命中就不调 list_projects），再按路由表落到条目。"
+summary: 用 codebase-memory 图谱查当前项目代码：定义、调用链、影响面、架构、覆盖度
+confidence: observed
+detail: 加载即先按 references/projects.md 匹配 cwd 对应 project，再按路由表进 entries/*.md；工具名取自本会话工具表
+evidence: references/projects.md、tools.md；entries/*.md 四字段结论 12 条
 ---
 
 # codebase-memory

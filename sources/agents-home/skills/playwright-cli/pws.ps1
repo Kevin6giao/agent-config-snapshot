@@ -48,7 +48,12 @@ function Get-PwsOrigin {
   if ($t -and (Test-Path -LiteralPath $t)) { $cur = [string](Get-Content -LiteralPath $t -Raw -ErrorAction SilentlyContinue) }
   $ok = $false
   if ($cur) { try { $ok = ([Uri]$cur).GetLeftPart([UriPartial]::Authority) -eq $desired } catch { } }
-  if (-not $ok) { Pwc-Go ($desired + '/') | Out-Null }
+  if (-not $ok) {
+    $wantHost = ([Uri]$desired).Host
+    $r = [string](Pwc-Go ($desired + '/'))
+    if ($r -notmatch [regex]::Escape($wantHost)) { Start-Sleep -Milliseconds 800; $r = [string](Pwc-Go ($desired + '/')) }
+    if ($r -notmatch [regex]::Escape($wantHost)) { throw "Get-PwsOrigin: 导航到 $desired 失败（页面: $r）" }
+  }
 }
 
 function Get-PwsTier {
@@ -298,21 +303,26 @@ function Invoke-PwsWorker {
 }
 
 function Pws-Search {
-  <# 多条查询一次 eval；每条 <q> 或 <q>|bing|<q>|baidu。返回数组：
-     { q, engine, page, status, url, title, blocked, error, count, rows[] }，rows 含 tier/score/rank。
-     不自动收尾。首次会先把页面导航到引擎同源（约 8–10s），之后批量查询只耗一次 eval。 #>
+  <# 多条查询一次 eval；每条 <q> 或 <q>|<engine>；-Page 可多值。返回数组：
+     { channel, ok, q, engine, page, status, url, title, blocked, error, count, rows[] }，rows 含 tier/score/rank。
+     -Check 查台账（ledgerHits）；-Log 把查询追加进 _sessions.md；不自动收尾。
+     首次会先把页面导航到引擎同源（约 8–10s），之后批量查询只耗一次 eval；多引擎一批会各导航一次。 #>
   param(
     [Parameter(Mandatory, Position = 0)][string[]]$Query,
     [string]$Engine = 'bing',
-    [int]$Page = 1,
+    [int[]]$Page = @(1),
     [int]$Top = 10,
     [int]$Concurrency = 2,
     [int]$Retries = 1,
     [int]$BackoffMs = 900,
-    [switch]$Rank
+    [switch]$Rank,
+    [switch]$Check,
+    [switch]$Log,
+    [string]$Dir
   )
   if ($Top -lt 1) { throw 'Top must be >= 1' }
-  if ($Page -lt 1) { throw 'Page must be >= 1' }
+  if (-not $Page -or $Page.Count -eq 0) { $Page = @(1) }
+  foreach ($pg in $Page) { if ($pg -lt 1) { throw 'Page must be >= 1' } }
   $items = @()
   foreach ($raw in $Query) {
     $e = $Engine.ToLowerInvariant(); $body = $raw
@@ -321,7 +331,7 @@ function Pws-Search {
       if ($script:PwsEngines.Contains($suffix)) { $body = $matches[1]; $e = $suffix }
     }
     if (-not $script:PwsEngines.Contains($e)) { throw "unknown engine '$e' (bing|baidu)" }
-    $items += [pscustomobject]@{ q = $body; engine = $e; page = $Page }
+    foreach ($pg in $Page) { $items += [pscustomobject]@{ q = $body; engine = $e; page = $pg } }
   }
   $now = Get-Date
   $all = @()
@@ -335,10 +345,29 @@ function Pws-Search {
       $rows = @()
       if ($res.rows) { $rows = Add-PwsRanking -Rows @($res.rows) -Query $res.q -Sort:$Rank -Now $now }
       $all += [pscustomobject]@{
+        channel = 'web'; ok = [bool](-not $res.error -and -not $res.blocked)
         q = $res.q; engine = $res.engine; page = $res.page; status = $res.status
         url = $res.url; title = $res.title; blocked = [bool]$res.blocked; error = $res.error
         count = $rows.Count; rows = $rows
       }
+    }
+  }
+  if ($Check -or $Log) {
+    $dump = Join-Path $env:USERPROFILE '.agents\skills\github-search\gs_dump.ps1'
+    if (-not (Get-Command Get-GsLedgerMatch -ErrorAction SilentlyContinue) -or -not (Get-Command Add-GsSessionRows -ErrorAction SilentlyContinue)) {
+      if (Test-Path -LiteralPath $dump) { . $dump }
+    }
+    if ($Check) {
+      $qtexts = @($items | ForEach-Object { $_.q } | Select-Object -Unique)
+      $hits = @(Get-GsLedgerMatch -Query $qtexts -Dir $Dir)
+      foreach ($r in $all) {
+        $mine = @($hits | Where-Object { $_.query -eq $r.q })
+        $r | Add-Member -NotePropertyName ledgerHits -NotePropertyValue $mine -Force
+      }
+    }
+    if ($Log) {
+      $rows = foreach ($r in $all) { "$($r.q)|$($r.engine)|$(if ($r.error) { 'error' } else { $r.count })" }
+      if ($rows) { [void](Add-GsSessionRows -Rows @($rows) -Dir $Dir) }
     }
   }
   return @($all)
@@ -429,4 +458,17 @@ function Format-PwsResults {
     }
   }
   return ($lines -join "`n")
+}
+function Pws-SelfTest {
+  <# 必中词通道自检：bing 与 baidu 各一个；返回对象（-Json 返回紧凑 JSON 串）。不自动收尾 #>
+  param([switch]$Json)
+  $rs = @(Pws-Search -Query 'github|bing', '测试|baidu' -Top 3)
+  $out = foreach ($r in $rs) {
+    [pscustomobject]@{
+      engine = $r.engine; q = $r.q; status = $r.status; rows = $r.count
+      blocked = $r.blocked; ok = [bool]($r.ok -and $r.count -gt 0); error = $r.error
+    }
+  }
+  if ($Json) { return (ConvertTo-Json -InputObject @($out) -Compress -Depth 4) }
+  return @($out)
 }

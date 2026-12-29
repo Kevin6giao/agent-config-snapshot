@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: Incorrect plugin structure or injection key strategy causes install failures, collisions, and unsafe APIs
 type: best-practice
 tags: [vue3, plugins, provide-inject, typescript, dependency-injection]
+summary: Vue Plugin Best Practices
+confidence: observed
+detail: "Impact: MEDIUM - Vue plugins should follow the app.use() contract, expose explicit capabilities, and…"
+evidence: skills/vue-best-practices/references/plugins.md
 ---
 
 # Vue Plugin Best Practices

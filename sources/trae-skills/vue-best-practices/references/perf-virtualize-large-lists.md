@@ -4,6 +4,10 @@ impact: HIGH
 impactDescription: Rendering thousands of list items creates excessive DOM nodes, causing slow renders and high memory usage
 type: efficiency
 tags: [vue3, performance, virtual-list, large-data, dom, optimization]
+summary: Virtualize Large Lists to Avoid DOM Overload
+confidence: observed
+detail: "Impact: HIGH - Rendering all items in a large list (hundreds or thousands) creates massive amounts o…"
+evidence: skills/vue-best-practices/references/perf-virtualize-large-lists.md
 ---
 
 # Virtualize Large Lists to Avoid DOM Overload

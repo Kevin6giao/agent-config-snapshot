@@ -4,6 +4,10 @@ impact: MEDIUM
 impactDescription: Clear reactivity choices keep state predictable and reduce unnecessary updates in Vue 3 apps
 type: efficiency
 tags: [vue3, reactivity, ref, reactive, shallowRef, computed, watch, watchEffect, external-state, best-practice]
+summary: Reactivity Core Patterns (ref, reactive, shallowRef, computed, watch)
+confidence: observed
+detail: "Impact: MEDIUM - Choose the right reactive primitive first, derive with computed, and use watchers o…"
+evidence: skills/vue-best-practices/references/reactivity.md
 ---
 
 # Reactivity Core Patterns (ref, reactive, shallowRef, computed, watch)

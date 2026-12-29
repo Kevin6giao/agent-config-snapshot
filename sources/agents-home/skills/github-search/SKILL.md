@@ -1,6 +1,10 @@
 ---
 name: github-search
 description: "自动触发，无需用户点名：只要需要外部事实（上 GitHub 看看、找开源方案、参考实现、代码写法、这个功能别人怎么做的、找某个函数/类在哪定义、搜某个报错有没有人踩过、看某个 PR 怎么改的、找某人的仓库、搜 gist/包/topic）就加载本技能。加载即执行：定层 → 拼 URL → 抓数 → 落盘。参数全集覆盖官方 21 页，references 按「可信度前缀 + 加载时机」分层；结论落盘当前项目 .github/searches/。非 GitHub 网页/DOM/接口验证交 playwright-cli（同一 Chrome 会话、同一台账）。"
+summary: GitHub 找方案：仓库/issue/PR/code 检索 + 读原文 + 台账落盘；需要外部事实时自动加载
+confidence: observed
+detail: 加载即搜：定层 → 拼查询 → Gs-Search → Gs-Pages/Gs-Read → Gs-Dump 落盘 .github/searches/
+evidence: references/workflow.md 等 7 篇；Gs-Search / Gs-Pages 命令 → 结果数
 ---
 
 # GitHub 找方案
@@ -9,31 +13,34 @@ description: "自动触发，无需用户点名：只要需要外部事实（上
 
 ## 联合工作流（自动触发，无需用户点名）
 
-GitHub 资料走本文件；非 GitHub 网页/搜索/接口/DOM 验证交 `playwright-cli`（`. "$env:USERPROFILE\.agents\skills\github-search\gs_net.ps1"` 会自动 dot-source `pwc.ps1`，共用同一 Chrome 会话）。总流程：台账 → 选通道 → 读原文验证 → `Gs-Dump` 四字段落盘 → `Pwc-Done`；完整约定见 [references/workflow.md](references/workflow.md)。
+唯一流程契约：[references/workflow.md](references/workflow.md)（台账 → 通道 → 读原文 → 落盘 → 收尾）。本文件只写 GitHub 通道参数与铁律。
+入口一行（新会话冷启动）：`. "$env:USERPROFILE\.agents\skills\research.ps1"` → 同时有 Gs-* / Pwc-* / Pws-* / 台账函数。
 
-## 0. 冷启动（新会话从这里开始，`<…>` 换成这次的查询）
+## 0. 冷启动（`<…>` 换成这次的查询）
 
 ```powershell
-. "$env:USERPROFILE\.agents\skills\github-search\gs_net.ps1"   # 自动 dot-source pwc.ps1；不先开 Chrome、不先 Pwc-Go
-Gs-Search -Query '<q1>|<type1>','<q2>|<type2>' -Top 5 | ConvertTo-Json -Depth 6 -Compress
+. "$env:USERPROFILE\.agents\skills\research.ps1"   # 加载全部；不先开 Chrome、不先 Pwc-Go
+Gs-SelfTest                                        # 可选：必中词通道自检
+Gs-Search -Query '<q1>|<type1>','<q2>|<type2>' -Top 5 -Check -Log | ConvertTo-Json -Depth 6 -Compress
 Gs-Read   -Query '<q>|<type>' -Top 5 -ReadTop 1 | ConvertTo-Json -Depth 6 -Compress       # 搜 + 读前几名 README
 Gs-Pages  -Url 'https://github.com/<owner>/<repo>' -Extract readme | ConvertTo-Json -Depth 6 -Compress   # 直接读页面
-Pwc-Done
+Gs-Dump -Slug v-<slug> -Summary .. -Detail .. -Evidence .. -Index .. -Queries @('<q>|<type>|<n>') -Close
 ```
 
-函数签名（省掉读脚本；默认值在方括号里）：
+函数签名（默认值在方括号里）：
 
 ```text
-Gs-Search -Query <string[]> [-Type repositories] [-Page 1] [-Top 10] [-Concurrency 2] [-Retries 2] [-BackoffMs 900]
-  -> 数组；每项 {q,type,page,status,resultCount,pageCount,loggedIn,rows[],error}；无行先看 status / error / needsLogin
+Gs-Search -Query <string[]> [-Type repositories] [-Page 1] [-Top 10] [-Concurrency 2] [-Retries 2] [-BackoffMs 900] [-Check] [-Log] [-Fresh] [-Slug <string>]
+  -> 数组；每项 {channel:'github',ok,q,type,page,status,resultCount,pageCount,count,loggedIn,rows[],warn?,error?,needsLogin?,ledgerHits?}
 Gs-Read   -Query <string[]> [-Type repositories] [-Page 1] [-Top 5] [-ReadTop 1] [-Concurrency 2] [-ReadConcurrency 4] [-ReadMax 4000]
-  -> 单对象 {ok,op:'read',count,readCount,results[],docs[]}；docs 每项 {repo,url,status,bytes,title,text,hint}
+  -> 单对象 {ok,channel,op:'read',count,readCount,results[],docs[]}；docs 每项 {repo,url,status,bytes,title,text,hint,error?}
 Gs-Pages  -Url <string[]> [-Extract readme|text|html|links|title] [-Concurrency 4] [-Retries 1] [-BackoffMs 700] [-Max 20000]
-  -> 数组；每项 {url,status,bytes,title,text|html|links,hint}
+  -> 数组；每项 {channel,ok,url,status,bytes,textLength,title,text|html|links,hint,error?}（-Retries 对 429/5xx/连接失败生效；bytes 是整页 HTML 长度，textLength 是抽取文本长度）
+Gs-SelfTest -> {ok,status,resultCount,rows,error,warn}
 ```
 
-- 三个函数都在 `gs_net.ps1` 里；dot-source 它就会自动加载 `pwc.ps1`。`-Query` 每项 `<q>` 或 `<q>|<type>`，分页 `-Page N`。
-- 返回形状：`Gs-Search`/`Gs-Pages` 是数组、`Gs-Read` 是单个对象；嵌套 `rows[]`/`docs[]` 用 `| ConvertTo-Json -Depth 6 -Compress` 才看得全。
+- 三个函数都在 `gs_net.ps1` 里；dot-source `research.ps1` 或 `gs_net.ps1` 都会加载 `pwc.ps1`。`-Query` 每项 `<q>` 或 `<q>|<type>`；分页 `-Page N`，多页 `-Page 1,2`；`-Check` 附 `ledgerHits`（台账查重，text 截断 120 字符）；`-Log` 自动写 `_sessions.md`（`-Slug` 填 slug 列）；`-Fresh` 跳过进程内缓存。
+- 返回形状：`Gs-Search`/`Gs-Pages` 是数组、`Gs-Read` 是单个对象。显示用 `Format-GsRows` 或自行投影（`q, resultCount, rows.name/stars/desc`）；直接把整棵对象树 `| ConvertTo-Json -Depth 6` 会把 rows+ledgerHits 全吐出来，命令行会截断。`resultCount>0` 但 `rows` 空会带 `warn`（选择器漂移）；`error` 非空先看 `status`/`needsLogin`。
 - 搜索 `-Concurrency 2`（登录态可试 3–4，第 4 个起 429/504）；页面 4–6；并发只发生在一次 eval 的 Promise.all 里，不要为此开多个 `-Session`（每台 Chrome 冷启动 8–10 s）。
 - 每次 `Pwc-Eval` 固定 ≈2.2 s，所以把整轮查询压进一次调用比再省请求更值钱。搜索页 6 个查询一次 eval 实测 12.4 s（≈2.1 s/查询）。
 - 新会话首次 `Gs-Search` 实测 32.3 s（含 Chrome 起，页内 worker 0.56 s）；热后 ≈2 s/查询。超时给 ≥60 s；>10 s 无返回按 `references/x-failures.md` §4 查，不要拿"慢"当免检。
@@ -42,12 +49,12 @@ Gs-Pages  -Url <string[]> [-Extract readme|text|html|links|title] [-Concurrency 
 
 | 步 | 动作 |
 |---|---|
-| 0 台账 | `read` `<cwd>/.github/searches/INDEX.md`；不存在 = 空台账，直接往下（不建目录）；命中 → 复用结论并指出是哪条；末尾「已失效 / 别再搜」先看 |
+| 0 台账 | 查重：`Gs-Search -Check` / `Pws-Search -Check` 或 `Get-GsLedgerMatch -Query ...`（或读 `<cwd>/.github/searches/INDEX.md`）；命中 → 复用结论并指出是哪条；「## 已失效 / 别再搜」先看；`Test-GsLedger -Json` 看台账是否齐 |
 | 1 通道 | 抓 GitHub 只用 playwright-cli（`Pwc-*` / `Gs-*`）；不用 `web_fetch` / `Invoke-WebRequest`（BRIEF 硬规矩 D-20261127）；不调 `api.github.com`；不直接导航 `raw.githubusercontent.com`（180 s 挂死） |
 | 2 定层 | A 找轮子/有没有人做过 · B 报错/这个坑 · C 某 PR/某函数怎么改的 · D 仓库内搜代码 → §3 路由 |
 | 3 抓数 | ≥1 个查询或 ≥1 个页面 → 直接 Gs-*；要交互 / 要 DOM 验证 / Gs-* 出错才走 §2 的 Pwc 序列 |
-| 4 落盘 | §8：先写文件再回答，没落盘 = 没搜完 |
-| 5 收尾 | `Pwc-Done` |
+| 4 落盘 | §8：`Gs-Dump` 写四字段（已存在同主题用 `-Update`；默认 confidence 按前缀：v-→observed，其余 inferred）；先写文件再回答，没落盘 = 没搜完 |
+| 5 收尾 | `Gs-Dump -Close` 或 `Pwc-Done` |
 
 ## 2. 通道与参数（机器读）
 
@@ -63,7 +70,7 @@ Gs-Pages  -Url <string[]> [-Extract readme|text|html|links|title] [-Concurrency 
 | repo 页星数 | `[...document.querySelectorAll('button')].find(b => /^Star/i.test(b.innerText.trim())).innerText`（`#repo-stars-counter-star` 与 `a[href*="/stargazers"]` 在 repo 页都返回 null） |
 | repo 页主语言 | `a[href*="/search?l="]` 的 innerText（`Python 99%`）；语言条空 ≠ 不是该语言 |
 | 浏览器不可用 | `pwc.ps1 doctor` 看扩展 / token / 僵尸进程；仍不行 → `pwc.ps1 -Mode cdp` 起独立 Chrome |
-| Pwc 序列（仅兜底） | `. "$env:USERPROFILE\.agents\skills\playwright-cli\pwc.ps1"` → `Pwc-Go '<url>'` → `Pwc-Eval '<单引号 JS>'` → `Pwc-Done`。`Pwc-Eval` 直接返回对象，不要再套 `JSON.stringify`；`Pwc-Go` 只接 URL，没有 `-TimeoutSec`；代码搜索的 DOM 计数/结果行选择器见 `references/v-exec.md` §3 |
+| Pwc 序列（仅兜底） | `. "$env:USERPROFILE\.agents\skills\playwright-cli\pwc.ps1"` → `Pwc-Go '<url>'` → `Pwc-Eval '<单引号 JS>'` → `Pwc-Done`。`Pwc-Eval` 返回 CLI `--raw` 文本（JS 返回的 JSON 会被转义成字符串字面量）：取对象先 `ConvertFrom-PwcValue`（去外层引号）再 `ConvertFrom-Json`；`Pwc-Go` 只接 URL，没有 `-TimeoutSec`；代码搜索的 DOM 计数/结果行选择器见 `references/v-exec.md` §3 |
 | 编码 | 本技能所有 `.md` 是 UTF-8 无 BOM；PowerShell 读用 `Get-Content -Encoding UTF8`（PS 5.1 默认 ANSI 会乱码） |
 
 ## 3. 路由（问题 → 第一枪 → 下一枪 → 深挖）
@@ -149,17 +156,20 @@ Gs-Pages  -Url <string[]> [-Extract readme|text|html|links|title] [-Concurrency 
 一条命令落盘三处（推荐）：
 
 ```powershell
-. "$env:USERPROFILE\.agents\skills\github-search\gs_dump.ps1"
+. "$env:USERPROFILE\.agents\skills\research.ps1"   # 或 gs_dump.ps1
 Gs-Dump -Slug q-pvz2-inapp-http-server-libs `
         -Summary "一句话结论（哪里、什么现象、怎么办）" `
         -Detail "触发条件是……。来源是……。正确做法是……。试过但不行：① …；② …" `
         -Evidence "https://github.com/search?q=…&type=… → 结果数；blob/main/x.cpp → 关键行" `
         -Index "一句话摘要（INDEX 表用）" `
-        -Queries @('nanohttpd in:name|repositories|121','android fake server|repositories|38')
-Gs-Dump -Slug - -Queries @('查询串|type|结果数')   # 只追加 _sessions，不建文件、不动 INDEX
+        -Queries @('nanohttpd in:name|repositories|121','android fake server|repositories|38') -Close
+Gs-Dump -Slug q-pvz2-inapp-http-server-libs -Summary .. -Detail .. -Evidence .. -Update   # 同主题修订：覆盖文件 + 更新 INDEX 行
+Gs-Dump -Slug - -DeadEnd @('查询串或说法') -DeadEndReason '为什么失效'                    # 写进 INDEX 的「## 已失效 / 别再搜」表
+Test-GsLedger -Json                               # 台账一致性：ok / missingInIndex / fieldIssues / deadEndSection
+Repair-GsIndex                                    # 补 INDEX 缺失行（摘要取 summary）+ 确保已失效节存在
+Get-GsLedgerMatch -Query 'query 串'               # 落盘前查重（search -Check 已自动做）
 ```
-
-- 脚本幂等：结论文件已存在就跳过、INDEX 已有该行不重复加、同日 `_sessions` 节由脚本合并。脚本只写结论文件、`_sessions`、INDEX 三处；`README.md` 与 INDEX 的「已失效 / 别再搜」表要手工补。
+- 写盘有锁（命名 Mutex）+ 原子替换；四字段按 YAML 双引号标量输出（不改写原文）。已存在默认跳过，`-Update` 覆盖并更新 INDEX 行；同日 `_sessions` 按 `查询串|type|结果数` 去重、自动加 slug 列；`README.md` 与「已失效 / 别再搜」节由脚本自动建/写（`-DeadEnd`）。`-Confidence` 缺省：`v-`→observed，其余→inferred。`-Close` 收尾调 `Pwc-Done -Fast`。
 - 同目录也收 playwright-cli 的页面/站点结论（同一套四字段与 INDEX）；写前按 slug/主题查重，不覆盖其他来源的条目。
 - `-Summary` / `-Detail` / `-Evidence` 里**禁止撇号**（`app's`、`user's`）：pwsh 会在参数边界截断、`$Dir` 被污染成后半句。改写成无撇号措辞。
 - 前缀不写进文件：`v-` 本机跑通 / `q-` 外部材料读到、本机未复现 / `x-` 换词穷尽仍 0 结果。`confidence` 默认 `inferred`，本机实跑记 `-Confidence observed`。
